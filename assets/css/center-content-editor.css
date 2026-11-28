@@ -5,4 +5,19 @@
 
 @media(max-width:760px){.center-editor-trigger{left:60px;bottom:12px;width:44px;height:44px}.center-editor-box{border-radius:13px}.center-editor-actions{gap:6px;padding:12px}.center-editor-actions button,.center-edit-restore{font-size:9px;padding:7px 9px}.page-nav-group{width:100%;border-left:0;border-bottom:1px solid #eee6da;padding:5px}.page-nav-group:last-child{border-bottom:0}.page-nav-group>strong{min-width:85px}}
 @media print{.center-editor-trigger,.center-editor-panel{display:none!important}}
-\n@media print{\n@page{size:A4;margin:14mm 13mm 16mm}\nhtml,body{background:#fff!important;color:#222!important;min-width:0!important;width:100%!important;font-size:10pt!important;line-height:1.75!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}\n.portal-header{position:static!important;height:auto!important;background:#fff!important;border:0!important;backdrop-filter:none!important}\n.portal-header-inner{max-width:none!important;padding:0 0 7mm!important;border-bottom:1px solid #bbb}\n.portal-header-meta{display:none!important}\n.portal-sidebar,.portal-mobile-shade,.portal-toggle,.portal-backtop,.center-editor-trigger,.center-editor-panel,.portal-page-nav{display:none!important}\n.portal-main{position:static!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;inset:auto!important}\n.portal-hero,.portal-section{width:100%!important;max-width:none!important;margin:0 0 8mm!important;padding:0 0 5mm!important;background:#fff!important;box-shadow:none!important;border-color:#ccc!important;break-inside:auto!important}\n.portal-card,.portal-stat,.issue-record,.issue-detail-grid>div,.management-item,.design-entry{box-shadow:none!important;break-inside:avoid!important;background:#fff!important;border-color:#ccc!important}\nh1{font-size:20pt!important}h2{font-size:15pt!important}h3{font-size:12pt!important}h4{font-size:11pt!important}p,li,span,b,small{max-width:100%!important}\na{color:#222!important;text-decoration:none!important}\n.center-edit-mode [data-center-editable]{outline:0!important;background:transparent!important}\n.portal-footer{margin-top:8mm!important;border-top:1px solid #bbb!important}\n}\n
+
+@media print{
+@page{size:A4;margin:14mm 13mm 16mm}
+html,body{background:#fff!important;color:#222!important;min-width:0!important;width:100%!important;font-size:10pt!important;line-height:1.75!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.portal-header{position:static!important;height:auto!important;background:#fff!important;border:0!important;backdrop-filter:none!important}
+.portal-header-inner{max-width:none!important;padding:0 0 7mm!important;border-bottom:1px solid #bbb}
+.portal-header-meta{display:none!important}
+.portal-sidebar,.portal-mobile-shade,.portal-toggle,.portal-backtop,.center-editor-trigger,.center-editor-panel,.portal-page-nav{display:none!important}
+.portal-main{position:static!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;inset:auto!important}
+.portal-hero,.portal-section{width:100%!important;max-width:none!important;margin:0 0 8mm!important;padding:0 0 5mm!important;background:#fff!important;box-shadow:none!important;border-color:#ccc!important;break-inside:auto!important}
+.portal-card,.portal-stat,.issue-record,.issue-detail-grid>div,.management-item,.design-entry{box-shadow:none!important;break-inside:avoid!important;background:#fff!important;border-color:#ccc!important}
+h1{font-size:20pt!important}h2{font-size:15pt!important}h3{font-size:12pt!important}h4{font-size:11pt!important}p,li,span,b,small{max-width:100%!important}
+a{color:#222!important;text-decoration:none!important}
+.center-edit-mode [data-center-editable]{outline:0!important;background:transparent!important}
+.portal-footer{margin-top:8mm!important;border-top:1px solid #bbb!important}
+}
