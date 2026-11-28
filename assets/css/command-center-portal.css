@@ -110,3 +110,23 @@ body{background:linear-gradient(180deg,#fffaf4 0%,#fffdf9 58%,#fff9f2 100%)}
  .portal-page-nav{top:60px}
  .portal-hero{background:linear-gradient(125deg,#fff1df 0%,#fffaf1 55%,#f1faf6 100%)}
 }
+
+/* Issue register: actionable issue cards and proposed action plans */
+.issue-register{display:grid;gap:15px;margin-top:14px}
+.issue-record{padding:18px;border:1px solid #f0dfcc;border-radius:13px;background:linear-gradient(145deg,#fffefa,#fff9f1);scroll-margin-top:130px}
+.issue-record:nth-child(2){background:linear-gradient(145deg,#fffefa,#f4faf7);border-color:#deebe3}
+.issue-record-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.issue-number{font-size:10px;font-weight:700;color:#b97842;background:#fff0df;border-radius:20px;padding:4px 10px}
+.issue-status{font-size:9px;color:#8a806e;background:#f6f1e8;border-radius:20px;padding:4px 9px}
+.issue-record h3{font-size:17px;margin:10px 0 5px;color:#48564e}
+.issue-summary{font-size:12px;color:#69736b;line-height:2}
+.issue-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.issue-detail-grid>div{padding:10px 12px;border:1px solid #eee5d9;border-radius:9px;background:#ffffffbd}
+.issue-detail-grid b,.issue-record h4{font-size:11px;color:#b27b4b}
+.issue-detail-grid p{font-size:10.5px;margin:3px 0 0}
+.issue-record h4{font-size:12px;margin:15px 0 6px}
+.issue-actions{margin:0;padding-right:22px;color:#657068;font-size:11px}
+.issue-actions li{padding:5px 0 5px 4px}
+.issue-actions b{color:#58665c}
+.issue-meta{display:grid;gap:5px;margin-top:12px;padding:10px 12px;border-right:3px solid #eab77f;background:#fff7ec;border-radius:7px;color:#74776f;font-size:10px}
+@media(max-width:650px){.issue-record{padding:13px}.issue-record h3{font-size:15px}.issue-detail-grid{grid-template-columns:1fr}.issue-actions{font-size:10.5px}}
