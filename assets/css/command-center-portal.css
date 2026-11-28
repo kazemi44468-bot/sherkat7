@@ -202,3 +202,36 @@ body{background:linear-gradient(180deg,#fffaf4 0%,#fffdf9 58%,#fff9f2 100%)}
 .page-nav-nested-items{display:none;padding:4px 7px 4px 0;margin:3px 0 0 0;border-right:1px solid #ead9c3}
 .page-nav-subgroup.is-open>.page-nav-nested-items{display:grid;gap:2px}
 @media(max-width:760px){.portal-page-nav{overflow:visible!important;flex-wrap:wrap!important}.page-nav-group{width:auto;max-width:100%;border:0;padding:0}.page-nav-dropdown{position:static;max-width:100%;min-width:0;margin:3px 0 5px;box-shadow:none}.page-nav-group.is-open>.page-nav-dropdown{display:grid}.page-nav-nested-items{padding-right:9px}}
+
+
+/* Simplified unified center theme — aligned with the Tarhha workspace */
+:root{--p-ink:#243431;--p-muted:#74817c;--p-accent:#176b67;--p-accent-soft:#eaf3ee;--p-paper:#fffefa;--p-line:#e2e8e1;--p-bg:#f6f4ee;--p-rail:50px;--p-open:205px;--p-shadow:0 8px 24px rgba(29,41,36,.07)}
+html{scroll-padding-top:86px}body{background:#f6f4ee;color:var(--p-ink)}
+.portal-header{background:#fffefa;border-bottom-color:#e5e8e1;backdrop-filter:none}
+.portal-header-meta strong{color:#176b67;background:#edf4ef;border-color:#dce8df}
+.portal-sidebar{background:#fffefa;border-color:#e2e8e1;box-shadow:0 8px 24px rgba(29,41,36,.09);backdrop-filter:none}
+.portal-side-mark{background:#eaf3ee;color:#176b67}
+.portal-nav-link{color:#52615c}.portal-nav-link .num{color:#9a8355}
+.portal-nav-link:hover,.portal-nav-link.active{background:#eaf3ee;color:#176b67}
+.portal-nav-link.parent:after{color:#9a8355}.portal-subnav{border-right-color:#dbe6df}
+.portal-main{margin-top:18px}
+.portal-page-nav{position:sticky;top:76px;z-index:700;display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 15px;padding:8px 10px;background:#fffefa;border:1px solid #e2e8e1;border-radius:13px;box-shadow:0 3px 12px rgba(29,41,36,.045);backdrop-filter:none}
+.page-nav-group{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:2px 9px;border-left:1px solid #e7ebe5}
+.page-nav-group:last-child{border-left:0}
+.page-nav-group>strong{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#176b67;font-weight:700;white-space:nowrap;padding:3px 5px}
+.page-nav-group>strong:before{content:"◈";font-size:11px;color:#b18a4b}
+.page-nav-group>div{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.page-nav-group a,.page-nav-subgroup a,.portal-page-nav>a{display:inline-flex;align-items:center;gap:5px;min-height:29px;padding:4px 9px;border-radius:8px;background:#f7f8f4;color:#58665f;font-size:10px;white-space:nowrap;transition:background .15s,color .15s}
+.page-nav-group a:before,.portal-page-nav>a:before{content:"›";font-size:13px;color:#b18a4b;line-height:1}
+.page-nav-group a:hover,.page-nav-subgroup a:hover,.portal-page-nav>a:hover{background:#eaf3ee;color:#176b67}
+.page-nav-subgroup{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.page-nav-subgroup>b{font-size:10px;color:#9a7540;padding:3px 6px;background:#f7f1e5;border-radius:7px}
+.portal-hero{background:#edf4ef;border-color:#dce8df;box-shadow:none}
+.portal-eyebrow{color:#8b7040}.portal-hero h1{color:#29423b}.portal-hero p{color:#5d6c65}
+.portal-stat{background:#fffefa;border-color:#dfe8e1}.portal-stat b{color:#176b67}
+.portal-section{box-shadow:0 3px 12px rgba(29,41,36,.025)}.portal-section h2{color:#31564d}.portal-section h3{color:#92713f}
+.portal-callout{background:#f6f3e9;border-color:#ebe4d2;border-right-color:#b18a4b}
+.portal-card,.issue-record,.design-entry,.management-item{box-shadow:none}
+.portal-backtop{background:#176b67}
+@media(max-width:760px){.portal-page-nav{position:relative;top:auto;display:flex;gap:5px;padding:7px}.page-nav-group{width:100%;border-left:0;border-bottom:1px solid #edf0e9;padding:5px 2px}.page-nav-group:last-child{border-bottom:0}.page-nav-group>strong{min-width:76px}.page-nav-group>div{flex:1}.page-nav-group a,.page-nav-subgroup a,.portal-page-nav>a{white-space:normal;min-height:28px}.page-nav-subgroup{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
