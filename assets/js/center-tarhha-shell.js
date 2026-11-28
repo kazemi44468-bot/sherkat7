@@ -4,11 +4,11 @@ const page=b.dataset.sidebarPage||location.pathname.split('/').pop().replace('.h
 const nav=[
 {id:'gateway',label:'ورود به معاونت',href:'../../index.html',icon:'۰۰'},
 {id:'intro-group',label:'معرفی و شناخت مرکز',href:'#intro-group',icon:'۰۱',children:[
-{id:'intro',label:'معرفی',href:'index.html',icon:'۰۱'}
-]},
+{id:'intro',label:'معرفی',href:'index.html',icon:'۰۱'},
 {id:'issues',label:'نظام مسائل معاونت',href:'issue-system.html',icon:'۰۲'},
-{id:'structure',label:'ساختار و تعاملات معاونت',href:'design-repository.html',icon:'۰۳'},
-{id:'managements',label:'مدیریت اداره‌ها',href:'#managements',icon:'۰۴',children:[
+{id:'structure',label:'ساختار و تعاملات معاونت',href:'design-repository.html',icon:'۰۳'}
+]},
+{id:'managements',label:'مدیریت اداره‌ها',href:'#managements',icon:'۰۲',children:[
 {id:'management-01',label:'اداره اول | اداری و پشتیبانی',href:'management-01.html',icon:'۰۱'},
 {id:'management-02',label:'اداره دوم | تحقیق و توسعه',href:'management-02.html',icon:'۰۲'},
 {id:'management-03',label:'اداره سوم | پارکبان و معبربانان',href:'management-03.html',icon:'۰۳'},
