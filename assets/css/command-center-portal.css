@@ -56,3 +56,57 @@
 .management-item .n{background:#fff0dc;color:#b9783c}.portal-page-nav a:hover{background:#fff0df;color:#9e642e}
 .portal-backtop{border-color:#ead7bf;color:#b9783c}
 @media(max-width:650px){.portal-hero:after{width:130px;height:130px;left:-55px;top:-45px}}
+
+/* Warm, bright and airy palette refinement */
+:root{
+ --p-ink:#45504b;--p-muted:#828780;--p-accent:#d58a55;--p-accent-soft:#fff1e6;
+ --p-paper:#fffefa;--p-line:#f0e5d9;--p-bg:#fffaf5;
+ --p-shadow:0 12px 34px rgba(167,125,83,.09);
+}
+body{background:linear-gradient(180deg,#fffaf4 0%,#fffdf9 58%,#fff9f2 100%)}
+.portal-header{background:rgba(255,253,249,.97);border-bottom-color:#f1e4d6}
+.portal-sidebar{background:rgba(255,254,251,.99);border-color:#f0e3d6}
+.portal-side-mark{background:#fff0df;color:#d18a50}
+.portal-page-nav{background:rgba(255,254,251,.97);border-color:#f0e3d6;box-shadow:0 5px 18px rgba(177,137,97,.06)}
+.portal-page-nav a{color:#81786e}
+.portal-hero{background:linear-gradient(112deg,#fff0df 0%,#fff8ed 45%,#f2fbf7 100%);border-color:#f5dfc5}
+.portal-hero:after{border-color:#f6d9bd55}
+.portal-eyebrow{color:#c7834c}
+.portal-hero h1{color:#48534d}
+.portal-hero p{color:#777c74}
+.portal-stat{background:#fffefa;border-color:#f0e3d4}
+.portal-stat:nth-child(1){background:#fff7e9;border-color:#f5e3c7}
+.portal-stat:nth-child(2){background:#f0faf5;border-color:#dcefe5}
+.portal-stat:nth-child(3){background:#f7f3ff;border-color:#e9e1f6}
+.portal-stat:nth-child(1) b{color:#ce8b4d}.portal-stat:nth-child(2) b{color:#65a28a}.portal-stat:nth-child(3) b{color:#9785bd}
+.portal-section{background:#fffefa;border-color:#f0e7dc;box-shadow:0 4px 15px rgba(170,139,106,.035)}
+.portal-section h2{color:#58645c}
+.portal-section h2:before{background:linear-gradient(#f3b16d,#f6d18e)}
+.portal-section h3{color:#c18454}
+.portal-section p,.portal-section ul{color:#777e77}
+.portal-card{background:#fffefa;border-color:#f0e7dc}
+.portal-card:nth-child(4n+1){background:#fff9ef;border-color:#f5e8d5}
+.portal-card:nth-child(4n+2){background:#f3fbf7;border-color:#e0efe7}
+.portal-card:nth-child(4n+3){background:#faf6ff;border-color:#ece5f5}
+.portal-card:nth-child(4n){background:#f4f9ff;border-color:#e0eaf6}
+.portal-card b{color:#b77c4e}
+.portal-callout{background:#fff7eb;border-color:#f3e5d2;border-right-color:#efb46f;color:#77766e}
+.management-item{background:#fffefa;border-color:#f0e6db}
+.management-item:hover{border-color:#edcda9;background:#fff9f1}
+.management-item .n{background:#fff0df;color:#ce8950}
+.portal-nav-link{color:#747c75}
+.portal-nav-link .num{color:#c49468}
+.portal-nav-link:hover,.portal-nav-link.active{background:#fff0e2;color:#b87542}
+.portal-nav-link.parent{background:#fff8ef}
+.portal-nav-link.parent:after{border-color:#d49a68}
+.portal-subnav{border-right-color:#f0d9c2}
+.portal-subnav .portal-nav-link:hover{background:#fff5eb}
+.portal-side-foot{border-top-color:#f0e5d9}
+.portal-backtop{background:#fffefa;border-color:#f0dfcc;color:#c7834c;box-shadow:0 5px 16px rgba(177,137,97,.10)}
+.portal-footer{color:#a39a8e}
+/* The section navigation remains attached directly below the sticky header. */
+.portal-page-nav{top:68px;z-index:890}
+@media(max-width:650px){
+ .portal-page-nav{top:60px}
+ .portal-hero{background:linear-gradient(125deg,#fff1df 0%,#fffaf1 55%,#f1faf6 100%)}
+}
