@@ -8,7 +8,7 @@
 <title>شرکت هفت | درگاه سازمانی</title>
 <link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/company-intro.css?v=intro-glass-v8-20261128">
+<link rel="stylesheet" href="assets/css/company-intro.css?v=intro-admin-20261128-1">
 <style>
 .intro{gap:clamp(9px,1.5vh,16px);padding:clamp(12px,2vh,22px)}
 .intro-main{gap:8px;padding:0}
@@ -65,5 +65,42 @@
  </nav>
  </section>
 </main>
+
+<button class="intro-admin-trigger" id="intro-admin-trigger" type="button" aria-label="بازکردن مدیریت صفحه" title="مدیریت صفحه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/><path d="M12 3v2M12 19v2"/></svg></button>
+<section class="intro-admin-panel" id="intro-admin-panel" hidden aria-modal="true" role="dialog" aria-labelledby="intro-admin-title">
+<button class="intro-admin-backdrop" type="button" data-admin-backdrop aria-label="بستن پنجره"></button>
+<div class="intro-admin-dialog">
+<header class="intro-admin-head"><div><strong id="intro-admin-title">مدیریت و ویرایش درگاه شرکت هفت</strong><small>ویرایش محتوا، مدیریت پیوندها، چاپ و پشتیبان‌گیری</small></div><button class="intro-admin-close" id="intro-admin-close" type="button" aria-label="بستن">×</button></header>
+<nav class="intro-admin-tabs" aria-label="بخش‌های مدیریت">
+<button type="button" data-admin-tab="content" class="active">ویرایش محتوا</button><button type="button" data-admin-tab="blocks">افزودن بخش متنی</button><button type="button" data-admin-tab="menus">مدیریت منوها</button><button type="button" data-admin-tab="storage">ذخیره‌سازی و پشتیبان</button><button type="button" data-admin-tab="print">چاپ و PDF</button>
+</nav><div class="intro-admin-body">
+<section class="intro-admin-tab" data-admin-panel-tab="content">
+<h2 class="admin-section-title">ویرایش عنوان‌ها و محتوای صفحه</h2><p class="admin-section-hint">عنوان درگاه، تیتر اداره‌ها، عنوان کارت‌ها، شماره‌ها، متن اقدام و نشانی هر درگاه قابل ویرایش است.</p>
+<div class="admin-action-row"><button class="admin-action gold" id="intro-admin-edit-toggle" type="button">فعال‌کردن ویرایش</button><button class="admin-action primary" id="intro-admin-save-local" type="button">ذخیره تغییرات در مرورگر</button></div>
+<h3 class="admin-subtitle">عنوان‌ها و متن‌ها</h3><div class="admin-field-grid" id="admin-content-fields"></div><h3 class="admin-subtitle">پیوند درگاه‌ها</h3><div class="admin-field-grid" id="admin-link-fields"></div>
+<div class="admin-action-row"><button class="admin-action primary" type="button" onclick="document.getElementById('intro-admin-save-local').click()">ثبت تغییرات</button><button class="admin-action danger" id="admin-reset-local" type="button">بازگردانی محتوای اولیه</button></div></section>
+<section class="intro-admin-tab" data-admin-panel-tab="blocks" hidden><h2 class="admin-section-title">افزودن بخش متنی</h2><p class="admin-section-hint">تیتر و متن تازه به صفحه اضافه کنید و بعداً آن را حذف کنید.</p>
+<div class="admin-form-row block-form"><label class="admin-field"><span>عنوان بخش</span><input id="admin-new-block-title" maxlength="100" placeholder="عنوان جدید"></label><label class="admin-field"><span>متن بخش</span><textarea id="admin-new-block-body" rows="2" placeholder="متن موردنظر"></textarea></label><button class="admin-action primary" id="admin-add-block" type="button">افزودن بخش</button></div><h3 class="admin-subtitle">بخش‌های افزوده‌شده</h3><div class="admin-list" id="admin-block-list"></div></section>
+<section class="intro-admin-tab" data-admin-panel-tab="menus" hidden><h2 class="admin-section-title">افزودن و مدیریت منوها</h2><p class="admin-section-hint">عنوان و نشانی یک درگاه تازه را ثبت کنید؛ منو در قاب اصلی صفحه نمایش داده می‌شود.</p>
+<div class="admin-form-row"><label class="admin-field"><span>عنوان منو</span><input id="admin-new-menu-title" maxlength="90" placeholder="عنوان دسترسی"></label><label class="admin-field"><span>نشانی یا مسیر صفحه</span><input id="admin-new-menu-url" dir="ltr" placeholder="pages/example.html"></label><button class="admin-action primary" id="admin-add-menu" type="button">افزودن منو</button></div><h3 class="admin-subtitle">منوهای افزوده‌شده</h3><div class="admin-list" id="admin-menu-list"></div></section>
+<section class="intro-admin-tab" data-admin-panel-tab="storage" hidden><h2 class="admin-section-title">انتخاب مقصد ذخیره‌سازی</h2><p class="admin-section-hint">ذخیره محلی مرورگر، فایل پشتیبان، سرور محلی WAMP یا هاست لینوکس. امکان تعریف چند مقصد سروری وجود دارد.</p>
+<div class="admin-storage-grid">
+<label class="admin-storage-option"><input type="radio" name="intro-storage-mode" value="browser" checked><span><b>ذخیره محلی مرورگر</b><small>روی همین دستگاه و مرورگر، بدون دیتابیس</small></span></label>
+<label class="admin-storage-option"><input type="radio" name="intro-storage-mode" value="wamp"><span><b>سرور محلی WAMP</b><small>اتصال به API رایانه یا شبکه داخلی</small></span></label>
+<label class="admin-storage-option"><input type="radio" name="intro-storage-mode" value="hosting"><span><b>هاست لینوکس</b><small>اتصال امن به API و پایگاه داده آنلاین</small></span></label></div>
+<div class="admin-security-note">رمز پایگاه داده در مرورگر یا فایل پشتیبان ذخیره نمی‌شود. اتصال واقعی WAMP یا هاست به API سمت سرور نیاز دارد؛ رمز فقط هنگام ارسال درخواست و از مسیر امن به API فرستاده می‌شود.</div>
+<h3 class="admin-subtitle">تعریف مقصد سرور</h3><div class="admin-field-grid">
+<label class="admin-field"><span>نام مقصد</span><input id="admin-target-name" placeholder="مثلاً هاست اصلی شرکت هفت"></label>
+<label class="admin-field"><span>نشانی API سرور</span><input id="admin-api-endpoint" dir="ltr" placeholder="https://example.com"></label>
+<label class="admin-field"><span>نام پایگاه داده</span><input id="admin-db-name" dir="ltr" placeholder="database_name"></label>
+<label class="admin-field"><span>نام کاربری پایگاه داده</span><input id="admin-db-user" dir="ltr" autocomplete="off" placeholder="database_user"></label>
+<label class="admin-field"><span>رمز عبور (فقط برای اتصال)</span><input id="admin-db-pass" type="password" dir="ltr" autocomplete="new-password" placeholder="رمز در مرورگر ذخیره نمی‌شود"></label></div>
+<div class="admin-action-row"><button class="admin-action gold" id="admin-add-target" type="button">ثبت مشخصات مقصد</button><button class="admin-action primary" id="admin-remote-save" type="button">ارسال و ذخیره در دیتابیس سرور</button></div>
+<h3 class="admin-subtitle">مقصدهای ثبت‌شده</h3><div class="admin-list" id="admin-target-list"></div>
+<h3 class="admin-subtitle">پشتیبان‌گیری و بازیابی</h3><div class="admin-action-row"><button class="admin-action primary" id="intro-admin-export" type="button">دریافت فایل پشتیبان JSON</button><label class="admin-action" for="intro-admin-import" style="display:inline-flex;align-items:center">بازیابی از فایل<input id="intro-admin-import" type="file" accept="application/json,.json" hidden></label></div><p class="admin-section-hint">فایل پشتیبان شامل محتوای صفحه است و رمز دیتابیس در آن قرار نمی‌گیرد.</p></section>
+<section class="intro-admin-tab" data-admin-panel-tab="print" hidden><h2 class="admin-section-title">چاپ و خروجی PDF</h2><p class="admin-section-hint">چیدمان صفحه برای کاغذ A4 عمودی، با حاشیه استاندارد و قاب‌بندی روشن تنظیم شده است. در پنجره چاپ مرورگر گزینه Save as PDF را انتخاب کنید.</p><div class="admin-security-note">در نسخه چاپی، دکمه مدیریت و پس‌زمینه حذف می‌شود و نشان شرکت و درگاه‌ها در قاب‌های روشن قرار می‌گیرند.</div><div class="admin-action-row"><button class="admin-action primary" id="intro-admin-print" type="button">چاپ / دریافت PDF</button></div></section>
+<p class="admin-status" id="intro-admin-status" role="status">تغییرات این صفحه به‌صورت پیش‌فرض در مرورگر ذخیره می‌شوند.</p>
+</div></div></section>
+<script src="assets/js/intro-admin.js?v=intro-admin-20261128-1" defer></script>
 </body>
 </html>
