@@ -351,3 +351,6 @@ body.sp-main .portal-main{width:100%;max-width:1200px;margin:0 auto;padding:28px
  .portal-footer{border-top:1px solid #ddd!important;margin-top:4mm!important;padding-top:3mm!important}
  a{color:inherit!important;text-decoration:none!important}
 }
+
+/* کاربرد سنجیده قلم شکسته در عنوان‌های صفحات مرکز */
+.portal-hero h1,.portal-section h2{font-family:ShekastehDisplay,TarhhaBody,sans-serif;font-weight:400}
