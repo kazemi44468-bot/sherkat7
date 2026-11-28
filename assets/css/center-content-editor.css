@@ -43,3 +43,30 @@ a{color:#222!important;text-decoration:none!important}
 .center-editor-open .center-editor-trigger{background:#f3e7d5}
 @media(max-width:650px){.center-editor-trigger{left:12px;bottom:12px;width:40px;height:40px}.center-editor-panel{left:12px;bottom:60px}.center-editor-box{width:min(360px,calc(100vw - 24px))}}
 @media print{.center-editor-trigger,.center-editor-panel{display:none!important}}
+
+/* Refined A4 print layout with browser page counters */
+@media print{
+ @page{
+  size:A4;
+  margin:18mm 15mm 20mm;
+  @top-center{content:"معاونت هفت  |  مرکز اشراف، راهبری و بهبود عملکرد";font-family:PortalBody,sans-serif;font-size:8pt;color:#8b795f;border-bottom:0.4pt solid #e5ddcf;padding-bottom:4mm}
+  @bottom-center{content:"صفحه " counter(page) " از " counter(pages);font-family:PortalBody,sans-serif;font-size:8pt;color:#8b795f;border-top:0.4pt solid #e5ddcf;padding-top:3mm}
+ }
+ html,body{font-family:PortalBody,sans-serif!important;color:#3f4943!important;background:#fff!important;font-size:9.5pt!important;line-height:1.9!important}
+ .portal-header{display:block!important;margin:0 0 7mm!important;padding:0!important}
+ .portal-header-inner{padding:0 0 5mm!important;border-bottom:1px solid #d8cdbb!important}
+ .portal-brand{color:#435149!important}.portal-brand img{width:30px!important;height:auto!important}.portal-brand b{font-size:12pt!important}
+ .portal-main{direction:rtl!important}
+ .portal-hero{padding:7mm 8mm!important;margin:0 0 7mm!important;border:1px solid #e5d8c5!important;border-radius:3mm!important;background:#fffaf2!important}
+ .portal-hero h1{font-size:19pt!important;color:#46534b!important;margin:1mm 0 3mm!important}.portal-hero p{font-size:9pt!important;color:#5e675f!important}
+ .portal-hero-stats{gap:3mm!important;margin-top:5mm!important}.portal-stat{padding:3mm!important;border:1px solid #e9e0d3!important;background:#fff!important}.portal-stat b{font-size:9pt!important}.portal-stat span{font-size:7.5pt!important}
+ .portal-section{padding:5mm 6mm!important;margin:0 0 5mm!important;border:1px solid #e5ded3!important;border-radius:2mm!important;background:#fff!important}
+ .portal-section h2{font-size:14pt!important;color:#526056!important;border-bottom:1px solid #e9e1d6!important;padding-bottom:2mm!important;margin-bottom:3mm!important}
+ .portal-section h3,.issue-record h3{font-size:11.5pt!important;color:#765d3f!important}.portal-section p,.portal-section li{font-size:8.5pt!important;color:#4f5952!important}
+ .portal-card,.portal-stat,.issue-detail-grid>div,.management-item,.design-entry{break-inside:avoid!important;border:1px solid #e6dfd4!important;background:#fff!important;box-shadow:none!important}
+ .issue-record{break-inside:auto!important;margin-bottom:5mm!important;padding:5mm!important;border:1px solid #e3d8c8!important;border-radius:2mm!important;background:#fff!important}
+ .issue-record-head,.issue-detail-grid,.issue-meta{break-inside:avoid!important}.issue-record h3,.portal-section h2,.portal-section h3{break-after:avoid-page!important}.issue-actions li{break-inside:avoid!important}
+ .portal-callout{background:#fffaf1!important;border-color:#e9dfcf!important}
+ .portal-footer{margin-top:7mm!important;padding-top:3mm!important;border-top:1px solid #d8cdbb!important;font-size:8pt!important}
+ a{color:#39473f!important;text-decoration:none!important}
+}
