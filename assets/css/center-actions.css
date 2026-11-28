@@ -14,3 +14,31 @@
  .center-actions-page .cc-head-actions{margin-top:9px}
 }
 @media(max-width:430px){.center-actions-page .cc-sidebar{grid-template-columns:1fr 1fr}}
+
+/* هویت بصری اختصاصی مرکز اشراف و بهبود عملکرد */
+.command-center-page{background:#f5f3ee;color:#3e4a4d}
+.command-center-page .ops-header{background:#fffdfa;border-bottom-color:#e8e1d5}
+.command-center-page .ops-nav>a.active{color:#987746}
+.command-center-page .cc-sidebar{border-color:#e7dfd2;border-radius:10px;box-shadow:0 6px 20px rgba(73,61,42,.045)}
+.command-center-page .cc-side-brand{border-bottom-color:#eee7dc}
+.command-center-page .cc-side-brand>span{background:#f1eadc;color:#8e7044;border-radius:8px}
+.command-center-page .cc-side-brand b{color:#514b40}
+.command-center-page .cc-side-link{border-radius:6px;color:#77766e}
+.command-center-page .cc-side-link:hover,.command-center-page .cc-side-link.active{background:#f3eee4;color:#80653d}
+.command-center-page .cc-side-foot{border-top-color:#eee7dc}
+.command-center-page .cc-side-foot b{color:#806b4d}
+.command-center-page .cc-kicker,.command-center-page .cc-panel-head small,.command-center-page .cc-section-intro h2{color:#967849}
+.command-center-page .cc-page-head h1{color:#414a4a}
+.command-center-page .cc-authority{border-color:#e6ddcf;color:#806b4d;background:#fffdfa}
+.command-center-page .cc-btn.primary{background:#8e754e;border-color:#8e754e}
+.command-center-page .cc-principle{border-color:#e8dfd1;border-right-color:#b79b6b;background:#fcfaf6}
+.command-center-page .cc-kpi,.command-center-page .cc-panel,.command-center-page .cc-record,.command-center-page .cc-dept-card{border-color:#e8e1d6;box-shadow:0 4px 14px rgba(73,61,42,.025)}
+.command-center-page .cc-kpi b{color:#8e754e}
+.command-center-page .cc-record-top{color:#92774b}
+.command-center-page .cc-record-actions button{color:#8a7148}
+.command-center-page .cc-idea-flow,.command-center-page .cc-improvement-stages{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin:0 0 14px;padding:11px 13px;border:1px solid #e8dfd1;border-radius:9px;background:#fcfaf6}
+.command-center-page .cc-idea-flow span,.command-center-page .cc-improvement-stages span{padding:6px 9px;border-radius:6px;background:#f1ebdf;color:#76603e;font-size:9px;white-space:nowrap}
+.command-center-page .cc-idea-flow i{font-style:normal;color:#b29a72;font-size:12px}
+.command-center-page .cc-improvement-stages span{flex:1;text-align:center;border:1px solid #e8dfd1;background:#fffdfa}
+.command-center-page .cc-record-actions [data-promote-idea]{padding:6px 9px;border:1px solid #d9c9a9;border-radius:6px;background:#f7f1e5;color:#795f35}
+@media(max-width:760px){.command-center-page .cc-sidebar{border-radius:9px}.command-center-page .cc-idea-flow{justify-content:center}.command-center-page .cc-idea-flow i{display:none}.command-center-page .cc-improvement-stages span{flex:1 1 28%}}
