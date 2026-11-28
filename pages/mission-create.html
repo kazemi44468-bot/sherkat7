@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f6f8">
+<title>ایجاد و مدیریت مأموریت | معاونت ۷</title>
+<link rel="manifest" href="../offline.webmanifest">
+<link rel="preload" href="../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css?v=mission-suite-20261115-17">
+<link rel="stylesheet" href="../assets/css/mission-visual.css?v=mission-suite-20261115-07">
+<style>
+.mission-shell{margin-top:20px}.mission-auth,.mission-card,.mission-admin{background:#fff;border:1px solid var(--line,#dce5ec);border-radius:15px;padding:20px;margin-bottom:16px}.mission-auth{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.mission-auth .field{flex:1;min-width:230px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;font-weight:700;color:#405b72}.field input,.field select,.field textarea,.mission-admin textarea{width:100%;border:1px solid #d8e3eb;border-radius:9px;padding:10px 12px;font:inherit;font-size:13px;background:#fbfdfe;color:#263c50}.field textarea{min-height:82px;resize:vertical}.field small,.hint{font-size:11px;color:#71869a}.mission-tabs{display:flex;gap:7px;overflow:auto;padding:4px 2px 12px;position:sticky;top:0;z-index:4;background:#f3f6f8}.mission-tab{white-space:nowrap;border:1px solid #d7e2e9;background:#fff;color:#526d83;border-radius:9px;padding:9px 13px;font:inherit;font-size:12px;cursor:pointer}.mission-tab[aria-selected=true]{background:#e7f1f7;border-color:#9ebbd0;color:#1d4c70;font-weight:700}.step-count{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#edf3f7;margin-left:5px;font-size:10px}.mission-section{display:none}.mission-section.active{display:block}.section-head{display:flex;justify-content:space-between;gap:12px;align-items:start;border-bottom:1px solid #e7edf1;padding-bottom:13px;margin-bottom:15px}.section-head h2{font-size:17px;margin:0;color:#244a68}.section-head p{font-size:11px;color:#7b8c9b;margin:4px 0 0}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}.field.full{grid-column:1/-1}.choice-row{display:flex;gap:15px;flex-wrap:wrap}.choice-row label{display:flex;align-items:center;gap:7px;font-size:12px}.mission-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}.mission-actions .right,.mission-actions .left{display:flex;gap:8px;flex-wrap:wrap}.mission-progress{height:8px;border-radius:10px;background:#e8eef2;overflow:hidden;margin:12px 0}.mission-progress span{display:block;height:100%;background:#4e91b2;width:0;transition:width .2s}.mission-status{font-size:12px;color:#60788c;line-height:1.9}.mission-admin{border-style:dashed}.mission-admin summary{font-weight:700;color:#345a76;cursor:pointer}.mission-admin textarea{min-height:280px;direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:12px}.custom-fields{border-top:1px dashed #d8e3eb;margin-top:18px;padding-top:12px}.custom-fields h3{font-size:14px;color:#2d5573}.repeat-note{padding:11px 13px;border-radius:9px;background:#f1f6f9;border:1px solid #dce8ef;font-size:11px;color:#5d7488;line-height:1.9} .milestone-rows{display:grid;gap:9px}.milestone-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 90px 34px;gap:7px;align-items:center;padding:10px;border:1px solid #e0e8ee;border-radius:10px;background:#fbfdfe}.milestone-row input,.milestone-row select{min-width:0;width:100%;padding:8px;border:1px solid #d8e3eb;border-radius:7px;font:inherit;font-size:11px;background:#fff}.milestone-row button{padding:6px}@media(max-width:850px){.milestone-row{grid-template-columns:1fr 1fr}.milestone-row input:first-child{grid-column:1/-1}}.req{color:#b45b4b}.toast{margin-top:10px;color:#2e7055;font-size:12px}.danger{color:#a14f48}.hidden{display:none!important}@media(max-width:700px){.form-grid{grid-template-columns:1fr}.mission-card,.mission-auth{padding:14px}.mission-tabs{top:0}.section-head{display:block}}
+</style>
+<style>
+:root{--mission-ink:#344650;--mission-muted:#71818a;--mission-line:#dfe8eb;--mission-tint:#f4f8f9;--mission-teal:#5b929e;--mission-teal-soft:#eaf3f4}
+body.ops-page:has(#missionForm){background:#f5f7f8;color:var(--mission-ink)}
+body.ops-page:has(#missionForm) .ops-main{max-width:1280px}
+body.ops-page:has(#missionForm) .ops-intro{margin-bottom:13px;padding:18px 21px;border:1px solid #e1e8eb;border-radius:13px;background:linear-gradient(110deg,#fff 0%,#f3f8f8 100%)}
+body.ops-page:has(#missionForm) .ops-intro h1{font-size:23px;color:#344650;margin:4px 0}
+body.ops-page:has(#missionForm) .ops-intro p{font-size:12px;color:#71818a;line-height:1.9}
+body.ops-page:has(#missionForm) .mission-auth,body.ops-page:has(#missionForm) .mission-card,body.ops-page:has(#missionForm) .mission-admin{background:#fff;border:1px solid var(--mission-line);border-radius:12px;box-shadow:0 2px 9px rgba(36,61,72,.035);padding:17px 19px}
+body.ops-page:has(#missionForm) .mission-auth{background:#fbfcfc;align-items:center;padding:12px 15px}
+body.ops-page:has(#missionForm) .mission-auth .field{margin:0;min-width:210px}
+body.ops-page:has(#missionForm) .mission-auth .mission-status{font-size:11px;color:#71818a}
+body.ops-page:has(#missionForm) .mission-tabs{position:sticky;top:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:9px;margin:0 0 12px;border:1px solid #e0e8eb;border-radius:12px;background:rgba(248,250,250,.97);box-shadow:0 3px 12px rgba(35,58,68,.045);backdrop-filter:blur(10px)}
+body.ops-page:has(#missionForm) .mission-tab{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-width:0;min-height:39px;padding:6px 10px;border:1px solid #e1e8eb;border-radius:8px;background:#fff;color:#53656e;font-size:11px;font-weight:500;text-align:right;white-space:normal;line-height:1.5;transition:background .15s,border-color .15s}
+body.ops-page:has(#missionForm) .mission-tab:hover{background:#f1f7f7;border-color:#c8dadd}
+body.ops-page:has(#missionForm) .mission-tab[aria-selected=true]{background:#eaf3f4;border-color:#b9d2d6;color:#315f69;font-weight:700;box-shadow:inset 0 -2px 0 #78aab2}
+body.ops-page:has(#missionForm) .step-count{flex:0 0 22px;width:22px;height:22px;margin:0;border:1px solid #e1e9eb;background:#f4f7f8;color:#65777f;font-size:10px}
+body.ops-page:has(#missionForm) .mission-tab[aria-selected=true] .step-count{background:#d7e9eb;border-color:#c1dadd;color:#315f69}
+body.ops-page:has(#missionForm) .mission-section{padding:19px 21px;margin-bottom:12px}
+body.ops-page:has(#missionForm) .section-head{align-items:center;padding-bottom:11px;margin-bottom:13px;border-color:#e8edef}
+body.ops-page:has(#missionForm) .section-head h2{font-size:15px;color:#3b5861}
+body.ops-page:has(#missionForm) .section-head p{font-size:11px;color:#849198}
+body.ops-page:has(#missionForm) .field{gap:6px;margin:8px 0}
+body.ops-page:has(#missionForm) .field label{font-size:11px;color:#52656e}
+body.ops-page:has(#missionForm) .field input,body.ops-page:has(#missionForm) .field select,body.ops-page:has(#missionForm) .field textarea,body.ops-page:has(#missionForm) .mission-admin textarea{border:1px solid #dce5e8;border-radius:8px;background:#fcfdfd;color:#344650;font-size:12px;padding:9px 11px;min-height:39px;outline:none;transition:border-color .15s,box-shadow .15s}
+body.ops-page:has(#missionForm) .field textarea{min-height:88px;line-height:1.9}
+body.ops-page:has(#missionForm) .field input:focus,body.ops-page:has(#missionForm) .field select:focus,body.ops-page:has(#missionForm) .field textarea:focus{border-color:#8db8bf;box-shadow:0 0 0 3px rgba(104,158,168,.12);background:#fff}
+body.ops-page:has(#missionForm) .field small,body.ops-page:has(#missionForm) .hint{font-size:10px;color:#849198;line-height:1.8}
+body.ops-page:has(#missionForm) .mission-progress{height:7px;background:#edf2f3;margin:10px 0}
+body.ops-page:has(#missionForm) .mission-progress span{background:#70a4ad}
+body.ops-page:has(#missionForm) .mission-status{font-size:11px;color:#687c84}
+body.ops-page:has(#missionForm) .repeat-note{border:1px solid #e1e9eb;border-radius:9px;background:#f6f9f9;color:#647780;font-size:11px;padding:11px 13px}
+body.ops-page:has(#missionForm) .custom-fields{border-color:#e1e9eb}
+body.ops-page:has(#missionForm) .custom-fields h3{font-size:13px;color:#48666e}
+body.ops-page:has(#missionForm) .milestone-row{border-color:#e0e8eb;background:#fafcfc;border-radius:9px}
+body.ops-page:has(#missionForm) .milestone-row input,body.ops-page:has(#missionForm) .milestone-row select{border-color:#dce5e8;border-radius:7px;background:#fff}
+body.ops-page:has(#missionForm) .mission-actions{margin-top:14px}
+body.ops-page:has(#missionForm) button.primary{background:#557f89;border-color:#557f89;box-shadow:none}
+body.ops-page:has(#missionForm) button.primary:hover{background:#456f79}
+body.ops-page:has(#missionForm) button.quiet{background:#f4f7f8;border:1px solid #dfe7e9;color:#50656d}
+body.ops-page:has(#missionForm) .req{color:#b66f68}
+body.ops-page:has(#missionForm) .mission-admin{background:#fbfcfc}
+@media(max-width:900px){body.ops-page:has(#missionForm) .mission-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){body.ops-page:has(#missionForm) .ops-intro{padding:14px}body.ops-page:has(#missionForm) .ops-intro h1{font-size:20px}body.ops-page:has(#missionForm) .mission-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:7px}body.ops-page:has(#missionForm) .mission-tab{min-height:37px;padding:5px 7px;font-size:10px}body.ops-page:has(#missionForm) .mission-section{padding:14px}body.ops-page:has(#missionForm) .mission-auth{align-items:stretch}body.ops-page:has(#missionForm) .mission-auth .field{min-width:100%}}
+</style>
+<style>
+.field-tools{display:flex;gap:6px;align-items:center;margin-top:4px}
+.field-edit-btn,.section-add-btn{border:1px solid #dce6e8;background:#f7fafa;color:#55747a;border-radius:7px;padding:5px;min-width:29px;min-height:29px;display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:10px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}.field-edit-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.field-edit-btn:hover{background:#eaf5f6;border-color:#a9cbd0;color:#315f68}.field-edit-btn:focus-visible{outline:2px solid #77aeb8;outline-offset:2px}
+.section-add-btn{white-space:nowrap}
+.field-editor{position:sticky;top:8px;z-index:8;background:#f8fbfb;border:1px solid #cbdde0;border-radius:11px;padding:14px;margin:10px 0 16px;box-shadow:0 5px 18px rgba(42,75,80,.08)}
+.field-editor[hidden]{display:none!important}.field-editor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px}
+.field-editor-grid label{display:grid;gap:5px;font-size:11px;color:#52656e}
+.field-editor-grid input,.field-editor-grid select,.field-editor-grid textarea{width:100%;min-width:0;border:1px solid #dce5e8;border-radius:7px;padding:8px;font:inherit;font-size:12px;background:#fff}
+.field-editor-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:650px){.field-editor-grid{grid-template-columns:1fr 1fr}}
+
+.field-checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px;padding:9px;border:1px solid #dce5e8;border-radius:8px;background:#fbfdfd}
+.field-checklist label,.field-editor-condition-toggle{display:flex!important;align-items:center;gap:8px;padding:6px 8px;border:1px solid #e4ebed;border-radius:7px;background:#fff;font-size:11px!important}
+.field-checklist input,.field-editor-condition-toggle input{width:auto!important;min-height:auto!important}
+.field-editor-condition-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.field-editor-condition-grid label{display:grid;gap:5px;font-size:11px}
+.field-editor-condition-grid input,.field-editor-condition-grid select{width:100%;border:1px solid #dce5e8;border-radius:7px;padding:8px;font:inherit;font-size:12px;background:#fff}
+@media(max-width:650px){.field-editor-condition-grid{grid-template-columns:1fr}}
+</style>
+<style>
+.mission-status-indicator{display:flex;align-items:center;gap:9px;margin:0 0 13px;padding:10px 13px;border:1px solid #d7e9f3;border-radius:10px;background:#f0f9ff;color:#356d91;font-size:12px;font-weight:700}.mission-status-indicator .status-icon{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#fff;font-size:16px}.mission-status-indicator[data-phase="active"]{background:#effaf7;border-color:#cde9df;color:#347b68}.mission-status-indicator[data-phase="completed"]{background:#f2f8f1;border-color:#d8e8d3;color:#4e7950}.mission-status-indicator[data-phase="blocked"]{background:#fff7ee;border-color:#f0dfc7;color:#946a36}
+.process-track-area{margin-top:16px;padding:14px;border:1px solid #e1e9eb;border-radius:12px;background:#fbfdfd}.process-track-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.process-track-card{min-width:0;padding:12px;border:1px solid #e2e9eb;border-radius:10px;background:#fff}.process-track-card h4{margin:0 0 5px;color:#42656d;font-size:13px}.process-track-card>p{min-height:34px;margin:0 0 9px;color:#78878c;font-size:10px;line-height:1.8}.process-track-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.process-track-card label{display:grid;gap:4px;color:#5b6d73;font-size:10px}.process-track-card input,.process-track-card select,.process-track-card textarea{width:100%;min-width:0;padding:7px;border:1px solid #dce6e8;border-radius:7px;background:#fff;color:#40545d;font:inherit;font-size:11px}.process-action-entry{display:grid;gap:7px;margin-top:10px;padding-top:9px;border-top:1px solid #edf1f2}.process-action-entry button{justify-self:start;padding:6px 9px;font-size:10px}.process-track-actions{display:grid;gap:6px;margin-top:9px}.process-track-action{padding:8px;border:1px solid #edf1f2;border-radius:7px;background:#fafcfc;font-size:10px;color:#5c7076}.process-track-action b{color:#456a72}.process-track-action small{display:block;color:#849196;margin-top:3px}.process-track-history{margin-top:12px;padding:10px;border:1px solid #e6edef;border-radius:8px;background:#fff;font-size:11px;color:#60747a}.process-track-history>div{margin-top:7px;line-height:1.9}@media(max-width:900px){.process-track-grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.process-track-grid{grid-template-columns:1fr}.process-track-card>p{min-height:0}}
+</style><style>
+
+/* بازطراحی روشن و پرنشاط فرم مأموریت */
+:root{--mission-ink:#40566a;--mission-muted:#71869a;--mission-line:#dceaf2;--mission-tint:#f4faff;--mission-teal:#39a9c4;--mission-teal-soft:#e8f8fc}
+body.ops-page:has(#missionForm){background:#f3f8fc!important;color:#40566a}
+body.ops-page:has(#missionForm) .ops-intro{background:linear-gradient(115deg,#fff 0%,#eaf7ff 58%,#eefbf9 100%)!important;border-color:#d9ebf5!important;box-shadow:0 5px 18px rgba(71,145,185,.07)}
+body.ops-page:has(#missionForm) .ops-intro h1{color:#356d91!important}
+body.ops-page:has(#missionForm) .ops-intro p{color:#71889a!important}
+body.ops-page:has(#missionForm) .mission-auth,body.ops-page:has(#missionForm) .mission-card,body.ops-page:has(#missionForm) .mission-admin{border-color:#dceaf2!important;box-shadow:0 4px 16px rgba(79,139,174,.055)!important;background:#fff!important}
+body.ops-page:has(#missionForm) .mission-auth{background:#f5fbff!important}
+body.ops-page:has(#missionForm) .mission-tabs{background:#edf7fd!important;border-color:#d5e9f5!important;box-shadow:0 5px 15px rgba(79,139,174,.07)!important;backdrop-filter:none}
+body.ops-page:has(#missionForm) .mission-tab{background:#fff!important;border-color:#d8e9f3!important;color:#55758b!important;box-shadow:none!important}
+body.ops-page:has(#missionForm) .mission-tab:nth-child(5n+1){background:#f0f8ff!important}
+body.ops-page:has(#missionForm) .mission-tab:nth-child(5n+2){background:#effbf9!important}
+body.ops-page:has(#missionForm) .mission-tab:nth-child(5n+3){background:#fff9ed!important}
+body.ops-page:has(#missionForm) .mission-tab:nth-child(5n+4){background:#f7f3ff!important}
+body.ops-page:has(#missionForm) .mission-tab:nth-child(5n){background:#fff3f5!important}
+body.ops-page:has(#missionForm) .mission-tab[aria-selected=true]{background:#dff2ff!important;border-color:#91cce8!important;color:#246d9c!important;box-shadow:inset 0 -3px 0 #6bbbe2!important}
+body.ops-page:has(#missionForm) .step-count{background:#fff!important;border-color:#d7e8f1!important;color:#5b8299!important}
+body.ops-page:has(#missionForm) .mission-tab[aria-selected=true] .step-count{background:#c8eaff!important;border-color:#a9d8f0!important;color:#246d9c!important}
+body.ops-page:has(#missionForm) .mission-section{background:#fff!important;border:1px solid #dceaf2!important;border-radius:15px!important;box-shadow:0 5px 18px rgba(79,139,174,.045)!important}
+body.ops-page:has(#missionForm) .section-head h2{color:#397da5!important}
+body.ops-page:has(#missionForm) .section-head p{color:#7b91a1!important}
+body.ops-page:has(#missionForm) .field label{color:#4e6c81!important}
+body.ops-page:has(#missionForm) .field input,body.ops-page:has(#missionForm) .field select,body.ops-page:has(#missionForm) .field textarea,body.ops-page:has(#missionForm) .mission-admin textarea{background:#fbfdff!important;border-color:#d8e8f1!important;color:#40566a!important}
+body.ops-page:has(#missionForm) .field input:focus,body.ops-page:has(#missionForm) .field select:focus,body.ops-page:has(#missionForm) .field textarea:focus{border-color:#79c1e3!important;box-shadow:0 0 0 3px rgba(83,174,218,.14)!important}
+body.ops-page:has(#missionForm) .mission-progress{background:#eaf3f8!important}
+body.ops-page:has(#missionForm) .mission-progress span{background:linear-gradient(90deg,#6cc8e8,#61cbb8)!important}
+body.ops-page:has(#missionForm) button.primary{background:#56acd2!important;border-color:#56acd2!important;color:#fff!important;box-shadow:0 3px 9px rgba(69,166,207,.16)!important}
+body.ops-page:has(#missionForm) button.primary:hover{background:#3798c4!important}
+body.ops-page:has(#missionForm) button.quiet{background:#f1f8fc!important;border-color:#d7e9f3!important;color:#52758c!important}
+body.ops-page:has(#missionForm) .repeat-note{background:#f0f9ff!important;border-color:#d8edf8!important;color:#5c7d91!important}
+body.ops-page:has(#missionForm) .process-track-area{background:#f3faff!important;border-color:#d7eaf5!important}
+body.ops-page:has(#missionForm) .process-track-card{border-color:#dcebf3!important;box-shadow:0 2px 8px rgba(75,145,184,.04)}
+body.ops-page:has(#missionForm) .process-track-card:nth-child(3n+1){background:#f4faff!important}
+body.ops-page:has(#missionForm) .process-track-card:nth-child(3n+2){background:#f1fbf9!important}
+body.ops-page:has(#missionForm) .process-track-card:nth-child(3n){background:#fffaf0!important}
+body.ops-page:has(#missionForm) .process-track-card h4{color:#397fa6!important}
+body.ops-page:has(#missionForm) .process-track-card input,body.ops-page:has(#missionForm) .process-track-card select,body.ops-page:has(#missionForm) .process-track-card textarea{border-color:#d7e8f1!important;background:#fff!important}
+body.ops-page:has(#missionForm) .process-track-action{background:#fff!important;border-color:#e1edf3!important}
+body.ops-page:has(#missionForm) .field-editor{background:#eff8ff!important;border-color:#cfe5f2!important;box-shadow:0 7px 20px rgba(66,145,190,.11)!important}
+body.ops-page:has(#missionForm) .field-editor-grid input,body.ops-page:has(#missionForm) .field-editor-grid select,body.ops-page:has(#missionForm) .field-editor-grid textarea{border-color:#d5e7f1!important}
+body.ops-page:has(#missionForm) .field-edit-btn{display:inline-flex!important;vertical-align:middle;margin-inline-start:6px;padding:2px!important;min-width:20px!important;min-height:20px!important;width:20px;height:20px;border:0!important;border-radius:5px!important;background:transparent!important;color:#61a9ce!important;opacity:.82}
+body.ops-page:has(#missionForm) .field-edit-btn:hover{background:#e3f4fc!important;color:#2588b7!important;opacity:1}
+body.ops-page:has(#missionForm) .field-tools{display:none!important}
+body.ops-page:has(#missionForm) .section-title-edit{display:inline-flex;align-items:center;justify-content:center;margin-inline-start:7px;width:20px;height:20px;border:0;border-radius:5px;background:transparent;color:#69afd0;cursor:pointer;vertical-align:middle}
+body.ops-page:has(#missionForm) .section-title-edit:hover{background:#e3f4fc;color:#2588b7}
+body.ops-page:has(#missionForm) .section-title-edit svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.ops-page:has(#missionForm) .mission-tab .section-title-edit{flex:0 0 18px;width:18px;height:18px;margin-inline-start:auto;color:#6eaac6}
+@media(max-width:600px){body.ops-page:has(#missionForm) .mission-tabs{background:#edf7fd!important}}
+
+</style>
+
+<style id="mission-calendar-refresh">
+/* Persian date picker: bright, calm mint + sky palette */
+body.ops-page:has(#missionForm) .jalali-picker{gap:8px!important}
+body.ops-page:has(#missionForm) .jalali-date-trigger{min-height:40px!important;padding:8px 13px!important;border:1px solid #b9e3d7!important;border-radius:10px!important;background:#f1fbf7!important;color:#477b6d!important;font:inherit!important;font-size:12px!important;box-shadow:none!important;transition:background .15s,border-color .15s!important}
+body.ops-page:has(#missionForm) .jalali-date-trigger:hover,body.ops-page:has(#missionForm) .jalali-date-trigger:focus-visible{background:#e5f7f0!important;border-color:#83cdb8!important;outline:none!important;box-shadow:0 0 0 3px rgba(103,194,166,.14)!important}
+body.ops-page:has(#missionForm) .jalali-date-trigger.has-value{background:#eaf8f3!important;color:#3f7667!important;border-color:#a9dccc!important}
+body.ops-page:has(#missionForm) .jalali-date-trigger.invalid{border-color:#e6a3a0!important;background:#fff4f2!important}
+body.ops-page:has(#missionForm) .jalali-time select{min-height:40px!important;border:1px solid #c9e2e7!important;border-radius:9px!important;background:#f3faff!important;color:#527b86!important;font:inherit!important;font-size:12px!important}
+body.ops-page:has(#missionForm) .jalali-calendar-popup{width:292px!important;max-width:min(92vw,330px)!important;padding:12px!important;border:1px solid #bfe3d8!important;border-radius:14px!important;background:#fff!important;box-shadow:0 12px 32px rgba(88,151,131,.18)!important;z-index:150!important;color:#536d65!important}
+body.ops-page:has(#missionForm) .jp-head{margin-bottom:10px!important;color:#4c8b79!important;font-size:13px!important}
+body.ops-page:has(#missionForm) .jp-head button,body.ops-page:has(#missionForm) .jp-foot button{min-width:34px!important;min-height:30px!important;padding:5px 9px!important;border:1px solid #d7eae2!important;border-radius:8px!important;background:#f2faf6!important;color:#568878!important;font:inherit!important;font-size:11px!important}
+body.ops-page:has(#missionForm) .jp-head button:hover,body.ops-page:has(#missionForm) .jp-foot button:hover{background:#e5f6ef!important;border-color:#a8d9c8!important}
+body.ops-page:has(#missionForm) .jp-week span{padding:6px 0!important;color:#91a49b!important;font-size:10px!important}
+body.ops-page:has(#missionForm) .jp-days button,body.ops-page:has(#missionForm) .jp-empty{min-height:34px!important;border:1px solid transparent!important;border-radius:8px!important;background:#fff!important;color:#596f67!important;font:inherit!important;font-size:11px!important}
+body.ops-page:has(#missionForm) .jp-days button:hover{border-color:#bfe5d8!important;background:#effaf5!important;color:#43836f!important}
+body.ops-page:has(#missionForm) .jp-days button.selected{border-color:#85cfb8!important;background:#dff5eb!important;color:#32745f!important;font-weight:800!important;box-shadow:inset 0 0 0 1px rgba(94,184,151,.1)!important}
+body.ops-page:has(#missionForm) .jp-foot{gap:8px!important;margin-top:10px!important;padding-top:9px!important;border-top:1px solid #edf4ef!important}
+body.ops-page:has(#missionForm) .jp-foot button[data-jp-today]{background:#edf8ff!important;border-color:#d4eaf5!important;color:#57829a!important}
+body.ops-page:has(#missionForm) .jp-foot button[data-jp-clear]{background:#fff4f2!important;border-color:#f1dfdc!important;color:#b77973!important}
+body.ops-page:has(#missionForm) .mission-tab{pointer-events:auto!important;cursor:pointer!important;position:relative!important}
+body.ops-page:has(#missionForm) .mission-tab:disabled{opacity:.55!important;cursor:not-allowed!important}
+body.ops-page:has(#missionForm) .mission-section:not(.active){display:none!important}
+body.ops-page:has(#missionForm) .mission-section.active{display:block!important}
+</style>
+<link rel="stylesheet" href="../assets/css/department-2-workspace.css?v=idea-preview-20261124-3"><link rel="stylesheet" href="../assets/css/department-1-workspace.css?v=dept1-workspace-20261124-2"></head>
+<body class="ops-page">
+<header class="ops-header"><div class="ops-header-inner"><a class="ops-brand" href="../dashboard.html"><img class="ops-logo" src="../assets/images/iran-flag.svg" alt="پرچم ایران"><span><b>معاونت ۷</b><small>سامانه وضعیت و عملکرد</small></span></a><nav class="ops-nav" aria-label="منوی اصلی"></nav><div class="ops-clock"><span>زمان سامانه</span><b id="clock">—</b><small id="date">—</small></div></div></header>
+<main class="ops-main">
+<section class="ops-intro"><div><span class="eyebrow">مدیریت چرخه عمر مأموریت</span><h1 id="pageTitle">ایجاد مأموریت جدید</h1></div></section>
+
+<section class="mission-auth"><button id="unlockVault" class="primary" hidden>اتصال خودکار</button><span id="authState" class="mission-status">در حال آماده‌سازی فضای ذخیره‌سازی…</span></section>
+<div id="workArea" class="hidden">
+<section class="mission-card" id="schemaTransferTools">
+ <div class="section-head"><div><h2>ویرایش و انتشار ساختار فرم مأموریت</h2></div></div>
+ 
+ <div class="mission-actions">
+  <div class="right"><button type="button" id="exportSchemaConfig" class="quiet">دریافت فایل ساختار اصلاح‌شده</button></div>
+  <div class="left"><input type="file" id="importSchemaConfigFile" accept=".json,application/json" hidden><button type="button" id="chooseSchemaConfigFile" class="primary">بارگذاری ساختار اصلاح‌شده</button></div>
+ </div>
+ <div id="schemaTransferStatus" class="mission-status" role="status"></div>
+</section>
+<div class="mission-card">
+<div class="section-head"><div><h2>پرونده مأموریت</h2><p id="missionMeta">پیش‌نویس جدید · کد مأموریت پس از ذخیره تولید می‌شود</p></div><div><span id="statusLabel" class="status">پیش‌نویس</span></div></div>
+<div class="mission-progress"><span id="progressBar"></span></div><div class="mission-status" id="progressText">پیشرفت ثبت‌شده: ۰٪ · وضعیت: آماده ثبت اولیه</div>
+</div>
+<nav class="mission-tabs" id="missionTabs" aria-label="بخش‌های فرم مأموریت">
+<button class="mission-tab" data-tab="general" aria-selected="true"><span class="step-count">۱</span>اطلاعات عمومی</button>
+<button class="mission-tab" data-tab="origin" aria-selected="false"><span class="step-count">۲</span>مبدأ درخواست</button>
+<button class="mission-tab" data-tab="deputy" aria-selected="false"><span class="step-count">۳</span>دستور معاونت</button>
+<button class="mission-tab" data-tab="routing" aria-selected="false"><span class="step-count">۴</span>دسته‌بندی و ارجاع</button>
+<button class="mission-tab" data-tab="action" aria-selected="false"><span class="step-count">۵</span>گزارش اقدام اداره</button>
+<button class="mission-tab" data-tab="response" aria-selected="false"><span class="step-count">۶</span>پاسخ‌گویی و ابلاغ</button>
+<button class="mission-tab" data-tab="evaluation" aria-selected="false"><span class="step-count">۷</span>چک‌لیست ارزیابی</button>
+<button class="mission-tab" data-tab="knowledge" aria-selected="false"><span class="step-count">۸</span>دانش و تجربه‌نگاری</button>
+<button class="mission-tab" data-tab="costs" aria-selected="false"><span class="step-count">۹</span>هزینه‌ها و منابع</button>
+<button class="mission-tab" data-tab="rewards" aria-selected="false"><span class="step-count">۱۰</span>تشویقات و تنبیهات</button>
+<button class="mission-tab" data-tab="paraphs" aria-selected="false"><span class="step-count">۱۱</span>پاراف‌ها و نظرات مدیریتی</button>
+</nav>
+<form id="missionForm" novalidate>
+<input type="hidden" id="referredAt" value="">
+<div id="fieldEditor" class="field-editor" hidden>
+ <div class="section-head"><div><h3 id="fieldEditorHeading">تنظیم فیلد</h3></div></div>
+ <div class="field-editor-grid">
+  <label>عنوان فیلد<input id="fieldEditorLabel" maxlength="100"></label>
+  <label>تب مقصد / دسته‌بندی<select id="fieldEditorDestination">
+   <option value="general">اطلاعات عمومی</option>
+   <option value="origin">مبدأ درخواست</option>
+   <option value="deputy">دستور معاونت</option>
+   <option value="routing">دسته‌بندی و ارجاع</option>
+   <option value="action">گزارش اقدام اداره</option>
+   <option value="response">پاسخ‌گویی و ابلاغ</option>
+   <option value="evaluation">چک‌لیست ارزیابی</option>
+   <option value="knowledge">دانش و تجربه‌نگاری</option>
+   <option value="costs">هزینه‌ها و منابع</option>
+   <option value="rewards">تشویقات و تنبیهات</option>
+   <option value="paraphs">پاراف‌ها و نظرات مدیریتی</option>
+  </select></label>
+  <label>جایگاه در تب<input id="fieldEditorOrder" type="number" min="1" step="1" value="1"></label>
+  <label>نوع فیلد<select id="fieldEditorType"><option value="text">متن کوتاه</option><option value="textarea">متن چندخطی</option><option value="number">عدد</option><option value="date">تاریخ</option><option value="select">فهرست انتخابی (تک‌گزینه‌ای)</option><option value="checkbox">چک‌باکس بله / خیر</option><option value="yesno">انتخاب بله / خیر</option><option value="checklist">چک‌لیست چندگزینه‌ای</option><option value="datetime-local">تاریخ و ساعت</option></select></label>
+  <label>متن جایگزین فیلد<input id="fieldEditorPlaceholder" maxlength="180"></label>
+  <label id="fieldEditorOptionsWrap">گزینه‌ها (هر گزینه در یک سطر)<textarea id="fieldEditorOptions" rows="3"></textarea></label>
+  <label><span>الزامی بودن</span><input id="fieldEditorRequired" type="checkbox"></label>
+
+  <label class="field-editor-condition-toggle"><input id="fieldEditorConditionEnabled" type="checkbox"> نمایش شرطی این فیلد</label>
+  <div id="fieldEditorConditionFields" class="field-editor-condition-grid" hidden>
+   <label>فیلد مرجع<select id="fieldEditorConditionField"></select></label>
+   <label>قاعده<select id="fieldEditorConditionOperator"><option value="equals">برابر باشد با</option><option value="not-equals">برابر نباشد با</option><option value="not-empty">خالی نباشد</option></select></label>
+   <label>مقدار شرط<input id="fieldEditorConditionValue" list="fieldEditorConditionSuggestions" placeholder="مقدار دقیق گزینه انتخابی"><datalist id="fieldEditorConditionSuggestions"></datalist></label>
+  </div>
+ </div>
+ <div class="field-editor-actions">
+  <button type="button" id="fieldEditorSave" class="primary">ثبت ویرایش در ساختار فرم</button>
+  <button type="button" id="fieldEditorCopy" class="quiet">کپی فیلد</button>
+  <button type="button" id="fieldEditorDelete" class="quiet">حذف فیلد از فرم</button>
+  <button type="button" id="fieldEditorCancel" class="quiet">انصراف</button>
+ </div>
+ <div id="fieldEditorStatus" class="mission-status"></div>
+</div>
+<section class="mission-card mission-section active" data-section="general">
+<div class="section-head"><div><h2>اطلاعات عمومی</h2></div></div>
+<div class="form-grid">
+<div class="field"><label for="communicationType">نوع اعلام / مکاتبه <span class="req">*</span></label><select id="communicationType" required><option value="">انتخاب کنید</option><option>نامه رسمی</option><option>درخواست شفاهی</option><option>مکاتبه داخلی</option><option>صورتجلسه</option><option>دستور مقام مافوق</option><option>گزارش یا اعلام نیاز</option></select></div>
+<div class="field"><label for="requestNumber">شماره درخواست / نامه</label><input id="requestNumber" placeholder="شماره نامه یا شناسه درخواست"></div>
+<div class="field"><label for="requestDate">تاریخ دریافت به معاونت</label><input id="requestDate" type="date"></div>
+<div class="field"><label for="requestChannel">نحوه وصول</label><select id="requestChannel"><option>دبیرخانه</option><option>سامانه مکاتبات</option><option>ارجاع مستقیم</option><option>جلسه</option><option>تماس یا اعلام شفاهی</option><option>سایر</option></select></div>
+<div class="field full"><label for="missionTitle">نام و عنوان مأموریت <span class="req">*</span></label><input id="missionTitle" required placeholder="عنوان کوتاه، دقیق و قابل گزارش مأموریت"></div>
+<div class="field full"><label for="missionSubject">شرح موضوع، ضرورت و مسئله اصلی <span class="req">*</span></label><textarea id="missionSubject" required placeholder="شرح درخواست، مسئله، ضرورت اقدام و وضعیت موجود"></textarea></div>
+<div class="field full"><label for="expectedPurpose">هدف و نتیجه مورد انتظار</label><textarea id="expectedPurpose" placeholder="مشخص کنید در پایان مأموریت چه نتیجه‌ای باید حاصل شود"></textarea></div>
+<div class="field"><label for="priority">اولویت</label><select id="priority"><option value="normal">عادی</option><option value="important">مهم</option><option value="urgent">فوری</option><option value="critical">بحرانی</option></select></div>
+<div class="field"><label for="confidentiality">سطح دسترسی</label><select id="confidentiality"><option>عادی</option><option>داخلی</option><option>محرمانه</option><option>محدود به مدیران</option></select></div>
+</div>
+</section>
+<section class="mission-card mission-section" data-section="origin">
+<div class="section-head"><div><h2>مبدأ درخواست</h2></div></div>
+<div class="form-grid">
+<div class="field"><label for="requesterType">نوع درخواست‌کننده</label><select id="requesterType"><option>ریاست معاونت</option><option>معاونت</option><option>مرکز</option><option>اداره</option><option>مدیریت</option><option>واحد یا شخص</option><option>سازمان بیرونی</option></select></div>
+<div class="field"><label for="requesterName">نام معاونت / مرکز / اداره / مدیریت</label><input id="requesterName" placeholder="نام مرجع درخواست‌کننده"></div>
+<div class="field"><label for="requesterPerson">نفر مسئول مستقیم درخواست‌کننده</label><input id="requesterPerson" placeholder="نام یا کد پرسنلی"></div>
+<div class="field"><label for="requesterContact">راه ارتباطی / سمت</label><input id="requesterContact" placeholder="سمت، داخلی یا توضیح"></div>
+<div class="field"><label for="executorDepartment">اداره مجری مأموریت <span class="req">*</span></label><select id="executorDepartment" required><option value="">انتخاب اداره</option><option value="1">اداره ۱ · اداری و پشتیبانی</option><option value="2">اداره ۲ · تحقیق و توسعه</option><option value="3">اداره ۳ · پارکبان و معبربانان</option><option value="4">اداره ۴ · تأسیسات فنی و امور نگهداری</option><option value="6">اداره ۶ · فاوا و خدمات فنی</option><option value="7">اداره ۷ · جمع‌آوری، نگهداری و بازیافت پسماند</option><option value="8">اداره ۸ · بازرسی و تحقیقات محلی</option><option value="HQ">ستاد معاونت ۷</option></select></div>
+<div class="field"><label for="executorSubunit">زیراداره / واحد تخصصی</label><input id="executorSubunit" placeholder="واحد یا حوزه مسئول اجرا"></div>
+<div class="field"><label for="directOwner">مدیر اداره / مسئول مستقیم</label><input id="directOwner" placeholder="نام یا کد پرسنلی مدیر مسئول"></div>
+<div class="field"><label for="assignedExpert">کارشناس یا نفر معرفی‌شده</label><input id="assignedExpert" placeholder="نام یا کد پرسنلی کارشناس"></div>
+<div class="field"><label for="missionType">نوع اقدام مأموریت</label><select id="missionType"><option>اجرایی</option><option>مطالعاتی و پژوهشی</option><option>نظارتی و بازرسی</option><option>فنی و تعمیراتی</option><option>پشتیبانی</option><option>برنامه‌ریزی و هماهنگی</option><option>خدماتی و عملیاتی</option><option>اصلاحی و رفع نقص</option><option>توسعه‌ای / پروژه‌ای</option><option>سایر</option></select></div>
+<div class="field"><label for="workNature">ماهیت کار</label><select id="workNature"><option>مستمر</option><option>مقطعی</option><option>مرحله‌ای</option><option>پروژه‌ای</option><option>اضطراری</option></select></div>
+<div class="field full"><label for="routingNote">دستور ارجاع و شرح انتظارات از اداره مجری</label><textarea id="routingNote" placeholder="اقدام مورد انتظار، حدود اختیار، خروجی لازم و نحوه گزارش‌دهی"></textarea></div><div class="field full"><button type="button" id="referMission" class="primary">ثبت و ارجاع مأموریت به اداره مجری</button><small>پس از تکمیل اطلاعات پایه، مأموریت با وضعیت ارجاع‌شده و نام مدیر / کارشناس مسئول در پرونده ثبت می‌شود.</small></div>
+</div>
+<div class="custom-fields" id="departmentFields"><h3>اطلاعات اختصاصی اداره انتخاب‌شده</h3></div>
+</section>
+<section class="mission-card mission-section" data-section="deputy">
+<div class="section-head"><div><h2>دستور معاونت</h2></div></div>
+<div class="form-grid">
+<div class="field"><label for="receivedAt">تاریخ و زمان وصول درخواست</label><input id="receivedAt" type="datetime-local"></div>
+<div class="field"><label for="deliveredToDeputyAt">تحویل به معاونت</label><input id="deliveredToDeputyAt" type="datetime-local"></div>
+<div class="field"><label for="deputyApproval">نتیجه تصمیم معاون</label><select id="deputyApproval"><option value="">در انتظار تصمیم</option><option value="approved">تأیید شد</option><option value="rejected">تأیید نشد</option><option value="returned">عودت برای تکمیل</option></select></div>
+<div class="field" data-condition-field="deputyApproval" data-condition-value="approved"><label for="deputyReferralDepartment">اداره مقصد پس از تأیید معاون</label><select id="deputyReferralDepartment"><option value="">انتخاب اداره</option><option value="1">اداره ۱ · اداری و پشتیبانی</option><option value="2">اداره ۲ · تحقیق و توسعه</option><option value="3">اداره ۳ · پارکبان و معبربانان</option><option value="4">اداره ۴ · تأسیسات فنی و امور نگهداری</option><option value="6">اداره ۶ · فاوا و خدمات فنی</option><option value="7">اداره ۷ · جمع‌آوری، نگهداری و بازیافت پسماند</option><option value="8">اداره ۸ · بازرسی و تحقیقات محلی</option><option value="HQ">ستاد معاونت ۷</option></select></div>
+<div class="field" data-condition-field="deputyApproval" data-condition-value="approved"><label for="deputyReferralPerson">نفر مسئول ارجاع پس از تأیید</label><input id="deputyReferralPerson" placeholder="نام یا کد پرسنلی فرد مسئول"></div>
+<div class="field" data-condition-field="deputyApproval" data-condition-value="approved"><label for="deputyReferralAt">تاریخ و ساعت ارجاع پس از تأیید</label><input id="deputyReferralAt" type="datetime-local"></div>
+<div class="field"><label for="reportFrequency">تناوب گزارش پیشرفت</label><select id="reportFrequency"><option>روزانه</option><option selected>هفتگی</option><option>دو هفته یک‌بار</option><option>ماهانه</option><option>در نقاط عطف</option></select></div>
+<div class="field"><label for="durationEstimate">مدت برآوردی (روز)</label><input id="durationEstimate" type="number" min="0" placeholder="مدت تخمینی اولیه"></div>
+<div class="field"><label for="missionDaysRequested">تعداد روز مأموریتِ درخواستی</label><input id="missionDaysRequested" type="number" min="0" step="1" placeholder="طبق درخواست اولیه"></div>
+<div class="field"><label for="missionDaysApproved">تعداد روز مأموریتِ مصوب</label><input id="missionDaysApproved" type="number" min="0" step="1" placeholder="طبق تأیید و ابلاغ"></div>
+<div class="field"><label for="missionDaysCompleted">تعداد روز مأموریتِ انجام‌شده</label><input id="missionDaysCompleted" type="number" min="0" step="1" placeholder="مدت واقعی انجام‌شده"></div>
+<div class="field full"><small class="hint">این سه عدد مستقل ثبت می‌شوند؛ در گزارش‌ها اختلاف روزهای انجام‌شده با روزهای مصوب نیز محاسبه خواهد شد.</small></div>
+<div class="field full"><label>نقاط عطف و موعدهای میانی</label><div id="milestoneRows" class="milestone-rows"></div><div class="mission-actions"><div class="right"><button type="button" id="addMilestone" class="quiet">＋ افزودن نقطه عطف</button><button type="button" id="calculateMilestoneProgress" class="quiet">محاسبه پیشرفت از نقاط عطف</button></div></div><small>برای هر نقطه عطف، موعد، مسئول، وزن و درصد پیشرفت را ثبت کنید. نقاط عطف بخشی از برنامه اجرایی مأموریت هستند.</small></div>
+</div>
+</section>
+<section class="mission-card mission-section" data-section="routing">
+<div class="section-head"><div><h2>دسته‌بندی و ارجاع</h2></div></div>
+<div class="field"><label>آیا سابقه انجام مأموریت مشابه وجود دارد؟</label><div class="choice-row"><label><input type="radio" name="hasPrevious" value="no" checked> خیر</label><label><input type="radio" name="hasPrevious" value="yes"> بله</label></div></div>
+<div id="previousFields" class="form-grid hidden">
+<div class="field"><label for="previousMissionCode">کد مأموریت قبلی</label><input id="previousMissionCode" placeholder="کد پرونده قبلی"></div>
+<div class="field"><label for="previousMissionTitle">نام مأموریت قبلی</label><input id="previousMissionTitle"></div>
+<div class="field"><label for="previousPeriod">بازه زمانی انجام</label><input id="previousPeriod" placeholder="از تاریخ ... تا تاریخ ..."></div>
+<div class="field full"><label for="previousNotes">توضیحات و نتایج قابل استفاده</label><textarea id="previousNotes"></textarea></div>
+</div>
+</section>
+<section class="mission-card mission-section" data-section="action">
+<div class="section-head"><div><h2>گزارش اقدام اداره</h2></div></div>
+<div id="missionStatusIndicator" class="mission-status-indicator" role="status" aria-live="polite"><span class="status-icon">🗓️</span><span class="status-text">برنامه‌ریزی قبل از اجرا</span></div>
+<div class="form-grid">
+<div class="field"><label for="coordinationAt">تاریخ جلسه هماهنگی پیش از مأموریت</label><input id="coordinationAt" type="datetime-local"></div>
+<div class="field"><label for="plannedStart">تاریخ شروع برنامه‌ای</label><input id="plannedStart" type="date"></div>
+<div class="field"><label for="actualStart">تاریخ شروع واقعی کار</label><input id="actualStart" type="date"></div>
+<div class="field"><label for="plannedEnd">تاریخ پایان برنامه‌ای / مهلت اتمام <span class="req">*</span></label><input id="plannedEnd" type="date" required></div>
+<div class="field"><label for="actualEnd">تاریخ اتمام واقعی کار</label><input id="actualEnd" type="date"></div>
+<div class="field"><label for="destination">شهر / مقصد مأموریت</label><input id="destination" placeholder="نام شهر، منطقه یا محل اعزام"></div>
+<div class="field"><label for="destinationAddress">نشانی دقیق محل مأموریت</label><input id="destinationAddress"></div>
+<div class="field"><label for="travelMode">شیوه رفت‌وآمد</label><select id="travelMode"><option value="">انتخاب کنید</option><option>خودروی سازمانی</option><option>خودروی شخصی</option><option>موتورسیکلت سازمانی</option><option>قطار</option><option>هواپیما</option><option>اتوبوس</option><option>تاکسی / تاکسی اینترنتی</option><option>وسیله عمومی دیگر</option><option>پیاده / بدون وسیله</option></select></div>
+<div class="field"><label for="vehiclePlate">پلاک یا شناسه وسیله نقلیه</label><input id="vehiclePlate"></div>
+<div class="field"><label for="departureAt">تاریخ و ساعت حرکت</label><input id="departureAt" type="datetime-local"></div>
+<div class="field"><label for="returnAt">تاریخ و ساعت بازگشت</label><input id="returnAt" type="datetime-local"></div>
+<div class="field"><label for="participantCount">تعداد کل افراد اعزامی</label><input id="participantCount" type="number" min="1" step="1"></div>
+<div class="field full"><label for="transportDetails">جزئیات مسیر و نحوه رفت‌وآمد</label><textarea id="transportDetails" placeholder="مبدأ، مسیر، توقف‌ها، شماره بلیت یا توضیح وسیله"></textarea></div>
+<div class="field"><label for="locationScope">محدوده جغرافیایی مأموریت</label><select id="locationScope"><option value="">انتخاب کنید</option><option value="inside-province">داخل استان</option><option value="outside-province">خارج از استان</option></select></div>
+<div class="field"><label for="workSchedule">الگوی زمانی و شیفت کاری</label><select id="workSchedule"><option value="">انتخاب کنید</option><option value="daytime">روزانه</option><option value="continuous-24h">شبانه‌روزی</option></select></div>
+<div class="field"><label for="continuityType">نحوه تداوم انجام کار</label><select id="continuityType"><option value="">انتخاب کنید</option><option value="continuous">پیوسته و مستمر</option><option value="intermittent">ناپیوسته / مقطعی</option></select></div>
+<div class="field"><label for="teamLead">مسئول / مدیر مأموریت</label><input id="teamLead" placeholder="کد پرسنلی یا نام"></div>
+<div class="field"><label for="supervisor">ناظر و مقام پاسخ‌خواه</label><input id="supervisor"></div>
+<div class="field full"><label for="teamMembers">اعضای تیم (هر سطر: کد پرسنلی | نقش | مسئولیت)</label><textarea id="teamMembers" placeholder="۱۰۰۰ | کارشناس | تهیه گزارش تخصصی"></textarea></div>
+<div class="field full"><label for="externalParticipants">همکاران یا عوامل بیرونی</label><textarea id="externalParticipants"></textarea></div>
+<div class="field full"><label for="responsibilityMatrix">تقسیم مسئولیت و تحویل‌دادنی هر نفر</label><textarea id="responsibilityMatrix" placeholder="نام/کد | مسئولیت | موعد | معیار تحویل"></textarea></div>
+</div>
+</section>
+<section class="mission-card mission-section" data-section="response">
+<div class="section-head"><div><h2>پاسخ‌گویی و ابلاغ</h2></div></div>
+<div class="form-grid">
+<div class="field"><label for="deliverableType">نوع محصول اصلی</label><select id="deliverableType"><option>گزارش مکتوب</option><option>خدمت انجام‌شده</option><option>تعمیر / تجهیز آماده بهره‌برداری</option><option>سامانه یا قابلیت نرم‌افزاری</option><option>طرح و پیشنهاد</option><option>داده و مستندات</option><option>عملیات میدانی تکمیل‌شده</option><option>سایر</option></select></div>
+<div class="field"><label for="deliveryDate">تاریخ تحویل نتیجه</label><input id="deliveryDate" type="date"></div>
+<div class="field full"><label for="expectedDeliverables">فهرست خروجی‌های مورد انتظار</label><textarea id="expectedDeliverables" placeholder="هر سطر یک خروجی قابل سنجش"></textarea></div>
+<div class="field full"><label for="actualResults">نتایج و محصولات واقعی</label><textarea id="actualResults" placeholder="نتایج حاصل‌شده، اقلام تحویل‌شده، تعداد و مشخصات"></textarea></div>
+<div class="field full"><label for="handoverTo">تحویل به / دریافت‌کننده نتیجه</label><input id="handoverTo"></div>
+<div class="field full"><label for="handoverNotes">صورت تحویل، نواقص باقی‌مانده و ملاحظات</label><textarea id="handoverNotes"></textarea></div>
+</div>
+</section>
+<section class="mission-card mission-section" data-section="evaluation">
+<div class="section-head"><div><h2>چک‌لیست ارزیابی</h2></div></div>
+<div class="form-grid">
+<div class="field"><label for="progress">درصد پیشرفت واقعی</label><input id="progress" type="number" min="0" max="100" value="0"></div>
+<div class="field"><label for="executionStatus">وضعیت مأموریت</label><select id="executionStatus"><option value="draft">پیش‌نویس</option><option value="registered" selected>🗓️ برنامه‌ریزی قبل از اجرا</option><option value="referred">📨 ارجاع‌شده / در انتظار شروع</option><option value="in-progress">🔄 در حال اجرا</option><option value="blocked">⛔ متوقف / دارای مانع</option><option value="review">🔎 در انتظار بررسی نتیجه</option><option value="completed">✅ اتمام و پایان کار</option><option value="closed">☑️ مختومه</option><option value="cancelled">لغوشده</option></select></div>
+<div class="field"><label for="qualityScore">امتیاز کیفیت (از ۱۰۰)</label><input id="qualityScore" type="number" min="0" max="100"></div>
+<div class="field"><label for="goalAchievement">میزان تحقق هدف (درصد)</label><input id="goalAchievement" type="number" min="0" max="100"></div>
+<div class="field"><label for="scheduleStatus">وضعیت زمان‌بندی</label><select id="scheduleStatus"><option>مطابق برنامه</option><option>جلوتر از برنامه</option><option>دارای تأخیر</option><option>متوقف به علت مانع</option><option>تمدید مهلت</option></select></div>
+<div class="field"><label for="riskLevel">سطح ریسک / مانع</label><select id="riskLevel"><option>بدون مانع</option><option>کم</option><option>متوسط</option><option>زیاد</option><option>بحرانی</option></select></div>
+<div class="field full"><label for="progressDescription">گزارش آخرین پیشرفت و اقدامات انجام‌شده</label><textarea id="progressDescription"></textarea></div>
+<div class="field full"><label for="obstacles">موانع، وابستگی‌ها و تصمیم موردنیاز</label><textarea id="obstacles"></textarea></div>
+<div class="field full"><label for="evaluationNotes">نظر ارزیاب و جمع‌بندی نهایی</label><textarea id="evaluationNotes"></textarea></div>
+</div>
+<div class="mission-actions"><div class="right"><button type="button" id="addProgress" class="quiet">ثبت گزارش پیشرفت در تاریخچه</button></div></div>
+<div id="progressHistory" class="repeat-note"></div>
+</section>
+<section class="mission-card mission-section" data-section="knowledge">
+<div class="section-head"><div><h2>دانش و تجربه‌نگاری</h2></div></div>
+<div class="form-grid">
+<div class="field full"><label for="missionFiles">انتخاب پیوست‌ها</label><input id="missionFiles" type="file" multiple><small>پیوست‌ها پس از ذخیره پرونده در مخزن امن معاونت ۷ نگهداری می‌شوند.</small></div><div class="field full"><label>پیوست‌های ثبت‌شده در این پرونده</label><div id="missionAttachmentList" class="repeat-note"></div></div>
+<div class="field full"><label for="documentRegister">فهرست اسناد و ارجاعات (هر سطر: نوع سند | شماره | تاریخ | توضیح)</label><textarea id="documentRegister"></textarea></div>
+<div class="field full"><label for="meetingMinutes">کاربرگ جلسات و صورتجلسات</label><textarea id="meetingMinutes" placeholder="تاریخ جلسه | حاضران | دستور جلسه | تصمیم‌ها | مسئول هر اقدام | موعد"></textarea></div>
+<div class="field full"><label for="meetingActions">اقدامات حاصل از جلسات و پیگیری مصوبات</label><textarea id="meetingActions"></textarea></div>
+</div>
+</section>
+<section class="mission-card mission-section" data-section="costs">
+<div class="section-head"><div><h2>هزینه‌ها و منابع</h2></div></div>
+<div class="form-grid">
+<div class="field"><label for="missionAllowanceRate">نرخ روزانه حق مأموریت (تومان)</label><input id="missionAllowanceRate" type="number" min="0"></div>
+<div class="field"><label for="missionAllowanceAmount">مبلغ حق مأموریت محاسبه‌شده (تومان)</label><input id="missionAllowanceAmount" type="number" min="0"></div>
+<div class="field"><label for="lodgingCost">هزینه اقامت (تومان)</label><input id="lodgingCost" type="number" min="0"></div>
+<div class="field"><label for="mealCost">هزینه غذا (تومان)</label><input id="mealCost" type="number" min="0"></div>
+<div class="field"><label for="fuelCost">هزینه سوخت (تومان)</label><input id="fuelCost" type="number" min="0"></div>
+<div class="field"><label for="tollCost">عوارض و هزینه مسیر (تومان)</label><input id="tollCost" type="number" min="0"></div>
+<div class="field"><label for="otherMissionCost">سایر هزینه‌های مأموریت (تومان)</label><input id="otherMissionCost" type="number" min="0"></div>
+<div class="field"><label for="totalPaid">جمع پرداخت انجام‌شده (تومان)</label><input id="totalPaid" type="number" min="0"></div>
+<div class="field"><label for="paymentStatus">وضعیت پرداخت و تسویه</label><select id="paymentStatus"><option value="">انتخاب کنید</option><option>ثبت نشده</option><option>در انتظار تأیید</option><option>تأییدشده</option><option>در انتظار پرداخت</option><option>پرداخت بخشی</option><option>پرداخت کامل</option><option>تسویه‌شده</option></select></div>
+<div class="field"><label for="paymentDate">تاریخ پرداخت</label><input id="paymentDate" type="date"></div>
+<div class="field"><label for="paymentReference">شماره سند / حواله پرداخت</label><input id="paymentReference"></div>
+<div class="field"><label for="costStatus">وضعیت نیاز مالی</label><select id="costStatus"><option>بدون هزینه مستقیم</option><option>نیازمند برآورد</option><option>در انتظار تأمین اعتبار</option><option>اعتبار تخصیص‌یافته</option><option>دارای هزینه قطعی</option></select></div>
+<div class="field"><label for="costCurrency">واحد پول</label><select id="costCurrency"><option>تومان</option><option>ریال</option></select></div>
+<div class="field"><label for="estimatedCost">هزینه برآوردی</label><input id="estimatedCost" type="number" min="0"></div>
+<div class="field"><label for="approvedBudget">اعتبار مصوب / تخصیص‌یافته</label><input id="approvedBudget" type="number" min="0"></div>
+<div class="field"><label for="actualCost">هزینه واقعی</label><input id="actualCost" type="number" min="0"></div>
+<div class="field"><label for="costCenter">مرکز هزینه / ردیف اعتبار</label><input id="costCenter"></div>
+<div class="field full"><label for="costBreakdown">ریز هزینه‌ها (هر سطر: عنوان | مبلغ | توضیح)</label><textarea id="costBreakdown" placeholder="خرید قطعه | ۰ | شرح هزینه"></textarea></div>
+<div class="field full"><label for="financialNotes">توضیحات مالی و تعهدات</label><textarea id="financialNotes"></textarea></div>
+</div>
+</section>
+<section class="mission-card mission-section" data-section="rewards">
+<div class="section-head"><div><h2>تشویقات و تنبیهات</h2></div></div>
+<div class="form-grid"></div>
+</section>
+<section class="mission-card mission-section" data-section="paraphs">
+<div class="section-head"><div><h2>پاراف‌ها و نظرات مدیریتی</h2></div></div>
+<div class="form-grid">
+<div class="field full"><label for="headOfDepartmentOrder">دستور / پاراف رئیس اداره</label><textarea id="headOfDepartmentOrder"></textarea></div>
+<div class="field"><label for="headOfDepartmentBy">نام یا کد رئیس اداره</label><input id="headOfDepartmentBy"></div>
+<div class="field"><label for="headOfDepartmentAt">تاریخ دستور رئیس اداره</label><input id="headOfDepartmentAt" type="datetime-local"></div>
+<div class="field full"><label for="deputyOrder">دستور / پاراف معاون</label><textarea id="deputyOrder"></textarea></div>
+<div class="field"><label for="deputyBy">نام یا کد معاون</label><input id="deputyBy"></div>
+<div class="field"><label for="deputyAt">تاریخ دستور معاون</label><input id="deputyAt" type="datetime-local"></div>
+<div class="field"><label>ثبت در تقویم مرکزی</label><div class="choice-row"><label><input type="radio" name="calendarEnabled" value="yes" checked> بله</label><label><input type="radio" name="calendarEnabled" value="no"> خیر</label></div></div>
+<div class="field"><label for="calendarTitle">عنوان رویداد تقویم</label><input id="calendarTitle" placeholder="به‌صورت پیش‌فرض نام مأموریت"></div>
+<div class="field"><label for="calendarStart">شروع بازه رویداد</label><input id="calendarStart" type="date"></div>
+<div class="field"><label for="calendarEnd">پایان بازه رویداد</label><input id="calendarEnd" type="date"></div>
+<div class="field"><label for="calendarReminder">یادآوری</label><select id="calendarReminder"><option>بدون یادآوری</option><option>یک روز قبل</option><option>سه روز قبل</option><option>یک هفته قبل</option></select></div>
+<div class="field full"><label for="calendarDescription">توضیحات رویداد تقویم</label><textarea id="calendarDescription"></textarea></div>
+</div>
+<div class="repeat-note"></div>
+<div class="process-track-area"><div class="section-head"><div><h3>چرخه‌های مستقل پیگیری مأموریت</h3></div></div><div class="process-track-grid">
+
+<article class="process-track-card" data-process-track="management"><h4>۱. چرخه مدیریتی معاون</h4>
+<div class="process-track-fields">
+<label>مسئول پیگیری<input data-track-field="owner" type="text" placeholder="نام یا کد پرسنلی"></label>
+<label>وضعیت<select data-track-field="status"><option value="not-started">شروع نشده</option><option value="in-progress">در حال انجام</option><option value="waiting">در انتظار پاسخ / تصمیم</option><option value="blocked">متوقف / دارای مانع</option><option value="completed">تکمیل شده</option><option value="cancelled">لغو شده</option></select></label>
+<label>درصد تکمیل<input data-track-field="progress" type="number" min="0" max="100" value="0"></label>
+<label>مهلت چرخه<input data-track-field="dueDate" type="date"></label></div>
+<div class="process-action-entry"><label>اقدام جدید<input data-action-field="title" placeholder="مثلاً بررسی و اعلام نظر معاون"></label>
+<div class="process-track-fields"><label>مسئول اقدام<input data-action-field="owner" placeholder="نام یا کد"></label><label>مهلت اقدام<input data-action-field="dueDate" type="date"></label></div>
+<label>وضعیت اقدام<select data-action-field="status"><option>ثبت‌شده</option><option>در حال انجام</option><option>تکمیل‌شده</option><option>متوقف</option></select></label>
+<label>شرح / نتیجه<textarea data-action-field="note" rows="2"></textarea></label><button type="button" class="quiet" data-add-track-action>＋ ثبت اقدام مدیریتی</button></div>
+<div class="process-track-actions" data-track-actions></div></article>
+<article class="process-track-card" data-process-track="office"><h4>۲. چرخه دفتر معاون و مسئول پیگیری</h4>
+<div class="process-track-fields">
+<label>مسئول دفتر / پیگیری<input data-track-field="owner" type="text" placeholder="نام یا کد پرسنلی"></label>
+<label>وضعیت<select data-track-field="status"><option value="not-started">شروع نشده</option><option value="in-progress">در حال انجام</option><option value="waiting">در انتظار پاسخ / تصمیم</option><option value="blocked">متوقف / دارای مانع</option><option value="completed">تکمیل شده</option><option value="cancelled">لغو شده</option></select></label>
+<label>درصد تکمیل<input data-track-field="progress" type="number" min="0" max="100" value="0"></label>
+<label>مهلت چرخه<input data-track-field="dueDate" type="date"></label></div>
+<div class="process-action-entry"><label>اقدام جدید<input data-action-field="title" placeholder="مثلاً کنترل وصول گزارش اداره"></label>
+<div class="process-track-fields"><label>مسئول اقدام<input data-action-field="owner" placeholder="نام یا کد"></label><label>مهلت اقدام<input data-action-field="dueDate" type="date"></label></div>
+<label>وضعیت اقدام<select data-action-field="status"><option>ثبت‌شده</option><option>در حال انجام</option><option>تکمیل‌شده</option><option>متوقف</option></select></label>
+<label>شرح / نتیجه<textarea data-action-field="note" rows="2"></textarea></label><button type="button" class="quiet" data-add-track-action>＋ ثبت اقدام دفتر</button></div>
+<div class="process-track-actions" data-track-actions></div></article>
+<article class="process-track-card" data-process-track="department"><h4>۳. چرخه اجرایی اداره</h4>
+<div class="process-track-fields">
+<label>مسئول اداره<input data-track-field="owner" type="text" placeholder="نام یا کد پرسنلی"></label>
+<label>وضعیت<select data-track-field="status"><option value="not-started">شروع نشده</option><option value="in-progress">در حال انجام</option><option value="waiting">در انتظار پاسخ / تصمیم</option><option value="blocked">متوقف / دارای مانع</option><option value="completed">تکمیل شده</option><option value="cancelled">لغو شده</option></select></label>
+<label>درصد تکمیل<input data-track-field="progress" type="number" min="0" max="100" value="0"></label>
+<label>مهلت چرخه<input data-track-field="dueDate" type="date"></label></div>
+<div class="process-action-entry"><label>اقدام جدید<input data-action-field="title" placeholder="مثلاً بازدید، اجرا یا تهیه گزارش"></label>
+<div class="process-track-fields"><label>مسئول اقدام<input data-action-field="owner" placeholder="نام یا کد"></label><label>مهلت اقدام<input data-action-field="dueDate" type="date"></label></div>
+<label>وضعیت اقدام<select data-action-field="status"><option>ثبت‌شده</option><option>در حال انجام</option><option>تکمیل‌شده</option><option>متوقف</option></select></label>
+<label>شرح / نتیجه<textarea data-action-field="note" rows="2"></textarea></label><button type="button" class="quiet" data-add-track-action>＋ ثبت اقدام اداره</button></div>
+<div class="process-track-actions" data-track-actions></div></article>
+</div><div class="process-track-history"><b>تاریخچه تغییرات چرخه‌ها</b><div id="processTrackHistory">پس از ثبت مأموریت، تغییرات این سه چرخه نگهداری می‌شود.</div></div></div><div class="field full"><div class="mission-actions"><div class="right"><button type="button" id="returnForReview" class="quiet">ارسال نتیجه برای بررسی مقام ارجاع‌دهنده</button><button type="button" id="closeMission" class="primary">تأیید نهایی و مختومه‌کردن</button></div></div></div><div class="field full"><label>تاریخچه گردش و ارجاع</label><div id="workflowHistory" class="repeat-note"></div></div>
+</section>
+<div class="mission-actions"><div class="right"><button type="button" id="prevStep" class="quiet">مرحله قبل</button><button type="button" id="nextStep" class="primary">مرحله بعد</button></div><div class="left"><button type="button" id="saveDraft" class="quiet">ذخیره پیش‌نویس</button><button type="submit" id="saveMission" class="primary"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" style="vertical-align:-4px;margin-left:6px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M5 3h12l4 4v14H3V3z"/><path d="M7 3v6h10V3M7 21v-7h10v7"/></svg>ثبت و ذخیره مأموریت</button></div></div>
+<div id="saveResult" class="toast" role="status"></div>
+</form>
+</div>
+<details class="mission-admin hidden" id="schemaAdmin"><summary>مدیریت ساختار فرم و فیلدهای اختصاصی (ویژه مدیر ارشد فنی)</summary>
+
+<div class="field"><label for="schemaJson">تعریف فیلدها و دسته‌بندی اداره‌ها</label><textarea id="schemaJson" spellcheck="false"></textarea></div>
+<div class="mission-actions"><div class="right"><button type="button" id="loadSchema">بارگذاری ساختار فعلی</button><button type="button" id="resetSchema" class="quiet">بازگشت به ساختار پایه</button></div><div class="left"><button type="button" id="saveSchema" class="primary">ذخیره نسخه جدید ساختار</button></div></div>
+<div id="schemaResult" class="mission-status"></div>
+</details>
+<footer class="ops-footer"></footer>
+</main>
+<script>
+if(location.protocol==="file:"){
+ const warning=document.createElement("div");
+ warning.setAttribute("role","alert");
+ warning.style.cssText="margin:12px auto;padding:12px 16px;max-width:1100px;border:1px solid #e7d6a8;border-radius:10px;background:#fff9e9;color:#78643a;font:12px/2 sans-serif";
+ warning.textContent="این صفحه با نشانی file:// باز شده است؛ مرورگر ماژول‌های سامانه را در این حالت اجرا نمی‌کند و دکمه‌های ثبت فعال نخواهند شد. برای اجرای صحیح، پوشه کامل مخزن را نگه دارید و فایل deputies\\deputy-07\\START-OFFLINE.bat را اجرا کنید. صفحه ثبت مأموریت از نشانی localhost باز می‌شود.";
+ document.querySelector(".ops-main")?.prepend(warning);
+}
+</script>
+<script src="../assets/js/access-control.js?v=mission-suite-20261114-14"></script>
+<script src="../assets/js/main.js?v=mission-suite-20261114-14"></script>
+<script src="../assets/js/organization-modules.js?v=dept8-20261107"></script>
+<script src="../assets/js/mobile-nav.js?v=internal-routing-20261110" defer></script>
+<script>
+window.addEventListener("unhandledrejection",event=>{const node=document.getElementById("authState");if(node)node.textContent="خطای راه‌اندازی فرم: "+(event.reason?.message||String(event.reason||"خطای نامشخص"));});
+window.addEventListener("error",event=>{if(event.target?.tagName==="SCRIPT"&&/mission-create\.js/.test(event.target.src)){const node=document.getElementById("authState");if(node)node.textContent="فایل برنامه ثبت مأموریت بارگذاری نشد؛ اتصال فایل‌ها یا نسخه ذخیره‌شده مرورگر را بررسی کنید.";}} ,true);
+</script>
+<script type="module" src="../assets/js/mission-create.js?v=mission-travel-fields-20261128-1"></script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js").catch(()=>{});</script>
+<script src="../assets/js/deputy7-registry.js?v=shared-registry-20261124-4" defer></script><script src="../assets/js/department-1-shared-sidebar.js?v=20261124-1"></script></body></html>
+
