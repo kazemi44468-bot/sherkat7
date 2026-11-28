@@ -24,7 +24,7 @@ const render=(items,level=0)=>items.map(x=>{
  return '<div class="sp-group sp-depth-'+level+(open?' has-active':'')+'"><div class="sp-item-wrap">'+link+'</div>'+(child?'<div class="sp-sub'+(open?' is-open':'')+'">'+render(x.children,level+1)+'</div>':'')+'</div>';
 }).join('');
 const side=d.createElement('aside');side.className='sp-sidebar menu-expanded';side.setAttribute('aria-label','منوی کناری مرکز اشراف و راهبری');
-side.innerHTML='<button class="sp-toggle" type="button" aria-label="جمع و باز کردن منوی کناری" aria-expanded="true"><span></span><span></span><span></span></button><div class="sp-brand"><span class="sp-mark">۷</span><div class="sp-brand-text"><strong>مرکز اشراف و راهبری</strong><small>معاونت هفت · شرکت هفت</small></div></div><nav class="sp-nav" aria-label="صفحات مرکز">'+render(nav)+'</nav>';
+side.innerHTML='<button class="sp-toggle" type="button" aria-label="جمع و باز کردن منوی کناری" aria-expanded="true"><span></span><span></span><span></span></button><div class="sp-brand"><img class="sp-logo" src="../../assets/images/logo.webp" alt="نشان شرکت هفت"><div class="sp-brand-text"><strong>معاونت هفت</strong><small>شرکت هفت · مرکز اشراف و راهبری</small><div class="sp-brand-purpose">تبدیل دیدگاه معاون به برنامه، راهبری اجرا و سنجش نتیجه</div></div></div><nav class="sp-nav" aria-label="صفحات مرکز">'+render(nav)+'</nav><div class="sp-side-note"><b>کارکرد مرکز</b>طراحی و هم‌راستاسازی برنامه‌ها، پیگیری پیشرفت اداره‌ها و ارزیابی نتیجه اقدامات</div>';
 b.prepend(side);b.classList.add('sp-main','menu-body-expanded');
 side.querySelectorAll('.sp-item,.sp-subitem').forEach(a=>{
  const label=a.querySelector('.sp-label');if(label){a.title=label.textContent.trim()}
