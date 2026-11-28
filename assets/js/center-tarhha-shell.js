@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const d=document,b=d.body;
+const d=document,b=d.body,w=window;
 const page=b.dataset.sidebarPage||location.pathname.split('/').pop().replace('.html','');
 const nav=[
 {id:'gateway',label:'ورود به معاونت',href:'../../index.html',icon:'۰۰'},
