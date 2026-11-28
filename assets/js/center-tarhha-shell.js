@@ -91,7 +91,7 @@ w.addEventListener('afterprint',()=>d.documentElement.classList.remove('is-print
 
 /* دفتر ثبت یکپارچه اجزای معماری معاونت */
 const architectureRoot=d.getElementById('relationship-map');
-if(architectureRoot){
+{
  const storageKey='sherkat7.architecture.registry.v1';
  let seed={};try{seed=JSON.parse(d.getElementById('architecture-seed').textContent)}catch(e){}
  const kinds=['departments','banks','processes','workbooks','interactions'];
@@ -109,6 +109,7 @@ if(architectureRoot){
  let selected='all';
  const summary=d.getElementById('map-summary'),detail=d.getElementById('map-detail');
  const render=()=>{
+  if(!architectureRoot)return;
   const list=all(),visible=selected==='all'?list:list.filter(x=>x.kind===selected);
   const linked=list.filter(x=>Array.isArray(x.links)&&x.links.length).length;
   summary.innerHTML='<span>مجموع اجزا: '+faNum(list.length)+'</span>'+kinds.map(k=>'<span>'+labels[k]+': '+faNum(records[k].length)+'</span>').join('')+'<span>دارای ارتباط ثبت‌شده: '+faNum(linked)+'</span>';
@@ -123,7 +124,7 @@ if(architectureRoot){
   if(ig)ig.innerHTML=records.interactions.map(x=>card({...x,kind:'interaction'},'interactions')).join('');
   const status=d.getElementById('registry-status');if(status)status.textContent='نمای یکپارچه شامل '+faNum(list.length)+' جزء ثبت‌شده است؛ داده‌های جدید با ثبت در دفتر معماری به این نما افزوده می‌شوند.';
  };
- const showDetail=id=>{const x=find(id);if(!x)return;const rel=(x.links||[]).map(find).filter(Boolean);detail.innerHTML='<b>'+esc(x.title)+'</b><p>'+esc(x.description||'شرحی ثبت نشده است')+'</p><div class="map-relations"><span>نوع: '+typeLabel[x.kind]+'</span><span>مالک: '+esc(x.owner||'تعریف نشده')+'</span>'+rel.map(r=>'<span>'+esc(r.title)+'</span>').join('')+'</div>'};
+ const showDetail=id=>{if(!detail)return;const x=find(id);if(!x)return;const rel=(x.links||[]).map(find).filter(Boolean);detail.innerHTML='<b>'+esc(x.title)+'</b><p>'+esc(x.description||'شرحی ثبت نشده است')+'</p><div class="map-relations"><span>نوع: '+typeLabel[x.kind]+'</span><span>مالک: '+esc(x.owner||'تعریف نشده')+'</span>'+rel.map(r=>'<span>'+esc(r.title)+'</span>').join('')+'</div>'};
  const api={
   register:(kind,record)=>{const bucket=singular[kind]?singular[kind]:kind;if(!kinds.includes(bucket)||!record||!record.id||!record.title)return false;stored[bucket]=Array.isArray(stored[bucket])?stored[bucket]:[];const i=stored[bucket].findIndex(x=>x.id===record.id);if(i<0)stored[bucket].push({...record});else stored[bucket][i]={...stored[bucket][i],...record};persist();read();render();return true},
   remove:(kind,id)=>{const bucket=singular[kind]?singular[kind]:kind;if(!kinds.includes(bucket))return false;stored[bucket]=(stored[bucket]||[]).filter(x=>x.id!==id);persist();read();render();return true},
