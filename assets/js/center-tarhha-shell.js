@@ -98,7 +98,7 @@ const architectureRoot=d.getElementById('relationship-map');
  const labels={departments:'اداره‌ها',banks:'بانک‌ها',processes:'فرایندها',workbooks:'کاربرگ‌ها',interactions:'تعاملات'};
  const singular={department:'departments',bank:'banks',process:'processes',workbook:'workbooks',interaction:'interactions'};
  const typeLabel={department:'اداره',bank:'بانک',process:'فرایند',workbook:'کاربرگ',interaction:'تعامل'};
- let stored={};try{stored=JSON.parse(localStorage.getItem(storageKey)||'{}')}catch(e){}
+ let stored={};try{stored=JSON.parse(localStorage.getItem(storageKey)||'{}')}catch(e){}if(!stored||typeof stored!=='object'||Array.isArray(stored))stored={};
  const records={};const clone=x=>JSON.parse(JSON.stringify(x));
  const read=()=>kinds.forEach(k=>{const base=Array.isArray(seed[k])?clone(seed[k]):[];const extra=Array.isArray(stored[k])?stored[k]:[];const map=new Map(base.map(x=>[x.id,x]));extra.forEach(x=>{if(x&&x.id)map.set(x.id,{...map.get(x.id),...x})});records[k]=[...map.values()]});
  const persist=()=>{try{localStorage.setItem(storageKey,JSON.stringify(stored))}catch(e){}};
@@ -129,7 +129,7 @@ const architectureRoot=d.getElementById('relationship-map');
   register:(kind,record)=>{const bucket=singular[kind]?singular[kind]:kind;if(!kinds.includes(bucket)||!record||!record.id||!record.title)return false;stored[bucket]=Array.isArray(stored[bucket])?stored[bucket]:[];const i=stored[bucket].findIndex(x=>x.id===record.id);if(i<0)stored[bucket].push({...record});else stored[bucket][i]={...stored[bucket][i],...record};persist();read();render();return true},
   remove:(kind,id)=>{const bucket=singular[kind]?singular[kind]:kind;if(!kinds.includes(bucket))return false;stored[bucket]=(stored[bucket]||[]).filter(x=>x.id!==id);persist();read();render();return true},
   all:()=>clone(all()),
-  refresh:()=>{try{stored=JSON.parse(localStorage.getItem(storageKey)||'{}')}catch(e){stored={}}read();render()}
+  refresh:()=>{try{stored=JSON.parse(localStorage.getItem(storageKey)||'{}')}catch(e){stored={}}if(!stored||typeof stored!=='object'||Array.isArray(stored))stored={};read();render()}
  };
  w.Sherkat7Architecture=api;
  d.addEventListener('sherkat7:architecture:update',api.refresh);
