@@ -236,3 +236,34 @@ body.sp-main .portal-main{width:100%;max-width:1200px;margin:0 auto;padding:28px
 .portal-section p,.section p{font-size:13px;line-height:2}
 .portal-card p,.unit p{font-size:12px}
 .portal-section ul,.section ul{font-size:12.5px;line-height:2}
+
+/* صفحه نظام مسائل؛ خوانایی، تناسب و هویت بصری هماهنگ */
+.issue-register{display:grid;gap:16px}
+.issue-record{min-width:0;padding:19px 20px;border:1px solid #e8e2d7;border-radius:15px;background:#fffdfa;box-shadow:0 4px 16px rgba(48,52,43,.035);scroll-margin-top:86px}
+.issue-record-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+.issue-number{display:inline-flex;padding:4px 9px;border-radius:7px;background:#f4efe4;color:#8a6b3b;font-size:11px;font-weight:700}
+.issue-status{font-size:10.5px;color:#718078}
+.issue-record h3{font-size:17px!important;line-height:1.8!important;color:#31594e!important;margin:5px 0 9px!important}
+.issue-summary{font-size:13px!important;line-height:2.15!important;color:#4f6259!important;margin:0 0 14px!important}
+.issue-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:12px 0 15px}
+.issue-detail-grid>div{padding:11px 13px;border:1px solid #ebe7de;border-radius:10px;background:#faf9f5;min-width:0}
+.issue-detail-grid b,.issue-record h4{font-size:12px;color:#82683e}
+.issue-detail-grid p{font-size:12px!important;line-height:2!important;margin:5px 0 0!important;color:#5c6c63!important}
+.issue-record h4{font-size:13px!important;line-height:1.8;margin:16px 0 8px!important;color:#765d35}
+.issue-actions{margin:0;padding-right:22px;color:#53655c;font-size:12px;line-height:2.05}
+.issue-actions li{padding:0 3px 7px 0;margin:0 0 5px}
+.issue-actions li::marker{color:#a17c43;font-weight:700}
+.issue-actions b{color:#38594e;font-size:12px}
+.issue-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:11px;border-top:1px solid #eee9df}
+.issue-meta span{flex:1 1 260px;font-size:10.8px;line-height:1.9;color:#68776e}
+.issue-meta b{color:#80663e}
+.identity-program{margin-top:17px;padding:14px;border:1px solid #e5e6dc;border-radius:12px;background:#f8f8f2}
+.identity-program h4{margin:0 0 10px!important}
+.identity-program-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.identity-program-grid>div{padding:10px 11px;border:1px solid #e7e6dc;border-radius:9px;background:#fffdfa}
+.identity-program-grid b{font-size:11.5px;color:#3f6154}
+.identity-program-grid p{font-size:11.5px!important;line-height:1.95!important;margin:4px 0 0!important;color:#68756c!important}
+.identity-measures{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:13px}
+.identity-measures>b{font-size:11.5px;color:#80663e;margin-left:3px}
+.identity-measures span{padding:5px 8px;border:1px solid #e6e2d8;border-radius:7px;background:#fff;color:#5e6d63;font-size:10.5px}
+@media(max-width:700px){.issue-record{padding:15px 13px}.issue-detail-grid,.identity-program-grid{grid-template-columns:1fr}.issue-record h3{font-size:15px!important}.issue-summary{font-size:12.5px!important}.issue-actions{font-size:11.5px;padding-right:19px}.issue-actions b{font-size:11.5px}}
