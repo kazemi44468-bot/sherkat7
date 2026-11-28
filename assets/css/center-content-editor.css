@@ -21,3 +21,25 @@ a{color:#222!important;text-decoration:none!important}
 .center-edit-mode [data-center-editable]{outline:0!important;background:transparent!important}
 .portal-footer{margin-top:8mm!important;border-top:1px solid #bbb!important}
 }
+
+/* Compact, non-blocking quick editor */
+.center-editor-trigger{left:18px;bottom:18px;width:42px;height:42px;border-radius:10px;background:#fffefa;color:#9b7047;border:1px solid #eadcc9;box-shadow:0 3px 12px rgba(80,65,45,.12)}
+.center-editor-trigger svg{width:19px;height:19px}
+.center-editor-trigger:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(80,65,45,.16)}
+.center-editor-panel{inset:auto auto 70px 18px;display:block;padding:0;pointer-events:none;font-family:inherit}
+.center-editor-box{width:min(420px,calc(100vw - 36px));border:1px solid #eadfce;border-radius:11px;box-shadow:0 8px 26px rgba(70,55,35,.14);pointer-events:auto;background:#fffefa}
+.center-editor-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:8px}
+.center-editor-state{font-size:9px;color:#8d795d;margin-left:auto;padding:0 5px}
+.center-editor-actions button,.center-edit-restore,.center-editor-more>summary{min-height:29px;padding:5px 8px;border:1px solid #e8dfd2;border-radius:7px;background:#fff;color:#6e6c62;font-family:inherit;font-size:9px;cursor:pointer}
+.center-editor-actions .center-edit-save{background:#f3e7d5;border-color:#e6d2b2;color:#80643d}
+.center-editor-actions .center-edit-cancel{background:#faf8f4;color:#77736b}
+.center-editor-close{font-size:16px!important;min-width:27px;padding:2px!important}
+.center-editor-status{margin:0 8px 8px;padding:5px 8px;min-height:0;font-size:8px;line-height:1.7;background:#faf8f3;color:#7b776d}
+.center-editor-more{position:relative}
+.center-editor-more>summary{list-style:none;display:flex;align-items:center}
+.center-editor-more>summary::-webkit-details-marker{display:none}
+.center-editor-more>div{position:absolute;bottom:calc(100% + 5px);left:0;min-width:150px;padding:5px;display:grid;gap:4px;border:1px solid #e8dfd2;border-radius:8px;background:#fffefa;box-shadow:0 5px 18px rgba(70,55,35,.12)}
+.center-editor-more>div button,.center-editor-more>div label{width:100%;text-align:right}
+.center-editor-open .center-editor-trigger{background:#f3e7d5}
+@media(max-width:650px){.center-editor-trigger{left:12px;bottom:12px;width:40px;height:40px}.center-editor-panel{left:12px;bottom:60px}.center-editor-box{width:min(360px,calc(100vw - 24px))}}
+@media print{.center-editor-trigger,.center-editor-panel{display:none!important}}
