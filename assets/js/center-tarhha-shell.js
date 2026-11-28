@@ -4,32 +4,11 @@ const page=b.dataset.sidebarPage||location.pathname.split('/').pop().replace('.h
 const nav=[
 {id:'gateway',label:'ورود به معاونت',href:'../../index.html',icon:'۰۰'},
 {id:'intro-group',label:'معرفی و شناخت مرکز',href:'#intro-group',icon:'۰۱',children:[
-{id:'intro',label:'نمای کلی مرکز',href:'index.html',icon:'۰۱'},
-{id:'mission',label:'مأموریت و جایگاه',href:'index.html#mission',icon:'۰۲'},
-{id:'responsibilities',label:'مسئولیت‌های مرکز',href:'index.html#responsibilities',icon:'۰۳'},
-{id:'domains',label:'شش نظام مدیریتی',href:'index.html#domains',icon:'۰۴'}
+{id:'intro',label:'معرفی',href:'index.html',icon:'۰۱'}
 ]},
-{id:'systems-group',label:'نظام‌های مدیریتی',href:'#systems-group',icon:'۰۲',children:[
-{id:'sys-strategy',label:'راهبرد و برنامه‌ریزی',href:'index.html#sys-strategy',icon:'۰۱'},
-{id:'sys-decision',label:'تصمیم‌سازی مدیریتی',href:'index.html#sys-decision',icon:'۰۲'},
-{id:'sys-coordination',label:'هماهنگی و راهبری',href:'index.html#sys-coordination',icon:'۰۳'},
-{id:'sys-performance',label:'نظارت و عملکرد',href:'index.html#sys-performance',icon:'۰۴'},
-{id:'sys-improvement',label:'تحول و بهره‌وری',href:'index.html#sys-improvement',icon:'۰۵'},
-{id:'sys-excellence',label:'توسعه و تعالی',href:'index.html#sys-excellence',icon:'۰۶'}
-]},
-{id:'process-group',label:'چرخه‌ها و فرایندهای کاری',href:'#process-group',icon:'۰۳',children:[
-{id:'model',label:'چرخه راهبری مرکز',href:'index.html#model',icon:'۰۱'},
-{id:'cadence',label:'جلسات و گزارش‌دهی',href:'index.html#cadence',icon:'۰۲'},
-{id:'risk-change',label:'مدیریت ریسک و تغییر',href:'index.html#risk-change',icon:'۰۳'}
-]},
-{id:'reports-group',label:'گزارش‌ها و محصولات مدیریتی',href:'#reports-group',icon:'۰۴',children:[
-{id:'performance',label:'داشبورد و عملکرد',href:'index.html#performance',icon:'۰۱'},
-{id:'outputs',label:'خروجی‌های مرکز',href:'index.html#outputs',icon:'۰۲'},
-{id:'governance',label:'اصول راهبری',href:'index.html#governance',icon:'۰۳'}
-]},
-{id:'issues',label:'نظام مسائل معاونت',href:'issue-system.html',icon:'۰۵'},
-{id:'design',label:'طراحی‌ها و الگوهای ساختاری',href:'design-repository.html',icon:'۰۶'},
-{id:'managements',label:'مدیریت اداره‌ها',href:'#managements',icon:'۰۷',children:[
+{id:'issues',label:'نظام مسائل معاونت',href:'issue-system.html',icon:'۰۲'},
+{id:'structure',label:'ساختار و تعاملات معاونت',href:'design-repository.html',icon:'۰۳'},
+{id:'managements',label:'مدیریت اداره‌ها',href:'#managements',icon:'۰۴',children:[
 {id:'management-01',label:'اداره اول | اداری و پشتیبانی',href:'management-01.html',icon:'۰۱'},
 {id:'management-02',label:'اداره دوم | تحقیق و توسعه',href:'management-02.html',icon:'۰۲'},
 {id:'management-03',label:'اداره سوم | پارکبان و معبربانان',href:'management-03.html',icon:'۰۳'},
@@ -38,8 +17,7 @@ const nav=[
 {id:'management-06',label:'اداره ششم | فاوا و خدمات فنی',href:'management-06.html',icon:'۰۶'},
 {id:'management-07',label:'اداره هفتم | جمع‌آوری و بازیافت پسماند',href:'management-07.html',icon:'۰۷'},
 {id:'management-08',label:'اداره هشتم | بازرسی و تحقیقات محلی',href:'management-08.html',icon:'۰۸'}
-]},
-{id:'departments',label:'ارتباط با اداره‌ها',href:'index.html#departments',icon:'۰۸'}
+]}
 ];
 const has=x=>x.id===page||(x.children||[]).some(has);
 const render=(items,level=0)=>items.map(x=>{
