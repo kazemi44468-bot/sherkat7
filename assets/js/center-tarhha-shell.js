@@ -79,4 +79,62 @@ if(oldNav){
  const direct=top.querySelectorAll(':scope > a');if(direct.length){direct[0].classList.add('nav-home');direct[direct.length-1].classList.add('nav-end')}
  oldNav.replaceWith(top);
 }
+
+/* خروجی استاندارد چاپ و PDF برای همه صفحات مرکز */
+const pdfButton=d.createElement('button');
+pdfButton.type='button';pdfButton.className='pdf-export-btn';pdfButton.textContent='خروجی PDF';
+pdfButton.setAttribute('aria-label','دریافت خروجی PDF با صفحه‌بندی A4');
+pdfButton.addEventListener('click',()=>w.print());
+b.appendChild(pdfButton);
+w.addEventListener('beforeprint',()=>d.documentElement.classList.add('is-printing'));
+w.addEventListener('afterprint',()=>d.documentElement.classList.remove('is-printing'));
+
+/* دفتر ثبت یکپارچه اجزای معماری معاونت */
+const architectureRoot=d.getElementById('relationship-map');
+if(architectureRoot){
+ const storageKey='sherkat7.architecture.registry.v1';
+ let seed={};try{seed=JSON.parse(d.getElementById('architecture-seed').textContent)}catch(e){}
+ const kinds=['departments','banks','processes','workbooks','interactions'];
+ const labels={departments:'اداره‌ها',banks:'بانک‌ها',processes:'فرایندها',workbooks:'کاربرگ‌ها',interactions:'تعاملات'};
+ const singular={department:'departments',bank:'banks',process:'processes',workbook:'workbooks',interaction:'interactions'};
+ const typeLabel={department:'اداره',bank:'بانک',process:'فرایند',workbook:'کاربرگ',interaction:'تعامل'};
+ let stored={};try{stored=JSON.parse(localStorage.getItem(storageKey)||'{}')}catch(e){}
+ const records={};const clone=x=>JSON.parse(JSON.stringify(x));
+ const read=()=>kinds.forEach(k=>{const base=Array.isArray(seed[k])?clone(seed[k]):[];const extra=Array.isArray(stored[k])?stored[k]:[];const map=new Map(base.map(x=>[x.id,x]));extra.forEach(x=>{if(x&&x.id)map.set(x.id,{...map.get(x.id),...x})});records[k]=[...map.values()]});
+ const persist=()=>{try{localStorage.setItem(storageKey,JSON.stringify(stored))}catch(e){}};
+ const all=()=>kinds.flatMap(k=>records[k].map(x=>({...x,kind:Object.keys(singular).find(z=>singular[z]===k)})));
+ const find=id=>all().find(x=>x.id===id);
+ const faNum=n=>Number(n||0).toLocaleString('fa-IR');
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let selected='all';
+ const summary=d.getElementById('map-summary'),detail=d.getElementById('map-detail');
+ const render=()=>{
+  const list=all(),visible=selected==='all'?list:list.filter(x=>x.kind===selected);
+  const linked=list.filter(x=>Array.isArray(x.links)&&x.links.length).length;
+  summary.innerHTML='<span>مجموع اجزا: '+faNum(list.length)+'</span>'+kinds.map(k=>'<span>'+labels[k]+': '+faNum(records[k].length)+'</span>').join('')+'<span>دارای ارتباط ثبت‌شده: '+faNum(linked)+'</span>';
+  const groups=kinds.map(k=>{const rows=visible.filter(x=>x.kind===Object.keys(singular).find(z=>singular[z]===k));if(!rows.length)return '';return '<div class="map-layer"><h3>'+labels[k]+' <small>('+faNum(rows.length)+')</small></h3><div class="map-node-list">'+rows.map(x=>'<div class="map-node" data-kind="'+x.kind+'"><button type="button" data-map-record="'+esc(x.id)+'"><b>'+esc(x.title)+'</b><span>'+esc(x.description||x.owner||'')+'</span></button></div>').join('')+'</div></div>'}).join('<div class="map-link-band">پیوند مسئولیت، داده و جریان کار</div>');
+  architectureRoot.innerHTML=groups||'<div class="map-node"><b>موردی در این گروه ثبت نشده است</b></div>';
+  architectureRoot.querySelectorAll('[data-map-record]').forEach(btn=>btn.addEventListener('click',()=>showDetail(btn.dataset.mapRecord)));
+  const card=(x,k)=>'<article class="'+({banks:'registry-card',processes:'process-card',workbooks:'workbook-card',interactions:'interaction-card'}[k])+'"><span class="registry-type">'+typeLabel[x.kind]+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.description||'')+'</p><div class="registry-meta"><span>مالک: '+esc(x.owner||'تعریف نشده')+'</span></div></article>';
+  const bg=d.getElementById('bank-registry'),pg=d.getElementById('process-registry'),wg=d.getElementById('workbook-registry'),ig=d.getElementById('interaction-registry');
+  if(bg)bg.innerHTML=records.banks.map(x=>card({...x,kind:'bank'},'banks')).join('');
+  if(pg)pg.innerHTML=records.processes.map(x=>card({...x,kind:'process'},'processes')).join('');
+  if(wg)wg.innerHTML=records.workbooks.map(x=>card({...x,kind:'workbook'},'workbooks')).join('');
+  if(ig)ig.innerHTML=records.interactions.map(x=>card({...x,kind:'interaction'},'interactions')).join('');
+  const status=d.getElementById('registry-status');if(status)status.textContent='نمای یکپارچه شامل '+faNum(list.length)+' جزء ثبت‌شده است؛ داده‌های جدید با ثبت در دفتر معماری به این نما افزوده می‌شوند.';
+ };
+ const showDetail=id=>{const x=find(id);if(!x)return;const rel=(x.links||[]).map(find).filter(Boolean);detail.innerHTML='<b>'+esc(x.title)+'</b><p>'+esc(x.description||'شرحی ثبت نشده است')+'</p><div class="map-relations"><span>نوع: '+typeLabel[x.kind]+'</span><span>مالک: '+esc(x.owner||'تعریف نشده')+'</span>'+rel.map(r=>'<span>'+esc(r.title)+'</span>').join('')+'</div>'};
+ const api={
+  register:(kind,record)=>{const bucket=singular[kind]?singular[kind]:kind;if(!kinds.includes(bucket)||!record||!record.id||!record.title)return false;stored[bucket]=Array.isArray(stored[bucket])?stored[bucket]:[];const i=stored[bucket].findIndex(x=>x.id===record.id);if(i<0)stored[bucket].push({...record});else stored[bucket][i]={...stored[bucket][i],...record};persist();read();render();return true},
+  remove:(kind,id)=>{const bucket=singular[kind]?singular[kind]:kind;if(!kinds.includes(bucket))return false;stored[bucket]=(stored[bucket]||[]).filter(x=>x.id!==id);persist();read();render();return true},
+  all:()=>clone(all()),
+  refresh:()=>{try{stored=JSON.parse(localStorage.getItem(storageKey)||'{}')}catch(e){stored={}}read();render()}
+ };
+ w.Sherkat7Architecture=api;
+ d.addEventListener('sherkat7:architecture:update',api.refresh);
+ w.addEventListener('storage',e=>{if(e.key===storageKey)api.refresh()});
+ d.querySelectorAll('[data-map-filter]').forEach(btn=>btn.addEventListener('click',()=>{selected=btn.dataset.mapFilter;d.querySelectorAll('[data-map-filter]').forEach(x=>x.classList.toggle('is-active',x===btn));render()}));
+ read();render();
+}
+
 })();
