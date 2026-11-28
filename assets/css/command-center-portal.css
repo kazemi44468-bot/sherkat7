@@ -167,3 +167,19 @@ body{background:linear-gradient(180deg,#fffaf4 0%,#fffdf9 58%,#fff9f2 100%)}
 .design-tags span{font-size:9px;padding:3px 7px;border-radius:5px;background:#ffffffb8;color:#7b8178;border:1px solid #eee8de}
 .design-entry>a{font-size:10px;color:#b47743;font-weight:700}
 @media(max-width:760px){.architecture-offices{grid-template-columns:repeat(2,minmax(0,1fr))}.architecture-banks{grid-template-columns:1fr}.bank-relation{grid-template-columns:1fr}.bank-flow{justify-content:flex-start}.design-catalog{grid-template-columns:1fr}}
+
+
+/* Restore the original navigation palette; layout helpers must not recolor either menu. */
+.portal-nav-link{color:#666d68}
+.portal-nav-link .num{color:#9a8a6e}
+.portal-nav-link:hover,.portal-nav-link.active{background:#fff0df;color:#80643d}
+.portal-nav-link.parent{background:transparent;color:#666d68}
+.portal-nav-link.parent:after{border-color:#a18a64;color:#a18a64}
+.portal-subnav{border-right-color:#e6ddce}
+.portal-subnav .portal-nav-link{color:#77776f}
+.portal-subnav .portal-nav-link:hover{background:#fff0df;color:#80643d}
+.portal-page-nav{background:rgba(255,253,250,.96);border-color:#e9dfd1}
+.portal-page-nav a{color:#746f64}
+.portal-page-nav a:hover{background:#fff0df;color:#80643d}
+.page-nav-subgroup{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding-right:8px;border-right:1px solid #e6ddce}
+.page-nav-subgroup>b{font-size:9px;font-weight:700;color:#9a815d;padding:0 4px}
