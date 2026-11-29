@@ -44,7 +44,7 @@ const nav=[
 ];
 const has=x=>x.id===page||(x.children||[]).some(has);
 const render=(items,level=0)=>items.map(x=>{
- const active=x.id===page,child=!!(x.children&&x.children.length),open=child&&has(x);
+ const active=x.id===page,child=!!(x.children&&x.children.length),open=child&&(has(x)||x.id==='deputy'||x.id==='managements');
  const tag=level?'sp-subitem':'sp-item';
  const link=x.href?'<a class="'+tag+(active?' active':'')+'" href="'+x.href+'"'+(active?' aria-current="page"':'')+(child?' aria-expanded="'+open+'"':'')+'><span class="sp-icon" aria-hidden="true">'+x.icon+'</span><span class="sp-label">'+x.label+'</span></a>':'<div class="'+tag+' sp-placeholder"'+(child?' aria-expanded="'+open+'"':'')+'><span class="sp-icon" aria-hidden="true">'+x.icon+'</span><span class="sp-label">'+x.label+'</span></div>';
  return '<div class="sp-group sp-depth-'+level+(open?' has-active':'')+'"><div class="sp-item-wrap">'+link+'</div>'+(child?'<div class="sp-sub'+(open?' is-open':'')+'">'+render(x.children,level+1)+'</div>':'')+'</div>';
