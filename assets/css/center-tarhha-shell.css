@@ -390,3 +390,27 @@ body.sp-main .portal-main{width:100%;max-width:1200px;margin:0 auto;padding:28px
 .performance-roadmap article>small{display:block;padding-top:7px;border-top:1px solid #eeeae2;color:#8a7047;font-size:9.5px;line-height:1.8}
 @media(max-width:720px){.performance-blueprint{padding:12px}.performance-principles,.performance-grid,.performance-roadmap{grid-template-columns:1fr}.performance-stages{grid-template-columns:repeat(2,minmax(0,1fr))}.performance-chain{justify-content:flex-start}.performance-chain span{font-size:9px}.performance-table{min-width:560px}}
 @media print{.performance-blueprint{padding:5mm!important;margin-top:5mm!important}.performance-blueprint h4{font-size:14pt!important}.performance-blueprint h5{break-after:avoid}.performance-principles,.performance-grid{gap:2mm}.performance-principles article,.performance-grid article,.performance-stages article,.performance-roadmap article{padding:2.5mm!important}.performance-stages{grid-template-columns:repeat(4,minmax(0,1fr))}.performance-table{font-size:8pt}.performance-table th,.performance-table td{padding:1.5mm!important}.performance-chain{gap:1mm}.performance-chain span{font-size:7.5pt;padding:1.5mm}.performance-roadmap{gap:2mm}}
+
+
+/* طرح استقرار و داشبورد مدیریتی معاون */
+.dash-status{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:18px;padding:11px 14px;border:1px solid #e8dfcd;border-radius:9px;background:#faf7ef;color:#776341;font-size:11px}
+.dash-status>span:last-child{color:#78827c}
+.dash-status-dot{width:8px;height:8px;border-radius:50%;background:#c49b55;display:inline-block}
+.dash-section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.dash-section-head h2{margin-bottom:5px!important}
+.dash-section-head p{margin:0!important}
+.dash-date,.dash-tag{flex:none;padding:6px 9px;border:1px solid #e5e2d9;border-radius:7px;background:#faf9f5;color:#66756c;font-size:10px}
+.dash-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dash-kpis article,.dash-data-grid article{padding:14px;border:1px solid #e5e3d9;border-radius:10px;background:#fff;min-width:0}
+.dash-kpis article>span,.dash-data-grid article>b{display:block;color:#66766d;font-size:10.5px}
+.dash-kpis article>strong{display:block;margin:10px 0 4px;color:#405d51;font-size:26px;font-weight:700;line-height:1.2}
+.dash-kpis article>small{display:block;color:#9a8768;font-size:9.5px;line-height:1.8}
+.dash-table td:not(:first-child){white-space:nowrap;color:#8b7652;font-size:10px}
+.dash-empty{padding:20px;border:1px dashed #dcd8cd;border-radius:11px;background:#fbfaf6;text-align:center}
+.dash-empty b{color:#586b60;font-size:12px}
+.dash-empty p{max-width:600px;margin:8px auto 0!important}
+.dash-data-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dash-data-grid article>strong{display:block;margin:9px 0;color:#9a7950;font-size:12px}
+.dash-data-grid article>p{margin:0!important;font-size:10px!important}
+@media(max-width:720px){.dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-data-grid{grid-template-columns:1fr}.dash-section-head{display:block}.dash-date,.dash-tag{display:inline-block;margin-top:9px}}
+@media print{.dash-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.dash-data-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dash-empty{break-inside:avoid}}
