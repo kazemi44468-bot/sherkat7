@@ -104,7 +104,9 @@ const stages=['شناخت و جمع‌آوری اطلاعات','تحلیل و ت
 let records=[],editing=null;
 const fa=n=>Number(n||0).toLocaleString('fa-IR');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const read=()=>{try{const x=JSON.parse(localStorage.getItem(key)||'[]');records=Array.isArray(x)?x:[]}catch(e){records=[]}};
+const seedRecord={id:'TOP-MX1GCT4M',title:'مدیریت شفاف و راحت اضافه کاری معاونت',source:'درخواست مستقیم معاون',priority:'متوسط',status:'در حال بررسی',owner:'خودم',department:'اداره یکم',date:'',due:'',need:'مشخص شدن وضعیت واقعی و امار واقعی اضافه کاری های پرسنل ادارات و معاونت. شفافیت در میزان عملکرد و حضور و نمره رضایت بخش در میزان عملکرد یا کمیت حضور',outcome:'یک فایل اکسل یا سامانه تخصصی اضافه کار که بتواند نموداری لحظه ای عملکرد مربوطه رو در ماه یا ماهای گذشته و تفکییک اداره ها نمایش بده',scenario:'1- ترسیم نیازمندی ها\\n2-پیاده سازی در اکسل\\n3 پیاده سازی در سامانه\\n4-راه اندازی و اجرای تستی در اداره و بررسی بازخوردها و عملکرد\\n5- ارانه اموزش های لازم و اطلاع رسانی در سطح معاونت\\n6-راه اندازی و اجرای کامل در معاونت',next:'',doneStages:['شناخت و جمع‌آوری اطلاعات','تحلیل و تعیین مسئله'],updatedAt:'2026-11-29T06:22:44.855Z'};
+const seedFlag='sherkat7.command-center.topic-followups.seed.v1';
+const read=()=>{try{const x=JSON.parse(localStorage.getItem(key)||'[]');records=Array.isArray(x)?x:[]}catch(e){records=[]}try{if(localStorage.getItem(seedFlag)!=='1'){if(!records.some(x=>x&&x.id===seedRecord.id)){records.unshift(seedRecord);localStorage.setItem(key,JSON.stringify(records))}localStorage.setItem(seedFlag,'1')}}catch(e){if(!records.some(x=>x&&x.id===seedRecord.id))records.unshift(seedRecord)}};
 const save=()=>{localStorage.setItem(key,JSON.stringify(records));render()};
 const progress=x=>{const a=Array.isArray(x.doneStages)?x.doneStages:[];return Math.round(a.length/stages.length*100)};
 const badgeClass=p=>p==='فوری'?'urgent':p==='بالا'?'high':'';
@@ -142,5 +144,4 @@ read();render();
 })();
 </script>
 <script src="../../assets/js/center-tarhha-shell.js?v=tarhha-shell-20261129-3" defer></script>
->
 </body></html>
