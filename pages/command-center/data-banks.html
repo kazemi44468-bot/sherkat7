@@ -11,7 +11,8 @@
 <link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=tarhha-shell-20261129-5">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <style>
-.data-bank-page [hidden]{display:none!important}\n.data-bank-page .registry-intro{max-width:1000px;color:#687268;line-height:2}
+.data-bank-page [hidden]{display:none!important}
+.data-bank-page .registry-intro{max-width:1000px;color:#687268;line-height:2}
 .data-bank-page .registry-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0}
 .data-bank-page .registry-kpis>div{padding:12px;border:1px solid #e2e7df;border-radius:10px;background:#fbfcf9;text-align:center}
 .data-bank-page .registry-kpis strong{display:block;color:#405b4d;font-size:19px}
@@ -26,7 +27,24 @@
 .data-bank-page .action-btn.primary{background:#526d5d;border-color:#526d5d;color:#fff}
 .data-bank-page .action-btn.soft{background:#f1eee4;border-color:#e3dbc8;color:#705f40}
 .data-bank-page .action-btn:disabled{opacity:.45;cursor:not-allowed}
-.data-bank-page .table-scroll{overflow:auto;border:1px solid #e1e6dd;border-radius:10px;background:#fff}\n.data-bank-page .bank-table{width:100%;min-width:900px;border-collapse:collapse;font-size:10px}\n.data-bank-page .bank-table th,.data-bank-page .bank-table td{padding:10px 9px;border-bottom:1px solid #edf0ea;text-align:right;vertical-align:top;line-height:1.8}\n.data-bank-page .bank-table th{background:#f5f7f2;color:#536457;font-weight:700;white-space:nowrap}\n.data-bank-page .bank-table td{color:#626e63}\n.data-bank-page .bank-table .table-code{font-weight:700;color:#806c48;direction:ltr;white-space:nowrap}\n.data-bank-page .bank-table .table-title{font-weight:700;color:#405b4d;min-width:145px}\n.data-bank-page .bank-table .table-links{min-width:130px}\n.data-bank-page .bank-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.data-bank-page .table-scroll{overflow:auto;border:1px solid #e1e6dd;border-radius:10px;background:#fff}
+.data-bank-page .bank-table{width:100%;min-width:900px;border-collapse:collapse;font-size:10px}
+.data-bank-page .bank-table th,.data-bank-page .bank-table td{padding:10px 9px;border-bottom:1px solid #edf0ea;text-align:right;vertical-align:top;line-height:1.8}
+.data-bank-page .bank-table th{background:#f5f7f2;color:#536457;font-weight:700;white-space:nowrap}
+.data-bank-page .bank-table td{color:#626e63}
+.data-bank-page .bank-table .table-code{font-weight:700;color:#806c48;direction:ltr;white-space:nowrap}
+.data-bank-page .bank-table .table-title{font-weight:700;color:#405b4d;min-width:145px}
+.data-bank-page .bank-table .table-links{min-width:130px}
+.data-bank-page .bank-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.data-bank-page .bank-list.list-view{grid-template-columns:1fr}
+.data-bank-page .bank-list.list-view .bank-card{display:grid;grid-template-columns:78px minmax(150px,1.1fr) minmax(180px,2fr) minmax(150px,1fr) auto;align-items:center;gap:8px;padding:9px 12px}
+.data-bank-page .bank-list.list-view .bank-card-top{display:contents}
+.data-bank-page .bank-list.list-view .bank-card h3{margin:0;font-size:11px}
+.data-bank-page .bank-list.list-view .bank-card p{margin:0}
+.data-bank-page .bank-list.list-view .bank-meta{margin:0;padding:0;border:0;display:grid;gap:2px}
+.data-bank-page .bank-list.list-view .bank-relations{display:none}
+.data-bank-page .bank-list.list-view .bank-card-actions{margin:0;white-space:nowrap}
+.data-bank-page .action-btn.danger{border-color:#ead6d2;color:#9a554d;background:#fffafa}
 .data-bank-page .bank-card{padding:13px;border:1px solid #e1e6dd;border-radius:10px;background:#fff;min-width:0}
 .data-bank-page .bank-card-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .data-bank-page .bank-card h3{margin:5px 0 6px;color:#405b4d;font-size:13px;line-height:1.8}
@@ -53,7 +71,7 @@
 .data-bank-page .empty-state{padding:22px;text-align:center;color:#7b8378;border:1px dashed #d9e0d6;border-radius:9px;grid-column:1/-1;font-size:11px}
 .data-bank-page .backup-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:11px;border:1px solid #e1e6dd;border-radius:9px;background:#fbfcf9}
 .data-bank-page .backup-row small{color:#788076;font-size:9px}
-@media(max-width:680px){.data-bank-page .registry-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.data-bank-page .bank-list{grid-template-columns:1fr}.data-bank-page .form-grid,.data-bank-page .relation-pick{grid-template-columns:1fr}}
+@media(max-width:680px){.data-bank-page .registry-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.data-bank-page .bank-list{grid-template-columns:1fr}.data-bank-page .bank-list.list-view .bank-card{grid-template-columns:1fr;gap:5px}.data-bank-page .bank-list.list-view .bank-card-top{display:flex}.data-bank-page .bank-list.list-view .bank-meta{display:flex;gap:7px 12px}.data-bank-page .bank-list.list-view .bank-relations{display:flex}.data-bank-page .form-grid,.data-bank-page .relation-pick{grid-template-columns:1fr}}
 @media print{.data-bank-page .editor-panel,.data-bank-page .registry-toolbar,.data-bank-page .bank-card-actions,.data-bank-page .backup-row{display:none!important}.data-bank-page .bank-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
@@ -64,7 +82,7 @@
  <div class="page-nav-group"><strong>معماری و ارتباطات</strong><div><a href="design-repository.html#banks">بانک‌ها در ساختار معاونت</a><a href="design-repository.html#relationships">نقشه ارتباطات</a></div></div>
 </nav>
 <section class="portal-hero" id="registry-overview">
- <span class="portal-eyebrow">دفتر مرجع دارایی‌های اطلاعاتی · معاونت هفت</span>
+ <span class="portal-eyebrow">بانک‌های اطلاعاتی · معاونت هفت</span>
  <h1>فهرست بانک‌های داده معاونت</h1>
  <p>فهرست مرجع بانک‌های اطلاعاتی موجود، در حال توسعه و مورد نیاز آینده معاونت. هر بانک با کد اختصاصی، موضوع، مالک، دامنه، وضعیت و ارتباط با سایر اجزای سازمانی شناسنامه‌دار می‌شود. ثبت در این دفتر، مبنای هماهنگی طراحی بانک‌ها و تکمیل نقشه تعاملات معاونت است.</p>
  <div class="portal-hero-stats">
@@ -84,14 +102,16 @@
 </section>
 <section class="portal-section" id="registry-list">
  <div class="structure-section-head"><div><span class="structure-kicker">دفتر شناسنامه بانک‌ها</span><h2>فهرست بانک‌های اطلاعاتی</h2></div><p>جست‌وجو بر اساس نام، کد، مالک یا موضوع</p></div>
- <div class="registry-toolbar">\n  <button class="action-btn" id="show-cards" type="button" aria-pressed="true">نمای کارت‌ها</button><button class="action-btn" id="show-table" type="button" aria-pressed="false">نمای فهرست</button>
+ <div class="registry-toolbar">
+  <button class="action-btn" id="show-cards" type="button" aria-pressed="true">نمای کارت‌ها</button><button class="action-btn" id="show-list" type="button" aria-pressed="false">نمای لیستی</button><button class="action-btn" id="show-table" type="button" aria-pressed="false">نمای جدولی</button>
   <input id="bank-search" type="search" placeholder="جست‌وجوی بانک، کد، موضوع یا مالک…" aria-label="جست‌وجوی بانک‌ها">
   <select id="bank-owner-filter" aria-label="فیلتر مالک"><option value="">همه مالک‌ها</option></select>
   <select id="bank-status-filter" aria-label="فیلتر وضعیت"><option value="">همه وضعیت‌ها</option><option>فعال</option><option>در حال توسعه</option><option>پیشنهادی</option><option>متوقف</option><option>بایگانی</option></select>
   <button class="action-btn primary" id="new-bank" type="button">ثبت بانک جدید</button>
  </div>
- <div class="bank-list" id="bank-list" aria-live="polite"><div class="empty-state">در حال بارگذاری دفتر بانک‌ها…</div></div>\n <div class="table-scroll" id="bank-table-wrap" hidden><table class="bank-table"><thead><tr><th>شناسه</th><th>نام بانک</th><th>دسته‌بندی</th><th>متولی</th><th>موضوع و دامنه اطلاعات</th><th>وضعیت</th><th>ارتباطات</th><th>عملیات</th></tr></thead><tbody id="bank-table-body"></tbody></table></div>
- <div class="backup-row"><small id="registry-status">اطلاعات این دفتر در حافظه محلی همین مرورگر نگهداری می‌شود.</small><div class="editor-actions"><button class="action-btn soft" id="export-banks" type="button">دریافت پشتیبان بانک‌ها</button><button class="action-btn" id="import-banks" type="button">بازیابی بانک‌ها</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
+ <div class="bank-list" id="bank-list" aria-live="polite"><div class="empty-state">در حال بارگذاری دفتر بانک‌ها…</div></div>
+ <div class="table-scroll" id="bank-table-wrap" hidden><table class="bank-table"><thead><tr><th>شناسه</th><th>نام بانک</th><th>دسته‌بندی</th><th>متولی</th><th>موضوع و دامنه اطلاعات</th><th>وضعیت</th><th>ارتباطات</th><th>عملیات</th></tr></thead><tbody id="bank-table-body"></tbody></table></div>
+ <div class="backup-row"><small id="registry-status">محل ذخیره: Local Storage مرورگر · کلید: sherkat7.architecture.registry.v1</small><div class="editor-actions"><button class="action-btn soft" id="export-banks" type="button">دریافت پشتیبان بانک‌ها</button><button class="action-btn" id="import-banks" type="button">بازیابی بانک‌ها</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
 </section>
 <section class="portal-section" id="registry-editor">
  <div class="structure-section-head"><div><span class="structure-kicker">ثبت و نگهداری شناسنامه</span><h2>فرم بانک اطلاعاتی</h2></div><p>هر تغییر با دکمه ثبت در دفتر ذخیره می‌شود</p></div>
@@ -100,7 +120,7 @@
   <form id="bank-form">
    <div class="form-grid">
     <div class="field"><label for="bank-title">نام بانک</label><input id="bank-title" required maxlength="120" placeholder="عنوان دقیق بانک"></div>
-    <div class="field"><label for="bank-code">کد اختصاصی بانک</label><input id="bank-code" required maxlength="32" dir="ltr" placeholder="100"></div>
+    <div class="field"><label for="bank-code">شناسه اختصاصی بانک</label><input id="bank-code" required maxlength="3" inputmode="numeric" dir="ltr" placeholder="100"></div>
     <div class="field"><label for="bank-owner">مالک / اداره متولی</label><select id="bank-owner" required>
      <option value="مرکز راهبری">مرکز راهبری</option><option value="مرکز راهبری و اداره مجری">مرکز راهبری و اداره مجری</option>
      <option value="اداره ۰۱">اداره ۰۱</option><option value="اداره ۰۲">اداره ۰۲</option><option value="اداره ۰۳">اداره ۰۳</option><option value="اداره ۰۴">اداره ۰۴</option><option value="اداره ۰۵">اداره ۰۵</option><option value="اداره ۰۶">اداره ۰۶</option><option value="اداره ۰۷">اداره ۰۷</option><option value="اداره ۰۸">اداره ۰۸</option>
@@ -111,11 +131,11 @@
     <div class="field"><label for="bank-module">ماژول / مسیر مرتبط (در صورت وجود)</label><input id="bank-module" maxlength="160" placeholder="مثلاً مدیریت اداره دوم"></div>
     <div class="field full"><label>ارتباط با سایر اجزا</label><div class="relation-pick" id="bank-relations"><span>فهرست ارتباطات در حال بارگذاری…</span></div></div>
    </div>
-   <div class="editor-actions"><button class="action-btn primary" type="submit" id="save-bank">ثبت بانک</button><button class="action-btn" type="button" id="cancel-edit">انصراف</button></div>
+   <div class="editor-actions"><button class="action-btn primary" type="submit" id="save-bank">ثبت و ذخیره بانک</button><button class="action-btn" type="button" id="cancel-edit">انصراف</button></div>
    <small id="form-status" role="status"></small>
   </form>
  </div>
- <div class="registry-note">بانک‌های پیشنهادی در این فهرست به معنی وجود سامانه اجرایی نیستند؛ این موارد برای نیازسنجی، طراحی و برنامه‌ریزی توسعه ثبت شده‌اند. وضعیت هر بانک باید متناسب با واقعیت پروژه به‌روزرسانی شود.</div>
+ <div class="registry-note">بانک‌های پیشنهادی به معنی فعال بودن سامانه اجرایی نیستند. ثبت و ویرایش با دکمه «ثبت و ذخیره بانک» در حافظه محلی مرورگر انجام می‌شود. برای انتقال اطلاعات به دستگاه دیگر، از نسخه پشتیبان استفاده کنید.</div>
 </section>
 <footer class="portal-footer">معاونت هفت · مرکز اشراف، راهبری و بهبود عملکرد · دفتر بانک داده‌ها</footer>
 </main>
