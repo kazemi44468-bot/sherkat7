@@ -30,6 +30,17 @@
 .performance-loop{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;padding:13px;background:#f5f6f1;border:1px solid #e4e8df;border-radius:11px;margin:12px 0}.performance-loop span{padding:7px 10px;border:1px solid #dce4db;background:#fff;border-radius:7px;color:#456157;font-size:10px}.performance-loop i{font-style:normal;color:#ad8b55;font-size:12px}
 @media(max-width:760px){.topic-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.topic-list{grid-template-columns:1fr}.topic-form{grid-template-columns:1fr}.topic-field.full,.topic-form-actions{grid-column:auto}.topic-stage-template{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.topic-toolbar,.topic-form-wrap,.topic-card-actions,.pdf-export-btn{display:none!important}.topic-list{grid-template-columns:1fr 1fr}.topic-card{break-inside:avoid}}
+
+/* ویرایش سریع محتوای ثابت صفحه */
+.page-content-editor{position:fixed;left:16px;bottom:18px;z-index:1200;display:flex;gap:6px;align-items:center;padding:6px;background:#fff;border:1px solid #dce4da;border-radius:12px;box-shadow:0 4px 18px #26382b18}
+.page-content-editor button{font:inherit;font-size:11px;border:1px solid #dce4da;background:#fff;color:#405b4d;border-radius:8px;padding:8px 11px;cursor:pointer}
+.page-content-editor .editor-main{width:38px;height:38px;padding:0;font-size:18px}
+.page-content-editor .editor-save{background:#526d5d;color:#fff;border-color:#526d5d}
+.page-content-editor[hidden]{display:none}
+.page-edit-active [data-page-edit]{outline:1px dashed #9aaf9b;outline-offset:3px;border-radius:3px;cursor:text}
+.page-edit-active [data-page-edit]:focus{outline:2px solid #66836d;background:#fffef8}
+.page-edit-hint{font-size:10px;color:#647568;padding:0 5px}
+@media print{.page-content-editor{display:none!important}}
 </style>
 </head>
 <body class="sp-main" data-sidebar-page="topic-followups">
@@ -143,4 +154,26 @@ read();render();
 })();
 </script>
 <script src="../../assets/js/center-tarhha-shell.js?v=tarhha-shell-20261129-2" defer></script>
+
+<script>
+(()=>{'use strict';
+const key='sherkat7.command-center.topic-followups.page-copy.v1';
+const start=()=>{
+ const body=document.body;if(body.dataset.copyEditorReady)return;body.dataset.copyEditorReady='1';
+ const toolbar=document.createElement('div');toolbar.className='page-content-editor';toolbar.setAttribute('aria-label','ویرایش محتوای صفحه');
+ toolbar.innerHTML='<button type="button" class="editor-main" aria-label="فعال‌سازی ویرایش متن صفحه" title="ویرایش متن و تیترها">✎</button><span class="page-edit-hint" hidden>متن‌ها را انتخاب و ویرایش کنید</span><button type="button" class="editor-save" hidden>ثبت و ذخیره</button><button type="button" class="editor-cancel" hidden>انصراف</button>';
+ body.appendChild(toolbar);
+ const toggle=toolbar.querySelector('.editor-main'),save=toolbar.querySelector('.editor-save'),cancel=toolbar.querySelector('.editor-cancel'),hint=toolbar.querySelector('.page-edit-hint');
+ const selector='main h1,main h2,main h3,main p,main .portal-eyebrow,main .portal-stat b,main .portal-stat span,main .topic-stat small,main .topic-field label,main .topic-stage-template label,main .performance-loop span,main .topic-privacy,main .portal-footer,main .page-nav a,aside .sp-label,aside .sp-brand-text strong,aside .sp-brand-text small,aside .sp-brand-purpose';
+ let nodes=[],original=[];
+ const load=()=>{let data={};try{data=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){};nodes=[...document.querySelectorAll(selector)].filter(el=>!el.closest('[hidden]'));nodes.forEach((el,i)=>{el.dataset.pageEdit=String(i);if(Object.prototype.hasOwnProperty.call(data,String(i)))el.innerHTML=data[String(i)]});};
+ const setMode=on=>{body.classList.toggle('page-edit-active',on);nodes.forEach(el=>{el.contentEditable=on?'true':'false';el.spellcheck=on});toggle.textContent=on?'×':'✎';toggle.setAttribute('aria-label',on?'خروج از حالت ویرایش':'فعال‌سازی ویرایش متن صفحه');toggle.title=on?'خروج از حالت ویرایش':'ویرایش متن و تیترها';save.hidden=!on;cancel.hidden=!on;hint.hidden=!on;};
+ load();
+ toggle.addEventListener('click',()=>{if(body.classList.contains('page-edit-active')){nodes.forEach((el,i)=>el.innerHTML=original[i]);setMode(false)}else{original=nodes.map(el=>el.innerHTML);setMode(true)}});
+ save.addEventListener('click',()=>{const data={};nodes.forEach((el,i)=>data[String(i)]=el.innerHTML);try{localStorage.setItem(key,JSON.stringify(data));setMode(false);original=[];hint.textContent='ذخیره شد';hint.hidden=false;setTimeout(()=>{hint.hidden=true;hint.textContent='متن‌ها را انتخاب و ویرایش کنید'},1800)}catch(e){alert('ذخیره انجام نشد؛ فضای ذخیره‌سازی مرورگر در دسترس نیست.')}});
+ cancel.addEventListener('click',()=>{nodes.forEach((el,i)=>el.innerHTML=original[i]);setMode(false)});
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
 </body></html>
