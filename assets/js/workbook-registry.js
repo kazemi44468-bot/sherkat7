@@ -28,15 +28,13 @@ function syncOne(x){
  const all=api.all(),links=['bank-workbooks-forms'];
  const digits=t=>String(t||'').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
  const audience=digits((x.owner||'')+' '+(x.beneficiaries||''));
- all.filter(v=>v.kind==='department').forEach(dep=>{
-  const n=String(dep.id||'').match(/(\d+)$/)?.[1];if(!n)return;
-  const fa=String(Number(n)).padStart(2,'0');
-  if(audience.includes('اداره '+fa)||audience.includes('اداره '+n))links.push(dep.id);
- });
+ const allDepartments=/همه اداره‌ها|تمام اداره‌ها/.test(audience);
+ for(let n=1;n<=8;n++){const id='department-'+String(n).padStart(2,'0'),label='اداره '+String(n).padStart(2,'0');if(allDepartments||audience.includes(label))links.push(id)}
  const norm=t=>String(t||'').trim().toLocaleLowerCase('fa');
- all.filter(v=>['bank','process'].includes(v.kind)).forEach(v=>{
-  if(norm(v.title)===norm(x.bank)||norm(v.title)===norm(x.process))links.push(v.id);
- });
+ const knownBanks=[['بانک نظام مسائل معاونت','bank-issues'],['بانک برنامه‌ها و اقدامات','bank-actions'],['بانک پروژه‌ها و طرح‌ها','bank-projects'],['بانک دانش و تجربه','bank-knowledge'],['تقویم و بانک پیگیری','bank-calendar'],['بانک شاخص‌ها و گزارش عملکرد','bank-performance'],['بانک اطلاعات کارکنان','bank-people'],['بانک داده و خدمات فناوری','bank-data']];
+ const knownProcesses=[['رسیدگی به مسئله و بهبود','process-improvement'],['برنامه‌ریزی و اجرای اقدام','process-action'],['درخواست خدمت و پشتیبانی','process-service'],['گزارش‌دهی و ارزیابی عملکرد','process-performance']];
+ [...knownBanks,...knownProcesses].forEach(([title,id])=>{if(norm(title)===norm(x.bank)||norm(title)===norm(x.process))links.push(id)});
+ all.filter(v=>['bank','process'].includes(v.kind)).forEach(v=>{if(norm(v.title)===norm(x.bank)||norm(v.title)===norm(x.process))links.push(v.id)});
  api.register('workbook',{id:x.id,code:x.code,title:x.title,owner:x.owner,description:x.purpose,topic:x.purpose,status:x.stage,scope:x.owner==='مشترک بین اداره‌ها'?'مشترک':'تخصصی',links:[...new Set(links)]});
 }
 function syncAll(){rows.forEach(syncOne)}
