@@ -54,6 +54,29 @@
 @media(max-width:850px){#departments .dept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#departments .dept-grid:before,#departments .dept-unit:before{display:none}#departments .dept-cycle{grid-template-columns:repeat(3,minmax(0,1fr))}#departments .dept-calendar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){#departments .dept-cycle{grid-template-columns:repeat(2,minmax(0,1fr))}#departments .dept-analysis,#departments .dept-meeting-grid,#departments .dept-output{grid-template-columns:1fr}#departments .dept-phase:not(:last-child):after{display:none}}
 @media print{#departments .dept-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#departments .dept-cycle{grid-template-columns:repeat(3,minmax(0,1fr))}#departments .dept-calendar{grid-template-columns:repeat(4,minmax(0,1fr))}#departments .dept-meeting-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+#departments .dept-tracker-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:13px 0}
+#departments .dept-tracker-summary>div{padding:12px;border:1px solid #e1e6dd;border-radius:9px;background:#fbfcf9;text-align:center}
+#departments .dept-tracker-summary strong{display:block;color:#405b4d;font-size:18px;font-weight:700}
+#departments .dept-tracker-summary span{display:block;margin-top:4px;color:#788076;font-size:10px}
+#departments .dept-tracker{border:1px solid #e1e6dd;border-radius:10px;overflow:hidden;background:#fff}
+#departments .dept-tracker-head{display:grid;grid-template-columns:190px minmax(0,1fr) 115px;gap:12px;padding:10px 12px;background:#f5f6f1;color:#697368;font-size:10px;font-weight:700}
+#departments .dept-track-row{display:grid;grid-template-columns:190px minmax(0,1fr) 115px;gap:12px;align-items:center;padding:11px 12px;border-top:1px solid #edf0ea}
+#departments .dept-track-name{display:flex;align-items:center;gap:9px;min-width:0}
+#departments .dept-track-name>b{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:8px;background:#f1eee4;color:#806c48;font-size:11px}
+#departments .dept-track-name span{font-size:10.5px;font-weight:700;color:#405b4d}
+#departments .dept-track-name small{display:block;margin-top:2px;font-size:9px;color:#858c82;font-weight:400}
+#departments .dept-track-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}
+#departments .dept-track-checks label{display:flex;align-items:center;gap:6px;color:#626d63;font-size:9.5px;line-height:1.6;cursor:pointer}
+#departments .dept-track-checks input{width:14px;height:14px;flex:0 0 14px;margin:0;accent-color:#718a76;cursor:pointer}
+#departments .dept-track-progress{min-width:0;text-align:center}
+#departments .dept-track-progress strong{display:block;color:#405b4d;font-size:12px}
+#departments .dept-track-progress>div{height:5px;margin:5px 0;border-radius:10px;background:#edf0ea;overflow:hidden}
+#departments .dept-track-progress i{display:block;width:0;height:100%;border-radius:10px;background:#8b9d83;transition:width .2s}
+#departments .dept-track-progress small{display:block;color:#858c82;font-size:9px}
+#departments .dept-tracker-note{margin-top:9px;padding:9px 11px;border-radius:7px;background:#f7f7f3;color:#777f74;font-size:9.5px;line-height:1.8}
+@media(max-width:760px){#departments .dept-tracker-head{display:none}#departments .dept-track-row{grid-template-columns:1fr 90px;gap:9px}#departments .dept-track-name{grid-column:1}#departments .dept-track-progress{grid-column:2;grid-row:1}#departments .dept-track-checks{grid-column:1/-1}}
+@media print{#departments .dept-track-row{grid-template-columns:145px minmax(0,1fr) 75px;gap:7px;padding:7px 8px}#departments .dept-tracker-head{grid-template-columns:145px minmax(0,1fr) 75px;padding:7px 8px}#departments .dept-track-checks{gap:4px 7px}#departments .dept-track-checks label{font-size:8pt}#departments .dept-track-checks input{width:11px;height:11px}}
 </style>
 
 </head>
@@ -313,15 +336,97 @@
    </ul></article>
   </div>
 
-  <h3 class="dept-subtitle">زمان‌بندی پیشنهادی برای استقرار اولیه در هشت اداره</h3>
-  <p>برای اینکه بررسی‌ها عمیق و قابل پیگیری باشند، پیشنهاد می‌شود استقرار اولیه در یک برنامه ۱۲ هفته‌ای و در چهار موج انجام شود؛ در هر موج دو اداره به‌صورت هم‌زمان یا با فاصله کوتاه بررسی می‌شوند. زمان هر موج حدود سه هفته است و پس از پایان آن، جمع‌بندی و برنامه اقدام دو اداره نهایی می‌شود. ترتیب اداره‌ها با نظر معاون و بر اساس فوریت، اهمیت و آمادگی داده‌ها تعیین خواهد شد.</p>
-  <div class="dept-calendar" aria-label="برنامه دوازده هفته‌ای بررسی هشت اداره">
-   <article class="dept-wave"><span class="week">هفته ۱ تا ۳</span><b>موج اول · اداره‌های ۰۱ و ۰۲</b><p>آغاز جلسات، گردآوری مستندات، مصاحبه، تحلیل وضعیت و توافق بر برنامه اقدام.</p></article>
-   <article class="dept-wave"><span class="week">هفته ۴ تا ۶</span><b>موج دوم · اداره‌های ۰۳ و ۰۴</b><p>اجرای همان الگوی بررسی، ثبت مسائل مشترک و استخراج وابستگی‌های بین‌اداره‌ای.</p></article>
-   <article class="dept-wave"><span class="week">هفته ۷ تا ۹</span><b>موج سوم · اداره‌های ۰۵ و ۰۶</b><p>تکمیل شناخت، اولویت‌بندی اقدامات و تعیین نیازهای تصمیم و پشتیبانی.</p></article>
-   <article class="dept-wave"><span class="week">هفته ۱۰ تا ۱۲</span><b>موج چهارم · اداره‌های ۰۷ و ۰۸</b><p>تکمیل بررسی هشت اداره و آماده‌سازی تصویر یکپارچه معاونت و برنامه‌های مصوب.</p></article>
+  <h3 class="dept-subtitle">چک‌لیست پیگیری ارتباط و اقدام در هشت اداره</h3>
+  <p>وضعیت ارتباط و اقدامات مرکز با هر اداره در این بخش ثبت می‌شود. با انجام هر مرحله، گزینه مربوط را علامت بزنید تا میزان پیشرفت همان اداره و پیشرفت کلی تعامل با هشت اداره به‌صورت خودکار محاسبه شود. ترتیب و زمان انجام کارها بر اساس اولویت‌های واقعی و تصمیم معاون تعیین می‌شود؛ این بخش برنامه زمانی از پیش‌تعیین‌شده‌ای تحمیل نمی‌کند.</p>
+  <div class="dept-tracker-summary" aria-live="polite">
+   <div><strong id="dept-total-count">۰ از ۸</strong><span>اداره دارای اقدام</span></div>
+   <div><strong id="dept-done-count">۰</strong><span>اداره تکمیل‌شده</span></div>
+   <div><strong id="dept-progress-total">۰٪</strong><span>پیشرفت کل مراحل</span></div>
   </div>
-  <div class="dept-principle">این زمان‌بندی، برنامه پایه پیشنهادی است و پس از تعیین ظرفیت کارشناسی مرکز، فوریت اداره‌ها و نظر معاون نهایی می‌شود. اگر یک اداره پیچیدگی یا گستره بیشتری داشته باشد، زمان آن با حفظ توالی کل برنامه بازتنظیم خواهد شد.</div>
+  <div class="dept-tracker" id="department-engagement-tracker">
+   <div class="dept-tracker-head"><span>اداره</span><span>مراحل پیگیری</span><span>پیشرفت</span></div>
+   <article class="dept-track-row" data-dept-progress="01">
+    <div class="dept-track-name"><b>۰۱</b><span>اداره اول<small>اداری و پشتیبانی</small></span></div>
+    <div class="dept-track-checks">
+     <label><input type="checkbox" data-stage="meeting"> جلسه و گفت‌وگوی اولیه</label>
+     <label><input type="checkbox" data-stage="review"> بررسی عملکرد و اقدامات جاری</label>
+     <label><input type="checkbox" data-stage="analysis"> تحلیل و اولویت‌بندی با اداره</label>
+     <label><input type="checkbox" data-stage="plan"> توافق و ثبت برنامه اقدام</label>
+    </div>
+    <div class="dept-track-progress"><strong>۰٪</strong><div><i></i></div><small>شروع نشده</small></div>
+   </article>
+   <article class="dept-track-row" data-dept-progress="02">
+    <div class="dept-track-name"><b>۰۲</b><span>اداره دوم<small>تحقیق و توسعه</small></span></div>
+    <div class="dept-track-checks">
+     <label><input type="checkbox" data-stage="meeting"> جلسه و گفت‌وگوی اولیه</label>
+     <label><input type="checkbox" data-stage="review"> بررسی عملکرد و اقدامات جاری</label>
+     <label><input type="checkbox" data-stage="analysis"> تحلیل و اولویت‌بندی با اداره</label>
+     <label><input type="checkbox" data-stage="plan"> توافق و ثبت برنامه اقدام</label>
+    </div>
+    <div class="dept-track-progress"><strong>۰٪</strong><div><i></i></div><small>شروع نشده</small></div>
+   </article>
+   <article class="dept-track-row" data-dept-progress="03">
+    <div class="dept-track-name"><b>۰۳</b><span>اداره سوم<small>پارکبان و معبربانان</small></span></div>
+    <div class="dept-track-checks">
+     <label><input type="checkbox" data-stage="meeting"> جلسه و گفت‌وگوی اولیه</label>
+     <label><input type="checkbox" data-stage="review"> بررسی عملکرد و اقدامات جاری</label>
+     <label><input type="checkbox" data-stage="analysis"> تحلیل و اولویت‌بندی با اداره</label>
+     <label><input type="checkbox" data-stage="plan"> توافق و ثبت برنامه اقدام</label>
+    </div>
+    <div class="dept-track-progress"><strong>۰٪</strong><div><i></i></div><small>شروع نشده</small></div>
+   </article>
+   <article class="dept-track-row" data-dept-progress="04">
+    <div class="dept-track-name"><b>۰۴</b><span>اداره چهارم<small>تأسیسات فنی و امور نگهداری</small></span></div>
+    <div class="dept-track-checks">
+     <label><input type="checkbox" data-stage="meeting"> جلسه و گفت‌وگوی اولیه</label>
+     <label><input type="checkbox" data-stage="review"> بررسی عملکرد و اقدامات جاری</label>
+     <label><input type="checkbox" data-stage="analysis"> تحلیل و اولویت‌بندی با اداره</label>
+     <label><input type="checkbox" data-stage="plan"> توافق و ثبت برنامه اقدام</label>
+    </div>
+    <div class="dept-track-progress"><strong>۰٪</strong><div><i></i></div><small>شروع نشده</small></div>
+   </article>
+   <article class="dept-track-row" data-dept-progress="05">
+    <div class="dept-track-name"><b>۰۵</b><span>اداره پنجم<small>مدیریت اداره</small></span></div>
+    <div class="dept-track-checks">
+     <label><input type="checkbox" data-stage="meeting"> جلسه و گفت‌وگوی اولیه</label>
+     <label><input type="checkbox" data-stage="review"> بررسی عملکرد و اقدامات جاری</label>
+     <label><input type="checkbox" data-stage="analysis"> تحلیل و اولویت‌بندی با اداره</label>
+     <label><input type="checkbox" data-stage="plan"> توافق و ثبت برنامه اقدام</label>
+    </div>
+    <div class="dept-track-progress"><strong>۰٪</strong><div><i></i></div><small>شروع نشده</small></div>
+   </article>
+   <article class="dept-track-row" data-dept-progress="06">
+    <div class="dept-track-name"><b>۰۶</b><span>اداره ششم<small>فاوا و خدمات فنی</small></span></div>
+    <div class="dept-track-checks">
+     <label><input type="checkbox" data-stage="meeting"> جلسه و گفت‌وگوی اولیه</label>
+     <label><input type="checkbox" data-stage="review"> بررسی عملکرد و اقدامات جاری</label>
+     <label><input type="checkbox" data-stage="analysis"> تحلیل و اولویت‌بندی با اداره</label>
+     <label><input type="checkbox" data-stage="plan"> توافق و ثبت برنامه اقدام</label>
+    </div>
+    <div class="dept-track-progress"><strong>۰٪</strong><div><i></i></div><small>شروع نشده</small></div>
+   </article>
+   <article class="dept-track-row" data-dept-progress="07">
+    <div class="dept-track-name"><b>۰۷</b><span>اداره هفتم<small>جمع‌آوری، نگهداری و بازیافت پسماند</small></span></div>
+    <div class="dept-track-checks">
+     <label><input type="checkbox" data-stage="meeting"> جلسه و گفت‌وگوی اولیه</label>
+     <label><input type="checkbox" data-stage="review"> بررسی عملکرد و اقدامات جاری</label>
+     <label><input type="checkbox" data-stage="analysis"> تحلیل و اولویت‌بندی با اداره</label>
+     <label><input type="checkbox" data-stage="plan"> توافق و ثبت برنامه اقدام</label>
+    </div>
+    <div class="dept-track-progress"><strong>۰٪</strong><div><i></i></div><small>شروع نشده</small></div>
+   </article>
+   <article class="dept-track-row" data-dept-progress="08">
+    <div class="dept-track-name"><b>۰۸</b><span>اداره هشتم<small>بازرسی و تحقیقات محلی</small></span></div>
+    <div class="dept-track-checks">
+     <label><input type="checkbox" data-stage="meeting"> جلسه و گفت‌وگوی اولیه</label>
+     <label><input type="checkbox" data-stage="review"> بررسی عملکرد و اقدامات جاری</label>
+     <label><input type="checkbox" data-stage="analysis"> تحلیل و اولویت‌بندی با اداره</label>
+     <label><input type="checkbox" data-stage="plan"> توافق و ثبت برنامه اقدام</label>
+    </div>
+    <div class="dept-track-progress"><strong>۰٪</strong><div><i></i></div><small>شروع نشده</small></div>
+   </article>
+  </div>
+  <div class="dept-tracker-note">وضعیت‌ها در حافظه همین مرورگر ذخیره می‌شوند و با بازگشت به صفحه باقی می‌مانند. برای استفاده روی رایانه یا مرورگر دیگر، در حال حاضر باید اطلاعات جداگانه ثبت شود.</div>
 
   <h3 class="dept-subtitle">ترکیب جلسات و افراد درگیر</h3>
   <div class="dept-meeting-grid">
@@ -344,6 +449,47 @@
 
  <footer class="portal-footer">معاونت هفت · مرکز اشراف، راهبری و بهبود عملکرد</footer>
 </main>
+
+<script id="department-engagement-tracker-script">
+(function(){
+ const root=document.getElementById('department-engagement-tracker');
+ if(!root)return;
+ const key='sherkat7.command-center.department-engagement.v1';
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){saved={};}
+ const rows=[...root.querySelectorAll('[data-dept-progress]')];
+ const fa=n=>String(n).replace(/\\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+ function refresh(){
+  let total=0,done=0,started=0,all=0;
+  rows.forEach(row=>{
+   const id=row.dataset.deptProgress;
+   const checks=[...row.querySelectorAll('input[type="checkbox"]')];
+   const count=checks.filter(x=>x.checked).length;
+   const pct=Math.round(count/checks.length*100);
+   total+=count;all+=checks.length;
+   if(count)started++;
+   if(count===checks.length)done++;
+   row.querySelector('.dept-track-progress strong').textContent=fa(pct)+'٪';
+   row.querySelector('.dept-track-progress i').style.width=pct+'%';
+   row.querySelector('.dept-track-progress small').textContent=count===0?'شروع نشده':count===checks.length?'تکمیل شده':'در حال پیگیری';
+   saved[id]=checks.reduce((o,x)=>{o[x.dataset.stage]=x.checked;return o;},{});
+  });
+  document.getElementById('dept-total-count').textContent=fa(started)+' از ۸';
+  document.getElementById('dept-done-count').textContent=fa(done);
+  document.getElementById('dept-progress-total').textContent=fa(Math.round(total/all*100))+'٪';
+  try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}
+ }
+ rows.forEach(row=>{
+  const state=saved[row.dataset.deptProgress]||{};
+  row.querySelectorAll('input[type="checkbox"]').forEach(input=>{
+   input.checked=Boolean(state[input.dataset.stage]);
+   input.addEventListener('change',refresh);
+  });
+ });
+ refresh();
+})();
+</script>
+
 <script src="../../assets/js/center-tarhha-shell.js?v=tarhha-shell-20261129-2" defer></script>
 </body>
 </html>
