@@ -354,3 +354,39 @@ body.sp-main .portal-main{width:100%;max-width:1200px;margin:0 auto;padding:28px
 
 /* کاربرد سنجیده قلم شکسته در عنوان‌های صفحات مرکز */
 .portal-hero h1,.portal-section h2{font-family:ShekastehDisplay,TarhhaBody,sans-serif;font-weight:400}
+
+
+/* چارچوب جامع اشراف عملکرد معاونت */
+.performance-blueprint{margin-top:22px;padding:18px;border:1px solid #e5e1d6;border-radius:15px;background:#fffdfa;break-inside:auto}
+.performance-blueprint h4{margin:0 0 12px!important;padding-bottom:10px;border-bottom:1px solid #e8e3d8;color:#365b50!important;font-size:16px!important}
+.performance-blueprint h5{margin:22px 0 9px;padding-right:10px;border-right:3px solid #b38a4b;color:#3c5b50;font-size:13px;line-height:1.9}
+.performance-blueprint p{font-size:11.5px!important;line-height:2.05!important;color:#66736d!important}
+.performance-intro{font-size:12px!important;color:#465b52!important}
+.performance-principles,.performance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.performance-principles article,.performance-grid article{min-width:0;padding:11px 12px;border:1px solid #e7e4da;border-radius:10px;background:#fbfaf6;break-inside:avoid}
+.performance-principles b,.performance-grid b{display:block;color:#456457;font-size:11.5px}
+.performance-principles p,.performance-grid p{margin:4px 0 0!important;font-size:10.5px!important;line-height:1.9!important}
+.performance-note,.performance-warning{margin:13px 0;padding:12px 14px;border-radius:9px;background:#f1f4ef;border:1px solid #e1e8df;color:#52665b;font-size:11px;line-height:2}
+.performance-warning{background:#f8f3e9;border-color:#eadfc9;color:#755f3e}
+.performance-chain{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:13px 0;padding:13px;background:#f6f5ef;border:1px solid #e8e4d9;border-radius:10px}
+.performance-chain span{padding:7px 9px;background:#fff;border:1px solid #e2dfd5;border-radius:7px;color:#456157;font-size:10px}
+.performance-chain i{font-style:normal;color:#b08b50;font-size:12px}
+.performance-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.performance-stages article{padding:10px;border:1px solid #e5e3d9;border-radius:9px;background:#fff;break-inside:avoid}
+.performance-stages b{font-size:10.5px;color:#456157}
+.performance-stages p{margin:5px 0 0!important;font-size:9.5px!important;line-height:1.85!important}
+.performance-small-note{padding:9px 11px;background:#f7f5ef;border-radius:8px;font-size:10px!important}
+.performance-table-wrap{overflow-x:auto;margin:12px 0}
+.performance-table{width:100%;border-collapse:collapse;font-size:10.5px;line-height:1.9}
+.performance-table th,.performance-table td{padding:8px 10px;border:1px solid #e5e2d9;text-align:right;vertical-align:top}
+.performance-table th{background:#f0f3ee;color:#425d50;font-weight:700}
+.performance-table td:first-child{white-space:nowrap;color:#53685d;font-weight:600}
+.performance-rules{margin:8px 0;padding-right:22px;color:#596b62;font-size:10.5px;line-height:2.15}
+.performance-roadmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:13px 0}
+.performance-roadmap article{position:relative;padding:13px;border:1px solid #e5e3d9;border-radius:10px;background:#fff;break-inside:avoid}
+.performance-roadmap article>span{display:inline-block;margin-bottom:6px;padding:3px 7px;border-radius:5px;background:#f2ecdf;color:#8c7045;font-size:9px}
+.performance-roadmap article>b{display:block;color:#405e52;font-size:12px}
+.performance-roadmap article>p{margin:5px 0!important;font-size:10.5px!important}
+.performance-roadmap article>small{display:block;padding-top:7px;border-top:1px solid #eeeae2;color:#8a7047;font-size:9.5px;line-height:1.8}
+@media(max-width:720px){.performance-blueprint{padding:12px}.performance-principles,.performance-grid,.performance-roadmap{grid-template-columns:1fr}.performance-stages{grid-template-columns:repeat(2,minmax(0,1fr))}.performance-chain{justify-content:flex-start}.performance-chain span{font-size:9px}.performance-table{min-width:560px}}
+@media print{.performance-blueprint{padding:5mm!important;margin-top:5mm!important}.performance-blueprint h4{font-size:14pt!important}.performance-blueprint h5{break-after:avoid}.performance-principles,.performance-grid{gap:2mm}.performance-principles article,.performance-grid article,.performance-stages article,.performance-roadmap article{padding:2.5mm!important}.performance-stages{grid-template-columns:repeat(4,minmax(0,1fr))}.performance-table{font-size:8pt}.performance-table th,.performance-table td{padding:1.5mm!important}.performance-chain{gap:1mm}.performance-chain span{font-size:7.5pt;padding:1.5mm}.performance-roadmap{gap:2mm}}
