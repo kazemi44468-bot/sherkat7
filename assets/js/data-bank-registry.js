@@ -20,6 +20,8 @@ const proposed=[
 let api=null,records=[],editing=null,viewMode='cards',currentPage=1,pageSize=8;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fa=n=>Number(n||0).toLocaleString('fa-IR');
+const legacyRoleMap={'رئیس اداره':'ROLE-DEPT-MANAGER','مدیر اداره':'ROLE-DEPT-MANAGER','کارشناس':'ROLE-SPECIALIST','تکمیل‌کننده':'ROLE-RECORDER','ثبت‌کننده':'ROLE-RECORDER','بازبین':'ROLE-REVIEWER','تأییدکننده':'ROLE-APPROVER','مشاهده‌گر':'ROLE-OBSERVER','تحلیل‌گر':'ROLE-ANALYST'};
+const roleLabels={'ROLE-DEPT-MANAGER':'مدیر اداره','ROLE-CENTER-OWNER':'مسئول مرکز','ROLE-SPECIALIST':'کارشناس تخصصی','ROLE-RECORDER':'ثبت‌کننده','ROLE-REVIEWER':'بازبین','ROLE-APPROVER':'تأییدکننده','ROLE-OBSERVER':'مشاهده‌گر','ROLE-ANALYST':'تحلیل‌گر'};
 const norm=s=>String(s||'').trim().toLocaleLowerCase('fa');
 const msg=(id,value)=>{const el=$(id);if(el)el.textContent=value};
 const getBanks=()=>api.all().filter(x=>x.kind==='bank');
@@ -89,7 +91,7 @@ function openEditor(id=null){
  relationChoices(x?.links||[]);
  const access=x?.access||{};
  d.querySelectorAll('input[name="access-department"]').forEach(el=>el.checked=(access.departments||[]).includes(el.value));
- d.querySelectorAll('input[name="access-role"]').forEach(el=>el.checked=(access.roles||[]).includes(el.value));
+ const savedRoles=(access.roles||[]).map(v=>legacyRoleMap[v]||v);d.querySelectorAll('input[name="access-role"]').forEach(el=>el.checked=savedRoles.includes(el.value));
  d.querySelectorAll('input[name="access-operation"]').forEach(el=>el.checked=(access.operations||[]).includes(el.value));
  $('bank-author').value=x?.author||'';$('bank-access-groups').value=access.groups||'';$('bank-access-personnel').value=access.personnel||'';$('bank-access-notes').value=access.notes||'';
  msg('form-status','');w.setTimeout(()=>$('bank-title').focus(),40);
@@ -97,7 +99,7 @@ function openEditor(id=null){
 function openPreview(id){
  const x=records.find(y=>y.id===id);if(!x)return;
  const a=x.access||{},chips=arr=>(arr&&arr.length?arr.map(v=>'<span class="preview-chip">'+esc(v)+'</span>').join(''):'<span class="preview-chip">تعیین نشده</span>');
- const items=[['شناسه بانک',x.code||'—'],['نام بانک',x.title||'—'],['مالک / متولی',x.owner||'—'],['دامنه',x.scope||'—'],['وضعیت',x.status||'—'],['نگارنده شناسنامه',x.author||'تعیین نشده'],['موضوع و دامنه اطلاعات',x.topic||x.description||'—'],['ماژول مرتبط',x.module||'—'],['گروه‌های کاربری مجاز',a.groups?'<span>'+esc(a.groups).replace(/\\n/g,'<br>')+'</span>':'تعیین نشده'],['اداره‌های مجاز',chips(a.departments)],['نقش‌های مجاز',chips(a.roles)],['عملیات مجاز',chips(a.operations)],['کارکنان مشخص',a.personnel?'<span>'+esc(a.personnel).replace(/\n/g,'<br>')+'</span>':'تعیین نشده'],['محدودیت و توضیحات دسترسی',a.notes||'—']];
+ const items=[['شناسه بانک',x.code||'—'],['نام بانک',x.title||'—'],['مالک / متولی',x.owner||'—'],['دامنه',x.scope||'—'],['وضعیت',x.status||'—'],['نگارنده شناسنامه',x.author||'تعیین نشده'],['موضوع و دامنه اطلاعات',x.topic||x.description||'—'],['ماژول مرتبط',x.module||'—'],['گروه‌های کاربری مجاز',a.groups?'<span>'+esc(a.groups).replace(/\\n/g,'<br>')+'</span>':'تعیین نشده'],['اداره‌های مجاز',chips(a.departments)],['نقش‌های مجاز',chips((a.roles||[]).map(v=>roleLabels[v]||v))],['عملیات مجاز',chips(a.operations)],['کارکنان مشخص',a.personnel?'<span>'+esc(a.personnel).replace(/\n/g,'<br>')+'</span>':'تعیین نشده'],['محدودیت و توضیحات دسترسی',a.notes||'—']];
  $('bank-preview-content').innerHTML='<div class="preview-grid">'+items.map((v,i)=>'<div class="preview-item '+([6,8,9,10,11,12].includes(i)?'preview-wide':'')+'"><small>'+v[0]+'</small><strong>'+v[1]+'</strong></div>').join('')+'</div>';
  $('bank-preview-overlay').hidden=false;d.body.style.overflow='hidden';
 }
