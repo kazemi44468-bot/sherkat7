@@ -99,6 +99,15 @@
 .workbook-list-page .registry-toolbar input{flex:1 1 210px}
 .workbook-list-page .editor-dialog{width:min(820px,100%)}
 .workbook-list-page .field textarea{min-height:74px}
+.workbook-list-page .workbook-official{font-size:9px;font-weight:700;color:#8b7650}
+.workbook-list-page .workbook-official.yes{color:#456b54}
+.workbook-list-page .preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.workbook-list-page .preview-grid>div{padding:9px 11px;border:1px solid #e7ebe4;border-radius:8px;background:#fcfdfa}
+.workbook-list-page .preview-grid b{display:block;color:#536457;font-size:10px}
+.workbook-list-page .preview-grid p{margin:4px 0 0;color:#6d776c;font-size:10px;line-height:1.9;white-space:pre-wrap}
+.workbook-list-page .preview-status{margin-top:12px;padding:10px;border-right:3px solid #b69a66;background:#f8f6ef;color:#6c6b5c;font-size:10px}
+.workbook-list-page .preview-status.is-official{border-right-color:#6e9277;background:#f3f7f2;color:#456b54}
+@media(max-width:680px){.workbook-list-page .preview-grid{grid-template-columns:1fr}}
 .workbook-list-page .registry-note{margin-top:12px}
 </style>
 </head>
@@ -112,11 +121,11 @@
 <section class="portal-section"><div class="registry-kpis"><div><strong id="wb-count">۰</strong><span>کل ابزارهای ثبت‌شده</span></div><div><strong id="wb-active">۰</strong><span>فعال و معتبر</span></div><div><strong id="wb-draft">۰</strong><span>در حال طراحی</span></div><div><strong id="wb-proposed">۰</strong><span>پیشنهادی</span></div></div></section>
 <section class="portal-section" id="registry-list">
 <div class="structure-section-head"><div><span class="structure-kicker">دفتر شناسنامه کاربرگ‌ها</span><h2>فهرست کاربرگ‌ها، صورتجلسه‌ها و فرم‌ها</h2></div><p>جست‌وجو بر اساس عنوان، شناسه، اداره و موضوع</p></div>
-<div class="registry-toolbar"><button class="action-btn" id="wb-cards" type="button" aria-pressed="true">نمای دو ستونه</button><button class="action-btn" id="wb-list" type="button" aria-pressed="false">نمای لیستی</button><input id="wb-search" type="search" placeholder="جست‌وجوی عنوان، شناسه یا موضوع…"><select id="wb-owner-filter"><option value="">همه اداره‌ها</option></select><select id="wb-type-filter"><option value="">همه انواع</option><option>فرم</option><option>صورتجلسه</option><option>کاربرگ</option><option>چک‌لیست</option><option>گزارش</option><option>الگوی گردش کار</option></select><select id="wb-status-filter"><option value="">همه وضعیت‌ها</option><option>فعال</option><option>در حال طراحی</option><option>پیشنهادی</option><option>بازنگری</option><option>بایگانی</option></select><button class="action-btn primary" id="new-workbook" type="button">ثبت کاربرگ، صورتجلسه یا فرم</button></div>
+<div class="registry-toolbar"><button class="action-btn" id="wb-cards" type="button" aria-pressed="true">نمای دو ستونه</button><button class="action-btn" id="wb-list" type="button" aria-pressed="false">نمای لیستی</button><input id="wb-search" type="search" placeholder="جست‌وجوی عنوان، شناسه یا موضوع…"><select id="wb-owner-filter"><option value="">همه اداره‌ها</option></select><select id="wb-type-filter"><option value="">همه انواع</option><option>فرم</option><option>صورتجلسه</option><option>کاربرگ</option><option>چک‌لیست</option><option>گزارش</option><option>الگوی گردش کار</option></select><select id="wb-status-filter"><option value="">همه مراحل</option><option>ابزارهای رسمی</option><option>در چرخه بررسی</option></select><button class="action-btn primary" id="new-workbook" type="button">ثبت کاربرگ، صورتجلسه یا فرم</button></div>
 <div class="bank-list" id="wb-listing" aria-live="polite"></div><div class="registry-pagination" id="wb-pagination"></div>
 <div class="backup-row"><small id="wb-storage">محل ذخیره: حافظه محلی مرورگر</small><div class="editor-actions"><button class="action-btn soft" id="wb-export" type="button">دریافت پشتیبان</button><button class="action-btn" id="wb-import" type="button">بازیابی</button><input type="file" id="wb-file" accept=".json,application/json" hidden></div></div>
 </section>
-<div class="editor-overlay" id="wb-overlay" hidden><section class="editor-dialog" role="dialog" aria-modal="true" aria-labelledby="wb-editor-title">
+<div class="editor-overlay" id="wb-preview-overlay" hidden><section class="editor-dialog" role="dialog" aria-modal="true" aria-labelledby="wb-preview-title"><div class="editor-dialog-head"><div><span class="structure-kicker">شناسنامه کامل ابزار</span><h2 id="wb-preview-title">مشاهده شناسنامه</h2></div><button class="editor-close" id="wb-preview-close" type="button" aria-label="بستن">×</button></div><div id="wb-preview-body"></div></section></div>\n<div class="editor-overlay" id="wb-overlay" hidden><section class="editor-dialog" role="dialog" aria-modal="true" aria-labelledby="wb-editor-title">
 <div class="editor-dialog-head"><div><span class="structure-kicker">شناسنامه ابزار اجرایی</span><h2 id="wb-editor-title">ثبت کاربرگ، صورتجلسه یا فرم</h2></div><button class="editor-close" id="wb-close" type="button" aria-label="بستن">×</button></div>
 <form id="wb-form"><div class="form-grid">
 <div class="field"><label for="wb-title">عنوان کاربرگ / فرم</label><input id="wb-title" required maxlength="140"></div>
