@@ -78,6 +78,7 @@ function deleteBank(id){
  const item=records.find(x=>x.id===id);if(!item)return;
  if(!w.confirm('بانک «'+item.title+'» از فهرست فعال حذف و در سوابق شناسه‌ها نگهداری می‌شود. ادامه می‌دهید؟'))return;
  if(!api.remove('bank',id)){msg('registry-status','حذف ثبت نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کنید.');return}
+ markSaved();
  if(editing===id)closeEditor();
  render();msg('registry-status','بانک «'+item.title+'» حذف شد. شناسه آن برای جلوگیری از استفاده مجدد محفوظ مانده است.');
 }
@@ -111,10 +112,9 @@ function init(){
  if(!api||typeof api.all!=='function'||typeof api.tombstones!=='function'){msg('registry-status','دفتر معماری بارگذاری نشد؛ صفحه را دوباره بارگذاری کنید.');return}
  ensureSeed();render();
  $('new-bank').addEventListener('click',()=>openEditor());
- $('show-cards').addEventListener('click',()=>{viewMode='cards';$('show-cards').setAttribute('aria-pressed','true');$('show-table').setAttribute('aria-pressed','false');render()});
- $('show-table').addEventListener('click',()=>{viewMode='table';$('show-cards').setAttribute('aria-pressed','false');$('show-list').setAttribute('aria-pressed','false');$('show-table').setAttribute('aria-pressed','true');render()});
- $('show-list').addEventListener('click',()=>{viewMode='list';$('show-cards').setAttribute('aria-pressed','false');$('show-list').setAttribute('aria-pressed','true');$('show-table').setAttribute('aria-pressed','false');render()});
  $('show-cards').addEventListener('click',()=>{viewMode='cards';$('show-cards').setAttribute('aria-pressed','true');$('show-list').setAttribute('aria-pressed','false');$('show-table').setAttribute('aria-pressed','false');render()});
+ $('show-list').addEventListener('click',()=>{viewMode='list';$('show-cards').setAttribute('aria-pressed','false');$('show-list').setAttribute('aria-pressed','true');$('show-table').setAttribute('aria-pressed','false');render()});
+ $('show-table').addEventListener('click',()=>{viewMode='table';$('show-cards').setAttribute('aria-pressed','false');$('show-list').setAttribute('aria-pressed','false');$('show-table').setAttribute('aria-pressed','true');render()});
  $('cancel-edit').addEventListener('click',closeEditor);
  $('bank-form').addEventListener('submit',e=>{
   e.preventDefault();const title=$('bank-title').value.trim(),code=$('bank-code').value.trim();
@@ -123,6 +123,7 @@ function init(){
   const old=editing?records.find(x=>x.id===editing):null,links=[...$('bank-relations').querySelectorAll('input:checked')].map(x=>x.value);
   const record={id:old?.id||'bank-'+Date.now().toString(36),kind:'bank',code,title,owner:$('bank-owner').value,ownerUnit:$('bank-owner').value,scope:$('bank-scope').value,status:$('bank-status').value,topic:$('bank-topic').value.trim(),description:$('bank-topic').value.trim(),module:$('bank-module').value.trim(),links};
   if(!api.register('bank',record)){msg('form-status','ثبت اطلاعات انجام نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کنید.');return}
+  markSaved();
   if(!old){try{localStorage.setItem(storageKey,String(Number(code)+1))}catch(e){}}
   closeEditor();render();msg('registry-status','شناسنامه «'+title+'» ثبت شد و نمای ساختار و تعاملات نیز به‌روزرسانی شد.');
  });
