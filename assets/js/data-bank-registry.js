@@ -28,7 +28,7 @@ function ensureSeed(){
  let current=getBanks(),failed=false;const deleted=new Set(api.tombstones('bank'));
  current.forEach(x=>{const code=legacyCodes[x.code];if(code&&!api.register('bank',{...x,code}))failed=true});
  current=getBanks();
- proposed.forEach(x=>{const found=current.find(y=>y.id===x.id);if(!found&&!deleted.has(x.id)){if(!api.register('bank',x))failed=true}else if(found&&found.code!==x.code&&!api.register('bank',{...found,code:x.code}))failed=true});
+ proposed.forEach(x=>{const found=current.find(y=>y.id===x.id);if(!found&&!deleted.has(x.id)){if(!api.register('bank',x))failed=true}else if(found&&found.id==='bank-workbooks-forms'&&(found.title!==x.title||found.description!==x.description||found.topic!==x.topic)){if(!api.register('bank',{...found,...x}))failed=true}else if(found&&found.code!==x.code&&!api.register('bank',{...found,code:x.code}))failed=true});
  records=getBanks();
  const max=records.reduce((n,x)=>Math.max(n,Number(x.code)||0),99);
  try{const n=Number(localStorage.getItem(storageKey)||0);if(!n||n<=max)localStorage.setItem(storageKey,String(max+1))}catch(e){}
