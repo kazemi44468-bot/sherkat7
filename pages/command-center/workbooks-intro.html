@@ -29,12 +29,38 @@
 .workbook-intro-page .intro-card{min-height:100%}
 .workbook-intro-page .intro-flow span{min-height:68px}
 .workbook-intro-page .intro-callout{border-right-color:#a88e61}
+
+.workbook-intro-page .governance-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:16px 0}
+.workbook-intro-page .governance-step{position:relative;min-width:0;padding:13px;border:1px solid #e1e7de;border-top:3px solid #aab9aa;border-radius:10px;background:#fff}
+.workbook-intro-page .governance-step.decision{border-top-color:#b69a66;background:#fffefa}
+.workbook-intro-page .governance-step.deploy{border-top-color:#8da38e}
+.workbook-intro-page .governance-step.monitor{border-top-color:#9aabad}
+.workbook-intro-page .governance-step .step-no{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:7px;background:#f0f3ed;color:#617663;font-size:10px;font-weight:800}
+.workbook-intro-page .governance-step small{display:block;margin:9px 0 3px;color:#8a7958;font-size:9px;font-weight:700}
+.workbook-intro-page .governance-step h3{margin:0 0 6px;color:#43594a;font-size:12px;line-height:1.8}
+.workbook-intro-page .governance-step p{margin:0;color:#6b756b;font-size:10px;line-height:1.95}
+.workbook-intro-page .governance-step details{margin-top:9px;padding-top:8px;border-top:1px solid #edf0eb}
+.workbook-intro-page .governance-step summary{cursor:pointer;color:#617462;font-size:9px;font-weight:700}
+.workbook-intro-page .governance-step details p{padding-top:7px;font-size:9px}
+.workbook-intro-page .governance-decision{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+.workbook-intro-page .governance-decision div{padding:7px;border-radius:7px;font-size:9px;line-height:1.8}
+.workbook-intro-page .governance-decision b{display:block}
+.workbook-intro-page .governance-decision .yes{background:#eff5ed;color:#54735a}
+.workbook-intro-page .governance-decision .revise{background:#f8f3e8;color:#8a744b}
+.workbook-intro-page .governance-decision .no{background:#f8efed;color:#93665e}
+.workbook-intro-page .governance-loop{margin-top:12px;padding:12px;border:1px dashed #cfd9cc;border-radius:9px;background:#f8faf7;color:#657866;font-size:10px;line-height:2}
+.workbook-intro-page .governance-loop b{color:#526b57}
+.workbook-intro-page .governance-rule{margin-top:13px;padding:13px;border-right:3px solid #a88e61;border-radius:8px;background:#f8f6ef;color:#6c6b5c;font-size:10px;line-height:2}
+.workbook-intro-page .governance-flow-caption{margin:0 0 12px;color:#748074;font-size:10px;line-height:1.9}
+@media(max-width:850px){.workbook-intro-page .governance-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.workbook-intro-page .governance-flow{grid-template-columns:1fr}.workbook-intro-page .governance-decision{grid-template-columns:1fr}}
+@media print{.workbook-intro-page .governance-step details p{display:block}}
 </style>
 </head>
 <body class="sp-main" data-sidebar-page="workbooks-intro">
 <main class="wrap bank-intro-page workbook-intro-page">
 <nav class="portal-page-nav" aria-label="بخش‌های کاربرگ‌ها، صورتجلسه‌ها و فرم‌ها">
-<div class="page-nav-group"><strong>کاربرگ، صورتجلسه و فرم معاونت</strong><div><a href="#purpose">اهمیت و کارکرد</a><a href="#standards">اصول طراحی</a><a href="#governance">مالکیت و راهبری</a><a href="workbooks.html">بانک کاربرگ‌ها، صورتجلسه‌ها و فرم‌ها</a></div></div>
+<div class="page-nav-group"><strong>کاربرگ، صورتجلسه و فرم معاونت</strong><div><a href="#purpose">اهمیت و کارکرد</a><a href="#standards">اصول طراحی</a><a href="#approval-process">فرایند تدوین و تصویب</a><a href="#governance">مالکیت و راهبری</a><a href="workbooks.html">بانک کاربرگ‌ها، صورتجلسه‌ها و فرم‌ها</a></div></div>
 <div class="page-nav-group"><strong>بانک‌های داده معاونت</strong><div><a href="data-banks-intro.html">معرفی بانک‌ها</a><a href="data-banks.html">فهرست بانک‌ها</a></div></div>
 </nav>
 <section class="portal-hero" id="purpose">
@@ -56,6 +82,24 @@
 <article class="intro-card" id="standards"><h3>اصول طراحی و تکمیل</h3><ul><li>هدف، دامنه استفاده و مخاطب فرم مشخص باشد</li><li>هر فیلد دلیل و کاربرد روشن داشته باشد</li><li>فیلدهای ضروری، نوع داده و قواعد اعتبارسنجی تعیین شوند</li><li>مراحل، نقش‌ها، امضاها و تأییدها معلوم باشند</li><li>نسخه، تاریخ اجرا و مرجع تصویب درج شود</li></ul></article>
 <article class="intro-card"><h3>اتصال به بانک‌ها و فرایندها</h3><ul><li>هر فرم به بانک داده مقصد یا منبع متصل باشد</li><li>فرم‌های چندمرحله‌ای به گردش کار مرتبط شوند</li><li>از ثبت تکراری یک داده در چند فرم جلوگیری شود</li><li>خروجی فرم در گزارش و داشبورد قابل استفاده باشد</li><li>تغییر فرم، ارتباط‌های وابسته را به‌روزرسانی کند</li></ul></article>
 </div>
+</section>
+
+<section class="portal-section" id="approval-process">
+<div class="structure-section-head"><div><span class="structure-kicker">نظام تصمیم‌گیری و کنترل نسخه</span><h2>فرایند تدوین، بررسی، تصویب و بهره‌برداری</h2></div><p>هشت مرحله پیوسته با مسئول مشخص، خروجی قابل کنترل و مسیر بازگشت برای اصلاح</p></div>
+<p class="intro-copy">هیچ ابزار پیشنهادی صرفاً با ثبت در بانک، مجاز به استفاده رسمی نیست. هر پرونده باید از کنترل‌های تخصصی، داوری، تحلیل، تصویب، آموزش و ابلاغ عبور کند. عبور از هر مرحله بر اساس تکمیل خروجی همان مرحله انجام می‌شود، نه صرفاً تغییر عنوان وضعیت.</p>
+<p class="governance-flow-caption">ترتیب حرکت از راست به چپ و سپس ادامه در ردیف بعدی است. برای مشاهده ورودی، خروجی و معیار عبور هر مرحله، جزئیات همان مرحله را باز کنید.</p>
+<div class="governance-flow">
+<article class="governance-step"><span class="step-no">۰۱</span><small>پیشنهاددهنده یا اداره متقاضی</small><h3>ثبت نیاز و پیشنهاد</h3><p>ثبت مسئله، ضرورت، هدف، کاربران و محل استفاده ابزار.</p><details><summary>ورودی، اقدام و خروجی</summary><p><b>ورودی:</b> نیاز عملیاتی، الزام قانونی یا تصمیم مدیریتی. <b>اقدام:</b> تکمیل پیشنهاد و شناسنامه مقدماتی. <b>خروجی:</b> پرونده دارای کد موقت، شرح مسئله و مالک پیشنهادی.</p></details></article>
+<article class="governance-step"><span class="step-no">۰۲</span><small>اداره مالک</small><h3>بررسی تخصصی اداره</h3><p>بررسی ضرورت، تناسب با مأموریت، قابلیت اجرا و عدم تکرار.</p><details><summary>معیار عبور</summary><p>تعیین مالک قطعی، اداره‌های بهره‌بردار، مسئول تدوین، محل استفاده، بانک داده و فرایند مرتبط. خروجی: پیش‌نویس قابل داوری یا ارجاع برای تکمیل.</p></details></article>
+<article class="governance-step"><span class="step-no">۰۳</span><small>گروه اندیشه‌ورز و خبرگان</small><h3>داوری و بررسی خبرگانی</h3><p>بررسی تخصصی، اجرایی، حقوقی و داده‌ای متناسب با ماهیت ابزار.</p><details><summary>معیار عبور</summary><p>ثبت نظر مستقل هر خبره، نقاط قوت و ابهام، پیشنهاد اصلاحی و جمع‌بندی گروه. نظرات باید قابل ردیابی و به نسخه مشخص از پیش‌نویس متصل باشند.</p></details></article>
+<article class="governance-step"><span class="step-no">۰۴</span><small>مرکز اشراف و راهبری</small><h3>تحلیل و بهینه‌سازی</h3><p>تجمیع نظرات، رفع تعارض‌ها و کنترل ارتباط با معماری معاونت.</p><details><summary>معیار عبور</summary><p>بررسی هم‌پوشانی ابزارها، کیفیت فیلدها، جریان داده، نقش‌ها، کنترل‌ها و گزارش‌پذیری. خروجی: نسخه بهینه و گزارش تصمیم برای معاون.</p></details></article>
+<article class="governance-step decision"><span class="step-no">۰۵</span><small>معاون</small><h3>تصمیم و تصویب مدیریتی</h3><p>بررسی نسخه نهایی و اتخاذ تصمیم رسمی.</p><div class="governance-decision"><div class="yes"><b>تأیید</b>ورود به آماده‌سازی اجرا</div><div class="revise"><b>اصلاح</b>بازگشت به مرحله تعیین‌شده</div><div class="no"><b>عدم تصویب</b>توقف و ثبت علت تصمیم</div></div><details><summary>ضابطه تصمیم</summary><p>تصمیم باید همراه با تاریخ، مرجع، نسخه بررسی‌شده و توضیح یا شروط تصویب ثبت شود. تغییر ماهوی پس از تصویب، مستلزم طی مجدد مسیر تأیید است.</p></details></article>
+<article class="governance-step deploy"><span class="step-no">۰۶</span><small>مرکز و اداره مالک</small><h3>آموزش و آماده‌سازی</h3><p>آماده‌سازی کاربران و اطمینان از امکان اجرای صحیح.</p><details><summary>خروجی‌های لازم</summary><p>راهنمای تکمیل، محتوای آموزشی، فهرست گروه‌های هدف، ثبت آموزش یا اطلاع‌رسانی و رفع ابهام‌های اجرایی.</p></details></article>
+<article class="governance-step deploy"><span class="step-no">۰۷</span><small>مرجع ابلاغ مدیریتی</small><h3>ابلاغ و انتشار نسخه معتبر</h3><p>تعیین شماره ابلاغ، تاریخ اجرا و نسخه لازم‌الاجرا.</p><details><summary>کنترل انتشار</summary><p>نسخه معتبر باید یکتا و قابل تشخیص باشد؛ نسخه‌های قبلی از دسترس استفاده جاری خارج و برای سوابق نگهداری شوند. اداره‌های بهره‌بردار از تغییر مطلع می‌شوند.</p></details></article>
+<article class="governance-step monitor"><span class="step-no">۰۸</span><small>اداره‌های بهره‌بردار و مرکز</small><h3>اجرا، پایش و بازنگری</h3><p>سنجش میزان استفاده، کیفیت داده، اثربخشی و نیاز به اصلاح.</p><details><summary>خروجی‌های پایش</summary><p>ثبت بازخورد کاربران، خطاها و نواقص، شاخص‌های استفاده، پیشنهاد اصلاح و تعیین موعد بازنگری. اصلاحات ماهوی دوباره وارد چرخه بررسی و تصویب می‌شوند.</p></details></article>
+</div>
+<div class="governance-loop"><b>چرخه بازخورد و اصلاح:</b> اگر در بررسی تخصصی، داوری خبرگان یا تحلیل مرکز نقصی مشاهده شود، پرونده برای تکمیل به اداره مالک بازمی‌گردد. اگر معاون اصلاح بخواهد، محل بازگشت و موارد اصلاحی باید صریح ثبت شود. در مرحله بهره‌برداری نیز بازخورد و نتایج پایش، مبنای آغاز نسخه بعدی است.</div>
+<div class="governance-rule"><b>قاعده انتشار و بهره‌برداری رسمی:</b> ابزار تا پیش از تأیید معاون، تکمیل آموزش و اطلاع‌رسانی، ثبت مرجع و شماره ابلاغ و تعیین تاریخ اجرا، صرفاً «پیشنهادی یا در دست بررسی» است؛ نباید به‌عنوان ابزار رسمی و لازم‌الاجرا در اختیار اداره‌ها قرار گیرد. فهرست ابزارهای رسمی باید فقط نسخه معتبر و ابلاغ‌شده را از ابزارهای در حال بررسی متمایز کند.</div>
 </section>
 <section class="portal-section" id="governance">
 <div class="structure-section-head"><div><span class="structure-kicker">چرخه عمر کاربرگ</span><h2>مالکیت، تصویب و راهبری</h2></div><p>از شناسایی نیاز تا بازنگری نسخه</p></div>
