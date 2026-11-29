@@ -414,3 +414,38 @@ body.sp-main .portal-main{width:100%;max-width:1200px;margin:0 auto;padding:28px
 .dash-data-grid article>p{margin:0!important;font-size:10px!important}
 @media(max-width:720px){.dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-data-grid{grid-template-columns:1fr}.dash-section-head{display:block}.dash-date,.dash-tag{display:inline-block;margin-top:9px}}
 @media print{.dash-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.dash-data-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dash-empty{break-inside:avoid}}
+
+
+/* استاندارد یکپارچه چاپ و PDF برای تمام صفحات مرکز */
+@page{size:A4 portrait;margin:9mm 10mm 10mm}
+@media print{
+ html,body{width:100%!important;min-width:0!important;background:#fff!important;color:#26332e!important;font-family:TarhhaBody,Tahoma,sans-serif!important;font-size:8.7pt!important;line-height:1.55!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{margin:0!important;padding:0!important;overflow:visible!important}
+ *{box-shadow:none!important;text-shadow:none!important}
+ .sp-sidebar,.sp-mobile-btn,.sp-overlay,.sp-back-top,.page-nav,.portal-page-nav,.no-print,.screen-only,[data-no-print="true"]{display:none!important}
+ .sp-main,.sp-main.menu-body-expanded,.menu-body-expanded{margin:0!important;padding:0!important;min-height:0!important}
+ .wrap,.structure-page,.page-wrap,.container,.content-wrap{width:100%!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}
+ .portal-hero{margin:0 0 3mm!important;padding:4mm 5mm!important;border-radius:2mm!important;break-inside:avoid!important}
+ .portal-hero h1{font-size:17pt!important;line-height:1.35!important;margin:1mm 0!important}
+ .portal-hero p{font-size:8pt!important;line-height:1.55!important;margin:1mm 0!important}
+ .portal-hero-stats{gap:2mm!important;margin-top:2mm!important}
+ .portal-stat{padding:2mm!important;border-radius:1.5mm!important}
+ .portal-stat b{font-size:8pt!important}.portal-stat span{font-size:7pt!important;line-height:1.4!important}
+ .portal-section{margin:0 0 3mm!important;padding:3mm!important;border-radius:2mm!important;break-inside:auto!important}
+ .portal-section h2{font-size:12pt!important;line-height:1.4!important;margin:0 0 2mm!important;break-after:avoid!important}
+ .portal-section h3{font-size:10pt!important;line-height:1.4!important;margin:2mm 0 1mm!important;break-after:avoid!important}
+ .portal-section p{font-size:8.2pt!important;line-height:1.55!important;margin:1.2mm 0!important}
+ .portal-section ul,.portal-section ol{font-size:8pt!important;line-height:1.55!important;margin:1mm 0!important;padding-right:5mm!important}
+ .portal-section li{margin:.5mm 0!important}
+ .portal-grid,.cards-grid,.card-grid,.stats-grid,.kpi-grid{gap:2mm!important}
+ .portal-card,.info-card,.stat-card,.kpi-card,.content-card,.registry-card,.process-card,.workbook-card,.interaction-card{padding:2.5mm!important;border-radius:2mm!important;break-inside:avoid!important;page-break-inside:avoid!important;min-width:0!important}
+ .portal-card h3,.info-card h3,.content-card h3{font-size:9pt!important;line-height:1.4!important}
+ .portal-card p,.info-card p,.content-card p{font-size:7.6pt!important;line-height:1.5!important}
+ .performance-table-wrap,.table-wrap,.table-responsive{overflow:visible!important;max-width:100%!important}
+ table{width:100%!important;max-width:100%!important;border-collapse:collapse!important;font-size:7.5pt!important;line-height:1.45!important}
+ th,td{padding:1.5mm!important;white-space:normal!important;overflow-wrap:anywhere!important;vertical-align:top!important}
+ tr{break-inside:avoid!important;page-break-inside:avoid!important}
+ .portal-footer{margin-top:3mm!important;padding:2mm 0!important;font-size:7pt!important}
+ a{color:inherit!important;text-decoration:none!important}
+ img,svg{max-width:100%!important}
+}
