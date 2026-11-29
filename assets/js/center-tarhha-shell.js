@@ -177,7 +177,7 @@ const architectureRoot=d.getElementById('relationship-map');
  start.addEventListener('click',()=>{before=nodes.map(el=>el.textContent);mode(true);});
  save.addEventListener('click',()=>{
   const values={};nodes.forEach((el,i)=>values[String(i)]=el.textContent);
-  try{localStorage.setItem(pageKey,JSON.stringify(values));mode(false);before=[];}
+  try{localStorage.setItem(pageKey,JSON.stringify(values));before=nodes.map(el=>el.textContent);}
   catch(e){alert('ذخیره‌سازی در این مرورگر انجام نشد. فضای ذخیره‌سازی را بررسی کنید.');}
  });
  close.addEventListener('click',()=>{nodes.forEach((el,i)=>el.textContent=before[i]??el.textContent);mode(false);before=[];});
