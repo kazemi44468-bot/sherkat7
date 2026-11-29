@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffaf5">
+<meta name="description" content="دفتر شناسنامه و کدگذاری بانک‌های اطلاعاتی معاونت هفت">
+<title>بانک داده‌ها | معاونت هفت</title>
+<link rel="preload" href="../../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=tarhha-shell-20261129-2">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<style>
+.data-bank-page .registry-intro{max-width:1000px;color:#687268;line-height:2}
+.data-bank-page .registry-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0}
+.data-bank-page .registry-kpis>div{padding:12px;border:1px solid #e2e7df;border-radius:10px;background:#fbfcf9;text-align:center}
+.data-bank-page .registry-kpis strong{display:block;color:#405b4d;font-size:19px}
+.data-bank-page .registry-kpis span{display:block;margin-top:4px;color:#788076;font-size:10px}
+.data-bank-page .registry-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.data-bank-page input,.data-bank-page select,.data-bank-page textarea{width:100%;min-width:0;border:1px solid #dfe5dc;border-radius:8px;background:#fff;padding:9px 10px;color:#435247;font:inherit;font-size:11px;outline:none}
+.data-bank-page input:focus,.data-bank-page select:focus,.data-bank-page textarea:focus{border-color:#9daf9b;box-shadow:0 0 0 2px #edf2eb}
+.data-bank-page .registry-toolbar input{flex:1 1 240px}
+.data-bank-page .registry-toolbar select{flex:0 1 180px}
+.data-bank-page button{font:inherit;cursor:pointer}
+.data-bank-page .action-btn{border:1px solid #d5ddd2;border-radius:8px;background:#fff;color:#49604e;padding:8px 12px;font-size:10px}
+.data-bank-page .action-btn.primary{background:#526d5d;border-color:#526d5d;color:#fff}
+.data-bank-page .action-btn.soft{background:#f1eee4;border-color:#e3dbc8;color:#705f40}
+.data-bank-page .action-btn:disabled{opacity:.45;cursor:not-allowed}
+.data-bank-page .bank-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.data-bank-page .bank-card{padding:13px;border:1px solid #e1e6dd;border-radius:10px;background:#fff;min-width:0}
+.data-bank-page .bank-card-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.data-bank-page .bank-card h3{margin:5px 0 6px;color:#405b4d;font-size:13px;line-height:1.8}
+.data-bank-page .bank-card p{margin:0;color:#6b756b;font-size:10px;line-height:1.9}
+.data-bank-page .bank-code{font-size:10px;color:#806c48;font-weight:700;direction:ltr;display:inline-block}
+.data-bank-page .bank-type{font-size:9px;color:#6e796d;background:#f2f4ef;border-radius:5px;padding:3px 7px}
+.data-bank-page .bank-status{font-size:9px;border-radius:5px;padding:3px 7px;background:#f5f3ed;color:#77694c;white-space:nowrap}
+.data-bank-page .bank-meta{display:flex;gap:7px 12px;flex-wrap:wrap;margin-top:9px;padding-top:8px;border-top:1px solid #eef0eb;color:#788076;font-size:9px}
+.data-bank-page .bank-relations{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.data-bank-page .bank-relations span{font-size:9px;color:#526657;background:#f3f6f1;border:1px solid #e6ece3;border-radius:5px;padding:3px 6px}
+.data-bank-page .bank-card-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:10px}
+.data-bank-page .editor-panel{margin-top:16px;padding:15px;border:1px solid #dfe5dc;border-radius:11px;background:#fbfcf9}
+.data-bank-page .editor-panel[hidden]{display:none}
+.data-bank-page .editor-panel h3{margin:0 0 12px;color:#405b4d;font-size:14px}
+.data-bank-page .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.data-bank-page .field{display:grid;gap:5px;min-width:0}
+.data-bank-page .field.full{grid-column:1/-1}
+.data-bank-page .field label{font-size:10px;color:#59675b;font-weight:700}
+.data-bank-page .relation-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:190px;overflow:auto;padding:9px;border:1px solid #e1e6dd;border-radius:8px;background:#fff}
+.data-bank-page .relation-pick label{display:flex;align-items:center;gap:6px;font-size:9.5px;color:#626e63}
+.data-bank-page .relation-pick input{width:14px;height:14px;flex:0 0 14px;margin:0;accent-color:#718a76}
+.data-bank-page .editor-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.data-bank-page .registry-note{margin-top:12px;padding:10px 12px;border-right:3px solid #b69a66;border-radius:7px;background:#f8f6ef;color:#6c6b5c;font-size:10px;line-height:1.9}
+.data-bank-page .empty-state{padding:22px;text-align:center;color:#7b8378;border:1px dashed #d9e0d6;border-radius:9px;grid-column:1/-1;font-size:11px}
+.data-bank-page .backup-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:11px;border:1px solid #e1e6dd;border-radius:9px;background:#fbfcf9}
+.data-bank-page .backup-row small{color:#788076;font-size:9px}
+@media(max-width:680px){.data-bank-page .registry-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.data-bank-page .bank-list{grid-template-columns:1fr}.data-bank-page .form-grid,.data-bank-page .relation-pick{grid-template-columns:1fr}}
+@media print{.data-bank-page .editor-panel,.data-bank-page .registry-toolbar,.data-bank-page .bank-card-actions,.data-bank-page .backup-row{display:none!important}.data-bank-page .bank-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body class="sp-main" data-sidebar-page="data-banks">
+<main class="wrap data-bank-page">
+<nav class="portal-page-nav" aria-label="بخش‌های بانک داده‌ها">
+ <div class="page-nav-group"><strong>دفتر بانک‌های معاونت</strong><div><a href="#registry-overview">نمای کلی</a><a href="#registry-list">فهرست بانک‌ها</a><a href="#registry-editor">ثبت بانک جدید</a></div></div>
+ <div class="page-nav-group"><strong>معماری و ارتباطات</strong><div><a href="design-repository.html#banks">بانک‌ها در ساختار معاونت</a><a href="design-repository.html#relationships">نقشه ارتباطات</a></div></div>
+</nav>
+<section class="portal-hero" id="registry-overview">
+ <span class="portal-eyebrow">دفتر مرجع دارایی‌های اطلاعاتی · معاونت هفت</span>
+ <h1>بانک داده‌ها</h1>
+ <p>فهرست مرجع بانک‌های اطلاعاتی موجود، در حال توسعه و مورد نیاز آینده معاونت. هر بانک با کد اختصاصی، موضوع، مالک، دامنه، وضعیت و ارتباط با سایر اجزای سازمانی شناسنامه‌دار می‌شود. ثبت در این دفتر، مبنای هماهنگی طراحی بانک‌ها و تکمیل نقشه تعاملات معاونت است.</p>
+ <div class="portal-hero-stats">
+  <div class="portal-stat"><b>شناسنامه و کد یکتا</b><span>شناخت دقیق هر بانک و مالک پاسخ‌گو</span></div>
+  <div class="portal-stat"><b>ارتباطات داده‌ای</b><span>ثبت پیوند بانک با اداره‌ها، فرایندها و بانک‌های دیگر</span></div>
+  <div class="portal-stat"><b>توسعه هماهنگ</b><span>ثبت نیازهای موجود و آینده در یک دفتر واحد</span></div>
+ </div>
+</section>
+<section class="portal-section">
+ <p class="registry-intro">کد بانک‌ها با الگوی ثابت معاونت هفت تولید می‌شود: <bdi dir="ltr">S7-[CC/01…08]-BNK-###</bdi>. بخش CC برای بانک‌های مشترک معاونت و شماره اداره برای بانک‌های تخصصی است. کد هر بانک پس از ثبت، شناسه ثابت آن خواهد بود و نباید برای بانک دیگری استفاده شود.</p>
+ <div class="registry-kpis" aria-live="polite">
+  <div><strong id="count-total">۰</strong><span>کل بانک‌های شناسایی‌شده</span></div>
+  <div><strong id="count-active">۰</strong><span>فعال</span></div>
+  <div><strong id="count-development">۰</strong><span>در حال توسعه</span></div>
+  <div><strong id="count-proposed">۰</strong><span>پیشنهادی / نیاز آینده</span></div>
+ </div>
+</section>
+<section class="portal-section" id="registry-list">
+ <div class="structure-section-head"><div><span class="structure-kicker">دفتر شناسنامه بانک‌ها</span><h2>فهرست بانک‌های اطلاعاتی</h2></div><p>جست‌وجو بر اساس نام، کد، مالک یا موضوع</p></div>
+ <div class="registry-toolbar">
+  <input id="bank-search" type="search" placeholder="جست‌وجوی بانک، کد، موضوع یا مالک…" aria-label="جست‌وجوی بانک‌ها">
+  <select id="bank-owner-filter" aria-label="فیلتر مالک"><option value="">همه مالک‌ها</option></select>
+  <select id="bank-status-filter" aria-label="فیلتر وضعیت"><option value="">همه وضعیت‌ها</option><option>فعال</option><option>در حال توسعه</option><option>پیشنهادی</option><option>متوقف</option><option>بایگانی</option></select>
+  <button class="action-btn primary" id="new-bank" type="button">ثبت بانک جدید</button>
+ </div>
+ <div class="bank-list" id="bank-list" aria-live="polite"><div class="empty-state">در حال بارگذاری دفتر بانک‌ها…</div></div>
+ <div class="backup-row"><small id="registry-status">اطلاعات این دفتر در حافظه محلی همین مرورگر نگهداری می‌شود.</small><div class="editor-actions"><button class="action-btn soft" id="export-banks" type="button">دریافت پشتیبان بانک‌ها</button><button class="action-btn" id="import-banks" type="button">بازیابی بانک‌ها</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
+</section>
+<section class="portal-section" id="registry-editor">
+ <div class="structure-section-head"><div><span class="structure-kicker">ثبت و نگهداری شناسنامه</span><h2>فرم بانک اطلاعاتی</h2></div><p>هر تغییر با دکمه ثبت در دفتر ذخیره می‌شود</p></div>
+ <div class="editor-panel" id="bank-editor" hidden>
+  <h3 id="editor-title">ثبت بانک جدید</h3>
+  <form id="bank-form">
+   <div class="form-grid">
+    <div class="field"><label for="bank-title">نام بانک</label><input id="bank-title" required maxlength="120" placeholder="عنوان دقیق بانک"></div>
+    <div class="field"><label for="bank-code">کد اختصاصی بانک</label><input id="bank-code" required maxlength="32" dir="ltr" placeholder="S7-CC-BNK-001"></div>
+    <div class="field"><label for="bank-owner">مالک / اداره متولی</label><select id="bank-owner" required>
+     <option value="مرکز راهبری">مرکز راهبری</option><option value="مرکز راهبری و اداره مجری">مرکز راهبری و اداره مجری</option>
+     <option value="اداره ۰۱">اداره ۰۱</option><option value="اداره ۰۲">اداره ۰۲</option><option value="اداره ۰۳">اداره ۰۳</option><option value="اداره ۰۴">اداره ۰۴</option><option value="اداره ۰۵">اداره ۰۵</option><option value="اداره ۰۶">اداره ۰۶</option><option value="اداره ۰۷">اداره ۰۷</option><option value="اداره ۰۸">اداره ۰۸</option>
+    </select></div>
+    <div class="field"><label for="bank-scope">دامنه بانک</label><select id="bank-scope"><option>مشترک</option><option>تخصصی</option><option>بین‌اداره‌ای</option></select></div>
+    <div class="field full"><label for="bank-topic">موضوع کلی و محتوای بانک</label><textarea id="bank-topic" rows="3" required maxlength="600" placeholder="موضوع، نوع داده‌ها و کاربرد اصلی بانک"></textarea></div>
+    <div class="field"><label for="bank-status">وضعیت توسعه</label><select id="bank-status"><option>فعال</option><option>در حال توسعه</option><option>پیشنهادی</option><option>متوقف</option><option>بایگانی</option></select></div>
+    <div class="field"><label for="bank-module">ماژول / مسیر مرتبط (در صورت وجود)</label><input id="bank-module" maxlength="160" placeholder="مثلاً مدیریت اداره دوم"></div>
+    <div class="field full"><label>ارتباط با سایر اجزا</label><div class="relation-pick" id="bank-relations"><span>فهرست ارتباطات در حال بارگذاری…</span></div></div>
+   </div>
+   <div class="editor-actions"><button class="action-btn primary" type="submit" id="save-bank">ثبت بانک</button><button class="action-btn" type="button" id="cancel-edit">انصراف</button></div>
+   <small id="form-status" role="status"></small>
+  </form>
+ </div>
+ <div class="registry-note">بانک‌های پیشنهادی در این فهرست به معنی وجود سامانه اجرایی نیستند؛ این موارد برای نیازسنجی، طراحی و برنامه‌ریزی توسعه ثبت شده‌اند. وضعیت هر بانک باید متناسب با واقعیت پروژه به‌روزرسانی شود.</div>
+</section>
+<footer class="portal-footer">معاونت هفت · مرکز اشراف، راهبری و بهبود عملکرد · دفتر بانک داده‌ها</footer>
+</main>
+<script src="../../assets/js/center-tarhha-shell.js?v=tarhha-shell-20261129-2" defer></script>
+<script src="../../assets/js/data-bank-registry.js?v=20261129-1" defer></script>
+</body>
+</html>
