@@ -1,0 +1,53 @@
+/* Unified visual shell for all Deputy 7 department portals */
+body.ops-page.dept-shell-page{min-height:100vh;background:#f6f7f4;color:#34443d}
+body.ops-page.dept-shell-page .ops-header{position:sticky;top:0;z-index:1200;background:#fff;border-bottom:1px solid #e4e8df;box-shadow:0 3px 14px rgba(45,60,47,.045)}
+body.ops-page.dept-shell-page .ops-header-inner{width:min(1320px,calc(100% - 48px));min-height:78px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:22px}
+body.ops-page.dept-shell-page .ops-brand{display:flex;align-items:center;gap:11px;flex:0 0 auto;color:#35483d;text-decoration:none}
+body.ops-page.dept-shell-page .ops-logo{width:38px;height:27px;object-fit:cover;border:1px solid #e2e6dd;border-radius:4px;box-shadow:0 2px 5px rgba(30,50,35,.08)}
+body.ops-page.dept-shell-page .ops-brand b{display:block;font-size:14px;line-height:1.55;color:#344b3d}
+body.ops-page.dept-shell-page .ops-brand small{display:block;margin-top:2px;font-size:10px;line-height:1.5;color:#7c877d}
+body.ops-page.dept-shell-page .ops-nav{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;color:#59685c;font-size:11px}
+body.ops-page.dept-shell-page .ops-nav>a,body.ops-page.dept-shell-page .ops-nav .nav-dropdown>summary{display:flex;align-items:center;min-height:36px;padding:7px 11px;border:1px solid transparent;border-radius:7px;color:#5d6b60;white-space:nowrap;cursor:pointer;list-style:none;transition:background .18s,border-color .18s,color .18s}
+body.ops-page.dept-shell-page .ops-nav .nav-dropdown>summary::-webkit-details-marker{display:none}
+body.ops-page.dept-shell-page .ops-nav>a:hover,body.ops-page.dept-shell-page .ops-nav .nav-dropdown>summary:hover{background:#f7f8f4;border-color:#e6e9e1;color:#3e604b}
+body.ops-page.dept-shell-page .ops-nav>a.active{background:#f3f5ef;border-color:#e2e7dc;color:#3e604b;font-weight:700}
+body.ops-page.dept-shell-page .ops-nav>a.active:after{display:none}
+body.ops-page.dept-shell-page .ops-nav .nav-dropdown{position:relative}
+body.ops-page.dept-shell-page .ops-nav .nav-dropdown[open]>summary{background:#f3f5ef;border-color:#e2e7dc;color:#3e604b}
+body.ops-page.dept-shell-page .ops-nav .nav-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:1300;min-width:245px;max-height:min(70vh,520px);overflow:auto;padding:7px;background:#fff;border:1px solid #e2e7df;border-radius:10px;box-shadow:0 14px 34px rgba(35,52,39,.13)}
+body.ops-page.dept-shell-page .ops-nav .nav-menu a{display:block;padding:8px 10px;border-radius:6px;color:#59685c;font-size:10.5px;line-height:1.7;white-space:normal}
+body.ops-page.dept-shell-page .ops-nav .nav-menu a:hover{background:#f3f5ef;color:#3e604b}
+body.ops-page.dept-shell-page .ops-clock{flex:0 0 auto;min-width:112px;padding:7px 11px;border:1px solid #e5e8df;border-radius:8px;background:#fafbf8;text-align:center}
+body.ops-page.dept-shell-page .ops-clock span,body.ops-page.dept-shell-page .ops-clock small{display:block;color:#879084;font-size:9px;line-height:1.55}
+body.ops-page.dept-shell-page .ops-clock b{display:block;margin:1px 0;color:#526b55;font-size:11px;line-height:1.5}
+body.ops-page.dept-shell-page .ops-main{width:min(1240px,calc(100% - 48px));margin:25px auto 42px}
+body.ops-page.dept-shell-page .ops-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:35px auto 0;padding:17px 20px;border:1px solid #e3e8df;border-bottom:3px solid #b9a477;border-radius:10px;background:#fff;color:#647165;font-size:10px}
+body.ops-page.dept-shell-page .ops-footer:before{content:"شرکت هفت";font-weight:800;color:#465d49;font-size:12px}
+body.ops-page.dept-shell-page .ops-footer span{color:#778276}
+body.ops-page.dept-shell-page .ops-footer a{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #e1e6dc;border-radius:7px;background:#f8f9f5;color:#526b55;font-size:10px}
+body.ops-page.dept-shell-page .ops-footer a:hover{border-color:#c9d3c3;background:#f1f4ed}
+body.ops-page.dept-shell-page .ops-intro .eyebrow{color:#8d7950}
+@media(min-width:901px){
+ body.ops-page.dept-shell-page.dept2-workspace-page header.ops-header .ops-header-inner nav.ops-nav{display:flex!important}
+}
+@media(max-width:1050px){
+ body.ops-page.dept-shell-page .ops-header-inner{gap:12px}
+ body.ops-page.dept-shell-page .ops-nav>a,body.ops-page.dept-shell-page .ops-nav .nav-dropdown>summary{padding-inline:8px;font-size:10px}
+}
+@media(max-width:760px){
+ body.ops-page.dept-shell-page .ops-header-inner{width:calc(100% - 28px);min-height:0;padding:10px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 12px}
+ body.ops-page.dept-shell-page .ops-brand{grid-column:1;grid-row:1}
+ body.ops-page.dept-shell-page .ops-clock{grid-column:2;grid-row:1;min-width:92px;padding:5px 8px}
+ body.ops-page.dept-shell-page .ops-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;overflow-y:visible;padding:1px 0 3px;scrollbar-width:thin}
+ body.ops-page.dept-shell-page .ops-nav>a,body.ops-page.dept-shell-page .ops-nav .nav-dropdown>summary{min-height:32px;padding:6px 9px}
+ body.ops-page.dept-shell-page .ops-nav .nav-menu{position:fixed;top:auto;right:14px;left:14px;max-height:60vh}
+ body.ops-page.dept-shell-page .ops-main{width:calc(100% - 28px);margin:17px auto 30px}
+ body.ops-page.dept-shell-page .ops-footer{justify-content:flex-start;margin-top:25px;padding:14px}
+ body.ops-page.dept-shell-page .ops-footer:before{flex-basis:100%}
+}
+@media(max-width:420px){
+ body.ops-page.dept-shell-page .ops-brand b{font-size:12px}
+ body.ops-page.dept-shell-page .ops-brand small{font-size:9px}
+ body.ops-page.dept-shell-page .ops-logo{width:32px;height:23px}
+ body.ops-page.dept-shell-page .ops-clock{min-width:82px}
+}
