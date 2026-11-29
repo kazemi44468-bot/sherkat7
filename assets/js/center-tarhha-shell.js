@@ -29,7 +29,7 @@ const nav=[
 ]},
 {id:'deputy',label:'معاونت',href:'#deputy',icon:'۰۶',children:[
 {id:'deputy-office',label:'دفتر معاونت',href:'deputy-office.html',icon:'۰۱'},
-{id:'deputy-command',label:'مرکز راهبری',icon:'۰۲'},
+{id:'deputy-command',label:'مرکز راهبری',href:'deputy-command.html',icon:'۰۲'},
 {id:'managements',label:'مدیریت اداره‌ها',icon:'۰۳',children:[
 {id:'management-01',label:'اداره اول | اداری و پشتیبانی',href:'management-01.html',icon:'۰۱'},
 {id:'management-02',label:'اداره دوم | تحقیق و توسعه',href:'management-02.html',icon:'۰۲'},
