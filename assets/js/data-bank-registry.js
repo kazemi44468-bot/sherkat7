@@ -16,7 +16,7 @@ const proposed=[
 {id:'bank-finance-01',code:'118',title:'بانک امور مالی و هزینه‌ها',owner:'اداره ۰۱',description:'اعتبارات، هزینه‌ها، اسناد مالی و گزارش‌های مالی',topic:'ثبت درخواست و تعهد مالی، اسناد، پرداخت‌ها، هزینه‌ها و گزارش کنترل مالی',scope:'تخصصی',status:'پیشنهادی',links:['department-01','bank-actions','bank-performance']},
 {id:'bank-compensation-01',code:'119',title:'بانک اضافه‌کار و کارانه',owner:'اداره ۰۱',description:'کارکرد، مستندات، تأییدها و محاسبات پرداخت‌های انگیزشی',topic:'ثبت کارکرد و مستندات، کنترل سقف‌ها، تأیید مدیران و سوابق پرداخت اضافه‌کار و کارانه',scope:'تخصصی',status:'پیشنهادی',links:['department-01','bank-people','bank-performance']},
 {id:'bank-training-02',code:'120',title:'بانک آموزش و توانمندسازی',owner:'اداره ۰۲',description:'نیازسنجی آموزشی، دوره‌ها، حضور و ارزیابی اثربخشی',topic:'نیازسنجی، برنامه آموزشی، دوره‌ها، مدرس، حضور، گواهی و ارزیابی اثربخشی',scope:'تخصصی',status:'پیشنهادی',links:['department-02','bank-knowledge','bank-performance']}
-];
+,{id:'bank-workbooks-forms',code:'121',title:'بانک کاربرگ‌ها و فرم‌های معاونت',owner:'مرکز راهبری و اداره‌های مالک',description:'فهرست مرجع کاربرگ‌ها، فرم‌ها، الگوهای ثبت و ابزارهای اجرایی معاونت',topic:'شناسنامه و مدیریت کاربرگ‌ها و فرم‌ها، مالکیت، نسخه، ارتباط با بانک‌های داده، فرایندها و گردش کار',scope:'مشترک',status:'فعال',links:['department-01','department-02','department-03','department-04','department-05','department-06','department-07','department-08','bank-issues','bank-actions','bank-projects','bank-performance']}];
 let api=null,records=[],editing=null,viewMode='cards',currentPage=1,pageSize=8;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fa=n=>Number(n||0).toLocaleString('fa-IR');
