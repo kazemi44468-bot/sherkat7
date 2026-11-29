@@ -31,41 +31,52 @@
 .workbook-intro-page .intro-callout{border-right-color:#a88e61}
 
 
-.workbook-intro-page .governance-flow{padding:17px;border:1px solid #e4e9e1;border-radius:14px;background:linear-gradient(180deg,#fbfcfa 0%,#f7f9f5 100%);box-shadow:0 5px 20px rgba(61,78,62,.045)}
-.workbook-intro-page .governance-flow-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;direction:rtl}
+
+.workbook-intro-page .governance-flow{position:relative;padding:18px;border:1px solid #e2e8df;border-radius:15px;background:#f8faf7;box-shadow:0 5px 20px rgba(61,78,62,.045);overflow:hidden}
+.workbook-intro-page .governance-flow-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:27px;direction:rtl;align-items:stretch}
 .workbook-intro-page .governance-flow-row-last{direction:ltr}
 .workbook-intro-page .governance-flow-row-last .governance-step{direction:rtl}
-.workbook-intro-page .governance-step{position:relative;min-width:0;padding:14px;border:1px solid #dfe6dc;border-top:3px solid #aebcae;border-radius:11px;background:#fff;box-shadow:0 3px 12px rgba(55,75,57,.045);transition:transform .18s ease,box-shadow .18s ease}
+.workbook-intro-page .governance-step{position:relative;min-width:0;min-height:178px;padding:13px 12px 12px;border:1px solid #dce5da;border-top:3px solid #9caf9b;border-radius:11px;background:#fff;box-shadow:0 3px 12px rgba(55,75,57,.045);transition:transform .18s ease,box-shadow .18s ease}
 .workbook-intro-page .governance-step:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(55,75,57,.08)}
-.workbook-intro-page .governance-flow-row-first .governance-step:not(:last-child)::after{content:"←";position:absolute;left:-20px;top:44%;width:17px;text-align:center;color:#91a191;font-size:17px;font-weight:700}
-.workbook-intro-page .governance-flow-row-last .governance-step:not(:last-child)::after{content:"→";position:absolute;right:-20px;top:44%;width:17px;text-align:center;color:#91a191;font-size:17px;font-weight:700}
-.workbook-intro-page .governance-flow-connector{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0;padding:7px;color:#7b897a;font-size:10px}
-.workbook-intro-page .governance-flow-connector b{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border:1px solid #dce5d9;border-radius:50%;background:#fff;color:#728875;font-size:15px}
+.workbook-intro-page .governance-step:not(:last-child)::after{content:"";position:absolute;z-index:2;top:50%;width:24px;height:2px;background:#829782}
+.workbook-intro-page .governance-flow-row-first .governance-step:not(:last-child)::after{left:-26px}
+.workbook-intro-page .governance-flow-row-first .governance-step:not(:last-child)::before{content:"";position:absolute;z-index:3;left:-27px;top:calc(50% - 4px);border-top:5px solid transparent;border-bottom:5px solid transparent;border-right:7px solid #829782}
+.workbook-intro-page .governance-flow-row-last .governance-step:not(:last-child)::after{right:-26px}
+.workbook-intro-page .governance-flow-row-last .governance-step:not(:last-child)::before{content:"";position:absolute;z-index:3;right:-27px;top:calc(50% - 4px);border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid #829782}
+.workbook-intro-page .governance-row-turn{position:relative;display:flex;align-items:center;justify-content:flex-start;min-height:48px;margin:2px 0 8px;padding-left:10px}
+.workbook-intro-page .governance-row-turn .turn-path{position:relative;width:50%;height:30px;border-left:2px solid #829782;border-bottom:2px solid #829782;border-bottom-left-radius:12px}
+.workbook-intro-page .governance-row-turn .turn-path::after{content:"";position:absolute;left:-6px;bottom:-5px;border-top:7px solid #829782;border-left:5px solid transparent;border-right:5px solid transparent}
+.workbook-intro-page .governance-row-turn span{position:absolute;left:calc(50% + 10px);top:5px;padding:3px 9px;border:1px solid #e0e7dc;border-radius:20px;background:#fff;color:#738273;font-size:9px}
 .workbook-intro-page .governance-step.decision{border-top-color:#b89b68;background:#fffefa}
 .workbook-intro-page .governance-step.deploy{border-top-color:#8fa68f}
 .workbook-intro-page .governance-step.monitor{border-top-color:#9baeb0}
-.workbook-intro-page .governance-step .step-no{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;border-radius:8px;background:#f0f3ed;color:#627663;font-size:10px;font-weight:800}
+.workbook-intro-page .governance-step .step-no{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#f0f3ed;color:#627663;font-size:10px;font-weight:800}
 .workbook-intro-page .governance-step.decision .step-no{background:#f5f0e5;color:#8b7650}
 .workbook-intro-page .governance-step.deploy .step-no{background:#eef4ed;color:#56765b}
 .workbook-intro-page .governance-step.monitor .step-no{background:#eff3f3;color:#637b7e}
-.workbook-intro-page .governance-step small{display:block;margin:10px 0 4px;color:#8a7958;font-size:9px;font-weight:700}
-.workbook-intro-page .governance-step h3{margin:0 0 7px;color:#43594a;font-size:12px;line-height:1.8}
-.workbook-intro-page .governance-step p{margin:0;color:#6b756b;font-size:10px;line-height:1.95}
-.workbook-intro-page .governance-step details{margin-top:10px;padding-top:8px;border-top:1px solid #edf0eb}
+.workbook-intro-page .governance-step small{display:block;margin:9px 0 4px;color:#8a7958;font-size:9px;font-weight:700;line-height:1.7}
+.workbook-intro-page .governance-step h3{margin:0 0 7px;color:#43594a;font-size:11px;line-height:1.8}
+.workbook-intro-page .governance-step p{margin:0;color:#6b756b;font-size:9.5px;line-height:1.9}
+.workbook-intro-page .governance-step details{margin-top:9px;padding-top:7px;border-top:1px solid #edf0eb}
 .workbook-intro-page .governance-step summary{cursor:pointer;color:#617462;font-size:9px;font-weight:700}
 .workbook-intro-page .governance-step details p{padding-top:7px;font-size:9px}
-.workbook-intro-page .governance-decision{display:grid;gap:5px;margin-top:10px}
-.workbook-intro-page .governance-decision div{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;font-size:9px;line-height:1.8}
-.workbook-intro-page .governance-decision b{min-width:55px}
+.workbook-intro-page .governance-decision{display:grid;gap:5px;margin-top:9px}
+.workbook-intro-page .governance-decision div{display:flex;align-items:flex-start;gap:6px;padding:6px;border-radius:7px;font-size:8.5px;line-height:1.8}
+.workbook-intro-page .governance-decision b{min-width:47px}
 .workbook-intro-page .governance-decision .yes{background:#eff5ed;color:#54735a}
 .workbook-intro-page .governance-decision .revise{background:#f8f3e8;color:#8a744b}
 .workbook-intro-page .governance-decision .no{background:#f8efed;color:#93665e}
-.workbook-intro-page .governance-loop{display:flex;align-items:center;gap:10px;margin-top:13px;padding:12px 14px;border:1px dashed #cfd9cc;border-radius:10px;background:#f8faf7;color:#657866;font-size:10px;line-height:2}
+.workbook-intro-page .governance-loop{display:flex;align-items:flex-start;gap:10px;margin-top:13px;padding:12px 14px;border:1px dashed #cfd9cc;border-radius:10px;background:#f8faf7;color:#657866;font-size:10px;line-height:2}
 .workbook-intro-page .governance-loop b{white-space:nowrap;color:#526b57}
 .workbook-intro-page .governance-rule{margin-top:12px;padding:13px 15px;border-right:3px solid #a88e61;border-radius:9px;background:#f8f6ef;color:#6c6b5c;font-size:10px;line-height:2}
 .workbook-intro-page .governance-flow-caption{margin:0 0 12px;color:#748074;font-size:10px;line-height:1.9}
-@media(max-width:900px){.workbook-intro-page .governance-flow-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.workbook-intro-page .governance-flow-row-first .governance-step::after,.workbook-intro-page .governance-flow-row-last .governance-step::after{display:none}}
-@media(max-width:560px){.workbook-intro-page .governance-flow{padding:9px}.workbook-intro-page .governance-flow-row{grid-template-columns:1fr;gap:9px}.workbook-intro-page .governance-flow-connector{margin:6px 0}.workbook-intro-page .governance-loop{align-items:flex-start;flex-direction:column}.workbook-intro-page .governance-decision div{align-items:flex-start}}
+.workbook-intro-page .governance-roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:13px}
+.workbook-intro-page .governance-role{padding:12px;border:1px solid #e1e7de;border-radius:10px;background:#fff}
+.workbook-intro-page .governance-role b{display:block;margin-bottom:5px;color:#506653;font-size:10px}
+.workbook-intro-page .governance-role p{margin:0;color:#6b756b;font-size:9.5px;line-height:1.9}
+@media(max-width:1050px){.workbook-intro-page .governance-flow-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.workbook-intro-page .governance-step::before,.workbook-intro-page .governance-step::after{display:none!important}.workbook-intro-page .governance-row-turn{display:none}}
+@media(max-width:700px){.workbook-intro-page .governance-flow{padding:10px}.workbook-intro-page .governance-flow-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.workbook-intro-page .governance-step{min-height:0}.workbook-intro-page .governance-roles{grid-template-columns:repeat(2,minmax(0,1fr))}.workbook-intro-page .governance-loop{flex-direction:column;gap:3px}}
+@media(max-width:480px){.workbook-intro-page .governance-flow-row,.workbook-intro-page .governance-roles{grid-template-columns:1fr}.workbook-intro-page .governance-step{padding:12px}.workbook-intro-page .governance-decision div{align-items:flex-start}}
 @media print{.workbook-intro-page .governance-step details p{display:block}.workbook-intro-page .governance-flow{box-shadow:none}}
 </style>
 </head>
@@ -97,31 +108,44 @@
 </section>
 
 <section class="portal-section" id="approval-process">
-<div class="structure-section-head"><div><span class="structure-kicker">نظام تصمیم‌گیری و کنترل نسخه</span><h2>فرایند تدوین، بررسی، تصویب و بهره‌برداری</h2></div><p>هشت مرحله پیوسته با مسئول مشخص، خروجی قابل کنترل و مسیر بازگشت برای اصلاح</p></div>
-<p class="intro-copy">هیچ ابزار پیشنهادی صرفاً با ثبت در بانک، مجاز به استفاده رسمی نیست. هر پرونده باید از کنترل‌های تخصصی، داوری، تحلیل، تصویب، آموزش و ابلاغ عبور کند. عبور از هر مرحله بر اساس تکمیل خروجی همان مرحله انجام می‌شود، نه صرفاً تغییر عنوان وضعیت.</p>
-<p class="governance-flow-caption">ترتیب حرکت از راست به چپ و سپس ادامه در ردیف بعدی است. برای مشاهده ورودی، خروجی و معیار عبور هر مرحله، جزئیات همان مرحله را باز کنید.</p>
-<div class="governance-flow">
-<div class="governance-flow-row governance-flow-row-first"><article class="governance-step"><span class="step-no">۰۱</span><small>پیشنهاددهنده یا اداره متقاضی</small><h3>ثبت نیاز و پیشنهاد</h3><p>ثبت مسئله، ضرورت، هدف، کاربران و محل استفاده ابزار.</p><details><summary>ورودی، اقدام و خروجی</summary><p><b>ورودی:</b> نیاز عملیاتی، الزام قانونی یا تصمیم مدیریتی. <b>اقدام:</b> تکمیل پیشنهاد و شناسنامه مقدماتی. <b>خروجی:</b> پرونده دارای کد موقت، شرح مسئله و مالک پیشنهادی.</p></details></article>
-<article class="governance-step"><span class="step-no">۰۲</span><small>اداره مالک</small><h3>بررسی تخصصی اداره</h3><p>بررسی ضرورت، تناسب با مأموریت، قابلیت اجرا و عدم تکرار.</p><details><summary>معیار عبور</summary><p>تعیین مالک قطعی، اداره‌های بهره‌بردار، مسئول تدوین، محل استفاده، بانک داده و فرایند مرتبط. خروجی: پیش‌نویس قابل داوری یا ارجاع برای تکمیل.</p></details></article>
-<article class="governance-step"><span class="step-no">۰۳</span><small>گروه اندیشه‌ورز و خبرگان</small><h3>داوری و بررسی خبرگانی</h3><p>بررسی تخصصی، اجرایی، حقوقی و داده‌ای متناسب با ماهیت ابزار.</p><details><summary>معیار عبور</summary><p>ثبت نظر مستقل هر خبره، نقاط قوت و ابهام، پیشنهاد اصلاحی و جمع‌بندی گروه. نظرات باید قابل ردیابی و به نسخه مشخص از پیش‌نویس متصل باشند.</p></details></article>
-<article class="governance-step"><span class="step-no">۰۴</span><small>مرکز اشراف و راهبری</small><h3>تحلیل و بهینه‌سازی</h3><p>تجمیع نظرات، رفع تعارض‌ها و کنترل ارتباط با معماری معاونت.</p><details><summary>معیار عبور</summary><p>بررسی هم‌پوشانی ابزارها، کیفیت فیلدها، جریان داده، نقش‌ها، کنترل‌ها و گزارش‌پذیری. خروجی: نسخه بهینه و گزارش تصمیم برای معاون.</p></details></article></div>
-<div class="governance-flow-connector" aria-hidden="true"><span>ادامه مسیر بررسی و تصمیم‌گیری</span><b>↓</b></div>
-<div class="governance-flow-row governance-flow-row-last"><article class="governance-step decision"><span class="step-no">۰۵</span><small>معاون</small><h3>تصمیم و تصویب مدیریتی</h3><p>بررسی نسخه نهایی و اتخاذ تصمیم رسمی.</p><div class="governance-decision"><div class="yes"><b>تأیید</b>ورود به آماده‌سازی اجرا</div><div class="revise"><b>اصلاح</b>بازگشت به مرحله تعیین‌شده</div><div class="no"><b>عدم تصویب</b>توقف و ثبت علت تصمیم</div></div><details><summary>ضابطه تصمیم</summary><p>تصمیم باید همراه با تاریخ، مرجع، نسخه بررسی‌شده و توضیح یا شروط تصویب ثبت شود. تغییر ماهوی پس از تصویب، مستلزم طی مجدد مسیر تأیید است.</p></details></article>
-<article class="governance-step deploy"><span class="step-no">۰۶</span><small>مرکز و اداره مالک</small><h3>آموزش و آماده‌سازی</h3><p>آماده‌سازی کاربران و اطمینان از امکان اجرای صحیح.</p><details><summary>خروجی‌های لازم</summary><p>راهنمای تکمیل، محتوای آموزشی، فهرست گروه‌های هدف، ثبت آموزش یا اطلاع‌رسانی و رفع ابهام‌های اجرایی.</p></details></article>
-<article class="governance-step deploy"><span class="step-no">۰۷</span><small>مرجع ابلاغ مدیریتی</small><h3>ابلاغ و انتشار نسخه معتبر</h3><p>تعیین شماره ابلاغ، تاریخ اجرا و نسخه لازم‌الاجرا.</p><details><summary>کنترل انتشار</summary><p>نسخه معتبر باید یکتا و قابل تشخیص باشد؛ نسخه‌های قبلی از دسترس استفاده جاری خارج و برای سوابق نگهداری شوند. اداره‌های بهره‌بردار از تغییر مطلع می‌شوند.</p></details></article>
-<article class="governance-step monitor"><span class="step-no">۰۸</span><small>اداره‌های بهره‌بردار و مرکز</small><h3>اجرا، پایش و بازنگری</h3><p>سنجش میزان استفاده، کیفیت داده، اثربخشی و نیاز به اصلاح.</p><details><summary>خروجی‌های پایش</summary><p>ثبت بازخورد کاربران، خطاها و نواقص، شاخص‌های استفاده، پیشنهاد اصلاح و تعیین موعد بازنگری. اصلاحات ماهوی دوباره وارد چرخه بررسی و تصویب می‌شوند.</p></details></article></div>
+<div class="structure-section-head"><div><span class="structure-kicker">چرخه عمر کاربرگ</span><h2>فرایند تدوین، تصویب و بهره‌برداری</h2></div><p>ده گام روشن؛ از تعریف نیاز تا بازنگری و کنترل نسخه</p></div>
+<p class="intro-copy">چرخه با شناسایی نیاز واقعی و تعیین اداره‌های بهره‌بردار آغاز می‌شود. پیش‌نویس و شناسنامه تدوین و در اداره مالک و گروه اندیشه‌ورز و خبرگان بررسی می‌شود؛ مرکز اشراف و راهبری پس از تحلیل و رفع تعارض‌ها، نسخه بهینه را برای تصمیم معاون آماده می‌کند. پس از تصویب، آموزش و اطلاع‌رسانی، ابلاغ مدیریتی و ثبت در فهرست رسمی انجام می‌شود. سپس ابزار وارد بهره‌برداری، پایش و بازنگری دوره‌ای خواهد شد.</p>
+<p class="governance-flow-caption">جهت حرکت در ردیف نخست از راست به چپ است؛ مسیر از انتهای ردیف اول به ابتدای ردیف دوم می‌پیچد و در ردیف دوم از چپ به راست ادامه پیدا می‌کند. پیکان‌ها جهت جریان را مشخص می‌کنند. برای دیدن ورودی، اقدام، خروجی و معیار عبور هر گام، جزئیات آن را باز کنید.</p>
+<div class="governance-flow" aria-label="فلوچارت ده مرحله‌ای چرخه عمر کاربرگ">
+<div class="governance-flow-row governance-flow-row-first">
+<article class="governance-step"><span class="step-no">۰۱</span><small>اداره متقاضی و بهره‌برداران</small><h3>شناسایی نیاز و تعیین بهره‌بردار</h3><p>تعریف مسئله، ضرورت، مخاطب و محل استفاده ابزار.</p><details><summary>ورودی، اقدام و خروجی</summary><p><b>ورودی:</b> نیاز عملیاتی، الزام یا تصمیم مدیریتی. <b>اقدام:</b> تحلیل مسئله و شناسایی کاربران. <b>خروجی:</b> درخواست روشن با اداره مالک پیشنهادی و فهرست بهره‌برداران.</p></details></article>
+<article class="governance-step"><span class="step-no">۰۲</span><small>اداره مالک با مشارکت بهره‌برداران</small><h3>تدوین پیش‌نویس و شناسنامه</h3><p>طراحی ساختار، فیلدها، دستورالعمل تکمیل و نسخه اولیه.</p><details><summary>ورودی، اقدام و خروجی</summary><p><b>ورودی:</b> درخواست تأییدشده. <b>اقدام:</b> تدوین محتوا، تعیین نوع داده، نقش‌ها، کنترل‌ها و پیوندهای داده‌ای. <b>خروجی:</b> پیش‌نویس نسخه‌دار و شناسنامه مقدماتی.</p></details></article>
+<article class="governance-step"><span class="step-no">۰۳</span><small>اداره مالک</small><h3>بررسی اداره مالک</h3><p>کنترل ضرورت، صحت تخصصی، قابلیت اجرا و عدم تکرار.</p><details><summary>معیار عبور</summary><p>تأیید محتوای تخصصی، تعیین مسئول پاسخ‌گو، اصلاح نقص‌ها و اعلام نظر مکتوب. خروجی: پیش‌نویس تأییدشده برای داوری خبرگانی.</p></details></article>
+<article class="governance-step"><span class="step-no">۰۴</span><small>گروه اندیشه‌ورز و خبرگان</small><h3>داوری تخصصی و اجرایی</h3><p>بررسی تخصصی، اجرایی، حقوقی و داده‌ای متناسب با ابزار.</p><details><summary>معیار عبور</summary><p>ثبت نظر مستقل خبرگان، نقاط قوت و ابهام، پیشنهاد اصلاحی و جمع‌بندی گروه؛ هر نظر به نسخه مشخصی از پیش‌نویس متصل باشد.</p></details></article>
+<article class="governance-step"><span class="step-no">۰۵</span><small>مرکز اشراف و راهبری</small><h3>تحلیل و بهینه‌سازی</h3><p>تجمیع نظرات، رفع تعارض و هم‌پوشانی و کنترل معماری.</p><details><summary>خروجی و معیار عبور</summary><p>کنترل کیفیت فیلدها، جریان داده، نقش‌ها، گزارش‌پذیری و ارتباط با بانک‌ها و فرایندها. خروجی: نسخه بهینه، گزارش تحلیل و پیشنهاد تصمیم برای معاون.</p></details></article>
 </div>
-<div class="governance-loop"><b>چرخه بازخورد و اصلاح:</b> اگر در بررسی تخصصی، داوری خبرگان یا تحلیل مرکز نقصی مشاهده شود، پرونده برای تکمیل به اداره مالک بازمی‌گردد. اگر معاون اصلاح بخواهد، محل بازگشت و موارد اصلاحی باید صریح ثبت شود. در مرحله بهره‌برداری نیز بازخورد و نتایج پایش، مبنای آغاز نسخه بعدی است.</div>
-<div class="governance-rule"><b>قاعده انتشار و بهره‌برداری رسمی:</b> ابزار تا پیش از تأیید معاون، تکمیل آموزش و اطلاع‌رسانی، ثبت مرجع و شماره ابلاغ و تعیین تاریخ اجرا، صرفاً «پیشنهادی یا در دست بررسی» است؛ نباید به‌عنوان ابزار رسمی و لازم‌الاجرا در اختیار اداره‌ها قرار گیرد. فهرست ابزارهای رسمی باید فقط نسخه معتبر و ابلاغ‌شده را از ابزارهای در حال بررسی متمایز کند.</div>
+<div class="governance-row-turn"><div class="turn-path"></div><span>انتقال از بررسی و آماده‌سازی به تصمیم و اجرا</span></div>
+<div class="governance-flow-row governance-flow-row-last">
+<article class="governance-step decision"><span class="step-no">۰۶</span><small>معاون</small><h3>تصویب یا تعیین تکلیف</h3><p>بررسی نسخه نهایی و اتخاذ تصمیم رسمی.</p><div class="governance-decision"><div class="yes"><b>تأیید</b>ورود به آموزش و آماده‌سازی اجرا</div><div class="revise"><b>اصلاح</b>بازگشت به گام مشخص با ثبت موارد اصلاحی</div><div class="no"><b>عدم تصویب</b>توقف پرونده و ثبت علت تصمیم</div></div><details><summary>ضابطه تصمیم</summary><p>تاریخ، مرجع، نسخه بررسی‌شده، شروط تصویب و توضیحات باید ثبت شوند. تغییر ماهوی پس از تصویب، نیازمند طی مجدد مسیر تأیید است.</p></details></article>
+<article class="governance-step deploy"><span class="step-no">۰۷</span><small>مرکز و اداره مالک</small><h3>آموزش و اطلاع‌رسانی</h3><p>آماده‌سازی کاربران و تشریح شیوه تکمیل و کاربرد ابزار.</p><details><summary>خروجی‌های لازم</summary><p>راهنمای تکمیل، محتوای آموزشی، گروه‌های هدف، ثبت آموزش و اطلاع‌رسانی و رفع ابهام‌های اجرایی.</p></details></article>
+<article class="governance-step deploy"><span class="step-no">۰۸</span><small>مرجع ابلاغ مدیریتی</small><h3>ابلاغ مدیریتی</h3><p>تعیین مرجع، شماره ابلاغ، تاریخ اجرا و نسخه لازم‌الاجرا.</p><details><summary>کنترل ابلاغ</summary><p>ابلاغ باید به نسخه مشخص متصل باشد و مخاطبان، دامنه اجرا و تاریخ اثرگذاری در آن روشن باشد.</p></details></article>
+<article class="governance-step deploy"><span class="step-no">۰۹</span><small>مرکز اشراف و راهبری</small><h3>ثبت در فهرست رسمی ابزارها</h3><p>ثبت شناسنامه نهایی و تفکیک از ابزارهای پیشنهادی.</p><details><summary>شرط ثبت رسمی</summary><p>تصویب معاون، آموزش و اطلاع‌رسانی، ابلاغ مدیریتی، تاریخ اجرا و نسخه معتبر باید تکمیل و مستند شده باشد. نسخه‌های پیشین فقط برای سوابق نگهداری می‌شوند.</p></details></article>
+<article class="governance-step monitor"><span class="step-no">۱۰</span><small>اداره‌های بهره‌بردار، مالک و مرکز</small><h3>بهره‌برداری، پایش و بازنگری</h3><p>سنجش استفاده، کیفیت داده، اثربخشی و کنترل نسخه.</p><details><summary>خروجی‌های پایش</summary><p>ثبت بازخورد، خطاها، شاخص‌های استفاده، پیشنهاد اصلاح، مسئول و موعد بازنگری. اصلاحات ماهوی دوباره وارد چرخه بررسی و تصویب می‌شوند.</p></details></article>
+</div>
+</div>
+<div class="governance-loop"><b>مسیرهای بازگشت و بازخورد:</b><span>نقص در تدوین یا بررسی تخصصی ← بازگشت به اداره مالک برای تکمیل؛ درخواست اصلاح معاون ← بازگشت به گام تعیین‌شده و ثبت موارد اصلاحی؛ بازخورد بهره‌برداری و نتایج پایش ← آغاز بازنگری نسخه و طی مجدد مراحل متناسب با میزان تغییر.</span></div>
+<div class="governance-rule"><b>قاعده انتشار رسمی:</b> ثبت اولیه در بانک به معنی تصویب یا مجوز استفاده نیست. ابزار تنها پس از تأیید معاون، تکمیل آموزش و اطلاع‌رسانی، ابلاغ مدیریتی و ثبت کامل شناسنامه و نسخه معتبر در فهرست رسمی، مجاز به بهره‌برداری رسمی است.</div>
 </section>
 <section class="portal-section" id="governance">
-<div class="structure-section-head"><div><span class="structure-kicker">چرخه عمر کاربرگ</span><h2>مالکیت، تصویب و راهبری</h2></div><p>از شناسایی نیاز تا بازنگری نسخه</p></div>
-<p class="intro-copy">اداره مالک، مسئول نیازسنجی، تدوین محتوای تخصصی، صحت اطلاعات و پاسخ‌گویی نسبت به ابزار است. اداره‌های بهره‌بردار در طراحی و آزمون ابزار مشارکت می‌کنند. گروه اندیشه‌ورز و خبرگان نقش داوری تخصصی دارند و مرکز اشراف و راهبری، هماهنگی بین‌اداره‌ای، کنترل کیفیت، یکپارچگی داده‌ها و پیگیری اجرای ضوابط را بر عهده می‌گیرد. تصویب نهایی و اجازه انتشار رسمی با معاون است.</p>
+<div class="structure-section-head"><div><span class="structure-kicker">مالکیت، تصویب و راهبری</span><h2>مسئولیت‌ها و ضوابط کنترل ابزار</h2></div><p>تفکیک نقش‌ها برای پاسخ‌گویی و جلوگیری از ابزارهای موازی</p></div>
+<p class="intro-copy">هر اداره مالک، نیاز تخصصی و محتوای ابزارهای حوزه خود را تعریف می‌کند و اداره‌های بهره‌بردار نیز باید در طراحی، آزمون و اصلاح مشارکت داشته باشند. گروه اندیشه‌ورز و خبرگان، پیش‌نویس را از نظر تخصصی و اجرایی بررسی و نظر مکتوب ارائه می‌کنند. مرکز اشراف و راهبری، نظرات را تحلیل می‌کند، تعارض‌ها و هم‌پوشانی‌ها را رفع می‌کند و نسخه بهینه را برای تصمیم معاون آماده می‌سازد. پس از تأیید معاون، ابزار وارد مرحله آموزش و اطلاع‌رسانی و سپس ابلاغ مدیریتی می‌شود؛ تنها پس از تکمیل این مراحل در فهرست رسمی ابزارهای اختصاصی معاونت قرار می‌گیرد.</p>
+<div class="governance-roles">
+<article class="governance-role"><b>اداره مالک</b><p>تعریف نیاز و محتوای تخصصی، تدوین و اصلاح پیش‌نویس، تعیین مسئول پاسخ‌گو و پیگیری بازنگری.</p></article>
+<article class="governance-role"><b>اداره‌های بهره‌بردار</b><p>مشارکت در طراحی و آزمون، اعلام نیازهای اجرایی، استفاده از نسخه معتبر و ارائه بازخورد.</p></article>
+<article class="governance-role"><b>گروه اندیشه‌ورز و خبرگان</b><p>داوری تخصصی و اجرایی، شناسایی نقص و تعارض و ارائه نظر مکتوب و مستند به نسخه.</p></article>
+<article class="governance-role"><b>مرکز اشراف و راهبری</b><p>تحلیل نظرات، رفع هم‌پوشانی، کنترل کیفیت و معماری، آماده‌سازی نسخه بهینه و پایش نظام ابزارها.</p></article>
+</div>
 <div class="intro-grid">
 <article class="intro-card"><h3>شناسنامه الزامی هر کاربرگ</h3><ul><li>شناسه یکتا، عنوان و نوع ابزار</li><li>اداره مالک و واحدهای استفاده‌کننده</li><li>هدف، دامنه و زمان استفاده</li><li>بانک داده، فرایند و گردش کار مرتبط</li><li>نسخه، وضعیت، تاریخ تصویب و اجرا</li><li>مسئول بازنگری و سوابق تغییر</li></ul></article>
-<article class="intro-card"><h3>معیارهای پذیرش ابزار اختصاصی معاونت</h3><ul><li>مسئله و نیاز واقعی و مخاطب بهره‌بردار مشخص باشد</li><li>با ابزارهای موجود تکراری یا متعارض نباشد</li><li>نظر گروه اندیشه‌ورز و خبرگان مستند باشد</li><li>تحلیل و اصلاح مرکز ثبت شده باشد</li><li>تأیید معاون، آموزش و ابلاغ مدیریتی تکمیل شده باشد</li><li>مالک، نسخه معتبر و موعد بازنگری مشخص باشد</li></ul></article><article class="intro-card"><h3>کنترل‌های مدیریتی</h3><ul><li>جلوگیری از انتشار نسخه‌های متعارض</li><li>کنترل فرم‌های ناقص یا بدون مالک</li><li>شناسایی فرم‌های بلااستفاده و تکراری</li><li>بررسی کیفیت داده‌های دریافتی</li><li>ثبت تغییرات و اطلاع‌رسانی به کاربران</li></ul></article>
+<article class="intro-card"><h3>معیارهای پذیرش ابزار اختصاصی معاونت</h3><ul><li>مسئله و نیاز واقعی و مخاطب بهره‌بردار مشخص باشد</li><li>با ابزارهای موجود تکراری یا متعارض نباشد</li><li>نظر گروه اندیشه‌ورز و خبرگان مستند باشد</li><li>تحلیل و اصلاح مرکز ثبت شده باشد</li><li>تأیید معاون، آموزش و ابلاغ مدیریتی تکمیل شده باشد</li><li>مالک، نسخه معتبر و موعد بازنگری مشخص باشد</li></ul></article>
+<article class="intro-card"><h3>کنترل‌های مدیریتی</h3><ul><li>جلوگیری از انتشار نسخه‌های متعارض</li><li>کنترل فرم‌های ناقص یا بدون مالک</li><li>شناسایی فرم‌های بلااستفاده و تکراری</li><li>بررسی کیفیت داده‌های دریافتی</li><li>ثبت تغییرات و اطلاع‌رسانی به کاربران</li></ul></article>
 </div>
-<div class="intro-callout"><b>قاعده معماری:</b> بانک کاربرگ‌ها، صورتجلسه‌ها و فرم‌ها یکی از بانک‌های رسمی داده معاونت است و شناسنامه آن در فهرست بانک‌های داده معاونت ثبت می‌شود. به دلیل اهمیت اجرایی، همین بانک از طریق منوی اختصاصی نیز در دسترس است. هر کاربرگ جدید یا اصلاح‌شده باید در بانک مرکزی ثبت و ارتباط آن با اداره مالک، بانک داده، فرایند و گردش کار هم‌زمان تکمیل شود.</div>
+<div class="intro-callout"><b>قاعده معماری:</b> بانک کاربرگ‌ها، صورتجلسه‌ها و فرم‌ها یکی از بانک‌های رسمی داده معاونت است و شناسنامه آن در فهرست بانک‌های داده معاونت ثبت می‌شود. هر ابزار جدید یا اصلاح‌شده باید در بانک مرکزی ثبت و ارتباط آن با اداره مالک، بانک داده، فرایند و گردش کار هم‌زمان تکمیل شود.</div>
 </section>
 <section class="portal-section">
 <div class="structure-section-head"><div><span class="structure-kicker">مرجع ثبت و مدیریت</span><h2>بانک کاربرگ، صورتجلسه، فرم معاونت</h2></div><p>فهرست ابزارهای ثبت اولیه، در حال بررسی، مصوب و ابلاغ‌شده</p></div>
