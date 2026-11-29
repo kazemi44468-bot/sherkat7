@@ -2,7 +2,9 @@
 const d=document,w=window;
 const $=id=>d.getElementById(id);
 const statusText=(id,msg)=>{const el=$(id);if(el)el.textContent=msg};
-const nextNumberKey='sherkat7.bank-registry.next-number.v1';\nconst legacyCodeMap={"S7-CC-BNK-001":"100","S7-CC-BNK-002":"101","S7-CC-BNK-003":"102","S7-CC-BNK-004":"103","S7-CC-BNK-005":"104","S7-CC-BNK-006":"105","S7-01-BNK-001":"106","S7-06-BNK-001":"107","S7-CC-BNK-007":"108","S7-01-BNK-002":"109","S7-01-BNK-003":"110","S7-02-BNK-001":"111","S7-02-BNK-002":"112","S7-03-BNK-001":"113","S7-04-BNK-001":"114","S7-07-BNK-001":"115","S7-08-BNK-001":"116","S7-01-BNK-004":"117","S7-01-BNK-005":"118","S7-01-BNK-006":"119","S7-02-BNK-003":"120"};\nconst owners=['مرکز راهبری','مرکز راهبری و اداره مجری','اداره ۰۱','اداره ۰۲','اداره ۰۳','اداره ۰۴','اداره ۰۵','اداره ۰۶','اداره ۰۷','اداره ۰۸'];
+const nextNumberKey='sherkat7.bank-registry.next-number.v1';
+const legacyCodeMap={"S7-CC-BNK-001":"100","S7-CC-BNK-002":"101","S7-CC-BNK-003":"102","S7-CC-BNK-004":"103","S7-CC-BNK-005":"104","S7-CC-BNK-006":"105","S7-01-BNK-001":"106","S7-06-BNK-001":"107","S7-CC-BNK-007":"108","S7-01-BNK-002":"109","S7-01-BNK-003":"110","S7-02-BNK-001":"111","S7-02-BNK-002":"112","S7-03-BNK-001":"113","S7-04-BNK-001":"114","S7-07-BNK-001":"115","S7-08-BNK-001":"116","S7-01-BNK-004":"117","S7-01-BNK-005":"118","S7-01-BNK-006":"119","S7-02-BNK-003":"120"};
+const owners=['مرکز راهبری','مرکز راهبری و اداره مجری','اداره ۰۱','اداره ۰۲','اداره ۰۳','اداره ۰۴','اداره ۰۵','اداره ۰۶','اداره ۰۷','اداره ۰۸'];
 const proposed=[
 {id:'bank-interaction-tracker',code:'108',title:'بانک پیگیری تعاملات با اداره‌ها',owner:'مرکز راهبری',description:'جلسات، مراحل شناخت، توافق‌ها و پیشرفت تعامل با هشت اداره',topic:'ثبت جلسات، مراحل بررسی، مسئول پیگیری، جمع‌بندی و وضعیت اقدام با هر اداره',scope:'مشترک',status:'فعال',links:['department-01','department-02','department-03','department-04','department-05','department-06','department-07','department-08']},
 {id:'bank-assets-01',code:'109',title:'بانک اموال و تجهیزات',owner:'اداره ۰۱',description:'دارایی‌ها، تحویل، تحول، محل استقرار و وضعیت تجهیزات',topic:'شناسنامه اموال، تخصیص، تحویل و تحول، تعمیر و اسقاط',scope:'تخصصی',status:'پیشنهادی',links:['department-01','bank-people']},
@@ -24,12 +26,17 @@ const fa=n=>Number(n||0).toLocaleString('fa-IR');
 const norm=s=>String(s||'').trim().toLocaleLowerCase('fa');
 const getBanks=()=>api.all().filter(x=>x.kind==='bank');
 function ensureSeed(){
- const existing=getBanks();let failed=false;
- proposed.forEach(item=>{if(!existing.some(x=>x.id===item.id)&&!api.register('bank',item))failed=true});
+ let existing=getBanks(),failed=false;
+ existing.forEach(item=>{const migrated=legacyCodeMap[item.code];if(migrated&&item.code!==migrated&&!api.register('bank',{...item,code:migrated}))failed=true});
+ existing=getBanks();
+ proposed.forEach(item=>{const found=existing.find(x=>x.id===item.id);if(!found){if(!api.register('bank',item))failed=true}else if(found.code!==item.code&&!api.register('bank',{...found,code:item.code}))failed=true});
  records=getBanks();
- if(failed)statusText('registry-status','ذخیره برخی بانک‌های پایه در حافظه محلی انجام نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کنید.');
+ const max=records.reduce((n,x)=>Math.max(n,Number(x.code)||0),99);
+ try{const saved=Number(localStorage.getItem(nextNumberKey)||0);if(!saved||saved<=max)localStorage.setItem(nextNumberKey,String(max+1))}catch(e){}
+ if(failed)statusText('registry-status','ذخیره برخی شناسنامه‌ها انجام نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کنید.');
 }
 function labelFor(x){return x.code?x.code+' · '+x.title:x.title}
+let viewMode='cards';
 function render(){
  records=getBanks();
  const query=norm($('bank-search').value),owner=$('bank-owner-filter').value,st=$('bank-status-filter').value;
@@ -38,12 +45,18 @@ function render(){
  $('count-active').textContent=fa(records.filter(x=>x.status==='فعال').length);
  $('count-development').textContent=fa(records.filter(x=>x.status==='در حال توسعه').length);
  $('count-proposed').textContent=fa(records.filter(x=>['پیشنهادی','متوقف'].includes(x.status)).length);
- const list=$('bank-list');
+ const list=$('bank-list'),tableWrap=$('bank-table-wrap'),tableBody=$('bank-table-body');
+ list.hidden=viewMode!=='cards';if(tableWrap)tableWrap.hidden=viewMode!=='table';
  list.innerHTML=filtered.length?filtered.sort((a,b)=>String(a.code||'').localeCompare(String(b.code||''))).map(x=>{
   const relations=(x.links||[]).map(id=>api.all().find(y=>y.id===id)).filter(Boolean);
   return '<article class="bank-card"><div class="bank-card-top"><span class="bank-code">'+esc(x.code||'بدون کد')+'</span><span class="bank-type">'+esc(x.scope||'تعریف‌نشده')+'</span></div><h3>'+esc(x.title)+'</h3><p>'+esc(x.topic||x.description||'موضوع بانک هنوز تکمیل نشده است')+'</p><div class="bank-meta"><span>مالک: '+esc(x.owner||'تعریف نشده')+'</span><span>وضعیت: '+esc(x.status||'نیازمند تعیین')+'</span>'+(x.module?'<span>ماژول: '+esc(x.module)+'</span>':'')+'</div><div class="bank-relations">'+(relations.length?relations.map(r=>'<span>'+esc(r.title)+'</span>').join(''):'<span>ارتباطی ثبت نشده</span>')+'</div><div class="bank-card-actions"><button class="action-btn" type="button" data-edit="'+esc(x.id)+'">ویرایش شناسنامه</button></div></article>';
  }).join(''):'<div class="empty-state">بانکی با این مشخصات پیدا نشد.</div>';
  list.querySelectorAll('[data-edit]').forEach(btn=>btn.addEventListener('click',()=>openEditor(btn.dataset.edit)));
+ if(tableBody)tableBody.innerHTML=filtered.length?filtered.sort((a,b)=>Number(a.code)-Number(b.code)).map(x=>{
+  const relations=(x.links||[]).map(id=>api.all().find(y=>y.id===id)).filter(Boolean);
+  return '<tr><td class="table-code">'+esc(x.code)+'</td><td class="table-title">'+esc(x.title)+'</td><td>'+esc(x.scope||'—')+'</td><td>'+esc(x.owner||'—')+'</td><td>'+esc(x.topic||x.description||'—')+'</td><td>'+esc(x.status||'—')+'</td><td class="table-links">'+(relations.map(r=>esc(r.title)).join('، ')||'—')+'</td><td><button class="action-btn" type="button" data-edit="'+esc(x.id)+'">ویرایش</button></td></tr>';
+ }).join(''):'<tr><td colspan="8">بانکی با این مشخصات پیدا نشد.</td></tr>';
+ if(tableBody)tableBody.querySelectorAll('[data-edit]').forEach(btn=>btn.addEventListener('click',()=>openEditor(btn.dataset.edit)));
  const ownerOptions=[...new Set(records.map(x=>x.owner).filter(Boolean))].sort();
  const select=$('bank-owner-filter'),old=select.value;
  select.innerHTML='<option value="">همه مالک‌ها</option>'+ownerOptions.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
@@ -54,11 +67,10 @@ function relationChoices(selected=[]){
  const all=api.all().filter(x=>x.kind!=='bank'||x.id!==editing);
  $('bank-relations').innerHTML=all.map(x=>'<label><input type="checkbox" value="'+esc(x.id)+'" '+(selected.includes(x.id)?'checked':'')+'> '+esc(x.title)+'</label>').join('')||'<span>جزء دیگری برای ارتباط ثبت نشده است.</span>';
 }
-function nextCode(owner){
- const raw=String(owner).match(/[۰-۹0-9]{2}/)?.[0]||'01';const prefix=owner==='مرکز راهبری'||owner==='مرکز راهبری و اداره مجری'?'CC':raw.replace(/[۰-۹]/g,ch=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(ch));
- const codes=records.map(x=>x.code||'').filter(x=>x.startsWith('S7-'+prefix+'-BNK-'));
- const max=codes.reduce((n,x)=>Math.max(n,Number(x.split('-').pop())||0),0);
- return 'S7-'+prefix+'-BNK-'+String(max+1).padStart(3,'0');
+function nextCode(){
+ const max=records.reduce((n,x)=>Math.max(n,Number(x.code)||0),99);
+ let next=max+1;try{next=Math.max(next,Number(localStorage.getItem(nextNumberKey)||next))}catch(e){}
+ return String(next).padStart(3,'0');
 }
 function openEditor(id=null){
  editing=id;
@@ -80,6 +92,8 @@ function closeEditor(){editing=null;$('bank-form').reset();$('bank-editor').hidd
 $('new-bank').addEventListener('click',()=>openEditor());
 $('show-cards')?.addEventListener('click',()=>{viewMode='cards';$('show-cards').setAttribute('aria-pressed','true');$('show-table').setAttribute('aria-pressed','false');render()});
 $('show-table')?.addEventListener('click',()=>{viewMode='table';$('show-cards').setAttribute('aria-pressed','false');$('show-table').setAttribute('aria-pressed','true');render()});
+$('show-cards')?.addEventListener('click',()=>{viewMode='cards';$('show-cards').setAttribute('aria-pressed','true');$('show-table').setAttribute('aria-pressed','false');render()});
+$('show-table')?.addEventListener('click',()=>{viewMode='table';$('show-cards').setAttribute('aria-pressed','false');$('show-table').setAttribute('aria-pressed','true');render()});
 $('cancel-edit').addEventListener('click',closeEditor);
 
 $('bank-form').addEventListener('submit',e=>{
@@ -92,6 +106,7 @@ $('bank-form').addEventListener('submit',e=>{
  const id=old?.id||('bank-'+Date.now().toString(36));
  const record={id,code,title,owner:$('bank-owner').value,ownerUnit:$('bank-owner').value,scope:$('bank-scope').value,status:$('bank-status').value,topic:$('bank-topic').value.trim(),description:$('bank-topic').value.trim(),module:$('bank-module').value.trim(),links};
  const ok=api.register('bank',record);
+ if(ok&&!old){try{localStorage.setItem(nextNumberKey,String(Number(code)+1))}catch(e){}}
  if(!ok){statusText('form-status','ثبت اطلاعات انجام نشد؛ فیلدهای اصلی را بررسی کنید.');return}
  closeEditor();render();statusText('registry-status','شناسنامه «'+title+'» ثبت شد. تغییرات در دفتر محلی ذخیره و نقشه معماری به‌روزرسانی شد.');
 });
@@ -107,11 +122,15 @@ async function importBackup(file){
  try{
   const payload=JSON.parse(await file.text());
   if(!payload||payload.format!=='sherkat7-bank-registry'||payload.version!==1||!Array.isArray(payload.data)||!payload.data.every(x=>x&&x.kind==='bank'&&x.id&&x.title&&x.code&&Array.isArray(x.links))){statusText('registry-status','فایل معتبر نیست؛ اطلاعات فعلی تغییری نکرد.');return}
-  const incomingCodes=payload.data.map(x=>x.code);\n  if(!incomingCodes.every(x=>/^\\d{3}$/.test(String(x)))){statusText('registry-status','شناسه همه بانک‌ها باید عدد انگلیسی سه‌رقمی باشد؛ اطلاعات فعلی حفظ شد.');return}
+  const incomingCodes=payload.data.map(x=>x.code);
+  if(!incomingCodes.every(x=>/^\d{3}$/.test(String(x)))){statusText('registry-status','شناسه همه بانک‌ها باید عدد انگلیسی سه‌رقمی باشد؛ اطلاعات فعلی حفظ شد.');return}
+  if(!incomingCodes.every(x=>/^\\d{3}$/.test(String(x)))){statusText('registry-status','شناسه همه بانک‌ها باید عدد انگلیسی سه‌رقمی باشد؛ اطلاعات فعلی حفظ شد.');return}
   if(new Set(incomingCodes).size!==incomingCodes.length||payload.data.some(x=>records.some(current=>current.code===x.code&&current.id!==x.id))){statusText('registry-status','در فایل کد تکراری یا متعارض وجود دارد؛ اطلاعات فعلی حفظ شد.');return}
   if(!w.confirm('بانک‌های داخل فایل به دفتر فعلی اضافه یا با رکورد هم‌کد خود به‌روزرسانی می‌شوند. ادامه می‌دهید؟'))return;
   let restored=0;for(const x of payload.data){if(!api.register('bank',x))break;restored++}
-  try{localStorage.setItem(nextNumberKey,String(Math.max(...payload.data.map(x=>Number(x.code)||99))+1))}catch(e){}\n  render();statusText('registry-status',restored===payload.data.length?'بازیابی انجام شد؛ '+fa(restored)+' شناسنامه در دفتر محلی ثبت شد.':'بازیابی ناقص ماند؛ '+fa(restored)+' شناسنامه ثبت شد. فضای ذخیره‌سازی را بررسی کنید.');
+  try{localStorage.setItem(nextNumberKey,String(Math.max(...payload.data.map(x=>Number(x.code)||99))+1))}catch(e){}
+  try{localStorage.setItem(nextNumberKey,String(Math.max(...payload.data.map(x=>Number(x.code)||99))+1))}catch(e){}
+  render();statusText('registry-status',restored===payload.data.length?'بازیابی انجام شد؛ '+fa(restored)+' شناسنامه در دفتر محلی ثبت شد.':'بازیابی ناقص ماند؛ '+fa(restored)+' شناسنامه ثبت شد. فضای ذخیره‌سازی را بررسی کنید.');
  }catch(e){statusText('registry-status','خواندن فایل ممکن نشد؛ فایل JSON را بررسی کنید.')}
 }
 $('export-banks').addEventListener('click',exportBackup);
