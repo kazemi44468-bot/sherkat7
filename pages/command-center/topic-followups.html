@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffaf5">
+<meta name="description" content="ثبت، اولویت‌بندی، برنامه‌ریزی و پیگیری موضوعات مورد درخواست معاون و نیازهای معاونت هفت">
+<title>موضوعات پیگیری | معاونت هفت</title>
+<link rel="preload" href="../../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=tarhha-shell-20261129-2">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<style>
+.topic-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.topic-head p{max-width:760px}
+.topic-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}
+.topic-stat{border:1px solid #e2e7df;border-radius:10px;padding:11px;background:#fff}.topic-stat small,.topic-stat b{display:block}.topic-stat small{font-size:10px;color:#778178}.topic-stat b{font-size:19px;color:#4a6254;margin-top:5px}
+.topic-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.topic-toolbar input,.topic-toolbar select,.topic-form input,.topic-form select,.topic-form textarea{font:inherit;font-size:11px;border:1px solid #dce3da;border-radius:8px;padding:9px 10px;background:#fff;color:#3e4e43;min-width:0}.topic-toolbar input{flex:1;min-width:190px}.topic-toolbar select{min-width:135px}
+.topic-btn{font:inherit;font-size:10.5px;border:1px solid #d9e1d7;border-radius:8px;padding:8px 12px;background:#fff;color:#496253;cursor:pointer}.topic-btn.primary{background:#526d5d;color:#fff;border-color:#526d5d}.topic-btn.danger{color:#995d54;border-color:#ead8d4}.topic-btn:focus,.topic-form input:focus,.topic-form select:focus,.topic-form textarea:focus{outline:2px solid #c4d3c4;outline-offset:1px}
+.topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.topic-card{border:1px solid #e1e7df;border-radius:11px;padding:13px;background:#fff;min-width:0}
+.topic-card-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.topic-card h3{font-size:13px;color:#405b4d;margin:0 0 7px;line-height:1.8}.topic-meta{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}.topic-chip{font-size:9px;border:1px solid #e4e8e1;border-radius:20px;padding:3px 8px;color:#69756b;background:#fafbf9}.topic-chip.high{color:#946b36;background:#fcf8ef;border-color:#eee3ce}.topic-chip.urgent{color:#995d54;background:#fcf5f3;border-color:#eedbd6}.topic-card p{font-size:10.5px;line-height:1.9;margin:7px 0;color:#5e6a60}.topic-progress{height:6px;background:#edf0eb;border-radius:8px;overflow:hidden;margin:8px 0}.topic-progress span{display:block;height:100%;background:#8ca18d;border-radius:8px}
+.topic-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 9px;margin:9px 0}.topic-checks label{font-size:9.5px;color:#647065;display:flex;align-items:center;gap:5px}.topic-checks input{accent-color:#68816e}
+.topic-card-actions{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid #edf0eb;padding-top:9px;margin-top:9px}
+.topic-empty{border:1px dashed #d9e2d8;border-radius:11px;padding:24px;text-align:center;color:#748076;background:#fbfcfa;font-size:11px;grid-column:1/-1}
+.topic-form-wrap{border:1px solid #dfe6dc;border-radius:12px;padding:14px;background:#fafbf8;margin:14px 0}.topic-form-wrap[hidden]{display:none}
+.topic-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.topic-field{display:flex;flex-direction:column;gap:5px;min-width:0}.topic-field.full{grid-column:1/-1}.topic-field label{font-size:10px;color:#536458}.topic-field textarea{min-height:72px;resize:vertical;line-height:1.9}.topic-field small{font-size:9px;color:#899289}
+.topic-form-actions{display:flex;gap:7px;flex-wrap:wrap;grid-column:1/-1;padding-top:5px}
+.topic-stage-template{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:7px 0}.topic-stage-template label{font-size:9.5px;display:flex;align-items:center;gap:5px;background:#fff;border:1px solid #e4e9e1;border-radius:7px;padding:7px}.topic-stage-template input{accent-color:#68816e}
+.topic-privacy{font-size:9.5px;color:#7d877e;border-right:3px solid #b9c5b8;padding:7px 10px;margin:10px 0;background:#f7f9f5;line-height:1.9}
+@media(max-width:760px){.topic-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.topic-list{grid-template-columns:1fr}.topic-form{grid-template-columns:1fr}.topic-field.full,.topic-form-actions{grid-column:auto}.topic-stage-template{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.topic-toolbar,.topic-form-wrap,.topic-card-actions,.pdf-export-btn{display:none!important}.topic-list{grid-template-columns:1fr 1fr}.topic-card{break-inside:avoid}}
+</style>
+</head>
+<body class="sp-main" data-sidebar-page="topic-followups">
+<main class="wrap">
+<nav class="portal-page-nav" aria-label="بخش‌های موضوعات پیگیری">
+<div class="page-nav-group"><strong>مدیریت موضوعات</strong><div><a href="#register">فهرست پیگیری</a><a href="#create-topic">ثبت موضوع جدید</a><a href="#workflow">چرخه رسیدگی</a></div></div>
+</nav>
+<section class="portal-hero" id="top">
+<span class="portal-eyebrow">مرکز اشراف، راهبری و پیگیری · معاونت هفت</span>
+<h1>موضوعات پیگیری</h1>
+<p>موضوعاتی که به درخواست معاون، بر اساس نیاز معاونت یا در جریان جلسات و تعاملات شناسایی می‌شوند و لازم است برای آن‌ها برنامه، سناریوی اجرا و مسیر پیگیری تعریف شود. هر موضوع در این فهرست ثبت می‌شود تا در اولویت‌بندی کارها دیده شود و وضعیت آن تا حصول نتیجه روشن بماند.</p>
+<div class="portal-hero-stats"><div class="portal-stat"><b>ورودی موضوع</b><span>درخواست معاون · نیاز معاونت · پیشنهاد اداره‌ها</span></div><div class="portal-stat"><b>خروجی مورد انتظار</b><span>برنامه و سناریوی اجرایی مشخص</span></div><div class="portal-stat"><b>مبنای کنترل</b><span>چک‌لیست، مسئول، موعد و نتیجه</span></div></div>
+</section>
+<section class="portal-section" id="register">
+<div class="topic-head"><div><h2>فهرست موضوعات پیگیری</h2><p>موضوع‌ها را ثبت کنید، اولویت آن‌ها را مشخص کنید و با چک‌لیست مراحل، پیشرفت را کنترل کنید.</p></div><button class="topic-btn primary" id="newTopic">＋ ثبت موضوع جدید</button></div>
+<div class="topic-summary" aria-live="polite">
+<div class="topic-stat"><small>کل موضوعات</small><b id="countAll">۰</b></div><div class="topic-stat"><small>در حال پیگیری</small><b id="countActive">۰</b></div><div class="topic-stat"><small>نیازمند توجه</small><b id="countAttention">۰</b></div><div class="topic-stat"><small>مختومه</small><b id="countDone">۰</b></div>
+</div>
+<div class="topic-toolbar">
+<input id="topicSearch" type="search" placeholder="جست‌وجوی عنوان، شرح یا مسئول" aria-label="جست‌وجوی موضوعات">
+<select id="topicStatus" aria-label="فیلتر وضعیت"><option value="">همه وضعیت‌ها</option><option>ثبت اولیه</option><option>در حال بررسی</option><option>در حال برنامه‌ریزی</option><option>آماده اجرا</option><option>در حال اجرا</option><option>متوقف</option><option>نیازمند تصمیم معاون</option><option>مختومه</option></select>
+<select id="topicPriority" aria-label="فیلتر اولویت"><option value="">همه اولویت‌ها</option><option>فوری</option><option>بالا</option><option>متوسط</option><option>عادی</option></select>
+<button class="topic-btn" id="exportTopics">خروجی پشتیبان</button>
+<label class="topic-btn" for="importTopics">بازیابی پشتیبان</label><input id="importTopics" type="file" accept="application/json,.json" hidden>
+</div>
+<div class="topic-list" id="topicList" aria-live="polite"><div class="topic-empty">هنوز موضوعی ثبت نشده است. برای شروع، موضوع جدید را ثبت کنید.</div></div>
+<div class="topic-privacy">اطلاعات این صفحه در حافظه محلی همین مرورگر ذخیره می‌شود. برای انتقال به رایانه دیگر یا نگهداری نسخه پشتیبان، از خروجی پشتیبان استفاده کنید. این نسخه هنوز به پایگاه داده مرکزی یا داشبورد آنلاین متصل نیست.</div>
+</section>
+<section class="portal-section" id="create-topic">
+<div class="topic-form-wrap" id="topicFormWrap" hidden>
+<div class="topic-head"><h2 id="formHeading">ثبت موضوع جدید</h2><button type="button" class="topic-btn" id="closeForm">بستن فرم</button></div>
+<form class="topic-form" id="topicForm">
+<input type="hidden" id="topicId">
+<div class="topic-field full"><label for="topicTitle">عنوان موضوع *</label><input id="topicTitle" required maxlength="180" placeholder="عنوان روشن و کوتاه موضوع"></div>
+<div class="topic-field"><label for="topicSource">منشأ طرح موضوع</label><select id="topicSource"><option>درخواست مستقیم معاون</option><option>نیاز شناسایی‌شده معاونت</option><option>جلسه یا مصوبه</option><option>پیشنهاد اداره</option><option>پیشنهاد کارشناسی</option><option>الزام یا ابلاغ بیرونی</option></select></div>
+<div class="topic-field"><label for="topicPriorityInput">اولویت</label><select id="topicPriorityInput"><option>فوری</option><option selected>بالا</option><option>متوسط</option><option>عادی</option></select></div>
+<div class="topic-field"><label for="topicStatusInput">وضعیت فعلی</label><select id="topicStatusInput"><option>ثبت اولیه</option><option>در حال بررسی</option><option>در حال برنامه‌ریزی</option><option>آماده اجرا</option><option>در حال اجرا</option><option>متوقف</option><option>نیازمند تصمیم معاون</option><option>مختومه</option></select></div>
+<div class="topic-field"><label for="topicOwner">مسئول پیگیری در مرکز</label><input id="topicOwner" maxlength="100" placeholder="نام مسئول یا نقش"></div>
+<div class="topic-field"><label for="topicDepartment">اداره یا واحد مرتبط</label><input id="topicDepartment" maxlength="120" placeholder="اداره مسئول یا اداره‌های همکار"></div>
+<div class="topic-field"><label for="topicDate">تاریخ طرح موضوع (شمسی)</label><input id="topicDate" placeholder="۱۴۰۵/۰۸/۰۸"></div>
+<div class="topic-field"><label for="topicDue">موعد هدف (شمسی)</label><input id="topicDue" placeholder="۱۴۰۵/۰۹/۱۵"></div>
+<div class="topic-field full"><label for="topicNeed">شرح موضوع و دلیل پیگیری</label><textarea id="topicNeed" maxlength="3000" placeholder="چه نیازی وجود دارد؟ چرا این موضوع باید در اولویت قرار گیرد؟"></textarea></div>
+<div class="topic-field full"><label for="topicOutcome">نتیجه یا تحویل‌دادنی مورد انتظار</label><textarea id="topicOutcome" maxlength="2000" placeholder="در پایان پیگیری چه نتیجه ملموسی باید حاصل شود؟"></textarea></div>
+<div class="topic-field full"><label for="topicScenario">برنامه و سناریوی اجرای پیشنهادی</label><textarea id="topicScenario" maxlength="5000" placeholder="هر گام را در یک خط بنویسید؛ از شناخت و بررسی تا اجرا و ارزیابی نتیجه."></textarea><small>هر خط به‌عنوان یک گام برنامه قابل مشاهده خواهد بود.</small></div>
+<div class="topic-field full"><label>چک‌لیست مراحل رسیدگی</label><div class="topic-stage-template" id="topicStages">
+<label><input type="checkbox" value="شناخت و جمع‌آوری اطلاعات"> شناخت و جمع‌آوری اطلاعات</label>
+<label><input type="checkbox" value="تحلیل و تعیین مسئله"> تحلیل و تعیین مسئله</label>
+<label><input type="checkbox" value="تعیین هدف و اولویت"> تعیین هدف و اولویت</label>
+<label><input type="checkbox" value="تدوین برنامه و سناریو"> تدوین برنامه و سناریو</label>
+<label><input type="checkbox" value="برآورد منابع و زمان"> برآورد منابع و زمان</label>
+<label><input type="checkbox" value="اخذ نظر و تصویب"> اخذ نظر و تصویب</label>
+<label><input type="checkbox" value="ابلاغ و آغاز اجرا"> ابلاغ و آغاز اجرا</label>
+<label><input type="checkbox" value="پایش و رفع موانع"> پایش و رفع موانع</label>
+<label><input type="checkbox" value="ارزیابی نتیجه"> ارزیابی نتیجه</label>
+<label><input type="checkbox" value="ثبت مستندات و خاتمه"> ثبت مستندات و خاتمه</label>
+</div></div>
+<div class="topic-field full"><label for="topicNext">اقدام بعدی / تصمیم موردنیاز</label><textarea id="topicNext" maxlength="1500" placeholder="گام بعدی چیست و آیا به تصمیم معاون نیاز دارد؟"></textarea></div>
+<div class="topic-form-actions"><button class="topic-btn primary" type="submit">ذخیره موضوع</button><button class="topic-btn" type="button" id="cancelForm">انصراف</button></div>
+</form>
+</div>
+</section>
+<section class="portal-section" id="workflow">
+<h2>چرخه رسیدگی به موضوعات پیگیری</h2>
+<div class="performance-loop"><span>ثبت موضوع و منشأ</span><i>←</i><span>شناخت و تحلیل</span><i>←</i><span>اولویت‌بندی</span><i>←</i><span>طراحی برنامه و سناریو</span><i>←</i><span>تصویب و تخصیص مسئول</span><i>←</i><span>اجرا و پایش</span><i>←</i><span>ارزیابی و خاتمه</span></div>
+<p>موضوع پیگیری با «مسئله ساختاری» یکسان نیست: نظام مسائل، مسائل پایدار و ریشه‌ای معاونت را شناسایی و تحلیل می‌کند؛ موضوعات پیگیری، پرونده‌های مشخص و قابل اقدام‌اند که ممکن است از خواست معاون، نیاز جاری یا تصمیم جلسه ناشی شوند. هر موضوع می‌تواند به یک مسئله کلان، هدف، اداره، شاخص یا تصمیم مرتبط شود.</p>
+</section>
+<footer class="portal-footer">معاونت هفت · موضوعات پیگیری</footer>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),key='sherkat7.command-center.topic-followups.v1';
+const stages=['شناخت و جمع‌آوری اطلاعات','تحلیل و تعیین مسئله','تعیین هدف و اولویت','تدوین برنامه و سناریو','برآورد منابع و زمان','اخذ نظر و تصویب','ابلاغ و آغاز اجرا','پایش و رفع موانع','ارزیابی نتیجه','ثبت مستندات و خاتمه'];
+let records=[],editing=null;
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const read=()=>{try{const x=JSON.parse(localStorage.getItem(key)||'[]');records=Array.isArray(x)?x:[]}catch(e){records=[]}};
+const save=()=>{localStorage.setItem(key,JSON.stringify(records));render()};
+const progress=x=>{const a=Array.isArray(x.doneStages)?x.doneStages:[];return Math.round(a.length/stages.length*100)};
+const badgeClass=p=>p==='فوری'?'urgent':p==='بالا'?'high':'';
+const render=()=>{
+ $('countAll').textContent=fa(records.length);
+ $('countActive').textContent=fa(records.filter(x=>x.status!=='مختومه').length);
+ $('countAttention').textContent=fa(records.filter(x=>['فوری','بالا'].includes(x.priority)&&x.status!=='مختومه').length);
+ $('countDone').textContent=fa(records.filter(x=>x.status==='مختومه').length);
+ const q=$('topicSearch').value.trim().toLowerCase(),st=$('topicStatus').value,pr=$('topicPriority').value;
+ const list=records.filter(x=>(!st||x.status===st)&&(!pr||x.priority===pr)&&(!q||[x.title,x.need,x.owner,x.department,x.outcome].join(' ').toLowerCase().includes(q))).sort((a,b)=>({ 'فوری':0,'بالا':1,'متوسط':2,'عادی':3}[a.priority]??4)-({'فوری':0,'بالا':1,'متوسط':2,'عادی':3}[b.priority]??4));
+ if(!list.length){$('topicList').innerHTML='<div class="topic-empty">'+(records.length?'موضوعی با این فیلترها پیدا نشد.':'هنوز موضوعی ثبت نشده است. برای شروع، موضوع جدید را ثبت کنید.')+'</div>';return}
+ $('topicList').innerHTML=list.map(x=>{const pct=progress(x),steps=(x.scenario||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);return '<article class="topic-card" data-id="'+esc(x.id)+'"><div class="topic-card-top"><div><h3>'+esc(x.title)+'</h3><div class="topic-meta"><span class="topic-chip '+badgeClass(x.priority)+'">اولویت '+esc(x.priority)+'</span><span class="topic-chip">'+esc(x.status)+'</span><span class="topic-chip">'+esc(x.source)+'</span></div></div><span class="topic-chip">'+fa(pct)+'٪</span></div><p>'+esc(x.need||'شرح موضوع ثبت نشده است')+'</p><div class="topic-meta"><span class="topic-chip">مسئول: '+esc(x.owner||'تعیین نشده')+'</span><span class="topic-chip">موعد: '+esc(x.due||'تعیین نشده')+'</span><span class="topic-chip">'+esc(x.department||'بدون اداره مرتبط')+'</span></div><div class="topic-progress"><span style="width:'+pct+'%"></span></div><div class="topic-checks">'+stages.map(s=>'<label><input type="checkbox" data-stage="'+esc(s)+'" '+((x.doneStages||[]).includes(s)?'checked':'')+'> '+esc(s)+'</label>').join('')+'</div>'+(steps.length?'<p><b>سناریوی اجرا:</b> '+steps.map(esc).join(' ← ')+'</p>':'')+(x.next?'<p><b>اقدام بعدی:</b> '+esc(x.next)+'</p>':'')+'<div class="topic-card-actions"><button class="topic-btn" data-action="edit">ویرایش و برنامه‌ریزی</button><button class="topic-btn" data-action="status">'+(x.status==='مختومه'?'بازگشایی':'تغییر وضعیت')+'</button><button class="topic-btn danger" data-action="delete">حذف</button></div></article>'}).join('');
+ $('topicList').querySelectorAll('.topic-card').forEach(card=>{
+  const id=card.dataset.id;
+  card.querySelectorAll('[data-stage]').forEach(ch=>ch.addEventListener('change',()=>{const x=records.find(r=>r.id===id);if(!x)return;x.doneStages=x.doneStages||[];x.doneStages=ch.checked?[...new Set([...x.doneStages,ch.dataset.stage])]:x.doneStages.filter(s=>s!==ch.dataset.stage);save()}));
+  card.querySelectorAll('[data-action]').forEach(btn=>btn.addEventListener('click',()=>{const x=records.find(r=>r.id===id);if(!x)return;if(btn.dataset.action==='edit')openForm(x);if(btn.dataset.action==='delete'&&confirm('این موضوع حذف شود؟')){records=records.filter(r=>r.id!==id);save()}if(btn.dataset.action==='status'){x.status=x.status==='مختومه'?'در حال پیگیری':'مختومه';if(x.status==='در حال پیگیری')x.status='در حال اجرا';save()}}));
+ });
+};
+const openForm=x=>{
+ editing=x||null;$('topicForm').reset();$('topicId').value=x?.id||'';
+ $('formHeading').textContent=x?'ویرایش موضوع پیگیری':'ثبت موضوع جدید';
+ const map={topicTitle:'title',topicSource:'source',topicPriorityInput:'priority',topicStatusInput:'status',topicOwner:'owner',topicDepartment:'department',topicDate:'date',topicDue:'due',topicNeed:'need',topicOutcome:'outcome',topicScenario:'scenario',topicNext:'next'};
+ Object.entries(map).forEach(([id,k])=>$(id).value=x?.[k]|| (k==='source'?'درخواست مستقیم معاون':k==='priority'?'بالا':k==='status'?'ثبت اولیه':''));
+ $('topicStages').querySelectorAll('input').forEach(ch=>ch.checked=(x?.doneStages||[]).includes(ch.value));
+ $('topicFormWrap').hidden=false;$('topicFormWrap').scrollIntoView({behavior:'smooth',block:'start'});
+};
+const closeForm=()=>{$('topicFormWrap').hidden=true;editing=null};
+$('newTopic').addEventListener('click',()=>openForm());
+$('closeForm').addEventListener('click',closeForm);$('cancelForm').addEventListener('click',closeForm);
+$('topicForm').addEventListener('submit',e=>{e.preventDefault();const id=$('topicId').value||('TOP-'+Date.now().toString(36).toUpperCase());const data={id,title:$('topicTitle').value.trim(),source:$('topicSource').value,priority:$('topicPriorityInput').value,status:$('topicStatusInput').value,owner:$('topicOwner').value.trim(),department:$('topicDepartment').value.trim(),date:$('topicDate').value.trim(),due:$('topicDue').value.trim(),need:$('topicNeed').value.trim(),outcome:$('topicOutcome').value.trim(),scenario:$('topicScenario').value.trim(),next:$('topicNext').value.trim(),doneStages:[...$('topicStages').querySelectorAll('input:checked')].map(x=>x.value),updatedAt:new Date().toISOString()};if(!data.title){$('topicTitle').focus();return}const i=records.findIndex(x=>x.id===id);if(i<0)records.unshift(data);else records[i]={...records[i],...data};save();closeForm()});
+['topicSearch','topicStatus','topicPriority'].forEach(id=>$(id).addEventListener(id==='topicSearch'?'input':'change',render));
+$('exportTopics').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({schema:'sherkat7.topic-followups.v1',exportedAt:new Date().toISOString(),records},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sherkat7-topic-followups-backup.json';a.click();URL.revokeObjectURL(url)});
+$('importTopics').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const raw=JSON.parse(await file.text()),incoming=Array.isArray(raw)?raw:raw.records;if(!Array.isArray(incoming))throw new Error('invalid');const map=new Map(records.map(x=>[x.id,x]));incoming.forEach(x=>{if(x&&x.id&&x.title)map.set(x.id,{...map.get(x.id),...x})});records=[...map.values()];save();alert('بازیابی و ادغام اطلاعات انجام شد.');}catch(err){alert('فایل پشتیبان معتبر نیست.')}e.target.value=''});
+read();render();
+})();
+</script>
+<script src="../../assets/js/center-tarhha-shell.js?v=tarhha-shell-20261129-2" defer></script>
+</body></html>
