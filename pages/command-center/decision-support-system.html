@@ -4,150 +4,164 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fffaf5">
-<meta name="description" content="معرفی نظام تصمیم‌سازی و پشتیبانی تصمیم معاونت هفت">
-<title>نظام تصمیم‌سازی و پشتیبانی تصمیم | معاونت هفت</title>
+<meta name="description" content="روش اجرایی تبدیل اطلاعات و مسائل معاونت هفت به تصمیم، اقدام و نتیجه قابل سنجش">
+<title>فرایند آماده‌سازی، ثبت و پیگیری تصمیم‌ها | معاونت هفت</title>
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=tarhha-shell-20261129-2">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <style>
-.ds-lead{background:#f8faf6;border:1px solid #e1e8df;border-right:4px solid #a99570;border-radius:11px;padding:15px;margin:14px 0;line-height:2}
-.ds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
-.ds-card{background:#fff;border:1px solid #e2e7df;border-radius:11px;padding:13px}
-.ds-card h3{margin:0 0 6px;color:#526858;font-size:13px}
-.ds-card p,.ds-card li{font-size:11px;line-height:2;margin:4px 0}
-.ds-card ul{padding-right:18px;margin:5px 0}
-.ds-flow{display:flex;align-items:stretch;gap:7px;margin:14px 0}
-.ds-flow article{flex:1;min-width:0;text-align:center;border:1px solid #e2e7df;background:#fafbf8;border-radius:9px;padding:11px}
-.ds-flow b{display:block;color:#526858;font-size:11px}
-.ds-flow small{display:block;color:#778278;font-size:9px;line-height:1.8;margin-top:5px}
-.ds-flow i{align-self:center;color:#ad9465;font-style:normal}
-.ds-phase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.ds-phase article{border:1px solid #e2e7df;border-radius:10px;padding:11px;background:#fff}
-.ds-phase b{display:block;color:#526858;font-size:11px;margin-bottom:5px}
-.ds-phase p{font-size:10px;line-height:1.9;margin:0}
-.ds-links{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
-.ds-links a{display:inline-flex;align-items:center;justify-content:center;border:1px solid #dedfd4;border-radius:8px;padding:9px 13px;color:#536656;text-decoration:none;background:#fff;font-size:11px}
-.ds-links a.primary{background:#f5f1e7;border-color:#d8c9a8;color:#5f5135}
-@media(max-width:720px){.ds-grid,.ds-phase{grid-template-columns:1fr}.ds-flow{flex-direction:column}.ds-flow i{transform:rotate(90deg);align-self:center}}
-@media print{.ds-card,.ds-phase article{break-inside:avoid}}
+.op-lead{background:#f7f8f5;border:1px solid #e1e5dc;border-right:4px solid #a99570;border-radius:12px;padding:16px;margin:14px 0}
+.op-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:14px 0}
+.op-card{background:#fff;border:1px solid #e0e5e8;border-radius:12px;padding:14px;min-width:0}
+.op-card h3{margin:0 0 7px;color:#425b65;font-size:14px}
+.op-card p,.op-card li{font-size:12px;line-height:2;margin:4px 0}
+.op-card ul{padding-right:19px;margin:5px 0}
+.op-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.op-flow article{border:1px solid #dfe5e7;border-radius:11px;padding:13px;background:#fbfcfb}
+.op-flow b{display:block;color:#425b65;font-size:13px;margin-bottom:5px}
+.op-flow p{font-size:11px;line-height:1.9;margin:0}
+.op-num{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:50%;background:#eee9dc;color:#65583b;margin-left:5px;font-size:11px}
+.op-table-wrap{overflow-x:auto;margin:12px 0;border:1px solid #e0e5e8;border-radius:10px}
+.op-table{width:100%;border-collapse:collapse;min-width:760px;font-size:11px}
+.op-table th,.op-table td{padding:10px;border-bottom:1px solid #e5e9eb;text-align:right;vertical-align:top;line-height:1.9}
+.op-table th{background:#f1f4f3;color:#3e5962}
+.op-table tr:last-child td{border-bottom:0}
+.op-callout{background:#f9f5eb;border:1px solid #e8dfc9;border-radius:10px;padding:13px;margin:13px 0;font-size:12px;line-height:2}
+.op-phase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.op-phase article{border:1px solid #dfe5e7;border-radius:10px;padding:12px;background:#fff}
+.op-phase b{display:block;color:#425b65;font-size:12px;margin-bottom:5px}
+.op-phase p{font-size:11px;line-height:1.9;margin:0}
+@media(max-width:720px){.op-grid,.op-flow{grid-template-columns:1fr}.op-phase{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.op-card,.op-flow article,.op-phase article,.op-callout{break-inside:avoid}}
 </style>
 </head>
 <body class="sp-main" data-sidebar-page="decision-support-intro">
 <main class="wrap">
-<nav class="portal-page-nav" aria-label="بخش‌های نظام تصمیم‌سازی و پشتیبانی تصمیم">
-<div class="page-nav-group"><strong>چارچوب و فرایند</strong><div>
-<a href="#purpose">مأموریت و جایگاه</a>
-<a href="#cycle">چرخه تصمیم‌سازی</a>
-<a href="#components">اجزای اصلی نظام</a>
-<a href="#cadence">ریتم تصمیم‌گیری</a>
-</div></div>
-<div class="page-nav-group"><strong>راهبری و استقرار</strong><div>
-<a href="#roles">نقش‌ها و مسئولیت‌ها</a>
-<a href="#principles">اصول حاکم</a>
-<a href="#roadmap">نقشه راه استقرار</a>
-<a href="#related">اسناد و پیوندهای مرتبط</a>
-</div></div>
+<nav class="portal-page-nav" aria-label="بخش‌های فرایند تصمیم‌سازی">
+<div class="page-nav-group"><strong>روش انجام کار</strong><div><a href="#definition">این نظام دقیقاً چیست؟</a><a href="#workflow">مراحل انجام کار</a><a href="#case">یک مثال اجرایی</a><a href="#decision-pack">بسته تصمیم</a></div></div>
+<div class="page-nav-group"><strong>مسئولیت و اجرا</strong><div><a href="#roles">چه کسی چه کاری می‌کند؟</a><a href="#meetings">جلسات و زمان‌بندی</a><a href="#records">چه چیزهایی ثبت می‌شود؟</a><a href="#roadmap">شروع و استقرار</a></div></div>
 </nav>
-<section class="portal-hero">
-<span class="portal-eyebrow">چارچوب راهبری مدیریتی · معاونت هفت</span>
-<h1>نظام تصمیم‌سازی و پشتیبانی تصمیم</h1>
-<p>این نظام، سازوکار منسجم معاونت برای تبدیل داده، شناخت عملکرد، مسائل و تجربه‌های اجرایی به تحلیل معتبر، گزینه‌های قابل انتخاب، تصمیم روشن و اقدام قابل پیگیری است. هدف آن فراهم‌کردن پشتوانه اطلاعاتی و کارشناسی برای تصمیم‌های معاون و اطمینان از پیگیری اثر آن‌هاست.</p>
+<section class="portal-hero" id="definition">
+<span class="portal-eyebrow">سند دوم · روش اجرایی تصمیم‌سازی و پیگیری</span>
+<h1>فرایند آماده‌سازی، ثبت و پیگیری تصمیم‌ها</h1>
+<p>این صفحه روش کار معاونت هفت را مشخص می‌کند: یک موضوع چگونه شناسایی می‌شود، چه کسی اطلاعات آن را آماده می‌کند، چگونه گزینه‌ها بررسی می‌شوند، تصمیم کجا ثبت و ابلاغ می‌شود و تا رسیدن به نتیجه چگونه پیگیری خواهد شد.</p>
 <div class="portal-hero-stats">
-<div class="portal-stat"><b>مالک راهبری</b><span>معاونت هفت</span></div>
-<div class="portal-stat"><b>متولی طراحی و پشتیبانی</b><span>مرکز اشراف و راهبری</span></div>
-<div class="portal-stat"><b>خروجی محوری</b><span>تصمیم مستند، اقدام مسئولیت‌دار و نتیجه سنجیده</span></div>
+<div class="portal-stat"><b>شروع فرایند</b><span>نیاز، مسئله یا درخواست تصمیم</span></div>
+<div class="portal-stat"><b>مسئول هماهنگی</b><span>مرکز اشراف و راهبری</span></div>
+<div class="portal-stat"><b>پایان فرایند</b><span>نتیجه بررسی و ثبت شواهد</span></div>
 </div>
 </section>
-<section class="portal-section" id="purpose">
-<h2>۱. مأموریت و جایگاه نظام</h2>
-<div class="ds-lead"><b>تعریف نظام:</b> مجموعه‌ای از نقش‌ها، فرایندها، داده‌ها، تحلیل‌ها، ابزارها و سازوکارهای نظارتی که کیفیت و به‌موقع‌بودن تصمیم‌های مدیریتی را ارتقا می‌دهد؛ بدون آنکه اختیار تصمیم‌گیری مقام مسئول را به سامانه یا الگوریتم واگذار کند.</div>
-<div class="ds-grid">
-<article class="ds-card"><h3>مسئله‌ای که حل می‌کند</h3><p>پراکنده‌بودن اطلاعات، گزارش‌های غیرهم‌زمان، نبود تصویر مشترک از عملکرد، تأخیر در آماده‌سازی موضوعات تصمیم‌خواه و گسست میان تصمیم، ابلاغ، اجرا و ارزیابی نتیجه.</p></article>
-<article class="ds-card"><h3>هدف نهایی</h3><p>معاون در زمان مناسب، مسئله را با شواهد کافی بشناسد، گزینه‌ها و پیامدها را مقایسه کند، تصمیم متناسب با اختیار بگیرد و نتیجه آن را تا حصول اثر مورد انتظار دنبال کند.</p></article>
-<article class="ds-card"><h3>دامنه پوشش</h3><p>تمام هشت اداره، مأموریت‌ها، اهداف، شاخص‌ها، برنامه‌ها، پروژه‌ها، منابع، ریسک‌ها، تعهدات، موضوعات پیگیری و تصمیم‌های بین‌اداره‌ای.</p></article>
-<article class="ds-card"><h3>مرز مسئولیت</h3><p>مرکز اشراف، نظام را طراحی و پشتیبانی می‌کند؛ اداره‌ها مالک داده و تحلیل تخصصی حوزه خود هستند؛ معاون و مقام‌های مجاز، تصمیم نهایی را اتخاذ می‌کنند.</p></article>
+<section class="portal-section">
+<h2>۱. این نظام دقیقاً چیست و چه کاری انجام می‌دهد؟</h2>
+<div class="op-lead"><b>تعریف ساده:</b> این نظام یک روش مشترک برای آماده‌کردن تصمیم‌های معاون و پیگیری اجرای آن‌هاست؛ نه یک سامانه صرفاً گزارش‌گیری و نه جایگزین اختیار معاون. سامانه اطلاعات و سوابق را منظم می‌کند؛ کارشناسان تحلیل و پیشنهاد می‌دهند؛ تصمیم را مقام دارای اختیار می‌گیرد.</div>
+<div class="op-grid">
+<article class="op-card"><h3>قبل از استقرار این روش</h3><ul><li>گزارش‌ها در قالب‌ها و زمان‌های متفاوت می‌رسند.</li><li>برای یک موضوع، اطلاعات چندباره درخواست می‌شود.</li><li>مشخص نیست کدام موضوع واقعاً تصمیم معاون را می‌خواهد.</li><li>بعد از جلسه، مسئول و موعد بعضی مصوبات روشن نیست.</li><li>نتیجه تصمیم‌ها به‌صورت منظم سنجیده نمی‌شود.</li></ul></article>
+<article class="op-card"><h3>بعد از استقرار این روش</h3><ul><li>هر موضوع یک پرونده و مسئول مشخص دارد.</li><li>اطلاعات لازم با منبع و تاریخ به‌روزرسانی جمع می‌شود.</li><li>گزینه‌ها و پیشنهاد کارشناسی پیش از جلسه آماده‌اند.</li><li>تصمیم، مسئول اجرا، موعد و خروجی مورد انتظار ثبت می‌شود.</li><li>پیشرفت و اثر تصمیم تا تعیین تکلیف نهایی پیگیری می‌شود.</li></ul></article>
 </div>
 </section>
-<section class="portal-section" id="cycle">
-<h2>۲. چرخه یکپارچه تصمیم‌سازی تا ارزیابی</h2>
-<p>هر موضوع مهم باید در یک چرخه قابل ردیابی حرکت کند؛ هیچ مرحله‌ای صرفاً با تولید گزارش یا ارسال نامه خاتمه‌یافته تلقی نمی‌شود.</p>
-<div class="ds-flow">
-<article><b>۱. دریافت نیاز</b><small>پرسش، مسئله یا فرصت</small></article><i>←</i>
-<article><b>۲. گردآوری شواهد</b><small>داده، سند و نظر تخصصی</small></article><i>←</i>
-<article><b>۳. تحلیل و گزینه‌سازی</b><small>علت، پیامد، هزینه و ریسک</small></article><i>←</i>
-<article><b>۴. تصمیم‌گیری</b><small>انتخاب در حدود اختیار</small></article><i>←</i>
-<article><b>۵. ابلاغ و اجرا</b><small>مسئول، موعد و منابع</small></article><i>←</i>
-<article><b>۶. پایش اثر</b><small>شواهد نتیجه و بازنگری</small></article>
+<section class="portal-section" id="workflow">
+<h2>۲. مراحل انجام کار از طرح موضوع تا نتیجه</h2>
+<p>همه موضوعات مهم از یک مسیر مشخص عبور می‌کنند. متناسب با اهمیت موضوع، بعضی مراحل کوتاه یا تفصیلی می‌شوند؛ اما مسئول، تصمیم و نتیجه نباید نامشخص بماند.</p>
+<div class="op-flow">
+<article><b><span class="op-num">۱</span>ثبت موضوع</b><p>موضوع از سوی معاون، مدیر اداره، جلسه، گزارش عملکرد یا هشدار ثبت می‌شود. عنوان، شرح کوتاه، فوریت و اداره مرتبط درج می‌شود.</p></article>
+<article><b><span class="op-num">۲</span>تعیین مسئول بررسی</b><p>مرکز اشراف موضوع را دسته‌بندی می‌کند و اداره مسئول یا کارشناس بررسی را با مهلت پاسخ مشخص می‌کند.</p></article>
+<article><b><span class="op-num">۳</span>جمع‌آوری اطلاعات</b><p>مسئول بررسی، داده‌ها، سوابق، مستندات و نظر واحدهای مرتبط را جمع می‌کند؛ منبع و تاریخ هر داده مشخص می‌شود.</p></article>
+<article><b><span class="op-num">۴</span>تحلیل مسئله</b><p>وضعیت موجود، علت‌ها، پیامد ادامه وضع، محدودیت‌ها و میزان فوریت بررسی می‌شود. واقعیت از برداشت کارشناسی جدا می‌ماند.</p></article>
+<article><b><span class="op-num">۵</span>تهیه گزینه و پیشنهاد</b><p>راه‌حل‌های ممکن، مزایا، معایب، هزینه، زمان و ریسک هر گزینه نوشته می‌شود؛ پیشنهاد کارشناسی دلیل روشن دارد.</p></article>
+<article><b><span class="op-num">۶</span>بررسی و تصمیم</b><p>موضوع در سطح دارای اختیار بررسی می‌شود. معاون یا مقام مجاز یکی از گزینه‌ها را انتخاب، اصلاح، رد یا برای تکمیل بازمی‌گرداند.</p></article>
+<article><b><span class="op-num">۷</span>ثبت و ابلاغ</b><p>متن تصمیم، مرجع تصویب، مسئول اجرا، همکاران، موعد، منابع و معیار تحویل در دفتر تصمیم‌ها ثبت و ابلاغ می‌شود.</p></article>
+<article><b><span class="op-num">۸</span>پیگیری اجرا</b><p>مسئول اجرا پیشرفت و مستندات را ثبت می‌کند. در صورت تأخیر یا مانع، علت و درخواست تعیین تکلیف به‌موقع اعلام می‌شود.</p></article>
+<article><b><span class="op-num">۹</span>ارزیابی و بستن پرونده</b><p>مرکز اشراف شواهد اجرا و نتیجه را بررسی می‌کند. پرونده فقط با تحقق معیار خاتمه یا تصمیم صریح برای توقف/تغییر بسته می‌شود.</p></article>
 </div>
+<div class="op-callout"><b>قاعده مهم:</b> «ارسال نامه»، «برگزاری جلسه» یا «اعلام انجام کار» به‌تنهایی به معنی حل مسئله نیست. پرونده زمانی بسته می‌شود که خروجی مورد انتظار و شواهد آن مشخص و بررسی شده باشد.</div>
 </section>
-<section class="portal-section" id="components">
-<h2>۳. اجزای اصلی نظام</h2>
-<div class="ds-grid">
-<article class="ds-card"><h3>الف) نیازسنجی و دستورکار مدیریتی</h3><p>شناسایی پرسش‌های معاون در مرور روزانه، جلسات هفتگی، جمع‌بندی ماهانه و ارزیابی فصلی؛ ثبت دغدغه‌ها، اولویت‌ها و موضوعات نیازمند تصمیم.</p><p><b>خروجی:</b> نقشه نیازهای تصمیم‌گیری و دستورکار اولویت‌دار.</p></article>
-<article class="ds-card"><h3>ب) شناخت و اشراف عملکرد</h3><p>شناخت مأموریت‌ها، ساختار، برنامه‌ها، شاخص‌ها، ظرفیت‌ها، نتایج، انحراف‌ها و علل عملکرد اداره‌ها.</p><p><b>خروجی:</b> تصویر معتبر و تحلیلی از وضعیت معاونت و اداره‌ها.</p></article>
-<article class="ds-card"><h3>ج) مدیریت مسائل و موضوعات پیگیری</h3><p>تفکیک مسائل ریشه‌ای از درخواست‌ها و موضوعات اقدام‌پذیر؛ اولویت‌بندی، تعیین مالک، برنامه اقدام و پیگیری تا نتیجه.</p><p><b>خروجی:</b> پرونده‌های یکتا و برنامه‌های اجرایی قابل ردیابی.</p></article>
-<article class="ds-card"><h3>د) تحلیل کارشناسی و گزینه‌سازی</h3><p>بررسی وضع موجود، علل، سناریوهای جایگزین، آثار، هزینه‌ها، محدودیت‌ها، ریسک‌ها و پیشنهادهای کارشناسی.</p><p><b>خروجی:</b> بسته تصمیم شامل گزینه‌ها، مزایا، معایب و پیشنهاد مستدل.</p></article>
-<article class="ds-card"><h3>هـ) مدیریت تصمیم، ابلاغ و تعهدات</h3><p>ثبت تصمیم رسمی، مرجع اختیار، مسئول اجرا، همکاران، موعد، منابع، شروط و سوابق تغییر؛ پیوند به مصوبه و مکاتبه مرجع.</p><p><b>خروجی:</b> دفتر تصمیم‌ها و تعهدات با تاریخچه قابل حسابرسی.</p></article>
-<article class="ds-card"><h3>و) داشبورد و گزارش‌های مدیریتی</h3><p>ارائه تصویر کلان و لایه‌ای از وضعیت، استثناها، هشدارها، روندها، تصمیم‌های باز و نتایج؛ متناسب با دوره و پرسش مدیریتی.</p><p><b>خروجی:</b> ابزار مشاهده، تشخیص و دسترسی سریع به پرونده و شواهد.</p></article>
-</div>
+<section class="portal-section" id="case">
+<h2>۳. یک مثال اجرایی از ابتدا تا انتها</h2>
+<p>مثال زیر نشان می‌دهد روش کار در یک مسئله واقعی چگونه خواهد بود. عنوان اداره مسئول و اطلاعات نهایی باید هنگام ثبت پرونده بر اساس موضوع واقعی تعیین شود.</p>
+<div class="op-table-wrap"><table class="op-table"><thead><tr><th>گام</th><th>نمونه اقدام</th><th>ثبت موردنیاز</th></tr></thead><tbody>
+<tr><td>ثبت</td><td>گزارش می‌شود بخشی از تجهیزات عملیاتی موردنیاز یک برنامه به‌موقع آماده نشده است.</td><td>شرح کمبود، محل/برنامه متأثر، تاریخ نیاز و میزان فوریت</td></tr>
+<tr><td>بررسی</td><td>مرکز اشراف موضوع را به اداره مسئول حوزه تجهیزات ارجاع می‌دهد و اداره‌های مرتبط را مشخص می‌کند.</td><td>مسئول بررسی، همکاران و مهلت پاسخ</td></tr>
+<tr><td>شواهد</td><td>موجودی، وضعیت تعمیر، درخواست خرید، زمان تأمین و برنامه عملیاتی بررسی می‌شود.</td><td>منبع داده، تاریخ، مستندات و موارد نامطمئن</td></tr>
+<tr><td>گزینه‌ها</td><td>استفاده از موجودی جایگزین، تعمیر، جابه‌جایی موقت یا تأمین جدید مقایسه می‌شود.</td><td>زمان، هزینه، اثر بر برنامه و ریسک هر گزینه</td></tr>
+<tr><td>تصمیم</td><td>مقام مجاز گزینه را انتخاب و حدود اقدام را تعیین می‌کند.</td><td>متن دقیق تصمیم، مرجع و تاریخ تصویب</td></tr>
+<tr><td>اجرا</td><td>اداره مسئول اقدام می‌کند و در موعدهای تعیین‌شده وضعیت را گزارش می‌دهد.</td><td>مسئول، موعد، مراحل اجرا و اسناد اثبات</td></tr>
+<tr><td>ارزیابی</td><td>بررسی می‌شود تجهیزات در زمان موردنیاز آماده شده و برنامه بدون اختلال اجرا شده است یا خیر.</td><td>نتیجه، شواهد، اثر و علت باقی‌ماندن مشکل</td></tr>
+</tbody></table></div>
 </section>
-<section class="portal-section" id="cadence">
-<h2>۴. ریتم و سطوح تصمیم‌گیری</h2>
-<div class="ds-grid">
-<article class="ds-card"><h3>روزانه | کنترل استثناها</h3><ul><li>تصمیم‌های منتظر اقدام معاون.</li><li>ریسک‌های فوری، موانع و تعهدات معوق.</li><li>موعدها و تغییرات مهم از آخرین مرور.</li></ul></article>
-<article class="ds-card"><h3>هفتگی | هماهنگی و رفع مانع</h3><ul><li>تعهدات و مصوبات هفته قبل.</li><li>وابستگی‌های بین‌اداره‌ای و گلوگاه‌ها.</li><li>تثبیت اولویت‌ها و تعهدات هفته بعد.</li></ul></article>
-<article class="ds-card"><h3>ماهانه | کنترل عملکرد</h3><ul><li>تحقق برنامه‌ها و روند شاخص‌ها.</li><li>تحلیل انحراف، کیفیت خروجی و منابع.</li><li>تصویب اقدام اصلاحی و برنامه ماه بعد.</li></ul></article>
-<article class="ds-card"><h3>فصلی | ارزیابی راهبردی</h3><ul><li>تحقق مأموریت و اثربخشی نتایج.</li><li>تناسب ساختار، ظرفیت و شاخص‌ها.</li><li>بازنگری اولویت‌ها و برنامه تحول.</li></ul></article>
+<section class="portal-section" id="decision-pack">
+<h2>۴. معاون برای تصمیم‌گیری چه چیزی دریافت می‌کند؟</h2>
+<p>مرکز اشراف باید قبل از طرح موضوع، یک بسته کوتاه و قابل فهم آماده کند؛ به‌گونه‌ای که معاون بدون جست‌وجو در چند گزارش، اصل موضوع و انتخاب‌های پیش‌رو را ببیند.</p>
+<div class="op-grid">
+<article class="op-card"><h3>خلاصه یک‌صفحه‌ای</h3><ul><li>موضوع و علت طرح</li><li>اهمیت و فوریت</li><li>وضعیت موجود و شواهد کلیدی</li><li>تصمیمی که باید گرفته شود</li></ul></article>
+<article class="op-card"><h3>گزینه‌های تصمیم</h3><ul><li>گزینه‌های ممکن و پیامد هرکدام</li><li>هزینه و زمان اجرای گزینه‌ها</li><li>محدودیت‌ها و ریسک‌ها</li><li>پیشنهاد کارشناسی و دلیل آن</li></ul></article>
+<article class="op-card"><h3>پیش‌نویس تصمیم</h3><ul><li>متن روشن و قابل ابلاغ</li><li>مسئول اصلی و واحدهای همکار</li><li>موعد و منابع لازم</li><li>خروجی قابل تحویل و معیار پذیرش</li></ul></article>
+<article class="op-card"><h3>پیوست مستندات</h3><ul><li>گزارش و مکاتبات مرجع</li><li>جدول‌ها و محاسبات</li><li>تصاویر یا شواهد میدانی</li><li>سوابق تصمیم‌های قبلی مرتبط</li></ul></article>
 </div>
-<p><a href="executive-decision-needs.html">مشاهده سند تفصیلی نیازسنجی تصمیم‌گیری معاون</a></p>
 </section>
 <section class="portal-section" id="roles">
-<h2>۵. نقش‌ها و مسئولیت‌ها</h2>
-<div class="ds-grid">
-<article class="ds-card"><h3>معاون | صاحب نیاز و مرجع تصمیم</h3><p>تعیین اولویت‌ها و پرسش‌های مدیریتی، بررسی گزینه‌ها، اتخاذ تصمیم در حدود اختیار و ارزیابی نتایج کلیدی.</p></article>
-<article class="ds-card"><h3>مرکز اشراف | طراح و هماهنگ‌کننده نظام</h3><p>مدیریت نیازسنجی، طراحی روش‌ها و قالب‌ها، تحلیل یکپارچه، آماده‌سازی بسته تصمیم، پایش تعهدات و سنجش اثربخشی.</p></article>
-<article class="ds-card"><h3>مدیران اداره‌ها | مالک تخصص و داده</h3><p>تأمین و تأیید داده، تحلیل تخصصی، ارائه گزینه‌ها، پذیرش مسئولیت اجرا و گزارش مستند نتیجه.</p></article>
-<article class="ds-card"><h3>مدیر فنی و متولی سامانه</h3><p>معماری اطلاعات، اتصال منابع، امنیت و سطح دسترسی، پایداری، ثبت رویدادها و پشتیبان‌گیری.</p></article>
-</div>
+<h2>۵. چه کسی چه کاری انجام می‌دهد؟</h2>
+<div class="op-table-wrap"><table class="op-table"><thead><tr><th>نقش</th><th>مسئولیت مشخص</th><th>چیزی که باید تحویل دهد</th></tr></thead><tbody>
+<tr><td>معاون</td><td>تعیین اولویت، بررسی پیشنهاد و اتخاذ تصمیم در حدود اختیار</td><td>تصمیم روشن یا دستور تکمیل بررسی</td></tr>
+<tr><td>مرکز اشراف و راهبری</td><td>ثبت و دسته‌بندی موضوع، تعیین مسیر، هماهنگی اداره‌ها، کنترل کیفیت بسته تصمیم و پیگیری</td><td>پرونده کامل، بسته تصمیم، گزارش وضعیت و نتیجه</td></tr>
+<tr><td>مدیر اداره مسئول</td><td>تأمین اطلاعات صحیح، تحلیل تخصصی، ارائه پیشنهاد و پذیرش مسئولیت اجرا</td><td>گزارش مستند، گزینه‌ها و برنامه اقدام</td></tr>
+<tr><td>اداره همکار</td><td>ارائه اطلاعات یا انجام بخش مشخصی از اقدام مشترک</td><td>پاسخ یا تحویل‌دادنی در موعد تعیین‌شده</td></tr>
+<tr><td>مسئول اجرای تصمیم</td><td>اجرای مصوبه و ثبت پیشرفت، مانع و مستندات</td><td>گزارش پیشرفت و شواهد انجام کار</td></tr>
+<tr><td>مدیر فنی / متولی سامانه</td><td>پشتیبانی ابزار ثبت، سطح دسترسی، گزارش‌گیری، نگهداری و امنیت داده</td><td>سامانه پایدار و سوابق قابل بازیابی</td></tr>
+</tbody></table></div>
+<div class="op-callout"><b>تفکیک مسئولیت:</b> مرکز اشراف مسئول هماهنگی و کنترل کیفیت فرایند است، نه تولید همه اطلاعات تخصصی اداره‌ها. هر اداره باید صحت اطلاعات حوزه خود را تأیید کند و مسئول اجرای تصمیم نیز باید پاسخ‌گوی نتیجه باشد.</div>
 </section>
-<section class="portal-section" id="principles">
-<h2>۶. اصول حاکم بر نظام</h2>
-<ul class="performance-rules">
-<li><b>شواهد مقدم بر برداشت:</b> هر تحلیل و پیشنهاد باید منبع، زمان، روش و محدودیت داده را مشخص کند.</li>
-<li><b>تفکیک داده، تحلیل و پیشنهاد:</b> واقعیت ثبت‌شده، محاسبه سامانه، نظر کارشناسی و پیشنهاد الگوریتمی نباید با یکدیگر اشتباه شوند.</li>
-<li><b>یک‌بار ثبت، چندبار استفاده:</b> منبع مرجع هر داده مشخص باشد و داشبورد بانک موازی و متعارض نسازد.</li>
-<li><b>مسئولیت روشن:</b> هر اقدام و تعهد، مالک، موعد، تحویل‌دادنی و معیار خاتمه داشته باشد.</li>
-<li><b>تصمیم در حدود اختیار:</b> سامانه پیشنهاددهنده و پشتیبان است و جایگزین مرجع قانونی و مدیریتی تصمیم نیست.</li>
-<li><b>محرمانگی و حداقل دسترسی:</b> داده‌های حساس متناسب با نقش و ضرورت در دسترس قرار گیرند.</li>
-<li><b>یادگیری از نتیجه:</b> اثربخشی تصمیم‌ها سنجیده شود و نتایج به اصلاح فرایند و تصمیم‌های بعدی بازگردد.</li>
-</ul>
+<section class="portal-section" id="meetings">
+<h2>۶. جلسات و زمان‌بندی کار</h2>
+<div class="op-table-wrap"><table class="op-table"><thead><tr><th>زمان</th><th>اقدام مرکز اشراف</th><th>مشارکت اداره‌ها</th><th>خروجی</th></tr></thead><tbody>
+<tr><td>هر روز کاری</td><td>مرور موضوعات فوری، تصمیم‌های منتظر، موعدهای گذشته و هشدارهای تازه</td><td>اعلام فوری تغییر وضعیت و موانع مهم</td><td>فهرست موارد نیازمند توجه معاون</td></tr>
+<tr><td>پیش از جلسه هفتگی</td><td>تهیه دستور جلسه و بسته موضوعات تصمیم‌خواه</td><td>ارسال گزارش پیشرفت و مستندات در مهلت مقرر</td><td>بسته آماده جلسه</td></tr>
+<tr><td>جلسه هفتگی</td><td>ثبت تصمیم‌ها، مسئولان، موعدها و موضوعات ارجاعی</td><td>پاسخ‌گویی درباره تعهدات و پذیرش اقدام جدید</td><td>صورت‌جلسه و فهرست اقدام</td></tr>
+<tr><td>پایان هر ماه</td><td>تجمیع عملکرد، تحلیل انحراف و بررسی تصمیم‌های اجراشده</td><td>تأیید اطلاعات ماه و توضیح انحراف‌ها</td><td>گزارش ماهانه و پیشنهاد اصلاح</td></tr>
+<tr><td>پایان هر فصل</td><td>تحلیل روند و اثربخشی و پیشنهاد اصلاح مسیر</td><td>ارائه ارزیابی تخصصی و برنامه فصل بعد</td><td>گزارش ارزیابی فصلی</td></tr>
+</tbody></table></div>
+</section>
+<section class="portal-section" id="records">
+<h2>۷. چه اطلاعاتی باید در سامانه یا دفتر پیگیری ثبت شود؟</h2>
+<div class="op-grid">
+<article class="op-card"><h3>پرونده موضوع</h3><p>شناسه یکتا، عنوان، شرح، تاریخ ثبت، منشأ طرح، اداره مرتبط، سطح اهمیت، مسئول بررسی و وضعیت جاری.</p></article>
+<article class="op-card"><h3>بررسی کارشناسی</h3><p>شواهد و منابع، تحلیل علت، آثار، گزینه‌ها، نظر اداره‌های همکار، پیشنهاد و پیوست‌ها.</p></article>
+<article class="op-card"><h3>تصمیم</h3><p>متن تصمیم، مرجع و تاریخ تصویب، نتیجه بررسی، مسئول اجرا، همکاران، موعد و منابع مصوب.</p></article>
+<article class="op-card"><h3>پیگیری و نتیجه</h3><p>گزارش‌های پیشرفت، موانع، تغییر موعد با دلیل، مستندات تحویل، نتیجه ارزیابی و علت بستن پرونده.</p></article>
+</div>
+<h3>وضعیت‌های استاندارد هر پرونده</h3>
+<div class="op-phase">
+<article><b>ثبت‌شده</b><p>موضوع دریافت شده و هنوز مسئول بررسی تعیین نشده است.</p></article>
+<article><b>در حال بررسی</b><p>اطلاعات و نظر تخصصی در حال جمع‌آوری است.</p></article>
+<article><b>آماده تصمیم</b><p>شواهد و گزینه‌ها تکمیل و بسته تصمیم آماده شده است.</p></article>
+<article><b>تصمیم‌گیری‌شده</b><p>تصمیم ثبت شده و برای اجرا ابلاغ شده است.</p></article>
+<article><b>در حال اجرا</b><p>مسئول اجرا در حال انجام اقدام مصوب است.</p></article>
+<article><b>نیازمند رفع مانع</b><p>مانع یا تأخیر ثبت شده و تعیین تکلیف لازم است.</p></article>
+<article><b>آماده ارزیابی</b><p>اقدام اعلام پایان شده و شواهد نتیجه باید بررسی شود.</p></article>
+<article><b>مختومه</b><p>نتیجه بررسی و دلیل خاتمه پرونده ثبت شده است.</p></article>
+</div>
 </section>
 <section class="portal-section" id="roadmap">
-<h2>۷. مسیر طراحی و استقرار</h2>
-<div class="ds-phase">
-<article><b>مرحله ۱ | شناخت و نیازسنجی</b><p>مصاحبه و استخراج نیازها، پرسش‌های مدیریتی، اولویت‌ها و سناریوهای تصمیم‌گیری.</p></article>
-<article><b>مرحله ۲ | طراحی روش و فرایند</b><p>تعیین چرخه تصمیم‌سازی، نقش‌ها، گردش بررسی، تأیید، ابلاغ و ارزیابی.</p></article>
-<article><b>مرحله ۳ | نقشه داده و شاخص</b><p>شناسایی منابع هر اداره، مالک داده، تعریف شاخص، تناوب و کیفیت اطلاعات.</p></article>
-<article><b>مرحله ۴ | طراحی ابزار و داشبورد</b><p>طراحی پرونده تصمیم، بسته تصمیم، هشدارها، گزارش‌ها و نماهای مدیریتی.</p></article>
-<article><b>مرحله ۵ | اجرای آزمایشی</b><p>اجرای سناریوهای واقعی، سنجش صحت داده، کارایی فرایند و پذیرش مدیریتی.</p></article>
-<article><b>مرحله ۶ | استقرار و بهبود</b><p>آموزش، ابلاغ، بهره‌برداری، پایش کیفیت تصمیم و توسعه تدریجی قابلیت‌ها.</p></article>
+<h2>۸. چگونه این روش را در معاونت هفت راه‌اندازی کنیم؟</h2>
+<p>راه‌اندازی باید مرحله‌ای و با موضوعات واقعی انجام شود؛ ابتدا یک روش ساده و قابل اجرا شکل می‌گیرد و بعد ابزار و داشبورد متناسب با آن توسعه پیدا می‌کند.</p>
+<div class="op-phase">
+<article><b>مرحله ۱ · آماده‌سازی</b><p>تأیید نقش‌ها، انتخاب مسئول مرکز اشراف، تعیین قالب ثبت موضوع و فهرست اداره‌های پاسخ‌گو.</p></article>
+<article><b>مرحله ۲ · اجرای آزمایشی</b><p>ثبت چند موضوع جاری، تعیین مسئول و موعد، آماده‌سازی بسته تصمیم و اجرای جلسه با قالب واحد.</p></article>
+<article><b>مرحله ۳ · استقرار دفتر تصمیم</b><p>ثبت تصمیم‌ها و مصوبات، اتصال آن‌ها به اقدامات، کنترل تأخیر و تهیه گزارش پیگیری.</p></article>
+<article><b>مرحله ۴ · توسعه داشبورد</b><p>نمایش موضوعات، تصمیم‌های باز، تعهدات، هشدارها و روند عملکرد بر اساس داده تأییدشده.</p></article>
 </div>
-</section>
-<section class="portal-section" id="related">
-<h2>۸. اسناد و ابزارهای مرتبط</h2>
-<p>صفحات زیر اجزای اجرایی و تفصیلی این نظام هستند و هرکدام مأموریت مشخصی دارند:</p>
-<div class="ds-links">
-<a class="primary" href="executive-decision-needs.html">نیازسنجی تصمیم‌گیری معاون</a>
-<a href="executive-dashboard-plan.html">طرح داشبورد مدیریتی معاون</a>
-<a href="performance-plan.html">نظام اشراف عملکرد</a>
-<a href="issue-system.html">نظام مسائل معاونت</a>
-<a href="topic-followups.html">موضوعات پیگیری</a>
-<a href="design-repository.html">ساختار و تعاملات معاونت</a>
+<h3>معیار سنجش موفقیت</h3>
+<div class="op-grid">
+<article class="op-card"><h3>سرعت پاسخ‌گویی</h3><p>مدت زمان از ثبت موضوع تا آماده‌شدن بسته تصمیم و تعیین تکلیف آن.</p></article>
+<article class="op-card"><h3>شفافیت مسئولیت</h3><p>سهم تصمیم‌ها و اقدامات دارای مسئول مشخص، موعد و خروجی قابل تحویل.</p></article>
+<article class="op-card"><h3>انضباط پیگیری</h3><p>سهم اقدامات به‌موقع، تعداد موارد معوق و مدت ماندگاری موانع.</p></article>
+<article class="op-card"><h3>اثربخشی تصمیم</h3><p>میزان تحقق نتیجه مورد انتظار و تعداد موضوعاتی که پس از ارزیابی دوباره باز می‌شوند.</p></article>
 </div>
+<div class="op-callout"><b>شرط شروع:</b> پیش از ساخت قابلیت‌های پیچیده، باید مسئول فرایند، قالب پرونده، روش تأیید اطلاعات و نحوه ثبت تصمیم مشخص شود. داشبورد زمانی مفید است که همین فرایند در عمل اجرا و داده‌های آن قابل اتکا شده باشند.</div>
+<p><a href="executive-decision-needs.html">بازگشت به سند اول: نیازهای اطلاعاتی و تصمیم‌گیری معاون</a> · <a href="executive-dashboard-plan.html">مشاهده طرح داشبورد مدیریتی معاون</a></p>
 </section>
-<div class="performance-note"><b>وضعیت سند:</b> این صفحه چارچوب مفهومی و نقشه راه نظام را تعریف می‌کند. عملیاتی‌شدن کامل آن مستلزم تصویب نیازها و فرایندها، تعیین منابع داده معتبر، اتصال سامانه‌های مالک و استقرار گردش تصمیم و پیگیری است.</div>
-<footer class="portal-footer">معاونت هفت · نظام تصمیم‌سازی و پشتیبانی تصمیم</footer>
+<div class="performance-note"><b>نتیجه مورد انتظار:</b> هیچ موضوع مهمی بدون مسئول بررسی، هیچ تصمیمی بدون مسئول اجرا و موعد، و هیچ اقدام اعلام‌شده‌ای بدون ارزیابی نتیجه رها نشود.</div>
+<footer class="portal-footer">معاونت هفت · فرایند آماده‌سازی و پیگیری تصمیم‌ها</footer>
 </main>
 <script src="../../assets/js/center-tarhha-shell.js?v=20261129-9" defer></script>
 </body>
