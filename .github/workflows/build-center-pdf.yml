@@ -1,0 +1,30 @@
+name: Build center pages PDF
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/export_center_pdf.py"
+      - ".github/workflows/build-center-pdf.yml"
+      - "pages/command-center/**"
+      - "assets/fonts/Vazirmatn-*.ttf"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PDF dependencies
+        run: pip install requests beautifulsoup4 reportlab arabic-reshaper python-bidi
+      - name: Build PDF
+        run: python tools/export_center_pdf.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sherkat7-center-pages-pdf
+          path: center-of-awareness-complete.pdf
+          retention-days: 14
