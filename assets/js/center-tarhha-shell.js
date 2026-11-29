@@ -10,7 +10,8 @@ const nav=[
 {id:'issues',label:'نظام مسائل معاونت',href:'#issues',icon:'۰۲',children:[
 {id:'issues-plan',label:'طرح نظام مسائل معاونت',href:'issue-system.html',icon:'۰۱'},
 {id:'performance',label:'نظام اشراف عملکرد',href:'performance-plan.html',icon:'۰۲'},
-{id:'executive-dashboard',label:'داشبورد مدیریتی معاون',href:'executive-dashboard-plan.html',icon:'۰۳'},\n{id:'topic-followups',label:'موضوعات پیگیری',href:'topic-followups.html',icon:'۰۴'}
+{id:'executive-dashboard',label:'داشبورد مدیریتی معاون',href:'executive-dashboard-plan.html',icon:'۰۳'},
+{id:'topic-followups',label:'موضوعات پیگیری',href:'topic-followups.html',icon:'۰۴'}
 ]},
 {id:'managements',label:'مدیریت اداره‌ها',href:'#managements',icon:'۰۳',children:[
 {id:'management-01',label:'اداره اول | اداری و پشتیبانی',href:'management-01.html',icon:'۰۱'},
