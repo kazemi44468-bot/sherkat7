@@ -8,10 +8,40 @@
 <link rel="preload" href="../../assets/fonts/shekasteh%20v2.001.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=tarhha-shell-20261129-2">
 <link rel="icon" href="../../favicon.ico" sizes="any"><link rel="shortcut icon" href="../../favicon.ico">
+
+<style>
+/* تکمیل نمودارها و الگوی اجرایی اشراف عملکرد */
+.performance-exec-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}
+.performance-exec-flow article{position:relative;padding:12px;border:1px solid #dfe6df;border-radius:10px;background:#fbfcf9;min-width:0}
+.performance-exec-flow article b{display:block;color:#365b4d;font-size:11px;margin-bottom:4px}
+.performance-exec-flow article p{font-size:10px!important;margin:0!important;line-height:1.85!important}
+.performance-exec-flow article small{display:block;margin-top:7px;padding-top:6px;border-top:1px solid #e8ece6;color:#8a7047;font-size:9px;line-height:1.8}
+.performance-loop{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;padding:13px;background:#f5f6f1;border:1px solid #e4e8df;border-radius:11px;margin:12px 0}
+.performance-loop span{padding:7px 10px;border:1px solid #dce4db;background:#fff;border-radius:7px;color:#456157;font-size:10px}
+.performance-loop i{font-style:normal;color:#ad8b55;font-size:12px}
+.department-sequence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:13px 0}
+.department-sequence article{border:1px solid #e3e6dd;border-radius:10px;padding:11px;background:#fff;min-width:0}
+.department-sequence article strong{display:flex;align-items:center;gap:7px;color:#3d5b4e;font-size:11px}
+.department-sequence article strong em{font-style:normal;display:inline-grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#f1ecdf;color:#876b3e;font-size:10px}
+.department-sequence article p{font-size:9.5px!important;margin:6px 0 0!important;line-height:1.8!important}
+.department-sequence article small{display:block;margin-top:6px;color:#8a7047;font-size:9px}
+.performance-gate{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:7px;margin:12px 0;padding:12px;background:#f8f6ef;border:1px solid #e9e2d3;border-radius:10px}
+.performance-gate div{background:#fff;border:1px solid #e4e1d7;border-radius:8px;padding:9px;text-align:center;color:#4c6256;font-size:10px}
+.performance-gate b{display:block;font-size:10.5px;color:#36584b;margin-bottom:3px}
+.performance-gate i{font-style:normal;color:#a88955}
+.performance-deliverables{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.performance-deliverables article{padding:10px;border:1px solid #e3e6dd;border-radius:9px;background:#fbfcf9}
+.performance-deliverables b{display:block;font-size:10.5px;color:#456157}
+.performance-deliverables p{font-size:9.5px!important;margin:4px 0 0!important}
+.performance-matrix td:first-child{white-space:normal}
+@media(max-width:760px){.performance-exec-flow,.department-sequence{grid-template-columns:repeat(2,minmax(0,1fr))}.performance-gate{grid-template-columns:1fr}.performance-gate i{transform:rotate(90deg);text-align:center}.performance-deliverables{grid-template-columns:1fr}}
+@media(max-width:480px){.performance-exec-flow,.department-sequence{grid-template-columns:1fr}}
+@media print{.performance-exec-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.department-sequence{grid-template-columns:repeat(2,minmax(0,1fr))}.performance-gate{grid-template-columns:1fr auto 1fr auto 1fr}}
+</style>
 </head><body class="sp-main" data-sidebar-page="performance"><main class="wrap">
 <nav class="portal-page-nav" aria-label="بخش‌های طرح جامع">
 <div class="page-nav-group"><strong>چارچوب طرح</strong><div><a href="#charter">تعریف و اهداف</a><a href="#scope">دامنه و اصول</a><a href="#architecture">معماری اجرایی</a></div></div>
-<div class="page-nav-group"><strong>برنامه اجرا</strong><div><a href="#phases">فازهای استقرار</a><a href="#workstreams">بسته‌های کاری</a><a href="#governance">حاکمیت و مسئولیت‌ها</a></div></div>
+<div class="page-nav-group"><strong>برنامه اجرا</strong><div><a href="#phases">فازهای استقرار</a><a href="#department-cycle">چرخه بررسی هشت اداره</a><a href="#workstreams">بسته‌های کاری</a><a href="#governance">حاکمیت و مسئولیت‌ها</a></div></div>
 <div class="page-nav-group"><strong>کنترل و تحویل</strong><div><a href="#acceptance">معیارهای پذیرش</a><a href="#risks">ریسک‌ها</a><a href="#dashboard">مرز ارتباط با داشبورد مدیریتی</a></div></div>
 </nav>
 <section class="portal-hero" id="charter">
@@ -20,7 +50,7 @@
 <p>این طرح، مسیر تبدیل شناخت سازمانی و انتظارات معاون به اهداف روشن، فرایندهای استاندارد، اقدامات پاسخ‌گو، داده معتبر، ارزیابی نتیجه و بهبود مستمر را تعریف می‌کند. داشبورد مدیریتی معاون مسئله‌ای مستقل است و در طرح جداگانه خود طراحی می‌شود؛ نظام اشراف، داده‌ها و تحلیل‌های عملکردی مورد نیاز آن را تأمین خواهد کرد.</p>
 <div class="portal-hero-stats">
 <div class="portal-stat"><b>دامنه اجرا</b><span>معاونت، مرکز و هشت اداره</span></div>
-<div class="portal-stat"><b>مدل استقرار</b><span>شش فاز متوالی با نقاط تصویب</span></div>
+<div class="portal-stat"><b>مدل استقرار</b><span>هشت فاز اصلی با دروازه‌های تأیید</span></div>
 <div class="portal-stat"><b>محصول نهایی</b><span>نظام عملیاتی اشراف و ارزیابی عملکرد</span></div>
 </div></section>
 
@@ -36,7 +66,7 @@
 <ul class="performance-rules">
 <li>سطح معاون: راهبرد، اولویت، تعهدات کلیدی، تصمیم‌ها، ریسک‌های مهم و نتایج کل معاونت.</li>
 <li>مرکز اشراف: طراحی روش‌ها، برنامه‌ریزی یکپارچه، پایش، تحلیل، کنترل کیفیت داده و آماده‌سازی تصمیم.</li>
-<li>هشت اداره: شناخت مأموریت و ظرفیت، تعریف اهداف، مالکیت فرایندها، اجرای اقدامات و پاسخ‌گویی نسبت به نتیجه.</li>
+<li>هشت اداره: شناخت مأموریت و ظرفیت، تعریف اهداف، مالکیت فرایندها، اجرای اقدامات و پاسخ‌گویی نسبت به نتیجه؛ شناخت اولیه به‌صورت نوبتی از اداره ۱ تا اداره ۸ انجام می‌شود.</li>
 <li>تمام برنامه‌ها، پروژه‌ها، اقدامات، فرایندها، شاخص‌ها، مصوبات، ریسک‌ها، منابع و مستندات مرتبط با عملکرد.</li>
 <li>ارتباطات بین‌اداره‌ای، خدمات مشترک، تعهدات بیرونی و وابستگی‌هایی که بر نتیجه عملکرد اثر دارند.</li>
 </ul>
@@ -71,10 +101,10 @@
 </section>
 
 <section class="portal-section" id="phases"><h2>۳. فازهای برنامه‌ریزی و اقدام اجرایی</h2>
-<p>فازها به ترتیب منطقی اجرا می‌شوند. فعالیت‌های شناختی می‌توانند در اداره‌ها به‌صورت موازی پیش بروند، اما عبور از هر فاز منوط به تأیید خروجی‌های آن است. زمان‌های زیر برآورد اولیه برنامه‌ریزی‌اند و پس از شناخت حجم اسناد، دسترسی به مدیران و وضعیت داده‌ها نهایی می‌شوند.</p>
+<p>فازها به ترتیب منطقی اجرا می‌شوند. شناخت اداره‌ها در فاز یک بر اساس چرخه نوبتی و استانداردی که در بخش بعد آمده انجام می‌شود؛ بنابراین پرونده هر اداره پیش از آغاز بررسی تفصیلی اداره بعدی باید به نقطه تأیید برسد. عبور از هر فاز نیز منوط به تأیید خروجی‌های آن است. زمان‌ها برآورد اولیه‌اند و پس از آغاز طرح و سنجش حجم واقعی کار نهایی می‌شوند.</p>
 <div class="performance-roadmap">
 <article><span>فاز صفر · آغاز و بسیج</span><b>تثبیت مأموریت و سازوکار پروژه</b><p>ابلاغ حامی و مدیر طرح، تعیین تیم راهبری، تصویب دامنه، برنامه جلسات، فهرست ذی‌نفعان و روش جمع‌آوری اسناد.</p><small>برآورد: ۱ تا ۲ هفته · خروجی: منشور پروژه و برنامه تفصیلی</small></article>
-<article><span>فاز یک · شناخت جامع</span><b>شناخت معاونت و هشت اداره</b><p>مصاحبه با معاون و مدیران، گردآوری اسناد، تحلیل وظایف و خدمات، ترسیم ساختار، فرایندهای موجود، منابع، مسائل و خط مبنای عملکرد.</p><small>برآورد: ۳ تا ۵ هفته · خروجی: هشت پرونده شناخت تأییدشده و گزارش وضع موجود</small></article>
+<article><span>فاز یک · شناخت جامع</span><b>شناخت معاونت و هشت اداره به روش نوبتی</b><p>تثبیت الگوی واحد شناخت، بررسی اداره ۱ تا اداره ۸ به‌ترتیب، تکمیل پرونده هر اداره، اعتبارسنجی با مدیر مربوط و سپس تحلیل یکپارچه کل معاونت.</p><small>برآورد اولیه: ۸ تا ۱۰ هفته برای بررسی اداره‌ها، به‌علاوه ۱ تا ۲ هفته تجمیع · خروجی: هشت پرونده تأییدشده و گزارش وضع موجود</small></article>
 <article><span>فاز دو · راهبری و هدف‌گذاری</span><b>تبدیل نگاه معاون به اهداف و تعهدات</b><p>تدوین منشور راهبری، تعیین اولویت‌ها، نتایج کلیدی، اهداف اداره‌ها، تعهدات دوره‌ای و شاخص‌های سطح کلان.</p><small>برآورد: ۲ تا ۳ هفته · خروجی: نقشه راهبرد، اهداف و تعهدات مصوب</small></article>
 <article><span>فاز سه · طراحی عملیاتی</span><b>ساختار، فرایند و کنترل اقدامات</b><p>طراحی نقشه فرایندها، نقش‌ها، ماتریس مسئولیت، گردش کار، فرم‌ها، استانداردهای خدمت، نقاط کنترل و دستورالعمل ارزیابی.</p><small>برآورد: ۳ تا ۴ هفته · خروجی: بسته فرایندها و نظام اجرایی مصوب</small></article>
 <article><span>فاز چهار · داده و سامانه</span><b>ساخت هسته اطلاعات و داشبورد نسخه نخست</b><p>طراحی مدل داده، شناسه‌های یکتا، سطح دسترسی، ثبت رویداد، مخزن اسناد، اتصال بانک‌های اولویت‌دار و ایجاد داشبورد آنلاین معاون.</p><small>برآورد: ۴ تا ۶ هفته · خروجی: نسخه عملیاتی اولیه و داشبورد با داده معتبر پایلوت</small></article>
@@ -85,7 +115,81 @@
 <div class="performance-warning"><b>وابستگی بحرانی:</b> ساخت داشبورد از فاز چهار آغاز می‌شود، اما نمایش شاخص‌های عملکرد واقعی فقط پس از تأیید شناسنامه شاخص، مالک داده، منبع، خط مبنا و کیفیت داده مجاز است. تا آن زمان داشبورد فقط وضعیت استقرار و داده‌های آزمایشیِ برچسب‌خورده را نمایش می‌دهد.</div>
 </section>
 
-<section class="portal-section" id="workstreams"><h2>۴. بسته‌های کاری و محصولات قابل تحویل</h2>
+
+<section class="portal-section" id="department-cycle"><h2>۴. قاعده اجرایی شناخت و تحلیل اداره‌ها؛ از اداره ۱ تا اداره ۸</h2>
+<p>شناخت سازمانی، نقطه شروع واقعی استقرار نظام اشراف است. این فعالیت باید به‌صورت یک مأموریت میدانی و تحلیلی منظم انجام شود؛ نه صرفاً دریافت شرح وظایف یا تکمیل چند فرم. برای حفظ قابلیت مقایسه، تمام اداره‌ها با یک الگوی ثابت بررسی می‌شوند و ترتیب بررسی آن‌ها از اداره ۱ آغاز و تا اداره ۸ ادامه می‌یابد.</p>
+<div class="performance-note"><b>قاعده حاکم:</b> یک الگوی واحد، هشت پرونده مستقل، بررسی نوبتی، تأیید رسمی هر پرونده و در پایان تحلیل تجمیعی معاونت. هیچ اداره‌ای صرفاً با دریافت چند فایل «شناخته‌شده» تلقی نمی‌شود.</div>
+<h3>نمودار مسیر اجرایی بررسی اداره‌ها</h3>
+<div class="performance-loop">
+<span>آماده‌سازی الگو و اسناد</span><i>←</i><span>بررسی اداره ۱</span><i>←</i><span>تأیید پرونده ۱</span><i>←</i><span>بررسی اداره ۲ تا ۸</span><i>←</i><span>تجمیع و تحلیل معاونت</span><i>←</i><span>تصویب تصویر وضع موجود</span>
+</div>
+<h3>ترتیب اجرای مأموریت در هشت اداره</h3>
+<div class="department-sequence">
+<article><strong><em>۱</em> اداره ۱</strong><p>اجرای کامل الگوی شناخت، مصاحبه، گردآوری مدارک، تحلیل عملکرد، تطبیق با مدیر و تثبیت پرونده.</p><small>خروجی: پرونده شناخت اداره ۱ تأییدشده</small></article>
+<article><strong><em>۲</em> اداره ۲</strong><p>تکرار همان روش با حفظ ساختار داده و دسته‌بندی مشترک؛ ثبت تفاوت‌ها و وابستگی‌ها با اداره ۱.</p><small>خروجی: پرونده شناخت اداره ۲ تأییدشده</small></article>
+<article><strong><em>۳</em> اداره ۳</strong><p>بررسی مأموریت، خدمات، اقدامات، فرایندها، منابع، نتایج، مسائل و تعاملات در قالب واحد.</p><small>خروجی: پرونده شناخت اداره ۳ تأییدشده</small></article>
+<article><strong><em>۴</em> اداره ۴</strong><p>تکمیل شناخت و ثبت شواهد؛ کنترل هم‌پوشانی وظایف و تعهدات مشترک با اداره‌های قبلی.</p><small>خروجی: پرونده شناخت اداره ۴ تأییدشده</small></article>
+<article><strong><em>۵</em> اداره ۵</strong><p>بررسی وضع واقعی کار در کنار ساختار رسمی؛ ثبت فعالیت‌های فاقد متولی یا فرایند مصوب.</p><small>خروجی: پرونده شناخت اداره ۵ تأییدشده</small></article>
+<article><strong><em>۶</em> اداره ۶</strong><p>بررسی ظرفیت و بار کاری، کیفیت خروجی‌ها، ارتباطات بین‌اداره‌ای و موانع تحقق اهداف.</p><small>خروجی: پرونده شناخت اداره ۶ تأییدشده</small></article>
+<article><strong><em>۷</em> اداره ۷</strong><p>تکمیل همان چرخه؛ سنجش شکاف میان وظایف مورد انتظار، اقدامات جاری و نتایج واقعی.</p><small>خروجی: پرونده شناخت اداره ۷ تأییدشده</small></article>
+<article><strong><em>۸</em> اداره ۸</strong><p>پایان بررسی نوبتی، اعتبارسنجی اطلاعات و آماده‌سازی داده‌ها برای مقایسه و تحلیل کل معاونت.</p><small>خروجی: پرونده شناخت اداره ۸ تأییدشده</small></article>
+</div>
+<div class="performance-warning"><b>نکته اجرایی:</b> عنوان‌های بالا شناسه ترتیبی اداره‌ها هستند. نام رسمی هر اداره باید از ساختار مصوب معاونت در زمان شروع فاز استخراج و در پرونده‌ها درج شود؛ نام یا مأموریتی نباید حدس زده یا از روی عنوان اداره ساخته شود.</div>
+<h3>چرخه ثابت بررسی هر اداره؛ هشت گام الزامی</h3>
+<div class="performance-exec-flow">
+<article><b>گام ۱ · آماده‌سازی و پیش‌خوانی</b><p>دریافت چارت، شرح وظایف، احکام، برنامه‌ها، گزارش‌ها، صورت‌جلسات، بانک‌ها و نمونه خروجی‌ها؛ تهیه فهرست ابهام‌ها.</p><small>تحویل: فهرست اسناد و پرسش‌های شناخت</small></article>
+<article><b>گام ۲ · مصاحبه و مشاهده</b><p>جلسه با رئیس اداره و مسئولان کلیدی؛ گفت‌وگو با کارشناسان و در صورت نیاز مشاهده اجرای کار و مسیر واقعی خدمت.</p><small>تحویل: صورت‌جلسه شناخت و نقشه ذی‌نفعان</small></article>
+<article><b>گام ۳ · گردآوری و طبقه‌بندی</b><p>تجمیع مأموریت، وظایف رسمی و واقعی، خدمات، اقدامات، پروژه‌ها، فرایندها، منابع، داده‌ها و مستندات.</p><small>تحویل: مخزن مستندات طبقه‌بندی‌شده</small></article>
+<article><b>گام ۴ · تحلیل عملکرد موجود</b><p>تحلیل حجم و کیفیت کار، خروجی و نتیجه، زمان، هزینه، بهره‌وری، تحقق تعهدات، نقاط قوت و ضعف.</p><small>تحویل: تحلیل وضع موجود و خط مبنای اولیه</small></article>
+<article><b>گام ۵ · تحلیل مسئله و شکاف</b><p>شناسایی گلوگاه، دوباره‌کاری، کار بدون متولی، وظیفه مبهم، کمبود منابع، ریسک و علت انحراف.</p><small>تحویل: فهرست مسائل اولویت‌بندی‌شده</small></article>
+<article><b>گام ۶ · ترسیم روابط و مسئولیت</b><p>تعیین ارتباط با سایر اداره‌ها، نقاط تحویل، وابستگی‌ها، مالک فرایند، مالک داده و محل تصمیم‌گیری.</p><small>تحویل: نقشه ارتباطات و ماتریس مسئولیت اولیه</small></article>
+<article><b>گام ۷ · تطبیق و اعتبارسنجی</b><p>ارائه یافته‌ها به رئیس اداره، دریافت اصلاحات مستند، رفع اختلاف برداشت و ثبت موارد حل‌نشده.</p><small>تحویل: نسخه نهایی پرونده برای تأیید</small></article>
+<article><b>گام ۸ · تأیید و بستن پرونده</b><p>تأیید رئیس اداره، ثبت تاریخ و نسخه، تعیین مالک اطلاعات و تحویل پرونده به مرکز برای تجمیع.</p><small>تحویل: پرونده مصوب و گزارش شناخت اداره</small></article>
+</div>
+<h3>محتوای اجباری پرونده شناخت هر اداره</h3>
+<div class="performance-table-wrap"><table class="performance-table performance-matrix"><thead><tr><th>محور بررسی</th><th>اطلاعات و پرسش‌های الزامی</th><th>مدرک یا محصول مورد انتظار</th></tr></thead><tbody>
+<tr><td>۱. هویت و مأموریت</td><td>جایگاه سازمانی، مأموریت مصوب، مأموریت واقعی، اهداف و انتظارات معاون</td><td>شناسنامه اداره و مستندات مأموریت</td></tr>
+<tr><td>۲. وظایف و خدمات</td><td>وظایف قانونی و داخلی، خدمات به مخاطب، خروجی‌های مورد انتظار و متولی هر خدمت</td><td>فهرست وظایف و کاتالوگ خدمات</td></tr>
+<tr><td>۳. ساختار و نیروی انسانی</td><td>پست‌ها، نقش‌ها، افراد، مهارت، ظرفیت، بار کاری، جانشین‌پذیری و خلأ تخصصی</td><td>نقشه نقش‌ها و تحلیل ظرفیت</td></tr>
+<tr><td>۴. برنامه و اقدامات</td><td>برنامه‌های جاری و خاتمه‌یافته، پروژه‌ها، تعهدات، مصوبات و میزان تحقق</td><td>فهرست یکپارچه برنامه‌ها و اقدامات</td></tr>
+<tr><td>۵. فرایند و گردش کار</td><td>ورودی، گام‌ها، مسئول، زمان، نقاط تصمیم، کنترل، خروجی، استثنا و دوباره‌کاری</td><td>نقشه فرایند وضع موجود</td></tr>
+<tr><td>۶. عملکرد و نتایج</td><td>حجم کار، کیفیت، زمان، هزینه، اثربخشی، رضایت ذی‌نفع و روند عملکرد</td><td>گزارش خط مبنا با ذکر محدودیت داده</td></tr>
+<tr><td>۷. داده و سامانه</td><td>بانک‌ها، فایل‌ها، سامانه‌ها، مالک داده، تناوب به‌روزرسانی، کیفیت و دسترسی</td><td>فهرست منابع داده و شکاف اطلاعاتی</td></tr>
+<tr><td>۸. منابع و امکانات</td><td>بودجه، تجهیزات، فناوری، پیمانکار، اختیار و محدودیت‌های اجرایی</td><td>نقشه منابع و محدودیت‌ها</td></tr>
+<tr><td>۹. مسائل و ریسک‌ها</td><td>مسائل جاری، علت ریشه‌ای، احتمال و اثر، کنترل موجود و اقدام پیشنهادی</td><td>دفتر مسائل و ریسک‌های اداره</td></tr>
+<tr><td>۱۰. تعاملات</td><td>ورودی و خروجی مشترک با اداره‌ها، تعهدات بیرونی، وابستگی و تعارض نقش</td><td>نقشه ارتباطات و نقاط تحویل</td></tr>
+<tr><td>۱۱. بهبود و توسعه</td><td>فرصت‌های اصلاح، ایده‌ها، فناوری قابل استفاده و نیازهای آموزشی</td><td>سبد فرصت‌های بهبود</td></tr>
+<tr><td>۱۲. نظر مدیریتی</td><td>دیدگاه رئیس اداره درباره اولویت‌ها، موانع، حمایت مورد نیاز و پیشنهادها</td><td>صورت‌جلسه جمع‌بندی و تأیید</td></tr>
+</tbody></table></div>
+<h3>قاعده کنترل کیفیت و عبور از یک اداره به اداره بعد</h3>
+<div class="performance-gate">
+<div><b>کنترل مرکز</b>کامل بودن پرونده، شواهد و تحلیل</div><i>←</i>
+<div><b>تطبیق اداره</b>رفع اختلاف و تأیید رئیس اداره</div><i>←</i>
+<div><b>ثبت و قفل نسخه</b>شماره نسخه، تاریخ و مالک اطلاعات</div>
+</div>
+<p>اگر اطلاعات یک محور ناقص باشد، همان محور با وضعیت «نیازمند تکمیل» ثبت می‌شود و مسئول و موعد تکمیل می‌گیرد. پرونده نباید با داده ساختگی یا فرض تأییدنشده بسته شود. در مواردی که سند در دسترس نیست، فقدان سند به‌عنوان شکاف اطلاعاتی ثبت می‌شود. اختلاف نظر مرکز و اداره نیز باید همراه با مستندات و نظر هر دو طرف نگهداری شود.</p>
+<h3>پس از پایان اداره هشتم؛ تحلیل تجمیعی معاونت</h3>
+<p>پس از تأیید هشت پرونده، مرکز اشراف تحلیل افقی و عمودی انجام می‌دهد. هدف این مرحله، کنار هم گذاشتن هشت گزارش نیست؛ بلکه کشف الگوی عملکرد کل معاونت و آماده‌سازی تصمیم‌های راهبردی است.</p>
+<div class="performance-deliverables">
+<article><b>نقشه مأموریت و وظایف معاونت</b><p>پوشش کامل مأموریت‌ها، خلأها، هم‌پوشانی‌ها و وظایف بدون متولی.</p></article>
+<article><b>نقشه فرایندهای بین‌اداره‌ای</b><p>نقاط تحویل، وابستگی‌ها، گلوگاه‌ها و تعارض‌های مسئولیتی.</p></article>
+<article><b>تحلیل ظرفیت و بار کاری</b><p>مقایسه ظرفیت، حجم کار، تخصص و توزیع منابع در اداره‌ها.</p></article>
+<article><b>تصویر عملکرد و خط مبنا</b><p>وضعیت نتایج، کیفیت داده، محدودیت‌های سنجش و روندهای قابل اتکا.</p></article>
+<article><b>نقشه مسائل اولویت‌دار</b><p>مسائل مشترک و اختصاصی، علت‌های ریشه‌ای و سطح مداخله لازم.</p></article>
+<article><b>پیشنهاد مدل مطلوب</b><p>اصلاح ساختار مسئولیت، فرایند، اهداف و اولویت‌های کل معاونت.</p></article>
+</div>
+<h3>زمان‌بندی و ظرفیت پیشنهادی چرخه شناخت</h3>
+<div class="performance-table-wrap"><table class="performance-table"><thead><tr><th>فعالیت</th><th>مدت اولیه</th><th>قاعده اجرا</th></tr></thead><tbody>
+<tr><td>طراحی الگو و آماده‌سازی</td><td>۱ هفته</td><td>یک‌بار برای کل معاونت؛ قبل از شروع اداره ۱</td></tr>
+<tr><td>شناخت هر اداره</td><td>۵ تا ۷ روز کاری</td><td>نوبتی؛ اداره بعد پس از تأیید پرونده قبلی آغاز شود</td></tr>
+<tr><td>هشت اداره</td><td>۸ تا ۱۰ هفته</td><td>با احتساب هماهنگی جلسات و تکمیل مستندات؛ برآورد قابل بازنگری</td></tr>
+<tr><td>تجمیع و تحلیل افقی</td><td>۱ تا ۲ هفته</td><td>پس از تکمیل پرونده‌های هشت‌گانه</td></tr>
+<tr><td>ارائه و تصویب تصویر وضع موجود</td><td>حدود ۱ هفته</td><td>کارگاه جمع‌بندی با معاون و رؤسای اداره‌ها</td></tr>
+</tbody></table></div>
+<div class="performance-warning"><b>اصل انعطاف:</b> ترتیب اداره‌ها در این طرح ۱ تا ۸ است؛ اگر معاون به دلیل فوریت مأموریتی ترتیب دیگری را تصویب کند، تغییر ترتیب باید در برنامه طرح ثبت شود. الگوی شناخت، معیارهای پذیرش و محتوای پرونده برای همه اداره‌ها ثابت می‌ماند تا قابلیت مقایسه از بین نرود.</div>
+</section>
+
+<section class="portal-section" id="workstreams"><h2>۵. بسته‌های کاری و محصولات قابل تحویل</h2>
 <div class="performance-table-wrap"><table class="performance-table"><thead><tr><th>بسته کاری</th><th>اقدامات اصلی</th><th>محصول تحویلی</th><th>مالک اصلی</th></tr></thead><tbody>
 <tr><td>مدیریت طرح</td><td>برنامه‌ریزی، هماهنگی، ریسک، گزارش پیشرفت و کنترل تغییر</td><td>منشور، برنامه زمان‌بندی، گزارش وضعیت و ثبت تصمیم</td><td>مدیر طرح در مرکز</td></tr>
 <tr><td>شناخت سازمانی</td><td>مصاحبه، تحلیل سند، بازدید، شناخت خدمات و سنجش بلوغ</td><td>پرونده شناخت هشت اداره و گزارش شکاف</td><td>مرکز با همکاری رؤسای اداره‌ها</td></tr>
@@ -98,7 +202,7 @@
 </tbody></table></div>
 </section>
 
-<section class="portal-section" id="governance"><h2>۵. حاکمیت طرح و تقسیم مسئولیت</h2>
+<section class="portal-section" id="governance"><h2>۶. حاکمیت طرح و تقسیم مسئولیت</h2>
 <div class="performance-grid">
 <article><b>معاون · حامی و مرجع تصویب</b><p>تصویب منشور و اولویت‌ها، رفع موانع بین‌اداره‌ای، تأیید اهداف کلیدی و تصمیم درباره پذیرش خروجی‌های مدیریتی.</p></article>
 <article><b>مرکز اشراف · مالک نظام</b><p>مدیریت طرح، شناخت و تحلیل، طراحی چارچوب‌ها، کنترل کیفیت، راهبری استقرار و ارائه تصویر عملکرد به معاون.</p></article>
@@ -117,10 +221,10 @@
 </ul>
 </section>
 
-<section class="portal-section" id="acceptance"><h2>۶. معیارهای پذیرش و تعریف پایان کار</h2>
+<section class="portal-section" id="acceptance"><h2>۷. معیارهای پذیرش و تعریف پایان کار</h2>
 <p>پروژه زمانی وارد بهره‌برداری پایدار می‌شود که شواهد زیر ارائه و توسط مرجع مربوط تأیید شده باشند:</p>
 <div class="performance-grid">
-<article><b>شناخت تأییدشده</b><p>برای هر هشت اداره پرونده شناخت دارای مالک، تاریخ بازبینی و تأیید رئیس اداره وجود داشته باشد.</p></article>
+<article><b>شناخت تأییدشده</b><p>برای هر هشت اداره پرونده شناخت دارای مالک، تاریخ بازبینی و تأیید رئیس اداره وجود داشته باشد؛ پرونده‌ها با الگوی واحد و ترتیب اجرایی ثبت شده باشند.</p></article>
 <article><b>اهداف مصوب و قابل سنجش</b><p>اهداف کلان و اداره‌ای به نتایج، شاخص‌ها، خط مبنا، هدف و تناوب گزارش متصل باشند.</p></article>
 <article><b>فرایندهای عملیاتی</b><p>فرایندهای اولویت‌دار دارای مالک، گردش کار، نقش‌ها، کنترل‌ها و فرم‌های قابل استفاده باشند.</p></article>
 <article><b>اقدامات قابل ردیابی</b><p>هر اقدام مصوب مسئول، موعد، خروجی، وضعیت، شواهد و معیار پذیرش داشته باشد.</p></article>
@@ -131,7 +235,7 @@
 </div>
 </section>
 
-<section class="portal-section" id="risks"><h2>۷. ریسک‌های اجرای طرح و پاسخ کنترلی</h2>
+<section class="portal-section" id="risks"><h2>۸. ریسک‌های اجرای طرح و پاسخ کنترلی</h2>
 <div class="performance-table-wrap"><table class="performance-table"><thead><tr><th>ریسک</th><th>پیامد</th><th>پاسخ کنترلی</th></tr></thead><tbody>
 <tr><td>شناخت ناقص یا برداشت متفاوت از مأموریت</td><td>هدف‌گذاری نادرست و مقاومت اداره‌ها</td><td>مصاحبه، بررسی سند، کارگاه مشترک و تأیید رسمی شناسنامه</td></tr>
 <tr><td>تبدیل شاخص‌ها به آمار فعالیت</td><td>نمایش حجم کار به‌جای ارزش و نتیجه</td><td>ترکیب شاخص ورودی، فرایند، خروجی، پیامد و اثر</td></tr>
@@ -144,7 +248,7 @@
 </tbody></table></div>
 </section>
 
-<section class="portal-section" id="dashboard"><h2>۸. مرز ارتباط نظام اشراف با داشبورد مدیریتی معاون</h2>
+<section class="portal-section" id="dashboard"><h2>۹. مرز ارتباط نظام اشراف با داشبورد مدیریتی معاون</h2>
 <p>طراحی و استقرار داشبورد مدیریتی معاون، یک مسئله مستقل در نظام مسائل معاونت و دارای طرح، معماری و مسیر اجرایی جداگانه است. نظام اشراف عملکرد مالک تولید و اعتبارسنجی داده‌های عملکردی و تحلیل‌های تخصصی است؛ داشبورد مدیریتی، اطلاعات مورد نیاز تصمیم‌گیری معاون را از این نظام و سایر منابع سازمانی دریافت می‌کند.</p>
 <div class="performance-grid">
 <article><b>نمای کلان معاونت</b><p>وضعیت اهداف راهبردی، سلامت اداره‌ها، تعهدات مهم، روند عملکرد و موارد نیازمند توجه.</p></article>
