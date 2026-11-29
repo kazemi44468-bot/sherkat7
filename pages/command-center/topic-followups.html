@@ -8,7 +8,7 @@
 <title>موضوعات پیگیری | معاونت هفت</title>
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=tarhha-shell-20261129-6">
+<link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=tarhha-shell-20261129-7">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <style>
 .topic-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.topic-head p{max-width:760px}
@@ -75,15 +75,17 @@
 </head>
 <body class="sp-main" data-sidebar-page="topic-followups-list">
 <main class="wrap">
-<nav class="portal-page-nav" aria-label="بخش‌های موضوعات پیگیری">
-<div class="page-nav-group"><strong>مدیریت موضوعات</strong><div><a href="#register">فهرست پیگیری</a><a href="#create-topic">ثبت موضوع جدید</a><a href="#workflow">چرخه رسیدگی</a></div></div>
-</nav>
+
 <section class="portal-hero" id="top">
 <span class="portal-eyebrow">مرکز اشراف، راهبری و پیگیری · معاونت هفت</span>
 <h1>موضوعات پیگیری</h1>
 <p>موضوعاتی که به درخواست معاون، بر اساس نیاز معاونت یا در جریان جلسات و تعاملات شناسایی می‌شوند و لازم است برای آن‌ها برنامه، سناریوی اجرا و مسیر پیگیری تعریف شود. هر موضوع در این فهرست ثبت می‌شود تا در اولویت‌بندی کارها دیده شود و وضعیت آن تا حصول نتیجه روشن بماند.</p>
 <div class="portal-hero-stats"><div class="portal-stat"><b>ورودی موضوع</b><span>درخواست معاون · نیاز معاونت · پیشنهاد اداره‌ها</span></div><div class="portal-stat"><b>خروجی مورد انتظار</b><span>برنامه و سناریوی اجرایی مشخص</span></div><div class="portal-stat"><b>مبنای کنترل</b><span>چک‌لیست، مسئول، موعد و نتیجه</span></div></div>
 </section>
+<nav class="portal-page-nav" aria-label="بخش‌های موضوعات پیگیری">
+<div class="page-nav-group"><strong>مدیریت موضوعات</strong><div><a href="#register">فهرست پیگیری</a><a href="#create-topic">ثبت موضوع جدید</a><a href="#workflow">چرخه رسیدگی</a></div></div>
+</nav>
+
 <section class="portal-section" id="register">
 <div class="topic-head"><div><h2>فهرست موضوعات پیگیری</h2><p>موضوع‌ها را ثبت کنید، اولویت آن‌ها را مشخص کنید و با چک‌لیست مراحل، پیشرفت را کنترل کنید.</p></div><div class="topic-head-actions"><button class="topic-btn" id="exportTopics" type="button">↓ خروجی پشتیبان</button><label class="topic-btn" for="importTopics">↑ بازیابی پشتیبان</label><input id="importTopics" type="file" accept="application/json,.json" hidden><button class="topic-btn primary" id="newTopic" type="button">＋ ثبت موضوع جدید</button></div></div>
 <div class="topic-summary" aria-live="polite">
