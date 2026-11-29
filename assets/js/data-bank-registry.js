@@ -25,10 +25,10 @@ const msg=(id,value)=>{const el=$(id);if(el)el.textContent=value};
 const getBanks=()=>api.all().filter(x=>x.kind==='bank');
 function nextCode(){const max=records.reduce((n,x)=>Math.max(n,Number(x.code)||0),99);let n=max+1;try{n=Math.max(n,Number(localStorage.getItem(storageKey)||n))}catch(e){}return n>999?'':String(n).padStart(3,'0')}
 function ensureSeed(){
- let current=getBanks(),failed=false;
+ let current=getBanks(),failed=false;const deleted=new Set(api.tombstones('bank'));
  current.forEach(x=>{const code=legacyCodes[x.code];if(code&&!api.register('bank',{...x,code}))failed=true});
  current=getBanks();
- proposed.forEach(x=>{const found=current.find(y=>y.id===x.id);if(!found){if(!api.register('bank',x))failed=true}else if(found.code!==x.code&&!api.register('bank',{...found,code:x.code}))failed=true});
+ proposed.forEach(x=>{const found=current.find(y=>y.id===x.id);if(!found&&!deleted.has(x.id)){if(!api.register('bank',x))failed=true}else if(found&&found.code!==x.code&&!api.register('bank',{...found,code:x.code}))failed=true});
  records=getBanks();
  const max=records.reduce((n,x)=>Math.max(n,Number(x.code)||0),99);
  try{const n=Number(localStorage.getItem(storageKey)||0);if(!n||n<=max)localStorage.setItem(storageKey,String(max+1))}catch(e){}
