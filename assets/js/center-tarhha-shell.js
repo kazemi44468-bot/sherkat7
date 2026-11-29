@@ -107,7 +107,7 @@ const architectureRoot=d.getElementById('relationship-map');
  let stored={};try{stored=JSON.parse(localStorage.getItem(storageKey)||'{}')}catch(e){}if(!stored||typeof stored!=='object'||Array.isArray(stored))stored={};
  const records={};const clone=x=>JSON.parse(JSON.stringify(x));
  const read=()=>kinds.forEach(k=>{const base=Array.isArray(seed[k])?clone(seed[k]):[];const extra=Array.isArray(stored[k])?stored[k]:[];const map=new Map(base.map(x=>[x.id,x]));extra.forEach(x=>{if(x&&x.id)map.set(x.id,{...map.get(x.id),...x})});records[k]=[...map.values()]});
- const persist=()=>{try{localStorage.setItem(storageKey,JSON.stringify(stored))}catch(e){}};
+ const persist=()=>{try{localStorage.setItem(storageKey,JSON.stringify(stored));return true}catch(e){return false}};
  const all=()=>kinds.flatMap(k=>records[k].map(x=>({...x,kind:Object.keys(singular).find(z=>singular[z]===k)})));
  const find=id=>all().find(x=>x.id===id);
  const faNum=n=>Number(n||0).toLocaleString('fa-IR');
@@ -132,8 +132,8 @@ const architectureRoot=d.getElementById('relationship-map');
  };
  const showDetail=id=>{if(!detail)return;const x=find(id);if(!x)return;const rel=(x.links||[]).map(find).filter(Boolean);detail.innerHTML='<b>'+esc(x.title)+'</b>'+(x.code?'<p dir="ltr">'+esc(x.code)+'</p>':'')+'<p>'+esc(x.topic||x.description||'شرحی ثبت نشده است')+'</p><div class="map-relations"><span>نوع: '+typeLabel[x.kind]+'</span><span>مالک: '+esc(x.owner||'تعریف نشده')+'</span>'+(x.scope?'<span>دامنه: '+esc(x.scope)+'</span>':'')+(x.status?'<span>وضعیت: '+esc(x.status)+'</span>':'')+rel.map(r=>'<span>'+esc(r.title)+'</span>').join('')+'</div>'};
  const api={
-  register:(kind,record)=>{const bucket=singular[kind]?singular[kind]:kind;if(!kinds.includes(bucket)||!record||!record.id||!record.title)return false;stored[bucket]=Array.isArray(stored[bucket])?stored[bucket]:[];const i=stored[bucket].findIndex(x=>x.id===record.id);if(i<0)stored[bucket].push({...record});else stored[bucket][i]={...stored[bucket][i],...record};persist();read();render();return true},
-  remove:(kind,id)=>{const bucket=singular[kind]?singular[kind]:kind;if(!kinds.includes(bucket))return false;stored[bucket]=(stored[bucket]||[]).filter(x=>x.id!==id);persist();read();render();return true},
+  register:(kind,record)=>{const bucket=singular[kind]?singular[kind]:kind;if(!kinds.includes(bucket)||!record||!record.id||!record.title)return false;stored[bucket]=Array.isArray(stored[bucket])?stored[bucket]:[];const i=stored[bucket].findIndex(x=>x.id===record.id);if(i<0)stored[bucket].push({...record});else stored[bucket][i]={...stored[bucket][i],...record};if(!persist())return false;read();render();return true},
+  remove:(kind,id)=>{const bucket=singular[kind]?singular[kind]:kind;if(!kinds.includes(bucket))return false;stored[bucket]=(stored[bucket]||[]).filter(x=>x.id!==id);if(!persist())return false;read();render();return true},
   all:()=>clone(all()),
   refresh:()=>{try{stored=JSON.parse(localStorage.getItem(storageKey)||'{}')}catch(e){stored={}}if(!stored||typeof stored!=='object'||Array.isArray(stored))stored={};read();render()}
  };
