@@ -119,6 +119,48 @@
 </section>
 <footer class="portal-footer">معاونت هفت · مرکز اشراف، راهبری و بهبود عملکرد · دفتر بانک داده‌ها</footer>
 </main>
+<script type="application/json" id="architecture-seed">
+{
+"departments":[
+{"id":"department-01","title":"اداره ۰۱ | اداری و پشتیبانی","owner":"اداره ۰۱","description":"امور اداری، پشتیبانی و سرمایه انسانی","links":["bank-people","process-service","workbook-service"]},
+{"id":"department-02","title":"اداره ۰۲ | تحقیق و توسعه","owner":"اداره ۰۲","description":"توسعه روش‌ها، دانش و تجربه‌نگاری","links":["bank-knowledge","process-improvement"]},
+{"id":"department-03","title":"اداره ۰۳ | پارکبان و معبربانان","owner":"اداره ۰۳","description":"عملیات و خدمات میدانی","links":["bank-projects","process-service"]},
+{"id":"department-04","title":"اداره ۰۴ | تأسیسات فنی و نگهداری","owner":"اداره ۰۴","description":"نگهداری و پایداری زیرساخت‌ها","links":["bank-projects","process-service"]},
+{"id":"department-05","title":"اداره ۰۵","owner":"اداره ۰۵","description":"اطلاعات مأموریت در انتظار تکمیل","links":[]},
+{"id":"department-06","title":"اداره ۰۶ | فاوا و خدمات فنی","owner":"اداره ۰۶","description":"فناوری، سامانه‌ها و خدمات فنی","links":["bank-data","process-service"]},
+{"id":"department-07","title":"اداره ۰۷ | جمع‌آوری و بازیافت پسماند","owner":"اداره ۰۷","description":"عملیات پسماند و بازیافت","links":["bank-projects","process-service"]},
+{"id":"department-08","title":"اداره ۰۸ | بازرسی و تحقیقات محلی","owner":"اداره ۰۸","description":"بازرسی، بررسی و گزارش‌های محلی","links":["bank-issues","process-improvement"]}
+],
+"banks":[
+{"id":"bank-issues","title":"بانک نظام مسائل معاونت","owner":"مرکز راهبری","description":"مسائل، ریشه‌ها، مسئول رسیدگی و نتیجه","links":["process-improvement","workbook-issue"],"code":"S7-CC-BNK-001","topic":"مسائل، ریشه‌ها، مسئول رسیدگی و نتیجه","status":"فعال","scope":"مشترک","ownerUnit":"مرکز راهبری"},
+{"id":"bank-actions","title":"بانک برنامه‌ها و اقدامات","owner":"مرکز و اداره مجری","description":"برنامه، تعهد، موعد و پیشرفت","links":["process-action","workbook-action"],"code":"S7-CC-BNK-002","topic":"برنامه، تعهد، موعد و پیشرفت","status":"فعال","scope":"مشترک","ownerUnit":"مرکز راهبری و اداره مجری"},
+{"id":"bank-projects","title":"بانک پروژه‌ها و طرح‌ها","owner":"اداره متولی","description":"دامنه، مراحل، منابع و خروجی پروژه","links":["process-action"],"code":"S7-CC-BNK-003","topic":"دامنه، مراحل، منابع و خروجی پروژه","status":"فعال","scope":"مشترک","ownerUnit":"اداره متولی"},
+{"id":"bank-knowledge","title":"بانک دانش و تجربه","owner":"مرکز و اداره ۰۲","description":"دانش سازمانی، روش‌ها و درس‌آموخته‌ها","links":["process-improvement"],"code":"S7-CC-BNK-004","topic":"دانش سازمانی، روش‌ها و درس‌آموخته‌ها","status":"فعال","scope":"مشترک","ownerUnit":"مرکز راهبری و اداره ۰۲"},
+{"id":"bank-calendar","title":"تقویم و بانک پیگیری","owner":"مرکز راهبری","description":"جلسات، موعدها و تعهدهای زمانی","links":["process-action"],"code":"S7-CC-BNK-005","topic":"جلسات، موعدها و تعهدهای زمانی","status":"فعال","scope":"مشترک","ownerUnit":"مرکز راهبری"},
+{"id":"bank-performance","title":"بانک شاخص‌ها و گزارش عملکرد","owner":"مرکز راهبری","description":"شاخص‌ها، داده‌ها و شواهد عملکرد","links":["process-performance","workbook-evaluation"],"code":"S7-CC-BNK-006","topic":"شاخص‌ها، داده‌ها و شواهد عملکرد","status":"فعال","scope":"مشترک","ownerUnit":"مرکز راهبری"},
+{"id":"bank-people","title":"بانک اطلاعات کارکنان","owner":"اداره ۰۱","description":"اطلاعات سازمانی و پرونده‌های کارکنان","links":["process-service","workbook-service"],"code":"S7-01-BNK-001","topic":"اطلاعات سازمانی و پرونده‌های کارکنان","status":"فعال","scope":"تخصصی","ownerUnit":"اداره ۰۱"},
+{"id":"bank-data","title":"بانک داده و خدمات فناوری","owner":"اداره ۰۶","description":"دارایی‌های اطلاعاتی و خدمات سامانه‌ای","links":["process-service"],"code":"S7-06-BNK-001","topic":"دارایی‌های اطلاعاتی و خدمات سامانه‌ای","status":"فعال","scope":"تخصصی","ownerUnit":"اداره ۰۶"}
+],
+"processes":[
+{"id":"process-improvement","title":"رسیدگی به مسئله و بهبود","owner":"مرکز و اداره مسئول","description":"شناسایی، تحلیل، ارجاع، اقدام و ارزیابی","links":["bank-issues","workbook-issue"]},
+{"id":"process-action","title":"برنامه‌ریزی و اجرای اقدام","owner":"مرکز و اداره مجری","description":"اولویت، برنامه، تقسیم مسئولیت و تحویل","links":["bank-actions","workbook-action"]},
+{"id":"process-service","title":"درخواست خدمت و پشتیبانی","owner":"اداره ارائه‌دهنده خدمت","description":"درخواست، بررسی، ارجاع، ارائه و تأیید","links":["workbook-service"]},
+{"id":"process-performance","title":"گزارش‌دهی و ارزیابی عملکرد","owner":"مرکز راهبری","description":"ثبت داده، اعتبارسنجی، تحلیل و اقدام اصلاحی","links":["bank-performance","workbook-evaluation"]}
+],
+"workbooks":[
+{"id":"workbook-issue","title":"کاربرگ ثبت و تحلیل مسئله","owner":"مرکز راهبری","description":"شرح، شواهد، ریشه، اولویت و راهکار","links":["bank-issues","process-improvement"]},
+{"id":"workbook-action","title":"کاربرگ برنامه و اقدام","owner":"مرکز و اداره مجری","description":"هدف، مسئول، همکار، موعد و وابستگی","links":["bank-actions","process-action"]},
+{"id":"workbook-service","title":"کاربرگ درخواست خدمت","owner":"اداره ارائه‌دهنده","description":"نیاز، فوریت، ارجاع و تأیید تحویل","links":["process-service"]},
+{"id":"workbook-evaluation","title":"کاربرگ ارزیابی نتیجه","owner":"مرکز راهبری","description":"معیار، مقدار پایه، هدف و شواهد","links":["bank-performance","process-performance"]}
+],
+"interactions":[
+{"id":"interaction-center","title":"اداره ↔ مرکز","owner":"مرکز و اداره مربوط","description":"گزارش، طرح مسئله، اعلام مانع و دریافت تصمیم","links":["bank-issues","bank-performance"]},
+{"id":"interaction-departments","title":"اداره مالک ↔ اداره همکار","owner":"اداره مالک اقدام","description":"تبادل ورودی، خدمت، مستندات و تأیید تحویل","links":["process-action","process-service"]},
+{"id":"interaction-data","title":"بانک ↔ فرایند","owner":"مالک بانک و مالک فرایند","description":"دریافت داده، ثبت وضعیت و بازگرداندن نتیجه","links":["bank-actions","process-action"]},
+{"id":"interaction-user","title":"کاربر ↔ کاربرگ","owner":"مالک کاربرگ","description":"ثبت، ارجاع، بررسی، تأیید و بستن پرونده","links":["workbook-action","workbook-issue"]}
+]
+}
+</script>
 <script src="../../assets/js/center-tarhha-shell.js?v=tarhha-shell-20261129-3" defer></script>
 <script src="../../assets/js/data-bank-registry.js?v=20261129-1" defer></script>
 </body>
