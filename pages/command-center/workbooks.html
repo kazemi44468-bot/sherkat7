@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fffaf5">
-<meta name="description" content="بانک شناسنامه کاربرگ‌ها و فرم‌های معاونت هفت">
-<title>بانک کاربرگ‌ها و فرم‌های معاونت | معاونت هفت</title>
+<meta name="description" content="بانک شناسنامه کاربرگ، صورتجلسه و فرم معاونت هفت">
+<title>بانک کاربرگ، صورتجلسه، فرم معاونت | معاونت هفت</title>
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=tarhha-shell-20261129-7"><link rel="icon" href="../../favicon.ico" sizes="any">
 <style>
@@ -104,37 +104,47 @@
 </head>
 <body class="sp-main" data-sidebar-page="workbooks-list">
 <main class="wrap data-bank-page workbook-list-page">
-<nav class="portal-page-nav" aria-label="بخش‌های کاربرگ‌ها و فرم‌ها">
-<div class="page-nav-group"><strong>کاربرگ‌ها و فرم‌های معاونت</strong><div><a href="workbooks-intro.html">معرفی و راهبری</a><a href="#registry-list">فهرست کاربرگ‌ها و فرم‌ها</a><a href="#registry-list" id="new-workbook-link">ثبت کاربرگ یا فرم</a></div></div>
+<nav class="portal-page-nav" aria-label="بخش‌های کاربرگ‌ها، صورتجلسه‌ها و فرم‌ها">
+<div class="page-nav-group"><strong>کاربرگ، صورتجلسه و فرم معاونت</strong><div><a href="workbooks-intro.html">معرفی و راهبری</a><a href="#registry-list">فهرست کاربرگ‌ها، صورتجلسه‌ها و فرم‌ها</a><a href="#registry-list" id="new-workbook-link">ثبت کاربرگ، صورتجلسه یا فرم</a></div></div>
 <div class="page-nav-group"><strong>بانک‌های داده معاونت</strong><div><a href="data-banks-intro.html">معرفی بانک‌ها</a><a href="data-banks.html">فهرست بانک‌ها</a></div></div>
 </nav>
-<section class="portal-hero"><span class="portal-eyebrow">دفتر شناسنامه ابزارهای اجرایی · معاونت هفت</span><h1>بانک کاربرگ‌ها و فرم‌های معاونت</h1><p>فهرست مرجع فرم‌ها، کاربرگ‌ها، چک‌لیست‌ها و الگوهای گزارش‌دهی مرکز و اداره‌ها. هر ابزار با شناسه، مالک، هدف، نسخه، وضعیت و ارتباط با بانک داده و فرایند مرتبط ثبت می‌شود.</p><div class="portal-hero-stats"><div class="portal-stat"><b>شناسنامه و نسخه معتبر</b><span>عنوان، مالک، وضعیت و تاریخ بازنگری</span></div><div class="portal-stat"><b>اتصال به معماری</b><span>ارتباط با بانک داده، فرایند و اداره مالک</span></div><div class="portal-stat"><b>کنترل ابزارهای اجرایی</b><span>کاهش فرم‌های موازی و ثبت‌های تکراری</span></div></div></section>
+<section class="portal-hero"><span class="portal-eyebrow">دفتر شناسنامه ابزارهای اجرایی · معاونت هفت</span><h1>بانک کاربرگ، صورتجلسه، فرم معاونت</h1><p>فهرست مرجع فرم‌ها، کاربرگ‌ها، چک‌لیست‌ها و الگوهای گزارش‌دهی مرکز و اداره‌ها. هر ابزار با شناسه، مالک، هدف، نسخه، وضعیت و ارتباط با بانک داده و فرایند مرتبط ثبت می‌شود.</p><div class="portal-hero-stats"><div class="portal-stat"><b>شناسنامه و نسخه معتبر</b><span>عنوان، مالک، وضعیت و تاریخ بازنگری</span></div><div class="portal-stat"><b>اتصال به معماری</b><span>ارتباط با بانک داده، فرایند و اداره مالک</span></div><div class="portal-stat"><b>کنترل ابزارهای اجرایی</b><span>کاهش فرم‌های موازی و ثبت‌های تکراری</span></div></div></section>
 <section class="portal-section"><div class="registry-kpis"><div><strong id="wb-count">۰</strong><span>کل ابزارهای ثبت‌شده</span></div><div><strong id="wb-active">۰</strong><span>فعال و معتبر</span></div><div><strong id="wb-draft">۰</strong><span>در حال طراحی</span></div><div><strong id="wb-proposed">۰</strong><span>پیشنهادی</span></div></div></section>
 <section class="portal-section" id="registry-list">
-<div class="structure-section-head"><div><span class="structure-kicker">دفتر شناسنامه کاربرگ‌ها</span><h2>فهرست کاربرگ‌ها و فرم‌ها</h2></div><p>جست‌وجو بر اساس عنوان، شناسه، اداره و موضوع</p></div>
-<div class="registry-toolbar"><button class="action-btn" id="wb-cards" type="button" aria-pressed="true">نمای دو ستونه</button><button class="action-btn" id="wb-list" type="button" aria-pressed="false">نمای لیستی</button><input id="wb-search" type="search" placeholder="جست‌وجوی عنوان، شناسه یا موضوع…"><select id="wb-owner-filter"><option value="">همه اداره‌ها</option></select><select id="wb-type-filter"><option value="">همه انواع</option><option>فرم</option><option>کاربرگ</option><option>چک‌لیست</option><option>گزارش</option><option>الگوی گردش کار</option></select><select id="wb-status-filter"><option value="">همه وضعیت‌ها</option><option>فعال</option><option>در حال طراحی</option><option>پیشنهادی</option><option>بازنگری</option><option>بایگانی</option></select><button class="action-btn primary" id="new-workbook" type="button">ثبت کاربرگ یا فرم</button></div>
+<div class="structure-section-head"><div><span class="structure-kicker">دفتر شناسنامه کاربرگ‌ها</span><h2>فهرست کاربرگ‌ها، صورتجلسه‌ها و فرم‌ها</h2></div><p>جست‌وجو بر اساس عنوان، شناسه، اداره و موضوع</p></div>
+<div class="registry-toolbar"><button class="action-btn" id="wb-cards" type="button" aria-pressed="true">نمای دو ستونه</button><button class="action-btn" id="wb-list" type="button" aria-pressed="false">نمای لیستی</button><input id="wb-search" type="search" placeholder="جست‌وجوی عنوان، شناسه یا موضوع…"><select id="wb-owner-filter"><option value="">همه اداره‌ها</option></select><select id="wb-type-filter"><option value="">همه انواع</option><option>فرم</option><option>صورتجلسه</option><option>کاربرگ</option><option>چک‌لیست</option><option>گزارش</option><option>الگوی گردش کار</option></select><select id="wb-status-filter"><option value="">همه وضعیت‌ها</option><option>فعال</option><option>در حال طراحی</option><option>پیشنهادی</option><option>بازنگری</option><option>بایگانی</option></select><button class="action-btn primary" id="new-workbook" type="button">ثبت کاربرگ، صورتجلسه یا فرم</button></div>
 <div class="bank-list" id="wb-listing" aria-live="polite"></div><div class="registry-pagination" id="wb-pagination"></div>
 <div class="backup-row"><small id="wb-storage">محل ذخیره: حافظه محلی مرورگر</small><div class="editor-actions"><button class="action-btn soft" id="wb-export" type="button">دریافت پشتیبان</button><button class="action-btn" id="wb-import" type="button">بازیابی</button><input type="file" id="wb-file" accept=".json,application/json" hidden></div></div>
 </section>
 <div class="editor-overlay" id="wb-overlay" hidden><section class="editor-dialog" role="dialog" aria-modal="true" aria-labelledby="wb-editor-title">
-<div class="editor-dialog-head"><div><span class="structure-kicker">شناسنامه ابزار اجرایی</span><h2 id="wb-editor-title">ثبت کاربرگ یا فرم</h2></div><button class="editor-close" id="wb-close" type="button" aria-label="بستن">×</button></div>
+<div class="editor-dialog-head"><div><span class="structure-kicker">شناسنامه ابزار اجرایی</span><h2 id="wb-editor-title">ثبت کاربرگ، صورتجلسه یا فرم</h2></div><button class="editor-close" id="wb-close" type="button" aria-label="بستن">×</button></div>
 <form id="wb-form"><div class="form-grid">
 <div class="field"><label for="wb-title">عنوان کاربرگ / فرم</label><input id="wb-title" required maxlength="140"></div>
 <div class="field"><label for="wb-code">شناسه</label><input id="wb-code" readonly dir="ltr"></div>
 <div class="field"><label for="wb-type">نوع ابزار</label><select id="wb-type"><option>کاربرگ</option><option>فرم</option><option>چک‌لیست</option><option>گزارش</option><option>الگوی گردش کار</option></select></div>
 <div class="field"><label for="wb-owner">اداره مالک</label><select id="wb-owner"><option>مرکز راهبری</option><option>مشترک بین اداره‌ها</option><option>اداره ۰۱</option><option>اداره ۰۲</option><option>اداره ۰۳</option><option>اداره ۰۴</option><option>اداره ۰۵</option><option>اداره ۰۶</option><option>اداره ۰۷</option><option>اداره ۰۸</option></select></div>
-<div class="field full"><label for="wb-purpose">هدف و کاربرد</label><textarea id="wb-purpose" rows="2" required maxlength="700"></textarea></div>
+<div class="field full"><label for="wb-purpose">کارکرد، هدف و خروجی مورد انتظار</label><textarea id="wb-purpose" rows="2" required maxlength="700"></textarea></div>
+<div class="field"><label for="wb-beneficiaries">اداره‌ها و واحدهای بهره‌بردار</label><input id="wb-beneficiaries" maxlength="260" placeholder="مثلاً اداره ۰۱، اداره ۰۲"></div>
+<div class="field"><label for="wb-usage">محل و موقعیت استفاده</label><input id="wb-usage" maxlength="220" placeholder="مرحله فرایند، فعالیت یا موقعیت استفاده"></div>
+<div class="field"><label for="wb-experts">گروه اندیشه‌ورز و خبرگان بررسی‌کننده</label><input id="wb-experts" maxlength="260"></div>
+<div class="field"><label for="wb-expert-review">جمع‌بندی نظرات خبرگان</label><textarea id="wb-expert-review" rows="2" maxlength="700"></textarea></div>
+<div class="field full"><label for="wb-center-analysis">تحلیل و پیشنهادهای اصلاحی مرکز</label><textarea id="wb-center-analysis" rows="2" maxlength="700"></textarea></div>
+<div class="field"><label for="wb-approval">وضعیت تصویب معاون</label><select id="wb-approval"><option value="در انتظار بررسی">در انتظار بررسی</option><option value="تأیید">تأیید</option><option value="نیازمند اصلاح">نیازمند اصلاح</option><option value="رد">رد</option></select></div>
+<div class="field"><label for="wb-training">وضعیت آموزش و اطلاع‌رسانی</label><select id="wb-training"><option value="انجام نشده">انجام نشده</option><option value="در حال برنامه‌ریزی">در حال برنامه‌ریزی</option><option value="انجام شده">انجام شده</option></select></div>
+<div class="field"><label for="wb-directive">شماره / مرجع ابلاغ مدیریتی</label><input id="wb-directive" maxlength="100"></div>
+<div class="field"><label for="wb-effective">تاریخ شروع بهره‌برداری</label><input id="wb-effective" maxlength="20" placeholder="۱۴۰۵/۰۹/۱۵"></div>
+<div class="field"><label for="wb-stage">مرحله چرخه بررسی و تصویب</label><select id="wb-stage"><option>ثبت اولیه</option><option>بررسی اداره مالک</option><option>بررسی گروه اندیشه‌ورز و خبرگان</option><option>تحلیل و بهینه‌سازی مرکز</option><option>آماده تصویب معاون</option><option>مصوب؛ در انتظار آموزش</option><option>آموزش و اطلاع‌رسانی</option><option>ابلاغ و بهره‌برداری</option><option>بازنگری</option><option>رد یا بایگانی</option></select></div>
 <div class="field"><label for="wb-bank">بانک داده مرتبط</label><input id="wb-bank" maxlength="120" placeholder="مثلاً بانک نظام مسائل"></div>
 <div class="field"><label for="wb-process">فرایند / گردش کار مرتبط</label><input id="wb-process" maxlength="140"></div>
 <div class="field"><label for="wb-version">نسخه</label><input id="wb-version" maxlength="30" placeholder="۱.۰"></div>
 <div class="field"><label for="wb-status">وضعیت</label><select id="wb-status"><option>پیشنهادی</option><option>در حال طراحی</option><option>فعال</option><option>بازنگری</option><option>بایگانی</option></select></div>
 <div class="field"><label for="wb-date">تاریخ تصویب / اجرا</label><input id="wb-date" maxlength="20" placeholder="۱۴۰۵/۰۹/۰۸"></div>
 <div class="field"><label for="wb-review">مسئول بازنگری</label><input id="wb-review" maxlength="100"></div>
-<div class="field full"><label for="wb-notes">توضیحات تکمیلی و الزامات ثبت</label><textarea id="wb-notes" rows="2" maxlength="700"></textarea></div>
+<div class="field full"><label for="wb-notes">سوابق تغییر، مستندات و توضیحات تکمیلی</label><textarea id="wb-notes" rows="2" maxlength="700"></textarea></div>
 </div><div class="editor-actions"><button class="action-btn primary" type="submit" id="wb-save">ثبت و ذخیره</button><button class="action-btn" type="button" id="wb-cancel">انصراف</button></div><small id="wb-message" role="status"></small></form>
 </section></div>
-<div class="registry-note">هر کاربرگ یا فرم که در هر اداره ایجاد یا اصلاح شود باید در این بانک شناسنامه‌دار شود. بانک کاربرگ‌ها نیز به‌عنوان بانک رسمی با شناسه ۱۲۱ در فهرست بانک‌های داده معاونت ثبت شده است. اطلاعات این صفحه در حافظه محلی همین مرورگر نگهداری می‌شود؛ برای انتقال یا نگهداری بلندمدت از نسخه پشتیبان استفاده کنید.</div>
-<footer class="portal-footer">معاونت هفت · مرکز اشراف، راهبری و بهبود عملکرد · بانک کاربرگ‌ها و فرم‌ها</footer>
+<div class="registry-note">هر کاربرگ، صورتجلسه یا فرم که در هر اداره ایجاد یا اصلاح شود باید در این بانک شناسنامه‌دار شود. بانک کاربرگ‌ها نیز به‌عنوان بانک رسمی با شناسه ۱۲۱ در فهرست بانک‌های داده معاونت ثبت شده است. اطلاعات این صفحه در حافظه محلی همین مرورگر نگهداری می‌شود؛ برای انتقال یا نگهداری بلندمدت از نسخه پشتیبان استفاده کنید.</div>
+<footer class="portal-footer">معاونت هفت · مرکز اشراف، راهبری و بهبود عملکرد · بانک کاربرگ‌ها، صورتجلسه‌ها و فرم‌ها</footer>
 </main>
 <script src="../../assets/js/center-tarhha-shell.js?v=tarhha-shell-20261129-7"></script>
 <script src="../../assets/js/workbook-registry.js?v=20261129-1"></script>
