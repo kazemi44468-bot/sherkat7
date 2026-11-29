@@ -15,6 +15,7 @@ const groupRoles={
 'GRP-SERVICE-ACCOUNTS':['ROLE-SERVICE-IDENTITY'],
 };
 C.groups.forEach(g=>{g.roleIds=groupRoles[g.id]||[g.id.endsWith('-MGMT')?'ROLE-DEPT-MANAGER':'ROLE-SPECIALIST'];});
+C.roles.push({id:'ROLE-AUDITOR',name:'حسابرس',family:'کنترلی و نظارتی',purpose:'رسیدگی مستقل به سوابق، شواهد و انطباق',limits:'عدم تغییر داده عملیاتی و عدم رسیدگی به پرونده‌ای که خود در آن نقش اجرایی داشته است',status:'نقش مرجع پیشنهادی'});
 const rolePermissions={
 'ROLE-SUPER-ADMIN':['manage_platform','manage_users','manage_access','manage_schema','manage_backup','manage_integration'],
 'ROLE-ACCESS-ADMIN':['manage_access','review_requests','assign_roles','revoke_access','view_audit'],
@@ -27,6 +28,7 @@ const rolePermissions={
 'ROLE-APPROVER':['view','approve','reject','refer'],
 'ROLE-ANALYST':['view','aggregate','analyze','export_approved'],
 'ROLE-OBSERVER':['view'],
+'ROLE-AUDITOR':['view_audit','view_records_scoped','export_audit'],
 'ROLE-TECH-SUPPORT':['manage_config','manage_backup','manage_integration','view_technical_logs'],
 'ROLE-SERVICE-IDENTITY':['api_read_scoped','api_write_scoped']
 };
@@ -45,7 +47,7 @@ roles:[
 {legacyId:'expert',canonicalIds:['ROLE-SPECIALIST'],note:'دسترسی تخصصی به پرونده‌های ارجاع‌شده.'},
 {legacyId:'operator',canonicalIds:['ROLE-RECORDER'],note:'ثبت و تکمیل پیش‌نویس در دامنه مجاز.'},
 {legacyId:'observer',canonicalIds:['ROLE-OBSERVER'],note:'مشاهده بدون تغییر.'},
-{legacyId:'auditor',canonicalIds:['ROLE-REVIEWER'],note:'نقش حسابرسی نهایی در فاز بعدی باید جداگانه بررسی و تصویب شود.'}
+{legacyId:'auditor',canonicalIds:['ROLE-AUDITOR'],note:'دسترسی فقط‌خواندنی به سوابق و شواهد؛ بدون ویرایش داده عملیاتی.'}
 ]
 };
 const d=document,$=id=>d.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -57,6 +59,7 @@ const columns={
 const roleName=id=>C.roles.find(r=>r.id===id)?.name||id;
 function render(key){const q=$('catalog-search').value.trim().toLocaleLowerCase('fa');const rows=C[key].filter(x=>Object.values(x).join(' ').toLocaleLowerCase('fa').includes(q));$(key+'-body').innerHTML=rows.map(x=>'<tr>'+columns[key].map(([k])=>'<td>'+(k==='path'&&x[k]!=='—'?'<code>'+esc(x[k])+'</code>':k==='roleIds'?esc((x.roleIds||[]).map(roleName).join('، ')):k==='permissions'?esc((x.permissions||[]).join('، ')):esc(x[k]))+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="'+columns[key].length+'">موردی با این عبارت یافت نشد.</td></tr>';$('count-'+key).textContent=new Intl.NumberFormat('fa-IR').format(C[key].length);}
 function exportCatalog(){const blob=new Blob([JSON.stringify(C,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=d.createElement('a');a.href=url;a.download='sherkat7-access-reference-catalog-v1.json';d.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);}
-d.addEventListener('DOMContentLoaded',()=>{['groups','roles','systems'].forEach(render);$('catalog-search').addEventListener('input',()=>['groups','roles','systems'].forEach(render));$('catalog-export').addEventListener('click',exportCatalog);});
+function renderLegacy(){['groups','roles'].forEach(k=>{$('legacy-'+k+'-body').innerHTML=C.legacyMappings[k].map(x=>'<tr><td><code>'+esc(x.legacyId)+'</code></td><td>'+esc(x.canonicalIds.map(id=>k==='groups'?C.groups.find(g=>g.id===id)?.name||id:roleName(id)).join('، '))+'</td><td>'+esc(x.note)+'</td></tr>').join('');});}
+d.addEventListener('DOMContentLoaded',()=>{['groups','roles','systems'].forEach(render);renderLegacy();$('catalog-search').addEventListener('input',()=>['groups','roles','systems'].forEach(render));$('catalog-export').addEventListener('click',exportCatalog);});
 window.Sherkat7AccessReference=C;
 })();
