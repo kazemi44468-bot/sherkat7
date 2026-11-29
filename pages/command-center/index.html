@@ -77,6 +77,16 @@
 #departments .dept-tracker-note{margin-top:9px;padding:9px 11px;border-radius:7px;background:#f7f7f3;color:#777f74;font-size:9.5px;line-height:1.8}
 @media(max-width:760px){#departments .dept-tracker-head{display:none}#departments .dept-track-row{grid-template-columns:1fr 90px;gap:9px}#departments .dept-track-name{grid-column:1}#departments .dept-track-progress{grid-column:2;grid-row:1}#departments .dept-track-checks{grid-column:1/-1}}
 @media print{#departments .dept-track-row{grid-template-columns:145px minmax(0,1fr) 75px;gap:7px;padding:7px 8px}#departments .dept-tracker-head{grid-template-columns:145px minmax(0,1fr) 75px;padding:7px 8px}#departments .dept-track-checks{gap:4px 7px}#departments .dept-track-checks label{font-size:8pt}#departments .dept-track-checks input{width:11px;height:11px}}
+
+#departments .dept-backup-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0;padding:12px;border:1px solid #e1e6dd;border-radius:9px;background:#fbfcf9}
+#departments .dept-backup-tools>div:first-child b{display:block;color:#405b4d;font-size:11px}
+#departments .dept-backup-tools>div:first-child span{display:block;margin-top:4px;color:#788076;font-size:9.5px;line-height:1.8}
+#departments .dept-backup-actions{display:flex;gap:7px;flex-wrap:wrap}
+#departments .dept-backup-actions button{border:1px solid #cfd8cc;border-radius:7px;background:#fff;color:#405b4d;padding:8px 11px;font:inherit;font-size:10px;cursor:pointer}
+#departments .dept-backup-actions button:first-child{background:#f1eee4;border-color:#e2dac7;color:#705f40}
+#departments .dept-backup-actions button:hover{border-color:#9eaf9c}
+#departments #dept-backup-status{flex-basis:100%;color:#7b8378;font-size:9px}
+@media(max-width:560px){#departments .dept-backup-tools{align-items:stretch}#departments .dept-backup-actions button{flex:1}}
 </style>
 
 </head>
@@ -426,7 +436,16 @@
     <div class="dept-track-progress"><strong>۰٪</strong><div><i></i></div><small>شروع نشده</small></div>
    </article>
   </div>
-  <div class="dept-tracker-note">وضعیت‌ها در حافظه همین مرورگر ذخیره می‌شوند و با بازگشت به صفحه باقی می‌مانند. برای استفاده روی رایانه یا مرورگر دیگر، در حال حاضر باید اطلاعات جداگانه ثبت شود.</div>
+  <div class="dept-backup-tools" aria-label="پشتیبان‌گیری و بازیابی اطلاعات">
+   <div><b>مدیریت نسخه پشتیبان</b><span>یک فایل پشتیبان از وضعیت ثبت‌شده تهیه کنید یا اطلاعات قبلی را بازیابی کنید.</span></div>
+   <div class="dept-backup-actions">
+    <button type="button" id="dept-backup-export">دریافت نسخه پشتیبان</button>
+    <button type="button" id="dept-backup-import">بازیابی از فایل</button>
+    <input type="file" id="dept-backup-file" accept=".json,application/json" hidden>
+   </div>
+   <small id="dept-backup-status" role="status" aria-live="polite">نسخه پشتیبان روی دستگاه شما تهیه و نگهداری می‌شود.</small>
+  </div>
+  <div class="dept-tracker-note">اطلاعات به‌صورت خودکار در حافظه محلی همین مرورگر ذخیره می‌شود. برای انتقال به رایانه یا مرورگر دیگر، نسخه پشتیبان بگیرید و در دستگاه مقصد بازیابی کنید.</div>
 
   <h3 class="dept-subtitle">ترکیب جلسات و افراد درگیر</h3>
   <div class="dept-meeting-grid">
@@ -455,9 +474,44 @@
  const root=document.getElementById('department-engagement-tracker');
  if(!root)return;
  const key='sherkat7.command-center.department-engagement.v1';
+ const stages=['meeting','review','analysis','plan'];
  let saved={};
  try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){saved={};}
  const rows=[...root.querySelectorAll('[data-dept-progress]')];
+ const status=document.getElementById('dept-backup-status');
+ const faDate=()=>new Date().toISOString().slice(0,10);
+ function setStatus(message){if(status)status.textContent=message;}
+ function exportBackup(){
+  const payload={format:'sherkat7-local-backup',version:1,createdAt:new Date().toISOString(),source:key,data:saved};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='sherkat7-command-center-backup-'+faDate()+'.json';
+  document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  setStatus('نسخه پشتیبان با موفقیت آماده شد. فایل دانلودشده را در محل امن نگهداری کنید.');
+ }
+ function validateBackup(payload){
+  if(!payload||payload.format!=='sherkat7-local-backup'||payload.version!==1||payload.source!==key||!payload.data||typeof payload.data!=='object'||Array.isArray(payload.data))return false;
+  for(const id of ['01','02','03','04','05','06','07','08']){
+   const item=payload.data[id];if(!item||typeof item!=='object'||Array.isArray(item))return false;
+   for(const stage of stages)if(typeof item[stage]!=='boolean')return false;
+  }
+  return true;
+ }
+ async function importBackup(file){
+  if(!file)return;
+  try{
+   const payload=JSON.parse(await file.text());
+   if(!validateBackup(payload)){setStatus('فایل انتخاب‌شده معتبر نیست یا متعلق به این بخش نیست؛ اطلاعات فعلی تغییری نکرد.');return;}
+   if(!window.confirm('بازیابی، اطلاعات فعلی این چک‌لیست را با اطلاعات فایل جایگزین می‌کند. ادامه می‌دهید؟'))return;
+   saved=payload.data;
+   rows.forEach(row=>{
+    const state=saved[row.dataset.deptProgress]||{};
+    row.querySelectorAll('input[type="checkbox"]').forEach(input=>{input.checked=state[input.dataset.stage]===true;});
+   });
+   refresh();
+   setStatus('اطلاعات با موفقیت بازیابی شد و در حافظه محلی این مرورگر ذخیره شد.');
+  }catch(e){setStatus('خواندن فایل ممکن نشد؛ فایل JSON را بررسی کنید. اطلاعات فعلی حفظ شد.');}
+ }
  const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
  function refresh(){
   let total=0,done=0,started=0,all=0;
@@ -486,6 +540,9 @@
    input.addEventListener('change',refresh);
   });
  });
+ document.getElementById('dept-backup-export')?.addEventListener('click',exportBackup);
+ document.getElementById('dept-backup-import')?.addEventListener('click',()=>document.getElementById('dept-backup-file')?.click());
+ document.getElementById('dept-backup-file')?.addEventListener('change',event=>{importBackup(event.target.files&&event.target.files[0]);event.target.value='';});
  refresh();
 })();
 </script>
