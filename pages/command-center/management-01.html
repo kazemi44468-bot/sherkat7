@@ -1,5 +1,233 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fffaf۵"><meta name="description" content="مدیریت اداره اول | اداری و پشتیبانی در معاونت هفت"><title>مدیریت اداره اول | اداری و پشتیبانی | معاونت هفت</title><link rel="preload" href="../../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=tarhha-shell-20261129-10"><link rel="icon" href="../../favicon.ico" sizes="any">
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffaf5">
+<meta name="description" content="معرفی مأموریت، مسئولیت‌ها و حوزه‌های کاری اداره اول اداری و پشتیبانی معاونت هفت">
+<title>اداره اول | اداری و پشتیبانی | معاونت هفت</title>
+<link rel="preload" href="../../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=tarhha-shell-20261129-11">
+<link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="shortcut icon" href="../../favicon.ico">
-</head><body class="sp-main" data-sidebar-page="management-01">
-<main class="wrap"><section class="portal-hero"><span class="portal-eyebrow">معاونت هفت · مدیریت ۰۱</span><h1>مدیریت اداره اول | اداری و پشتیبانی</h1></section><footer class="portal-footer">معاونت هفت</footer></main><script src="../../assets/js/center-tarhha-shell.js?v=20261129-10" defer></script></body></html>
+<style>
+.dept-intro{max-width:1000px;margin:12px auto 18px;color:#536158;font-size:12px;line-height:2}
+.dept-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.dept-card{min-width:0;padding:13px;border:1px solid #e1e6df;border-radius:11px;background:#fff;box-shadow:0 2px 8px rgba(50,70,55,.035);break-inside:avoid}
+.dept-card b{display:block;color:#3d5b4e;font-size:12px;line-height:1.8;margin-bottom:5px}
+.dept-card p{font-size:11px;line-height:1.9;margin:0;color:#59645d}
+.dept-card small{display:block;margin-top:8px;padding-top:7px;border-top:1px solid #edf0eb;color:#8b744b;font-size:10px;line-height:1.8}
+.dept-band{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:13px;margin:13px 0;background:#f5f7f2;border:1px solid #e1e7df;border-radius:11px}
+.dept-band span{padding:7px 10px;border:1px solid #dce4db;background:#fff;border-radius:7px;color:#456157;font-size:10.5px}
+.dept-band i{font-style:normal;color:#ad8b55;font-weight:700}
+.dept-table-wrap{overflow-x:auto;margin:12px 0;border:1px solid #e4e8e1;border-radius:10px}
+.dept-table{width:100%;border-collapse:collapse;min-width:620px;background:#fff;font-size:10.5px;line-height:1.9}
+.dept-table th,.dept-table td{padding:9px 10px;text-align:right;vertical-align:top;border-bottom:1px solid #e9ede7}
+.dept-table th{background:#f4f6f1;color:#3d5b4e;font-weight:700}
+.dept-table tr:last-child td{border-bottom:0}
+.dept-note{padding:11px 13px;margin:12px 0;border-right:3px solid #b59a68;border-radius:8px;background:#faf8f2;color:#5e5a4d;font-size:11px;line-height:2}
+.dept-note b{color:#755f39}
+.dept-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 15px;margin:14px 0;direction:rtl}
+.dept-flow article{position:relative;padding:12px 10px;border:1px solid #e1e6df;border-top:3px solid #9eaf9f;border-radius:10px;background:#fff;min-width:0}
+.dept-flow article b{display:block;color:#3d5b4e;font-size:11px;margin-bottom:4px}
+.dept-flow article p{font-size:10px;line-height:1.8;margin:0;color:#59645d}
+.dept-flow article:not(:nth-child(5)):after{content:"←";position:absolute;left:-15px;top:38%;color:#b3945d;font-size:16px;font-weight:700}
+.dept-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.dept-kpi article{padding:10px;border:1px solid #e4e8e1;border-radius:9px;background:#fbfcf9}
+.dept-kpi b{display:block;color:#3d5b4e;font-size:10.5px;margin-bottom:4px}
+.dept-kpi p{font-size:9.8px;line-height:1.8;margin:0;color:#59645d}
+@media(max-width:850px){.dept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dept-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.dept-flow article:after{display:none!important}.dept-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.dept-grid,.dept-flow,.dept-kpi{grid-template-columns:1fr}.dept-band{align-items:stretch}.dept-band span{width:100%;text-align:center}.dept-band i{transform:rotate(90deg);text-align:center}}
+@page{size:A4 portrait;margin:9mm}
+@media print{
+ html,body{background:#fff!important;color:#26332e!important;font-size:8.5pt!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sp-sidebar,.sp-mobile-btn,.sp-overlay,.page-nav,.sp-back-top,.pdf-export-btn{display:none!important}
+ .sp-main,.sp-main.menu-body-expanded,.menu-body-expanded{margin:0!important;padding:0!important}
+ .wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ .portal-hero{padding:3mm!important;margin:0 0 3mm!important;box-shadow:none!important}
+ .portal-hero h1{font-size:16pt!important}
+ .portal-section{padding:2.5mm 0!important;margin:0 0 2mm!important;box-shadow:none!important;break-inside:auto!important}
+ .portal-section h2{font-size:11pt!important;break-after:avoid}
+ .portal-section h3{font-size:9.5pt!important;break-after:avoid}
+ .portal-section p,.portal-section li{font-size:8pt!important;line-height:1.55!important}
+ .dept-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:2mm}
+ .dept-card{padding:2mm;box-shadow:none}
+ .dept-card b{font-size:8pt}.dept-card p{font-size:7.5pt}
+ .dept-flow{grid-template-columns:repeat(5,minmax(0,1fr));gap:2mm}
+ .dept-flow article{padding:2mm}.dept-flow article b{font-size:7.5pt}.dept-flow article p{font-size:7pt}
+ .dept-kpi{grid-template-columns:repeat(4,minmax(0,1fr));gap:2mm}
+ .dept-table{min-width:0;font-size:7pt}.dept-table th,.dept-table td{padding:1.5mm;font-size:7pt}
+ .dept-band{padding:2mm;gap:1mm}.dept-band span{font-size:7pt;padding:1mm 2mm}
+ .portal-footer{font-size:7pt}
+}
+</style>
+</head>
+<body class="sp-main" data-sidebar-page="management-01">
+<main class="wrap">
+<section class="portal-hero" id="overview">
+<span class="portal-eyebrow">معاونت هفت · اداره اول</span>
+<h1>اداره اول | اداری و پشتیبانی</h1>
+<p class="dept-intro">اداره اول مسئول سامان‌دهی و پشتیبانی اداری و اجرایی معاونت است؛ به‌گونه‌ای که خدمات پشتیبانی، منابع و امکانات مورد نیاز اداره‌ها به‌موقع، منظم، قابل ردیابی و در چارچوب ضوابط تأمین و مدیریت شوند. محور کار این اداره، تبدیل درخواست‌ها و نیازهای پشتیبانی به خدمت و نتیجه قابل سنجش، همراه با شفافیت در مصرف منابع و پاسخ‌گویی نسبت به کیفیت خدمات است.</p>
+<div class="portal-hero-stats">
+<div class="portal-stat"><b>حوزه مأموریت</b><span>اداری، مالی و پشتیبانی</span></div>
+<div class="portal-stat"><b>حوزه‌های تخصصی</b><span>۷ محور مدیریتی</span></div>
+<div class="portal-stat"><b>نتیجه مورد انتظار</b><span>خدمت منظم، شفاف و قابل ارزیابی</span></div>
+</div>
+</section>
+
+<nav class="portal-page-nav" aria-label="بخش‌های صفحه اداره اول">
+<div class="page-nav-group"><strong>شناخت و مسئولیت</strong><div>
+<a href="#mission">مأموریت و جایگاه</a><a href="#duties">مسئولیت‌های اصلی</a><a href="#domains">حوزه‌های کاری</a>
+</div></div>
+<div class="page-nav-group"><strong>مدیریت و کنترل</strong><div>
+<a href="#workflow">چرخه انجام کار</a><a href="#indicators">شاخص‌های عملکرد</a><a href="#controls">کنترل‌ها و تعاملات</a>
+</div></div>
+<div class="page-nav-group"><strong>خروجی و توسعه</strong><div>
+<a href="#outputs">خروجی‌های مورد انتظار</a><a href="#priorities">اولویت‌های استقرار</a>
+</div></div>
+</nav>
+
+<section class="portal-section" id="mission">
+<h2>۱. مأموریت و جایگاه اداره</h2>
+<p>مأموریت اداره اول، پشتیبانی از اجرای مأموریت‌های معاونت از طریق مدیریت منسجم امور اداری، مالی و منابع پشتیبان است. این اداره باید وضعیت منابع و تعهدات را بشناسد، درخواست‌ها را بر اساس ضابطه و اولویت رسیدگی کند، سوابق و اسناد را نگهداری کند و امکان مشاهده دقیق هزینه، مصرف، عملکرد و کیفیت خدمات را فراهم آورد.</p>
+<div class="dept-grid">
+<article class="dept-card"><b>پشتیبانی از عملیات معاونت</b><p>تأمین و هماهنگی خدمات و امکانات مورد نیاز اداره‌ها، پیگیری درخواست‌ها و جلوگیری از توقف کار به علت کمبود پشتیبانی.</p></article>
+<article class="dept-card"><b>صیانت از منابع و دارایی‌ها</b><p>مدیریت صحیح خودرو، اموال، اعتبارات و سایر منابع در اختیار معاونت با ثبت تحویل، مصرف، تغییر وضعیت و سوابق.</p></article>
+<article class="dept-card"><b>شفافیت و پاسخ‌گویی</b><p>ایجاد اطلاعات مستند درباره هزینه‌ها، پرداخت‌ها، اضافه‌کاری، کارانه، مأموریت‌ها و وضعیت احکام و ابلاغ‌ها.</p></article>
+</div>
+<div class="dept-note"><b>مرز مسئولیت:</b> اداره اول مسئول مدیریت و پیگیری حوزه‌های اداری و پشتیبانی در حدود اختیارات ابلاغی است. تأیید نهایی، پرداخت، صدور حکم یا تصمیمی که طبق ضوابط در اختیار مقام یا واحد دیگری است، باید توسط مرجع صلاحیت‌دار انجام شود؛ ثبت و پیگیری در اداره اول به‌معنای جایگزینی آن مرجع نیست.</div>
+</section>
+
+<section class="portal-section" id="duties">
+<h2>۲. مسئولیت‌های اصلی</h2>
+<ul class="performance-rules">
+<li>برنامه‌ریزی و هماهنگی خدمات اداری و پشتیبانی مورد نیاز معاونت و اداره‌های تابعه.</li>
+<li>مدیریت اطلاعات و سوابق خودروها، مأموریت‌ها، اموال و تجهیزات و پیگیری وضعیت آن‌ها.</li>
+<li>سامان‌دهی اطلاعات مالی و اسناد هزینه و تعهدات مرتبط با حوزه مسئولیت اداره، با رعایت تفکیک ثبت، بررسی و تأیید.</li>
+<li>ایجاد سازوکار شفاف برای ثبت، کنترل و گزارش اضافه‌کاری و کارانه بر اساس داده و ضوابط مصوب.</li>
+<li>پیگیری امور اداری کارکنان در حوزه مأموریت اداره، از جمله سوابق احکام و ابلاغ‌ها و گردش مستندات.</li>
+<li>پایش زمان رسیدگی به درخواست‌ها، کیفیت خدمات، میزان استفاده از منابع و انحراف از ضوابط.</li>
+<li>تهیه گزارش‌های دوره‌ای، اعلام موارد نیازمند تصمیم و پیگیری مصوبات تا تعیین تکلیف.</li>
+<li>حفظ محرمانگی اطلاعات کارکنان و اسناد مالی و اعمال دسترسی متناسب با مسئولیت افراد.</li>
+</ul>
+</section>
+
+<section class="portal-section" id="domains">
+<h2>۳. حوزه‌های کاری و مأموریت هر بخش</h2>
+<p>حوزه‌های زیر اجزای اصلی فعالیت اداره اول هستند. هر حوزه باید شناسنامه، مسئول مشخص، بانک اطلاعاتی معتبر، گردش کار قابل ردیابی و گزارش عملکرد مستقل داشته باشد؛ در عین حال اطلاعات آن‌ها در نمای مدیریتی اداره و معاونت به یکدیگر متصل شود.</p>
+<div class="dept-grid">
+<article class="dept-card"><b>۱. مدیریت خودرو</b><p>نگهداری شناسنامه ناوگان، وضعیت تخصیص و تحویل، راننده و استفاده‌کننده، بیمه و معاینه، سرویس و تعمیرات، سوخت، هزینه‌ها، حوادث و سوابق جابه‌جایی خودرو.</p><small>خروجی: تصویر به‌روز ناوگان، هزینه و آمادگی هر خودرو</small></article>
+<article class="dept-card"><b>۲. امور مالی و هزینه‌ها</b><p>ثبت و پیگیری درخواست‌ها و اسناد هزینه، تعهدات، پرداخت‌ها، اسناد پشتیبان، وضعیت بررسی و تأیید، اعتبار مرتبط و مغایرت‌های مالی در حدود مسئولیت اداره.</p><small>خروجی: گزارش تعهد، هزینه، پرداخت و مانده قابل ردیابی</small></article>
+<article class="dept-card"><b>۳. اضافه‌کاری</b><p>ثبت درخواست و مجوز، ساعات مصوب و انجام‌شده، داده حضور و غیاب، علت و محل انجام کار، تأیید مسئول، کنترل سقف‌ها و گزارش تفکیکی اداره و فرد.</p><small>خروجی: آمار واقعی و قابل دفاع اضافه‌کاری و انطباق آن با عملکرد</small></article>
+<article class="dept-card"><b>۴. کارانه و پرداخت‌های مبتنی بر عملکرد</b><p>گردآوری داده‌های مبنای کارانه، ثبت دوره و ضابطه، کنترل کامل‌بودن مستندات، محاسبات قابل بازبینی و تفکیک پیشنهاد، تأیید و پرداخت.</p><small>خروجی: گزارش شفاف مبانی محاسبه و وضعیت رسیدگی</small></article>
+<article class="dept-card"><b>۵. اموال و تجهیزات</b><p>ثبت دارایی و مشخصات، شماره اموال، محل استقرار، تحویل‌گیرنده، جابه‌جایی، تعمیر، اسقاط یا خروج از خدمت و تطبیق سوابق با موجودی واقعی.</p><small>خروجی: دفتر اموال و گزارش مغایرت و وضعیت دارایی‌ها</small></article>
+<article class="dept-card"><b>۶. مأموریت‌ها</b><p>ثبت درخواست، هدف و مقصد، مجوز، مدت و هزینه، وسیله سفر، گزارش انجام مأموریت، اسناد هزینه و تعیین وضعیت تسویه و نتیجه مأموریت.</p><small>خروجی: سابقه کامل مأموریت و گزارش هزینه و نتیجه</small></article>
+<article class="dept-card"><b>۷. احکام و ابلاغ‌های اداری</b><p>نگهداری سوابق احکام و ابلاغ‌ها، تاریخ اثر و پایان، وضعیت گردش و تأیید، ارتباط با پرونده پرسنلی و دسترسی کنترل‌شده به اسناد.</p><small>خروجی: پرونده مستند و تاریخچه قابل پیگیری احکام و ابلاغ‌ها</small></article>
+</div>
+<div class="dept-note"><b>اصل داده مرجع:</b> هر اطلاعاتی که در سامانه یا واحد تخصصی دیگری به‌عنوان منبع معتبر ثبت می‌شود، باید از همان منبع دریافت یا به آن متصل شود. از ثبت موازی و چندباره اطلاعات پرهیز شود؛ در گزارش اداره، منبع، مالک داده، تاریخ آخرین به‌روزرسانی و وضعیت تأیید قابل مشاهده باشد.</div>
+</section>
+
+<section class="portal-section" id="workflow">
+<h2>۴. چرخه استاندارد رسیدگی و انجام کار</h2>
+<p>برای یکپارچگی و امکان کنترل، درخواست‌ها و عملیات اداره باید از چرخه مشخصی عبور کنند. جزئیات هر گردش کار، فرم‌ها، حدود اختیار و مهلت‌ها در مرحله طراحی اختصاصی همان حوزه تعیین و پس از تأیید ابلاغ خواهد شد.</p>
+<div class="dept-flow">
+<article><b>۱. دریافت و ثبت</b><p>ثبت درخواست، موضوع، درخواست‌کننده، واحد مرتبط و مستندات اولیه.</p></article>
+<article><b>۲. بررسی و کنترل</b><p>کنترل کامل‌بودن اطلاعات، انطباق با ضوابط و تشخیص مرجع تصمیم‌گیر.</p></article>
+<article><b>۳. ارجاع و اقدام</b><p>تعیین مسئول رسیدگی، اولویت، موعد و اقدام مورد انتظار.</p></article>
+<article><b>۴. تأیید و ثبت نتیجه</b><p>ثبت نظر مرجع مجاز، مستندات، هزینه یا نتیجه نهایی عملیات.</p></article>
+<article><b>۵. بستن و گزارش</b><p>اعلام نتیجه به ذی‌نفع، تکمیل سوابق و انعکاس در گزارش عملکرد.</p></article>
+</div>
+<h3>حداقل اطلاعات لازم برای ردیابی هر پرونده</h3>
+<div class="dept-table-wrap"><table class="dept-table"><thead><tr><th>گروه اطلاعات</th><th>اقلام مورد نیاز</th><th>کارکرد کنترلی</th></tr></thead><tbody>
+<tr><td>شناسه و مالکیت</td><td>کد یکتا، حوزه کاری، اداره مرتبط، درخواست‌کننده و مسئول پرونده</td><td>جلوگیری از پرونده تکراری و تعیین پاسخ‌گو</td></tr>
+<tr><td>زمان و وضعیت</td><td>تاریخ ثبت، مهلت، تاریخ اقدام، وضعیت جاری و تاریخ تعیین تکلیف</td><td>کنترل تأخیر و زمان رسیدگی</td></tr>
+<tr><td>ضوابط و تأیید</td><td>مبنای اقدام، سقف یا مجوز مرتبط، مرجع بررسی و مرجع تأیید</td><td>کنترل انطباق و تفکیک وظایف</td></tr>
+<tr><td>مستندات و نتیجه</td><td>پیوست‌ها، سوابق تغییر، شرح اقدام، نتیجه و دلیل رد یا توقف</td><td>قابلیت حسابرسی و بازبینی</td></tr>
+<tr><td>منابع و هزینه</td><td>مبلغ یا مقدار، مرکز هزینه، منبع اعتبار و وضعیت پرداخت در صورت ارتباط</td><td>شفافیت مصرف منابع</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="portal-section" id="indicators">
+<h2>۵. شاخص‌های سنجش عملکرد اداره</h2>
+<p>شاخص‌ها باید از داده‌های واقعی و قابل تأیید استخراج شوند. مقادیر هدف، وزن و آستانه هشدار پس از شناخت وضع موجود، بررسی ضوابط و تصویب مرجع ذی‌صلاح تعیین می‌شود؛ در این مرحله از درج عدد هدف یا عملکرد فرضی خودداری شده است.</p>
+<div class="dept-kpi">
+<article><b>زمان و سرعت خدمت</b><p>میانگین زمان رسیدگی، درصد پرونده‌های تعیین‌تکلیف‌شده در موعد و تعداد موارد معوق.</p></article>
+<article><b>کیفیت و صحت</b><p>نرخ پرونده ناقص، خطا و مغایرت، برگشت برای اصلاح و میزان انطباق با ضوابط.</p></article>
+<article><b>بهره‌وری منابع</b><p>هزینه خدمت، هزینه نگهداری، میزان استفاده از دارایی و نسبت هزینه به خروجی.</p></article>
+<article><b>شفافیت و پاسخ‌گویی</b><p>درصد اطلاعات دارای مستند و تأیید، قابلیت ردیابی و پاسخ به درخواست‌ها.</p></article>
+</div>
+<h3>چارچوب سنجش اختصاصی حوزه‌ها</h3>
+<div class="dept-table-wrap"><table class="dept-table"><thead><tr><th>حوزه</th><th>نمونه شاخص‌های قابل طراحی</th><th>منبع داده مورد نیاز</th></tr></thead><tbody>
+<tr><td>خودرو</td><td>آمادگی ناوگان، خواب خودرو، هزینه تعمیر و نگهداری، مصرف سوخت، حوادث و استفاده مؤثر</td><td>دفتر ناوگان، تعمیرگاه، بیمه، سوخت و کارکرد</td></tr>
+<tr><td>امور مالی</td><td>زمان رسیدگی اسناد، نسبت اسناد کامل، مغایرت‌ها، تعهدات معوق و وضعیت پرداخت</td><td>اسناد مالی و سامانه یا دفتر مالی مرجع</td></tr>
+<tr><td>اضافه‌کاری</td><td>ساعات درخواست‌شده، مصوب و انجام‌شده؛ انطباق با حضور؛ توزیع اداره‌ای؛ هزینه و خروجی مرتبط</td><td>مجوزها، حضور و غیاب، گزارش کار و داده پرداخت</td></tr>
+<tr><td>کارانه</td><td>پوشش مستندات، زمان محاسبه و رسیدگی، مغایرت محاسبات و انطباق با ضابطه</td><td>ضوابط مصوب، داده عملکرد و سوابق پرداخت</td></tr>
+<tr><td>اموال</td><td>درصد دارایی‌های دارای شناسنامه، تطبیق موجودی، اقلام بلاتکلیف و زمان تعیین تکلیف</td><td>دفتر اموال، صورت‌برداری و رسید تحویل</td></tr>
+<tr><td>مأموریت</td><td>تعداد و مدت مأموریت، هزینه، تسویه به‌موقع، تکمیل گزارش و تحقق هدف مأموریت</td><td>درخواست و مجوز، گزارش مأموریت و اسناد هزینه</td></tr>
+<tr><td>احکام</td><td>کامل‌بودن پرونده، زمان گردش، موارد در انتظار تأیید و ابلاغ‌های ثبت‌شده</td><td>پرونده اداری و سوابق مکاتبات و ابلاغ</td></tr>
+</tbody></table></div>
+<h3>شفافیت اضافه‌کاری؛ محور ویژه پایش</h3>
+<p>گزارش اضافه‌کاری باید امکان مقایسه ساعات و هزینه را با نیاز واقعی کار و شواهد انجام فعالیت فراهم کند. صرف ثبت ساعت یا تأیید حضور، به‌تنهایی اثبات‌کننده اثربخشی اضافه‌کاری نیست. نمای مدیریتی باید دست‌کم تفکیک اداره، واحد، دوره و فرد مجاز را داشته باشد و امکان مشاهده روند و مقایسه را فراهم کند.</p>
+<div class="dept-table-wrap"><table class="dept-table"><thead><tr><th>لایه اطلاعات</th><th>موارد قابل مشاهده</th></tr></thead><tbody>
+<tr><td>درخواست و مجوز</td><td>علت نیاز، برنامه کار، ساعات درخواستی، سقف و مجوز مصوب</td></tr>
+<tr><td>وقوع واقعی</td><td>ساعات حضور و انجام کار، تاریخ و بازه زمانی و تطبیق با داده حضور</td></tr>
+<tr><td>عملکرد و خروجی</td><td>شرح کار، نتیجه تحویل‌شده، مستند یا تأیید انجام کار و ارتباط با نیاز واحد</td></tr>
+<tr><td>هزینه و پرداخت</td><td>مبنای محاسبه، مبلغ، وضعیت تأیید و پرداخت و کنترل عدم تکرار</td></tr>
+<tr><td>تحلیل مدیریتی</td><td>روند ماهانه، توزیع بین اداره‌ها، تمرکز ساعات، انحراف از سقف و ارتباط هزینه با حجم کار</td></tr>
+</tbody></table></div>
+<div class="dept-note"><b>حفاظت اطلاعات:</b> اطلاعات فردی و مالی فقط برای نقش‌های مجاز قابل مشاهده باشد. داشبورد مدیریتی می‌تواند در سطح اداره و معاونت تجمیع ارائه کند؛ دسترسی به جزئیات فردی باید متناسب با وظیفه و مجوز تعریف شود. خروجی اکسل نیز باید دارای دامنه داده و سطح دسترسی کنترل‌شده باشد.</div>
+</section>
+
+<section class="portal-section" id="controls">
+<h2>۶. کنترل‌های داخلی و تعامل با سایر بخش‌ها</h2>
+<div class="dept-grid">
+<article class="dept-card"><b>تفکیک وظایف</b><p>ثبت‌کننده، بررسی‌کننده، تأییدکننده و پرداخت‌کننده تا حد امکان نقش‌های مجزا داشته باشند و هر تغییر در سوابق ثبت شود.</p></article>
+<article class="dept-card"><b>کنترل مستندات</b><p>هر پرداخت، تحویل، مأموریت، اضافه‌کاری یا تغییر وضعیت دارایی باید به مجوز و مدرک قابل بازیابی متصل باشد.</p></article>
+<article class="dept-card"><b>کنترل دسترسی</b><p>اطلاعات پرسنلی، مالی و عملکردی بر اساس نقش و نیاز کاری محدود شود؛ مشاهده و تغییرات مهم قابل ردیابی باشد.</p></article>
+<article class="dept-card"><b>کنترل مغایرت</b><p>مغایرت بین درخواست، مجوز، عملکرد واقعی، اسناد مالی و داده سامانه مرجع ثبت و تا رفع آن پیگیری شود.</p></article>
+<article class="dept-card"><b>کنترل دارایی</b><p>تحویل‌گیرنده، محل استقرار و وضعیت دارایی در تغییرات سازمانی و جابه‌جایی‌ها به‌روز شود.</p></article>
+<article class="dept-card"><b>کنترل موعد</b><p>پرونده‌های نزدیک به سررسید، معوق، ناقص و متوقف در فهرست پیگیری و گزارش مدیریتی مشخص شوند.</p></article>
+</div>
+<h3>تعاملات سازمانی</h3>
+<div class="dept-table-wrap"><table class="dept-table"><thead><tr><th>طرف تعامل</th><th>نوع ارتباط</th><th>قاعده همکاری</th></tr></thead><tbody>
+<tr><td>معاونت</td><td>دریافت اولویت‌ها و ارائه گزارش، اعلام نیاز به تصمیم و منابع</td><td>گزارش مستند و ارجاع موارد خارج از اختیار</td></tr>
+<tr><td>مرکز راهبری و اشراف</td><td>تأمین داده معتبر، شاخص، گزارش و توضیح انحراف‌ها</td><td>همکاری در استانداردسازی و رفع مغایرت؛ بدون ثبت موازی داده</td></tr>
+<tr><td>دفتر معاونت</td><td>هماهنگی امور محوله، مکاتبات و پیگیری‌های ارجاعی</td><td>ثبت مسئول و موعد و بازگرداندن نتیجه مستند</td></tr>
+<tr><td>سایر اداره‌ها</td><td>دریافت درخواست‌ها، ارائه خدمات و تبادل اطلاعات</td><td>تعریف مسیر روشن درخواست و سطح خدمت</td></tr>
+<tr><td>واحدهای تخصصی مالی و اداری</td><td>هماهنگی و تبادل اطلاعات در حدود صلاحیت و ضوابط</td><td>رعایت مرجع رسمی ثبت، بررسی و تأیید</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="portal-section" id="outputs">
+<h2>۷. خروجی‌های مورد انتظار اداره</h2>
+<ul class="performance-rules">
+<li>شناسنامه به‌روز هر یک از هفت حوزه کاری و تعیین مسئول و مرجع داده آن.</li>
+<li>بانک‌های اطلاعاتی منظم و قابل جست‌وجو برای خودرو، امور مالی، اضافه‌کاری، کارانه، اموال، مأموریت و احکام.</li>
+<li>فهرست درخواست‌ها و پرونده‌ها با وضعیت، مسئول، مهلت، سوابق و نتیجه نهایی.</li>
+<li>گزارش دوره‌ای هزینه‌ها، تعهدات، منابع و وضعیت رسیدگی در حوزه‌های مسئولیت.</li>
+<li>گزارش شفاف اضافه‌کاری و کارانه با تفکیک‌های مجاز، مبانی محاسبه و شواهد عملکرد.</li>
+<li>گزارش وضعیت ناوگان و اموال، هزینه نگهداری، تحویل و مغایرت‌ها.</li>
+<li>گزارش مأموریت‌ها، هزینه‌ها، تسویه‌ها و نتایج ثبت‌شده.</li>
+<li>فهرست موارد معوق، ریسک‌ها، مغایرت‌ها و تصمیم‌های مورد نیاز همراه با مسئول پیگیری.</li>
+</ul>
+</section>
+
+<section class="portal-section" id="priorities">
+<h2>۸. اولویت‌های شناخت و استقرار</h2>
+<p>استقرار نظام اداره اول با شناخت وضع موجود آغاز می‌شود. تا پیش از گردآوری و تأیید اطلاعات پایه، تعیین عدد هدف، رتبه‌بندی عملکرد یا نتیجه‌گیری قطعی انجام نمی‌شود.</p>
+<div class="dept-flow">
+<article><b>۱. شناخت وضع موجود</b><p>بررسی مأموریت، وظایف واقعی، ساختار، نیروی انسانی، اسناد، سامانه‌ها و روش‌های جاری.</p></article>
+<article><b>۲. گردآوری و تطبیق داده</b><p>شناسایی منابع مرجع، پرونده‌ها، بانک‌ها، فرم‌ها، سوابق و شکاف‌های اطلاعاتی.</p></article>
+<article><b>۳. ترسیم فرایندها</b><p>ثبت مسیر فعلی هر حوزه، نقش‌ها، نقاط تصمیم، کنترل‌ها و گلوگاه‌ها.</p></article>
+<article><b>۴. تعریف شاخص و گزارش</b><p>تعیین شناسنامه شاخص، فرمول، منبع، تناوب، مسئول و ضابطه اعتبارسنجی.</p></article>
+<article><b>۵. استقرار و بازبینی</b><p>اجرای مرحله‌ای، آزمون داده، رفع اشکال، تأیید مدیر اداره و گزارش به مرکز راهبری.</p></article>
+</div>
+<div class="dept-note"><b>معیار تکمیل شناخت:</b> برای هر حوزه باید مأموریت و دامنه کار، مسئول، فرایندهای واقعی، منابع داده، نمونه مستندات، مسائل و ریسک‌ها، شاخص‌های قابل محاسبه و ارتباطات بین‌بخشی روشن و به تأیید مدیر اداره برسد. پس از آن، طراحی و استقرار ابزارهای اجرایی هر حوزه آغاز می‌شود.</div>
+</section>
+
+<footer class="portal-footer">معاونت هفت · اداره اول | اداری و پشتیبانی</footer>
+</main>
+<script src="../../assets/js/center-tarhha-shell.js?v=20261129-12" defer></script>
+</body>
+</html>
