@@ -7,6 +7,10 @@ const nav=[
 {id:'intro',label:'معرفی',href:'index.html',icon:'۰۱'},
 {id:'issues',label:'نظام مسائل معاونت',href:'issue-system.html',icon:'۰۲'},
 {id:'structure',label:'ساختار و تعاملات معاونت',href:'design-repository.html',icon:'۰۳'}
+ ]},
+{id:'performance',label:'نظام اشراف عملکرد',href:'#performance',icon:'۰۳',children:[
+{id:'performance-plan',label:'طرح جامع استقرار',href:'performance-plan.html',icon:'۰۱'},
+{id:'performance-dashboard',label:'داشبورد مدیریتی معاون',href:'performance-dashboard.html',icon:'۰۲'}
 ]},
 {id:'managements',label:'مدیریت اداره‌ها',href:'#managements',icon:'۰۲',children:[
 {id:'management-01',label:'اداره اول | اداری و پشتیبانی',href:'management-01.html',icon:'۰۱'},
