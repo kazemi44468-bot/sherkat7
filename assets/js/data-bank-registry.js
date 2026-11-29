@@ -1,0 +1,120 @@
+(()=>{'use strict';
+const d=document,w=window;
+const $=id=>d.getElementById(id);
+const statusText=(id,msg)=>{const el=$(id);if(el)el.textContent=msg};
+const owners=['مرکز راهبری','مرکز راهبری و اداره مجری','اداره ۰۱','اداره ۰۲','اداره ۰۳','اداره ۰۴','اداره ۰۵','اداره ۰۶','اداره ۰۷','اداره ۰۸'];
+const proposed=[
+{id:'bank-interaction-tracker',code:'S7-CC-BNK-007',title:'بانک پیگیری تعاملات با اداره‌ها',owner:'مرکز راهبری',description:'جلسات، مراحل شناخت، توافق‌ها و پیشرفت تعامل با هشت اداره',topic:'ثبت جلسات، مراحل بررسی، مسئول پیگیری، جمع‌بندی و وضعیت اقدام با هر اداره',scope:'مشترک',status:'فعال',links:['department-01','department-02','department-03','department-04','department-05','department-06','department-07','department-08']},
+{id:'bank-assets-01',code:'S7-01-BNK-002',title:'بانک اموال و تجهیزات',owner:'اداره ۰۱',description:'دارایی‌ها، تحویل، تحول، محل استقرار و وضعیت تجهیزات',topic:'شناسنامه اموال، تخصیص، تحویل و تحول، تعمیر و اسقاط',scope:'تخصصی',status:'پیشنهادی',links:['department-01','bank-people']},
+{id:'bank-missions-01',code:'S7-01-BNK-003',title:'بانک مأموریت‌ها و احکام اداری',owner:'اداره ۰۱',description:'درخواست‌ها، احکام، مأموریت‌ها و سوابق اداری مرتبط',topic:'ثبت درخواست، مجوز، حکم، گزارش انجام و سوابق اداری',scope:'تخصصی',status:'پیشنهادی',links:['department-01','bank-people']},
+{id:'bank-procedures-02',code:'S7-02-BNK-001',title:'بانک شیوه‌نامه‌ها و فرایندها',owner:'اداره ۰۲',description:'شیوه‌نامه‌ها، گردش تصویب، فرایندها و نسخه‌های معتبر',topic:'تهیه، بررسی، ارسال، تصویب، ابلاغ و بازنگری اسناد و فرایندها',scope:'تخصصی',status:'پیشنهادی',links:['department-02','process-improvement']},
+{id:'bank-ideas-02',code:'S7-02-BNK-002',title:'بانک طرح‌ها و ایده‌ها',owner:'اداره ۰۲',description:'ایده‌ها، پیشنهادها، ارزیابی، تصمیم و مسیر توسعه',topic:'ثبت ایده، بررسی کارشناسی، اولویت‌بندی، تصویب و پیگیری اجرا',scope:'تخصصی',status:'پیشنهادی',links:['department-02','bank-projects','bank-knowledge']},
+{id:'bank-field-03',code:'S7-03-BNK-001',title:'بانک عملیات پارکبان و معبربانان',owner:'اداره ۰۳',description:'عملیات میدانی، نیروها، محدوده‌ها و گزارش‌های خدمت',topic:'ثبت عملیات، تخصیص نیرو، محدوده خدمت، عملکرد و رخدادهای میدانی',scope:'تخصصی',status:'پیشنهادی',links:['department-03','bank-performance']},
+{id:'bank-facilities-04',code:'S7-04-BNK-001',title:'بانک تأسیسات و نگهداری',owner:'اداره ۰۴',description:'تجهیزات، درخواست تعمیر، سرویس و سوابق نگهداری',topic:'شناسنامه تأسیسات، برنامه نگهداری، خرابی، تعمیر و هزینه‌ها',scope:'تخصصی',status:'پیشنهادی',links:['department-04','bank-projects']},
+{id:'bank-waste-07',code:'S7-07-BNK-001',title:'بانک عملیات پسماند و بازیافت',owner:'اداره ۰۷',description:'عملیات جمع‌آوری، انتقال، نگهداری و بازیافت',topic:'ثبت عملیات، مسیرها، ظرفیت، مقدار، کیفیت و خروجی بازیافت',scope:'تخصصی',status:'پیشنهادی',links:['department-07','bank-performance']},
+{id:'bank-inspection-08',code:'S7-08-BNK-001',title:'بانک بازرسی و تحقیقات محلی',owner:'اداره ۰۸',description:'بازرسی‌ها، مأموریت‌های میدانی، یافته‌ها و پیگیری اصلاح',topic:'برنامه بازرسی، گزارش، مستندات، ارجاع، پاسخ و نتیجه رسیدگی',scope:'تخصصی',status:'پیشنهادی',links:['department-08','bank-issues','bank-performance']}
+];
+let api=null,records=[],editing=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+const norm=s=>String(s||'').trim().toLocaleLowerCase('fa');
+const getBanks=()=>api.all().filter(x=>x.kind==='bank');
+function ensureSeed(){
+ const existing=getBanks();
+ proposed.forEach(item=>{if(!existing.some(x=>x.id===item.id))api.register('bank',item)});
+ records=getBanks();
+}
+function labelFor(x){return x.code?x.code+' · '+x.title:x.title}
+function render(){
+ records=getBanks();
+ const query=norm($('bank-search').value),owner=$('bank-owner-filter').value,st=$('bank-status-filter').value;
+ const filtered=records.filter(x=>(!query||[x.title,x.code,x.owner,x.description,x.topic].some(v=>norm(v).includes(query)))&&(!owner||x.owner===owner)&&(!st||x.status===st));
+ $('count-total').textContent=fa(records.length);
+ $('count-active').textContent=fa(records.filter(x=>x.status==='فعال').length);
+ $('count-development').textContent=fa(records.filter(x=>x.status==='در حال توسعه').length);
+ $('count-proposed').textContent=fa(records.filter(x=>['پیشنهادی','متوقف'].includes(x.status)).length);
+ const list=$('bank-list');
+ list.innerHTML=filtered.length?filtered.sort((a,b)=>String(a.code||'').localeCompare(String(b.code||''))).map(x=>{
+  const relations=(x.links||[]).map(id=>api.all().find(y=>y.id===id)).filter(Boolean);
+  return '<article class="bank-card"><div class="bank-card-top"><span class="bank-code">'+esc(x.code||'بدون کد')+'</span><span class="bank-type">'+esc(x.scope||'تعریف‌نشده')+'</span></div><h3>'+esc(x.title)+'</h3><p>'+esc(x.topic||x.description||'موضوع بانک هنوز تکمیل نشده است')+'</p><div class="bank-meta"><span>مالک: '+esc(x.owner||'تعریف نشده')+'</span><span>وضعیت: '+esc(x.status||'نیازمند تعیین')+'</span>'+(x.module?'<span>ماژول: '+esc(x.module)+'</span>':'')+'</div><div class="bank-relations">'+(relations.length?relations.map(r=>'<span>'+esc(r.title)+'</span>').join(''):'<span>ارتباطی ثبت نشده</span>')+'</div><div class="bank-card-actions"><button class="action-btn" type="button" data-edit="'+esc(x.id)+'">ویرایش شناسنامه</button></div></article>';
+ }).join(''):'<div class="empty-state">بانکی با این مشخصات پیدا نشد.</div>';
+ list.querySelectorAll('[data-edit]').forEach(btn=>btn.addEventListener('click',()=>openEditor(btn.dataset.edit)));
+ const ownerOptions=[...new Set(records.map(x=>x.owner).filter(Boolean))].sort();
+ const select=$('bank-owner-filter'),old=select.value;
+ select.innerHTML='<option value="">همه مالک‌ها</option>'+ownerOptions.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
+ select.value=ownerOptions.includes(old)?old:'';
+ statusText('registry-status','دفتر شامل '+fa(records.length)+' شناسنامه بانک است. اطلاعات در حافظه محلی همین مرورگر ثبت می‌شود و در نقشه ساختار و تعاملات نیز قابل مشاهده است.');
+}
+function relationChoices(selected=[]){
+ const all=api.all().filter(x=>x.kind!=='bank'||x.id!==editing);
+ $('bank-relations').innerHTML=all.map(x=>'<label><input type="checkbox" value="'+esc(x.id)+'" '+(selected.includes(x.id)?'checked':'')+'> '+esc(x.title)+'</label>').join('')||'<span>جزء دیگری برای ارتباط ثبت نشده است.</span>';
+}
+function nextCode(owner){
+ const prefix=owner==='مرکز راهبری'||owner==='مرکز راهبری و اداره مجری'?'CC':(String(owner).match(/۰([۱-۸])|0([1-8])/)||[]).slice(1).find(Boolean)||'01';
+ const codes=records.map(x=>x.code||'').filter(x=>x.startsWith('S7-'+prefix+'-BNK-'));
+ const max=codes.reduce((n,x)=>Math.max(n,Number(x.split('-').pop())||0),0);
+ return 'S7-'+prefix+'-BNK-'+String(max+1).padStart(3,'0');
+}
+function openEditor(id=null){
+ editing=id;
+ const x=id?records.find(r=>r.id===id):null;
+ $('bank-editor').hidden=false;
+ $('editor-title').textContent=x?'ویرایش شناسنامه بانک':'ثبت بانک جدید';
+ $('bank-title').value=x?.title||'';
+ $('bank-code').value=x?.code||nextCode('مرکز راهبری');
+ $('bank-owner').value=x?.owner||'مرکز راهبری';
+ $('bank-scope').value=x?.scope||'مشترک';
+ $('bank-topic').value=x?.topic||x?.description||'';
+ $('bank-status').value=x?.status||'پیشنهادی';
+ $('bank-module').value=x?.module||'';
+ relationChoices(x?.links||[]);
+ statusText('form-status','');
+ $('registry-editor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeEditor(){editing=null;$('bank-form').reset();$('bank-editor').hidden=true;statusText('form-status','')}
+$('new-bank').addEventListener('click',()=>openEditor());
+$('cancel-edit').addEventListener('click',closeEditor);
+$('bank-owner').addEventListener('change',()=>{if(!editing)$('bank-code').value=nextCode($('bank-owner').value)});
+$('bank-form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const title=$('bank-title').value.trim(),code=$('bank-code').value.trim().toUpperCase();
+ if(!title||!code||!$('bank-topic').value.trim()){statusText('form-status','نام، کد و موضوع بانک الزامی است.');return}
+ if(records.some(x=>x.code===code&&x.id!==editing)){statusText('form-status','این کد قبلاً برای بانک دیگری ثبت شده است.');return}
+ const old=editing?records.find(x=>x.id===editing):null;
+ const links=[...$('bank-relations').querySelectorAll('input:checked')].map(x=>x.value);
+ const id=old?.id||('bank-'+Date.now().toString(36));
+ const record={id,code,title,owner:$('bank-owner').value,ownerUnit:$('bank-owner').value,scope:$('bank-scope').value,status:$('bank-status').value,topic:$('bank-topic').value.trim(),description:$('bank-topic').value.trim(),module:$('bank-module').value.trim(),links};
+ const ok=api.register('bank',record);
+ if(!ok){statusText('form-status','ثبت اطلاعات انجام نشد؛ فیلدهای اصلی را بررسی کنید.');return}
+ closeEditor();render();statusText('registry-status','شناسنامه «'+title+'» ثبت شد. تغییرات در دفتر محلی ذخیره و نقشه معماری به‌روزرسانی شد.');
+});
+function exportBackup(){
+ const payload={format:'sherkat7-bank-registry',version:1,createdAt:new Date().toISOString(),data:records};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=d.createElement('a');
+ a.href=url;a.download='sherkat7-bank-registry-backup-'+new Date().toISOString().slice(0,10)+'.json';
+ d.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ statusText('registry-status','نسخه پشتیبان بانک‌ها آماده شد. فایل را در محل امن نگهداری کنید.');
+}
+async function importBackup(file){
+ try{
+  const payload=JSON.parse(await file.text());
+  if(!payload||payload.format!=='sherkat7-bank-registry'||payload.version!==1||!Array.isArray(payload.data)||!payload.data.every(x=>x&&x.kind==='bank'&&x.id&&x.title&&x.code&&Array.isArray(x.links))){statusText('registry-status','فایل معتبر نیست؛ اطلاعات فعلی تغییری نکرد.');return}
+  if(!w.confirm('بانک‌های داخل فایل به دفتر فعلی اضافه یا با رکورد هم‌کد خود به‌روزرسانی می‌شوند. ادامه می‌دهید؟'))return;
+  for(const x of payload.data)api.register('bank',x);
+  render();statusText('registry-status','بازیابی انجام شد؛ '+fa(payload.data.length)+' شناسنامه بررسی و در دفتر محلی ثبت شد.');
+ }catch(e){statusText('registry-status','خواندن فایل ممکن نشد؛ فایل JSON را بررسی کنید.')}
+}
+$('export-banks').addEventListener('click',exportBackup);
+$('import-banks').addEventListener('click',()=>$('import-file').click());
+$('import-file').addEventListener('change',e=>{const file=e.target.files?.[0];if(file)importBackup(file);e.target.value=''});
+['bank-search','bank-owner-filter','bank-status-filter'].forEach(id=>$(id).addEventListener('input',render));
+function init(){
+ api=w.Sherkat7Architecture;
+ if(!api||typeof api.all!=='function'){statusText('registry-status','دفتر معماری بارگذاری نشد؛ صفحه را دوباره بارگذاری کنید.');return}
+ ensureSeed();
+ render();
+ d.addEventListener('sherkat7:architecture:update',render);
+}
+init();
+})();
