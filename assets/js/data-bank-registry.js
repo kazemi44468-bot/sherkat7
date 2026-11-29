@@ -99,7 +99,121 @@ $('cancel-edit').addEventListener('click',closeEditor);
 $('bank-form').addEventListener('submit',e=>{
  e.preventDefault();
  const title=$('bank-title').value.trim(),code=$('bank-code').value.trim().toUpperCase();
- if(!title||!/^\\d{3}$/.test(code)||!$('bank-topic').value.trim()){statusText('form-status','نام و موضوع بانک الزامی است و شناسه باید عدد انگلیسی سه‌رقمی باشد.');return}
+ if(!title||!(new RegExp('^[0-9]{3}{statusText('form-status','نام و موضوع بانک الزامی است و شناسه باید عدد انگلیسی سه‌رقمی باشد.');return}
+ if(records.some(x=>x.code===code&&x.id!==editing)){statusText('form-status','این کد قبلاً برای بانک دیگری ثبت شده است.');return}
+ const old=editing?records.find(x=>x.id===editing):null;
+ const links=[...$('bank-relations').querySelectorAll('input:checked')].map(x=>x.value);
+ const id=old?.id||('bank-'+Date.now().toString(36));
+ const record={id,code,title,owner:$('bank-owner').value,ownerUnit:$('bank-owner').value,scope:$('bank-scope').value,status:$('bank-status').value,topic:$('bank-topic').value.trim(),description:$('bank-topic').value.trim(),module:$('bank-module').value.trim(),links};
+ const ok=api.register('bank',record);
+ if(ok&&!old){try{localStorage.setItem(nextNumberKey,String(Number(code)+1))}catch(e){}}
+ if(!ok){statusText('form-status','ثبت اطلاعات انجام نشد؛ فیلدهای اصلی را بررسی کنید.');return}
+ closeEditor();render();statusText('registry-status','شناسنامه «'+title+'» ثبت شد. تغییرات در دفتر محلی ذخیره و نقشه معماری به‌روزرسانی شد.');
+});
+function exportBackup(){
+ const payload={format:'sherkat7-bank-registry',version:1,createdAt:new Date().toISOString(),data:records};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=d.createElement('a');
+ a.href=url;a.download='sherkat7-bank-registry-backup-'+new Date().toISOString().slice(0,10)+'.json';
+ d.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ statusText('registry-status','نسخه پشتیبان بانک‌ها آماده شد. فایل را در محل امن نگهداری کنید.');
+}
+async function importBackup(file){
+ try{
+  const payload=JSON.parse(await file.text());
+  if(!payload||payload.format!=='sherkat7-bank-registry'||payload.version!==1||!Array.isArray(payload.data)||!payload.data.every(x=>x&&x.kind==='bank'&&x.id&&x.title&&x.code&&Array.isArray(x.links))){statusText('registry-status','فایل معتبر نیست؛ اطلاعات فعلی تغییری نکرد.');return}
+  const incomingCodes=payload.data.map(x=>x.code);
+  if(!incomingCodes.every(x=>(new RegExp('^[0-9]{3}{statusText('registry-status','شناسه همه بانک‌ها باید عدد انگلیسی سه‌رقمی باشد؛ اطلاعات فعلی حفظ شد.');return}
+  if(!incomingCodes.every(x=>/^\\d{3}$/.test(String(x)))){statusText('registry-status','شناسه همه بانک‌ها باید عدد انگلیسی سه‌رقمی باشد؛ اطلاعات فعلی حفظ شد.');return}
+  if(new Set(incomingCodes).size!==incomingCodes.length||payload.data.some(x=>records.some(current=>current.code===x.code&&current.id!==x.id))){statusText('registry-status','در فایل کد تکراری یا متعارض وجود دارد؛ اطلاعات فعلی حفظ شد.');return}
+  if(!w.confirm('بانک‌های داخل فایل به دفتر فعلی اضافه یا با رکورد هم‌کد خود به‌روزرسانی می‌شوند. ادامه می‌دهید؟'))return;
+  let restored=0;for(const x of payload.data){if(!api.register('bank',x))break;restored++}
+  try{localStorage.setItem(nextNumberKey,String(Math.max(...payload.data.map(x=>Number(x.code)||99))+1))}catch(e){}
+  try{localStorage.setItem(nextNumberKey,String(Math.max(...payload.data.map(x=>Number(x.code)||99))+1))}catch(e){}
+  render();statusText('registry-status',restored===payload.data.length?'بازیابی انجام شد؛ '+fa(restored)+' شناسنامه در دفتر محلی ثبت شد.':'بازیابی ناقص ماند؛ '+fa(restored)+' شناسنامه ثبت شد. فضای ذخیره‌سازی را بررسی کنید.');
+ }catch(e){statusText('registry-status','خواندن فایل ممکن نشد؛ فایل JSON را بررسی کنید.')}
+}
+$('export-banks').addEventListener('click',exportBackup);
+$('import-banks').addEventListener('click',()=>$('import-file').click());
+$('import-file').addEventListener('change',e=>{const file=e.target.files?.[0];if(file)importBackup(file);e.target.value=''});
+['bank-search','bank-owner-filter','bank-status-filter'].forEach(id=>$(id).addEventListener('input',render));
+function init(){
+ api=w.Sherkat7Architecture;
+ if(!api||typeof api.all!=='function'){statusText('registry-status','دفتر معماری بارگذاری نشد؛ صفحه را دوباره بارگذاری کنید.');return}
+ ensureSeed();
+ render();
+ d.addEventListener('sherkat7:architecture:update',render);
+}
+init();
+})();)).test(code)||Number(code)<100||!$('bank-topic').value.trim()){statusText('form-status','نام و موضوع بانک الزامی است و شناسه باید عدد انگلیسی سه‌رقمی باشد.');return}
+ if(records.some(x=>x.code===code&&x.id!==editing)){statusText('form-status','این کد قبلاً برای بانک دیگری ثبت شده است.');return}
+ const old=editing?records.find(x=>x.id===editing):null;
+ const links=[...$('bank-relations').querySelectorAll('input:checked')].map(x=>x.value);
+ const id=old?.id||('bank-'+Date.now().toString(36));
+ const record={id,code,title,owner:$('bank-owner').value,ownerUnit:$('bank-owner').value,scope:$('bank-scope').value,status:$('bank-status').value,topic:$('bank-topic').value.trim(),description:$('bank-topic').value.trim(),module:$('bank-module').value.trim(),links};
+ const ok=api.register('bank',record);
+ if(ok&&!old){try{localStorage.setItem(nextNumberKey,String(Number(code)+1))}catch(e){}}
+ if(!ok){statusText('form-status','ثبت اطلاعات انجام نشد؛ فیلدهای اصلی را بررسی کنید.');return}
+ closeEditor();render();statusText('registry-status','شناسنامه «'+title+'» ثبت شد. تغییرات در دفتر محلی ذخیره و نقشه معماری به‌روزرسانی شد.');
+});
+function exportBackup(){
+ const payload={format:'sherkat7-bank-registry',version:1,createdAt:new Date().toISOString(),data:records};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=d.createElement('a');
+ a.href=url;a.download='sherkat7-bank-registry-backup-'+new Date().toISOString().slice(0,10)+'.json';
+ d.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ statusText('registry-status','نسخه پشتیبان بانک‌ها آماده شد. فایل را در محل امن نگهداری کنید.');
+}
+async function importBackup(file){
+ try{
+  const payload=JSON.parse(await file.text());
+  if(!payload||payload.format!=='sherkat7-bank-registry'||payload.version!==1||!Array.isArray(payload.data)||!payload.data.every(x=>x&&x.kind==='bank'&&x.id&&x.title&&x.code&&Array.isArray(x.links))){statusText('registry-status','فایل معتبر نیست؛ اطلاعات فعلی تغییری نکرد.');return}
+  const incomingCodes=payload.data.map(x=>x.code);
+  if(!incomingCodes.every(x=>/^\d{3}$/.test(String(x)))){statusText('registry-status','شناسه همه بانک‌ها باید عدد انگلیسی سه‌رقمی باشد؛ اطلاعات فعلی حفظ شد.');return}
+  if(!incomingCodes.every(x=>/^\\d{3}$/.test(String(x)))){statusText('registry-status','شناسه همه بانک‌ها باید عدد انگلیسی سه‌رقمی باشد؛ اطلاعات فعلی حفظ شد.');return}
+  if(new Set(incomingCodes).size!==incomingCodes.length||payload.data.some(x=>records.some(current=>current.code===x.code&&current.id!==x.id))){statusText('registry-status','در فایل کد تکراری یا متعارض وجود دارد؛ اطلاعات فعلی حفظ شد.');return}
+  if(!w.confirm('بانک‌های داخل فایل به دفتر فعلی اضافه یا با رکورد هم‌کد خود به‌روزرسانی می‌شوند. ادامه می‌دهید؟'))return;
+  let restored=0;for(const x of payload.data){if(!api.register('bank',x))break;restored++}
+  try{localStorage.setItem(nextNumberKey,String(Math.max(...payload.data.map(x=>Number(x.code)||99))+1))}catch(e){}
+  try{localStorage.setItem(nextNumberKey,String(Math.max(...payload.data.map(x=>Number(x.code)||99))+1))}catch(e){}
+  render();statusText('registry-status',restored===payload.data.length?'بازیابی انجام شد؛ '+fa(restored)+' شناسنامه در دفتر محلی ثبت شد.':'بازیابی ناقص ماند؛ '+fa(restored)+' شناسنامه ثبت شد. فضای ذخیره‌سازی را بررسی کنید.');
+ }catch(e){statusText('registry-status','خواندن فایل ممکن نشد؛ فایل JSON را بررسی کنید.')}
+}
+$('export-banks').addEventListener('click',exportBackup);
+$('import-banks').addEventListener('click',()=>$('import-file').click());
+$('import-file').addEventListener('change',e=>{const file=e.target.files?.[0];if(file)importBackup(file);e.target.value=''});
+['bank-search','bank-owner-filter','bank-status-filter'].forEach(id=>$(id).addEventListener('input',render));
+function init(){
+ api=w.Sherkat7Architecture;
+ if(!api||typeof api.all!=='function'){statusText('registry-status','دفتر معماری بارگذاری نشد؛ صفحه را دوباره بارگذاری کنید.');return}
+ ensureSeed();
+ render();
+ d.addEventListener('sherkat7:architecture:update',render);
+}
+init();
+})();)).test(String(x))&&Number(x)>=100)){statusText('registry-status','شناسه همه بانک‌ها باید عدد انگلیسی سه‌رقمی باشد؛ اطلاعات فعلی حفظ شد.');return}
+  if(!incomingCodes.every(x=>/^\\d{3}$/.test(String(x)))){statusText('registry-status','شناسه همه بانک‌ها باید عدد انگلیسی سه‌رقمی باشد؛ اطلاعات فعلی حفظ شد.');return}
+  if(new Set(incomingCodes).size!==incomingCodes.length||payload.data.some(x=>records.some(current=>current.code===x.code&&current.id!==x.id))){statusText('registry-status','در فایل کد تکراری یا متعارض وجود دارد؛ اطلاعات فعلی حفظ شد.');return}
+  if(!w.confirm('بانک‌های داخل فایل به دفتر فعلی اضافه یا با رکورد هم‌کد خود به‌روزرسانی می‌شوند. ادامه می‌دهید؟'))return;
+  let restored=0;for(const x of payload.data){if(!api.register('bank',x))break;restored++}
+  try{localStorage.setItem(nextNumberKey,String(Math.max(...payload.data.map(x=>Number(x.code)||99))+1))}catch(e){}
+  try{localStorage.setItem(nextNumberKey,String(Math.max(...payload.data.map(x=>Number(x.code)||99))+1))}catch(e){}
+  render();statusText('registry-status',restored===payload.data.length?'بازیابی انجام شد؛ '+fa(restored)+' شناسنامه در دفتر محلی ثبت شد.':'بازیابی ناقص ماند؛ '+fa(restored)+' شناسنامه ثبت شد. فضای ذخیره‌سازی را بررسی کنید.');
+ }catch(e){statusText('registry-status','خواندن فایل ممکن نشد؛ فایل JSON را بررسی کنید.')}
+}
+$('export-banks').addEventListener('click',exportBackup);
+$('import-banks').addEventListener('click',()=>$('import-file').click());
+$('import-file').addEventListener('change',e=>{const file=e.target.files?.[0];if(file)importBackup(file);e.target.value=''});
+['bank-search','bank-owner-filter','bank-status-filter'].forEach(id=>$(id).addEventListener('input',render));
+function init(){
+ api=w.Sherkat7Architecture;
+ if(!api||typeof api.all!=='function'){statusText('registry-status','دفتر معماری بارگذاری نشد؛ صفحه را دوباره بارگذاری کنید.');return}
+ ensureSeed();
+ render();
+ d.addEventListener('sherkat7:architecture:update',render);
+}
+init();
+})();)).test(code)||Number(code)<100||!$('bank-topic').value.trim()){statusText('form-status','نام و موضوع بانک الزامی است و شناسه باید عدد انگلیسی سه‌رقمی باشد.');return}
  if(records.some(x=>x.code===code&&x.id!==editing)){statusText('form-status','این کد قبلاً برای بانک دیگری ثبت شده است.');return}
  const old=editing?records.find(x=>x.id===editing):null;
  const links=[...$('bank-relations').querySelectorAll('input:checked')].map(x=>x.value);
