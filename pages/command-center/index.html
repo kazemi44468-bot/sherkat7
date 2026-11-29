@@ -11,6 +11,51 @@
 <link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=tarhha-shell-20261129-2">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="shortcut icon" href="../../favicon.ico">
+
+<style id="department-engagement-model">
+/* الگوی تعامل و استقرار نظام مدیریت در هشت اداره */
+#departments .dept-intro{max-width:980px;margin:0 auto 14px;text-align:center;color:#59665d}
+#departments .dept-hub{max-width:760px;margin:16px auto 18px;padding:15px 18px;border:1px solid #dce4d9;border-radius:13px;background:linear-gradient(180deg,#fbfcf9,#f5f7f2);text-align:center;position:relative}
+#departments .dept-hub:after{content:"";position:absolute;left:50%;bottom:-19px;height:18px;border-left:2px solid #c6b58d}
+#departments .dept-hub strong{display:block;color:#3e5d4d;font-size:15px}
+#departments .dept-hub span{display:block;margin-top:4px;color:#7c7057;font-size:11px}
+#departments .dept-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;position:relative;margin:18px 0 22px}
+#departments .dept-grid:before{content:"";position:absolute;top:-10px;left:12.5%;right:12.5%;border-top:1px solid #c6b58d}
+#departments .dept-unit{display:flex;align-items:center;gap:9px;min-width:0;padding:10px;border:1px solid #e2e6de;border-radius:9px;background:#fff;color:inherit;text-decoration:none;transition:border-color .18s,transform .18s}
+#departments .dept-unit:before{content:"";position:absolute;top:-10px;height:10px;border-left:1px solid #c6b58d}
+#departments .dept-unit:hover{border-color:#b9c8b8;transform:translateY(-1px)}
+#departments .dept-unit .n{display:grid;place-items:center;flex:0 0 29px;height:29px;border-radius:8px;background:#f1eee4;color:#806c48;font-size:11px;font-weight:700}
+#departments .dept-unit b{display:block;color:#405b4d;font-size:11px;line-height:1.6}
+#departments .dept-unit small{display:block;color:#8b8e84;font-size:9px;margin-top:2px}
+#departments .dept-subtitle{margin:22px 0 9px;color:#405b4d;font-size:14px}
+#departments .dept-cycle{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:12px 0}
+#departments .dept-phase{position:relative;min-width:0;padding:11px 9px;border:1px solid #e1e6dd;border-radius:9px;background:#fff}
+#departments .dept-phase .step{display:grid;place-items:center;width:24px;height:24px;margin-bottom:7px;border-radius:7px;background:#f1eee4;color:#806c48;font-size:10px;font-weight:700}
+#departments .dept-phase b{display:block;color:#405b4d;font-size:10.5px;line-height:1.7}
+#departments .dept-phase p{margin:4px 0 0;font-size:9.5px;line-height:1.8;color:#69736a}
+#departments .dept-phase:not(:last-child):after{content:"←";position:absolute;left:-9px;top:17px;z-index:2;color:#b3945d;font-size:14px;font-weight:700}
+#departments .dept-analysis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+#departments .dept-analysis article{padding:12px;border:1px solid #e4e6dd;border-radius:10px;background:#fbfcf9}
+#departments .dept-analysis b{display:block;color:#456052;font-size:11px;margin-bottom:5px}
+#departments .dept-analysis ul{margin:0;padding-right:17px}
+#departments .dept-analysis li{font-size:10px;line-height:1.9;margin:2px 0;color:#626d63}
+#departments .dept-calendar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+#departments .dept-wave{padding:11px;border:1px solid #e2e6dd;border-radius:9px;background:#fff}
+#departments .dept-wave .week{display:inline-block;padding:3px 7px;border-radius:5px;background:#f1eee4;color:#806c48;font-size:9px}
+#departments .dept-wave b{display:block;margin:7px 0 4px;color:#405b4d;font-size:11px}
+#departments .dept-wave p{margin:0;color:#687168;font-size:9.5px;line-height:1.8}
+#departments .dept-meeting-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+#departments .dept-meeting{padding:11px;border:1px solid #e2e6dd;border-radius:9px;background:#fbfcf9}
+#departments .dept-meeting b{display:block;color:#405b4d;font-size:10.5px}
+#departments .dept-meeting p{margin:5px 0 0;color:#687168;font-size:9.5px;line-height:1.85}
+#departments .dept-output{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+#departments .dept-output span{padding:8px 9px;border:1px solid #e4e6dd;border-radius:7px;background:#fff;color:#526457;font-size:10px;text-align:center}
+#departments .dept-principle{margin:14px 0;padding:12px 14px;border-right:3px solid #b69a66;border-radius:8px;background:#f8f6ef;color:#5c604f;font-size:10.5px;line-height:1.9}
+@media(max-width:850px){#departments .dept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#departments .dept-grid:before,#departments .dept-unit:before{display:none}#departments .dept-cycle{grid-template-columns:repeat(3,minmax(0,1fr))}#departments .dept-calendar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#departments .dept-cycle{grid-template-columns:repeat(2,minmax(0,1fr))}#departments .dept-analysis,#departments .dept-meeting-grid,#departments .dept-output{grid-template-columns:1fr}#departments .dept-phase:not(:last-child):after{display:none}}
+@media print{#departments .dept-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#departments .dept-cycle{grid-template-columns:repeat(3,minmax(0,1fr))}#departments .dept-calendar{grid-template-columns:repeat(4,minmax(0,1fr))}#departments .dept-meeting-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+
 </head>
 <body class="sp-main" data-sidebar-page="intro">
 <main class="wrap">
@@ -25,7 +70,7 @@
    <a href="#outputs">خروجی‌های مرکز</a><a href="#governance">اصول مدیریت</a><a href="#cadence">جلسات و گزارش‌دهی</a>
   </div></div>
   <div class="page-nav-group"><strong>ارتباطات سازمانی</strong><div>
-   <a href="#departments">ارتباط با اداره‌ها</a>
+   <a href="#departments">الگوی تعامل با هشت اداره</a>
   </div></div>
  </nav>
 
@@ -212,18 +257,89 @@
 
  <section class="portal-section" id="departments">
   <h2>ارتباط مرکز با هشت اداره معاونت</h2>
-  <p>اداره‌ها، واحدهای تخصصی و عملیاتی معاونت هستند و مسئول انجام مأموریت‌های حوزه خود محسوب می‌شوند. مرکز با آن‌ها در تعیین جهت‌گیری، طراحی برنامه، رفع وابستگی‌ها، پایش پیشرفت و ارزیابی نتایج همکاری می‌کند. این رابطه بر پایه تقسیم روشن نقش‌ها و تبادل منظم اطلاعات شکل می‌گیرد.</p>
-  <div class="portal-callout"><b>تقسیم نقش در یک نگاه:</b> مرکز، مسئله و هدف را صورت‌بندی می‌کند، راهکار و برنامه را طراحی یا هماهنگ می‌کند، مسیر را راهبری و نتیجه را ارزیابی می‌کند؛ اداره مسئول، اجرای تخصصی و ارائه مستندات پیشرفت و نتیجه را بر عهده دارد.</div>
-  <div class="management-list">
-   <a class="management-item" href="management-01.html"><span class="n">۰۱</span><span><b>اداره اول | اداری و پشتیبانی</b><small>صفحه مدیریت اداره</small></span></a>
-   <a class="management-item" href="management-02.html"><span class="n">۰۲</span><span><b>اداره دوم | تحقیق و توسعه</b><small>صفحه مدیریت اداره</small></span></a>
-   <a class="management-item" href="management-03.html"><span class="n">۰۳</span><span><b>اداره سوم | پارکبان و معبربانان</b><small>صفحه مدیریت اداره</small></span></a>
-   <a class="management-item" href="management-04.html"><span class="n">۰۴</span><span><b>اداره چهارم | تأسیسات فنی و امور نگهداری</b><small>صفحه مدیریت اداره</small></span></a>
-   <a class="management-item" href="management-05.html"><span class="n">۰۵</span><span><b>اداره پنجم</b><small>صفحه مدیریت اداره</small></span></a>
-   <a class="management-item" href="management-06.html"><span class="n">۰۶</span><span><b>اداره ششم | فاوا و خدمات فنی</b><small>صفحه مدیریت اداره</small></span></a>
-   <a class="management-item" href="management-07.html"><span class="n">۰۷</span><span><b>اداره هفتم | جمع‌آوری، نگهداری و بازیافت پسماند</b><small>صفحه مدیریت اداره</small></span></a>
-   <a class="management-item" href="management-08.html"><span class="n">۰۸</span><span><b>اداره هشتم | بازرسی و تحقیقات محلی</b><small>صفحه مدیریت اداره</small></span></a>
+  <p class="dept-intro">مرکز برای هر هشت اداره، یک الگوی مشترک شناخت، ارزیابی، تحلیل، برنامه‌ریزی و پایش را اجرا می‌کند. این الگو باعث می‌شود وضعیت واقعی هر اداره شناخته شود، اولویت‌های معاون در برنامه آن انعکاس یابد و اقدامات جاری و طرح‌های تحول در یک مسیر واحد مدیریت شوند؛ در عین حال، محتوای بررسی و برنامه هر اداره متناسب با مأموریت تخصصی همان اداره خواهد بود.</p>
+
+  <div class="dept-hub">
+   <strong>مرکز اشراف، راهبری و بهبود عملکرد</strong>
+   <span>طراحی روش مشترک · تسهیل جلسات · تحلیل و اولویت‌بندی · پیگیری و گزارش به معاون</span>
   </div>
+  <div class="dept-grid" aria-label="ارتباط مرکز با هشت اداره معاونت">
+   <a class="dept-unit" href="management-01.html"><span class="n">۰۱</span><span><b>اداره اول | اداری و پشتیبانی</b><small>مدیریت اداره</small></span></a>
+   <a class="dept-unit" href="management-02.html"><span class="n">۰۲</span><span><b>اداره دوم | تحقیق و توسعه</b><small>مدیریت اداره</small></span></a>
+   <a class="dept-unit" href="management-03.html"><span class="n">۰۳</span><span><b>اداره سوم | پارکبان و معبربانان</b><small>مدیریت اداره</small></span></a>
+   <a class="dept-unit" href="management-04.html"><span class="n">۰۴</span><span><b>اداره چهارم | تأسیسات فنی و امور نگهداری</b><small>مدیریت اداره</small></span></a>
+   <a class="dept-unit" href="management-05.html"><span class="n">۰۵</span><span><b>اداره پنجم</b><small>مدیریت اداره</small></span></a>
+   <a class="dept-unit" href="management-06.html"><span class="n">۰۶</span><span><b>اداره ششم | فاوا و خدمات فنی</b><small>مدیریت اداره</small></span></a>
+   <a class="dept-unit" href="management-07.html"><span class="n">۰۷</span><span><b>اداره هفتم | جمع‌آوری، نگهداری و بازیافت پسماند</b><small>مدیریت اداره</small></span></a>
+   <a class="dept-unit" href="management-08.html"><span class="n">۰۸</span><span><b>اداره هشتم | بازرسی و تحقیقات محلی</b><small>مدیریت اداره</small></span></a>
+  </div>
+
+  <h3 class="dept-subtitle">الگوی مشترک بررسی و استقرار در هر اداره</h3>
+  <p>برای هر اداره، مرکز یک پرونده شناخت و بهبود تشکیل می‌دهد و کار را در شش گام به‌هم‌پیوسته پیش می‌برد. این فرایند فقط ارزیابی گذشته نیست؛ هم‌زمان وضعیت موجود، تعهدات جاری، انتظارات مدیریتی و فرصت‌های آینده را به برنامه اقدام تبدیل می‌کند.</p>
+  <div class="dept-cycle" aria-label="چرخه شش مرحله‌ای تعامل با هر اداره">
+   <article class="dept-phase"><span class="step">۰۱</span><b>شناخت مأموریت و عملکرد</b><p>بررسی وظایف، ساختار، خروجی‌ها، عملکرد گذشته و وضعیت واقعی اداره بر پایه داده و شواهد.</p></article>
+   <article class="dept-phase"><span class="step">۰۲</span><b>آسیب‌شناسی و تحلیل</b><p>شناسایی مسائل، گلوگاه‌ها، علل تأخیر، هم‌پوشانی‌ها، ریسک‌ها و ظرفیت‌های مغفول.</p></article>
+   <article class="dept-phase"><span class="step">۰۳</span><b>احصای اقدامات جاری</b><p>بررسی پروژه‌ها، برنامه‌ها، مصوبات، تعهدات، کارهای روزمره مهم و میزان پیشرفت آن‌ها.</p></article>
+   <article class="dept-phase"><span class="step">۰۴</span><b>هم‌راستاسازی با اولویت معاون</b><p>تبیین دیدگاه‌ها، انتظارات و اولویت‌های معاون و سنجش میزان انعکاس آن‌ها در فعالیت اداره.</p></article>
+   <article class="dept-phase"><span class="step">۰۵</span><b>طراحی مسیر بهبود و توسعه</b><p>بررسی طرح‌های بهبود، توسعه و بهره‌وری، پیشنهادهای تازه و نیازهای منابع و توانمندسازی.</p></article>
+   <article class="dept-phase"><span class="step">۰۶</span><b>توافق بر برنامه اقدام</b><p>اولویت‌بندی، تعیین مسئول و همکار، زمان‌بندی، شاخص، خروجی مورد انتظار و سازوکار پایش.</p></article>
+  </div>
+
+  <h3 class="dept-subtitle">محورهای ثابت گفت‌وگو و بررسی با هر اداره</h3>
+  <div class="dept-analysis">
+   <article><b>الف) شناخت عملکرد و وضعیت موجود</b><ul>
+    <li>مأموریت، شرح وظایف، ساختار و تقسیم کار واقعی اداره.</li>
+    <li>عملکرد دوره‌های گذشته، خروجی‌ها، کیفیت خدمات و میزان تحقق اهداف.</li>
+    <li>مسائل، آسیب‌ها، گلوگاه‌ها، کمبودها، دوباره‌کاری‌ها و علل ریشه‌ای آن‌ها.</li>
+    <li>وضعیت نیروی انسانی، تخصص، امکانات، زمان و ظرفیت اجرایی.</li>
+   </ul></article>
+   <article><b>ب) اقدامات جاری و تعهدات پیش‌رو</b><ul>
+    <li>تمام برنامه‌ها، پروژه‌ها، طرح‌ها، مصوبات و اقدامات در حال اجرا.</li>
+    <li>درصد پیشرفت واقعی، موعدها، مسئولان، منابع و شواهد انجام کار.</li>
+    <li>اقدامات متوقف، معوق یا کم‌اثر و نیازهای تصمیم‌گیری یا هماهنگی.</li>
+    <li>وابستگی‌ها و همکاری‌های مورد نیاز با سایر اداره‌ها.</li>
+   </ul></article>
+   <article><b>ج) انتظارات و جهت‌گیری معاون</b><ul>
+    <li>منویات، نگاه، سیاست‌ها و اولویت‌های اعلام‌شده از سوی معاون.</li>
+    <li>موضوعات مورد تأکید معاون و نتایجی که انتظار تحقق آن‌ها وجود دارد.</li>
+    <li>فاصله میان جهت‌گیری مدیریتی و برنامه‌ها و عملکرد فعلی اداره.</li>
+    <li>موضوعات نیازمند تصمیم، حمایت یا تعیین تکلیف در سطح معاونت.</li>
+   </ul></article>
+   <article><b>د) طرح‌های بهبود، توسعه و بهره‌وری</b><ul>
+    <li>طرح‌های اصلاحی و توسعه‌ای موجود و میزان آمادگی آن‌ها برای اجرا.</li>
+    <li>فرصت‌های افزایش بهره‌وری، کاهش هزینه و زمان و ارتقای کیفیت.</li>
+    <li>پیشنهادهای نوآورانه، اصلاح فرایند و استفاده بهتر از فناوری و داده.</li>
+    <li>نیازهای آموزشی، مهارتی، تجهیزاتی و سازمانی برای تحقق برنامه‌ها.</li>
+   </ul></article>
+  </div>
+
+  <h3 class="dept-subtitle">زمان‌بندی پیشنهادی برای استقرار اولیه در هشت اداره</h3>
+  <p>برای اینکه بررسی‌ها عمیق و قابل پیگیری باشند، پیشنهاد می‌شود استقرار اولیه در یک برنامه ۱۲ هفته‌ای و در چهار موج انجام شود؛ در هر موج دو اداره به‌صورت هم‌زمان یا با فاصله کوتاه بررسی می‌شوند. زمان هر موج حدود سه هفته است و پس از پایان آن، جمع‌بندی و برنامه اقدام دو اداره نهایی می‌شود. ترتیب اداره‌ها با نظر معاون و بر اساس فوریت، اهمیت و آمادگی داده‌ها تعیین خواهد شد.</p>
+  <div class="dept-calendar" aria-label="برنامه دوازده هفته‌ای بررسی هشت اداره">
+   <article class="dept-wave"><span class="week">هفته ۱ تا ۳</span><b>موج اول · اداره‌های ۰۱ و ۰۲</b><p>آغاز جلسات، گردآوری مستندات، مصاحبه، تحلیل وضعیت و توافق بر برنامه اقدام.</p></article>
+   <article class="dept-wave"><span class="week">هفته ۴ تا ۶</span><b>موج دوم · اداره‌های ۰۳ و ۰۴</b><p>اجرای همان الگوی بررسی، ثبت مسائل مشترک و استخراج وابستگی‌های بین‌اداره‌ای.</p></article>
+   <article class="dept-wave"><span class="week">هفته ۷ تا ۹</span><b>موج سوم · اداره‌های ۰۵ و ۰۶</b><p>تکمیل شناخت، اولویت‌بندی اقدامات و تعیین نیازهای تصمیم و پشتیبانی.</p></article>
+   <article class="dept-wave"><span class="week">هفته ۱۰ تا ۱۲</span><b>موج چهارم · اداره‌های ۰۷ و ۰۸</b><p>تکمیل بررسی هشت اداره و آماده‌سازی تصویر یکپارچه معاونت و برنامه‌های مصوب.</p></article>
+  </div>
+  <div class="dept-principle">این زمان‌بندی، برنامه پایه پیشنهادی است و پس از تعیین ظرفیت کارشناسی مرکز، فوریت اداره‌ها و نظر معاون نهایی می‌شود. اگر یک اداره پیچیدگی یا گستره بیشتری داشته باشد، زمان آن با حفظ توالی کل برنامه بازتنظیم خواهد شد.</div>
+
+  <h3 class="dept-subtitle">ترکیب جلسات و افراد درگیر</h3>
+  <div class="dept-meeting-grid">
+   <article class="dept-meeting"><b>جلسه اول | شناخت و دریافت دیدگاه‌ها</b><p>با مدیر اداره، معاون یا جانشین، مسئولان واحدها و کارشناسان کلیدی؛ برای تشریح مأموریت، عملکرد، مسائل و اقدامات جاری. خروجی: صورت‌جلسه شناخت و فهرست اطلاعات تکمیلی.</p></article>
+   <article class="dept-meeting"><b>جلسه دوم | تحلیل و اولویت‌بندی</b><p>با مدیر اداره و مسئولان موضوعی، به همراه کارشناسان مرکز؛ برای اعتبارسنجی یافته‌ها، بررسی انتظارات معاون، تحلیل ریشه مسائل و مقایسه گزینه‌ها. خروجی: فهرست مسائل و اولویت‌های توافق‌شده.</p></article>
+   <article class="dept-meeting"><b>جلسه سوم | برنامه اقدام و تعهدات</b><p>با مدیر اداره و مسئولان اجرای اقدامات؛ برای تعیین اقدام، مسئول، همکار، مهلت، شاخص و نیازهای پشتیبانی. خروجی: برنامه اقدام مورد توافق و موارد ارجاعی به معاون.</p></article>
+  </div>
+  <p>در فاصله جلسات، کارشناسان مرکز با مسئولان موضوعی و مجریان اقدامات گفت‌وگو می‌کنند، مستندات را بررسی و داده‌ها را اعتبارسنجی می‌کنند. در موضوعات تخصصی یا بین‌اداره‌ای، جلسه تکمیلی با حضور اداره‌های مرتبط برگزار می‌شود؛ بنابراین جلسات محدود به مدیر اداره نخواهد بود و افراد متناسب با موضوع وارد بررسی می‌شوند.</p>
+
+  <h3 class="dept-subtitle">محصول نهایی بررسی هر اداره</h3>
+  <div class="dept-output">
+   <span>پرونده شناخت و ارزیابی عملکرد</span><span>گزارش آسیب‌شناسی و مسائل اولویت‌دار</span><span>فهرست اقدامات جاری و تعهدات</span>
+   <span>نقشه هم‌راستایی با اولویت‌های معاون</span><span>سبد طرح‌های بهبود و توسعه و بهره‌وری</span><span>برنامه اقدام زمان‌بندی‌شده و شاخص‌دار</span>
+  </div>
+  <div class="portal-callout"><b>اصل تقسیم مسئولیت:</b> مرکز متولی روش بررسی، تسهیل گفت‌وگو، تحلیل یکپارچه، اولویت‌بندی و پایش است؛ مدیر هر اداره مالک اطلاعات و عملکرد حوزه خود و مسئول اجرای برنامه‌های توافق‌شده است. تصمیم‌ها و اولویت‌های فراتر از اختیار اداره برای تعیین تکلیف به معاون ارائه می‌شود.</div>
+
+  <h3 class="dept-subtitle">از بررسی اولیه تا نظام پایش مستمر</h3>
+  <p>پس از تکمیل بررسی اولیه، ارتباط مرکز با اداره‌ها متوقف نمی‌شود. برنامه اقدام هر اداره در سبد پیگیری مرکز ثبت می‌شود؛ وضعیت اقدامات مهم به‌صورت ماهانه مرور و در نشست فصلی، عملکرد، تغییر اولویت‌ها، ریسک‌ها و نیازهای تصمیم‌گیری ارزیابی می‌شود. جمع‌بندی هشت اداره نیز در داشبورد مدیریتی معاونت به‌صورت یکپارچه نمایش داده خواهد شد تا معاون بتواند وضعیت هر اداره، اقدامات معوق، مسائل بین‌اداره‌ای و میزان تحقق اولویت‌ها را در کنار هم مشاهده کند.</p>
  </section>
 
  <footer class="portal-footer">معاونت هفت · مرکز اشراف، راهبری و بهبود عملکرد</footer>
