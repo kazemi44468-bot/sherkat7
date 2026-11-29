@@ -48,12 +48,14 @@ function render(){
   const rel=(x.links||[]).map(id=>api.all().find(y=>y.id===id)).filter(Boolean);
   return '<article class="bank-card"><div class="bank-card-top"><span class="bank-code">'+esc(x.code||'بدون شناسه')+'</span><span class="bank-type">'+esc(x.scope||'تعریف‌نشده')+'</span></div><h3>'+esc(x.title)+'</h3><p>'+esc(x.topic||x.description||'موضوع بانک هنوز تکمیل نشده است')+'</p><div class="bank-meta"><span>متولی: '+esc(x.owner||'تعریف نشده')+'</span><span>وضعیت: '+esc(x.status||'نیازمند تعیین')+'</span>'+(x.module?'<span>ماژول: '+esc(x.module)+'</span>':'')+'</div><div class="bank-relations">'+(rel.length?rel.map(y=>'<span>'+esc(y.title)+'</span>').join(''):'<span>ارتباطی ثبت نشده</span>')+'</div><div class="bank-card-actions"><button class="action-btn" type="button" data-edit="'+esc(x.id)+'">ویرایش شناسنامه</button></div></article>';
  }).join(''):'<div class="empty-state">بانکی با این مشخصات پیدا نشد.</div>';
- list.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openEditor(b.dataset.edit)));\n list.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deleteBank(b.dataset.delete)));
+ list.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openEditor(b.dataset.edit)));
+ list.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deleteBank(b.dataset.delete)));
  if(tableBody)tableBody.innerHTML=filtered.length?[...filtered].sort((a,b)=>Number(a.code)-Number(b.code)).map(x=>{
   const rel=(x.links||[]).map(id=>api.all().find(y=>y.id===id)).filter(Boolean);
   return '<tr><td class="table-code">'+esc(x.code)+'</td><td class="table-title">'+esc(x.title)+'</td><td>'+esc(x.scope||'—')+'</td><td>'+esc(x.owner||'—')+'</td><td>'+esc(x.topic||x.description||'—')+'</td><td>'+esc(x.status||'—')+'</td><td class="table-links">'+(rel.map(y=>esc(y.title)).join('، ')||'—')+'</td><td><button class="action-btn" type="button" data-edit="'+esc(x.id)+'">ویرایش</button></td></tr>';
  }).join(''):'<tr><td colspan="8">بانکی با این مشخصات پیدا نشد.</td></tr>';
- if(tableBody)tableBody.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openEditor(b.dataset.edit)));\n if(tableBody)tableBody.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deleteBank(b.dataset.delete)));
+ if(tableBody)tableBody.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openEditor(b.dataset.edit)));
+ if(tableBody)tableBody.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deleteBank(b.dataset.delete)));
  const owners=[...new Set(records.map(x=>x.owner).filter(Boolean))].sort(),select=$('bank-owner-filter'),previous=select.value;
  select.innerHTML='<option value="">همه متولیان</option>'+owners.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
  select.value=owners.includes(previous)?previous:'';
@@ -110,7 +112,9 @@ function init(){
  ensureSeed();render();
  $('new-bank').addEventListener('click',()=>openEditor());
  $('show-cards').addEventListener('click',()=>{viewMode='cards';$('show-cards').setAttribute('aria-pressed','true');$('show-table').setAttribute('aria-pressed','false');render()});
- $('show-table').addEventListener('click',()=>{viewMode='table';$('show-cards').setAttribute('aria-pressed','false');$('show-list').setAttribute('aria-pressed','false');$('show-table').setAttribute('aria-pressed','true');render()});\n $('show-list').addEventListener('click',()=>{viewMode='list';$('show-cards').setAttribute('aria-pressed','false');$('show-list').setAttribute('aria-pressed','true');$('show-table').setAttribute('aria-pressed','false');render()});\n $('show-cards').addEventListener('click',()=>{viewMode='cards';$('show-cards').setAttribute('aria-pressed','true');$('show-list').setAttribute('aria-pressed','false');$('show-table').setAttribute('aria-pressed','false');render()});
+ $('show-table').addEventListener('click',()=>{viewMode='table';$('show-cards').setAttribute('aria-pressed','false');$('show-list').setAttribute('aria-pressed','false');$('show-table').setAttribute('aria-pressed','true');render()});
+ $('show-list').addEventListener('click',()=>{viewMode='list';$('show-cards').setAttribute('aria-pressed','false');$('show-list').setAttribute('aria-pressed','true');$('show-table').setAttribute('aria-pressed','false');render()});
+ $('show-cards').addEventListener('click',()=>{viewMode='cards';$('show-cards').setAttribute('aria-pressed','true');$('show-list').setAttribute('aria-pressed','false');$('show-table').setAttribute('aria-pressed','false');render()});
  $('cancel-edit').addEventListener('click',closeEditor);
  $('bank-form').addEventListener('submit',e=>{
   e.preventDefault();const title=$('bank-title').value.trim(),code=$('bank-code').value.trim();
