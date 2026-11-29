@@ -24,6 +24,7 @@ const nav=[
 {id:'data-banks-list',label:'فهرست بانک‌های داده',href:'data-banks.html',icon:'۰۲'}
 ]},
 {id:'access-center',label:'مرکز جامع دسترسی‌ها',href:'access-center.html',icon:'۰۵'},
+{id:'access-catalog',label:'مرجع گروه‌ها، نقش‌ها و سامانه‌ها',href:'access-catalog.html',icon:'۰۶'},
 {id:'workbooks',label:'بانک کاربرگ، صورتجلسه، فرم معاونت',href:'workbooks-intro.html',icon:'۰۵',children:[
 {id:'workbooks-intro',label:'معرفی و راهبری بانک',href:'workbooks-intro.html',icon:'۰۱'},
 {id:'workbooks-list',label:'فهرست ابزارها',href:'workbooks.html',icon:'۰۲'}
