@@ -117,8 +117,6 @@ const footer=root.querySelector(".ops-footer");
 root.innerHTML="";
 root.className="d1-app-layout";
 document.body.classList.add("d1-workspace-page");
-document.body.classList.remove("dept2-workspace-page","d2-menu-body-expanded");
-document.querySelectorAll("body > .dept2-sidebar,body > .d2-mobile-menu,body > .d2-menu-overlay").forEach(n=>n.remove());
 const main=document.createElement("section");
 main.className="dept2-main d1-main";
 root.append(main);
