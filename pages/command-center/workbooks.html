@@ -125,6 +125,15 @@
  .workbook-list-page .bank-list.linear-view .workbook-meta:nth-of-type(4){grid-column:2 / 4;grid-row:3}
  .workbook-list-page .bank-list.linear-view .bank-card .bank-card-actions{grid-column:4;grid-row:1 / span 3}}
 @media(max-width:680px){}
+
+.data-bank-page .access-fieldset{grid-column:1/-1;border:1px solid #e1e7de;border-radius:10px;padding:12px;margin:2px 0;background:#fbfcfa;min-width:0}
+.data-bank-page .access-fieldset legend{padding:0 7px;color:#496252;font-size:11px;font-weight:700}
+.data-bank-page .access-help{display:block;color:#778176;font-size:10px;line-height:1.9;margin:0 0 9px}
+.data-bank-page .access-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.data-bank-page .access-options label{display:flex;align-items:center;gap:6px;padding:7px 8px;border:1px solid #e7ebe4;border-radius:7px;background:#fff;color:#566456;font-size:10px;line-height:1.7}
+.data-bank-page .access-options input{width:auto;accent-color:#607967;margin:0}
+.data-bank-page .preview-btn{border-color:#d8e2d8;background:#f7faf6;color:#48614e}
+@media(max-width:680px){.data-bank-page .access-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body class="sp-main" data-sidebar-page="workbooks-list">
@@ -172,12 +181,26 @@
 <div class="field"><label for="wb-status">وضعیت</label><select id="wb-status"><option>پیشنهادی</option><option>در حال طراحی</option><option>فعال</option><option>بازنگری</option><option>بایگانی</option></select></div>
 <div class="field"><label for="wb-date">تاریخ تصویب / اجرا</label><input id="wb-date" maxlength="20" placeholder="۱۴۰۵/۰۹/۰۸"></div>
 <div class="field"><label for="wb-review">مسئول بازنگری</label><input id="wb-review" maxlength="100"></div>
-<div class="field full"><label for="wb-notes">سوابق تغییر، مستندات و توضیحات تکمیلی</label><textarea id="wb-notes" rows="2" maxlength="700"></textarea></div>
+<div class="field full"><label for="wb-author">نگارنده / مسئول تکمیل شناسنامه</label><input id="wb-author" maxlength="120" placeholder="نام و نام خانوادگی و سمت نگارنده"></div>
+<fieldset class="access-fieldset"><legend>سطح دسترسی کاربرگ / فرم (تعیین توسط نگارنده)</legend>
+<small class="access-help">در این قسمت مشخص کنید کدام اداره‌ها، نقش‌ها و کارکنان مجاز به استفاده از این ابزار هستند و چه عملیاتی می‌توانند انجام دهند. این تعیین دسترسی در شناسنامه ذخیره و در پیش‌نمایش نمایش داده می‌شود.</small>
+<strong class="field-label">اداره‌های مجاز</strong><div class="access-options" id="wb-access-departments">
+<label><input type="checkbox" name="wb-access-department" value="مرکز اشراف و راهبری"> مرکز اشراف و راهبری</label><label><input type="checkbox" name="wb-access-department" value="مرکز راهبری"> مرکز راهبری</label><label><input type="checkbox" name="wb-access-department" value="اداره ۰۱"> اداره ۰۱</label><label><input type="checkbox" name="wb-access-department" value="اداره ۰۲"> اداره ۰۲</label><label><input type="checkbox" name="wb-access-department" value="اداره ۰۳"> اداره ۰۳</label><label><input type="checkbox" name="wb-access-department" value="اداره ۰۴"> اداره ۰۴</label><label><input type="checkbox" name="wb-access-department" value="اداره ۰۵"> اداره ۰۵</label><label><input type="checkbox" name="wb-access-department" value="اداره ۰۶"> اداره ۰۶</label><label><input type="checkbox" name="wb-access-department" value="اداره ۰۷"> اداره ۰۷</label><label><input type="checkbox" name="wb-access-department" value="اداره ۰۸"> اداره ۰۸</label>
+</div>
+<strong class="field-label" style="display:block;margin-top:10px">نقش‌های مجاز</strong><div class="access-options" id="wb-access-roles">
+<label><input type="checkbox" name="wb-access-role" value="رئیس اداره"> رئیس اداره</label><label><input type="checkbox" name="wb-access-role" value="مدیر اداره"> مدیر اداره</label><label><input type="checkbox" name="wb-access-role" value="کارشناس"> کارشناس</label><label><input type="checkbox" name="wb-access-role" value="تکمیل‌کننده"> تکمیل‌کننده</label><label><input type="checkbox" name="wb-access-role" value="بازبین"> بازبین</label><label><input type="checkbox" name="wb-access-role" value="تأییدکننده"> تأییدکننده</label><label><input type="checkbox" name="wb-access-role" value="مشاهده‌گر"> مشاهده‌گر</label><label><input type="checkbox" name="wb-access-role" value="تحلیل‌گر"> تحلیل‌گر</label>
+</div>
+<strong class="field-label" style="display:block;margin-top:10px">عملیات مجاز</strong><div class="access-options" id="wb-access-operations">
+<label><input type="checkbox" name="wb-access-operation" value="مشاهده / پیش‌نمایش"> مشاهده / پیش‌نمایش</label><label><input type="checkbox" name="wb-access-operation" value="تکمیل / ثبت"> تکمیل / ثبت</label><label><input type="checkbox" name="wb-access-operation" value="ویرایش"> ویرایش</label><label><input type="checkbox" name="wb-access-operation" value="تأیید / ارجاع"> تأیید / ارجاع</label><label><input type="checkbox" name="wb-access-operation" value="حذف / ابطال"> حذف / ابطال</label><label><input type="checkbox" name="wb-access-operation" value="چاپ / دریافت خروجی"> چاپ / دریافت خروجی</label>
+</div>
+<div class="field" style="margin-top:10px"><label for="wb-access-personnel">کارکنان مشخص (شناسه پرسنلی و نام؛ هر نفر در یک خط)</label><textarea id="wb-access-personnel" rows="2" maxlength="1200" placeholder="در صورت نیاز به تعیین دسترسی فردی، مشخصات کارکنان مجاز را درج کنید."></textarea></div>
+<div class="field" style="margin-top:10px"><label for="wb-access-notes">محدودیت دامنه و توضیحات دسترسی</label><textarea id="wb-access-notes" rows="2" maxlength="1000" placeholder="مثلاً فقط تکمیل‌کنندگان اداره مالک مجاز به ویرایش باشند."></textarea></div>
+</fieldset>\n<div class="field full"><label for="wb-notes">سوابق تغییر، مستندات و توضیحات تکمیلی</label><textarea id="wb-notes" rows="2" maxlength="700"></textarea></div>
 </div><div class="editor-actions"><button class="action-btn primary" type="submit" id="wb-save">ثبت و ذخیره</button><button class="action-btn" type="button" id="wb-cancel">انصراف</button></div><small id="wb-message" role="status"></small></form>
 </section></div>
 <div class="registry-note">این صفحه محل ثبت و مدیریت شناسنامه مستقل هر کاربرگ، صورتجلسه و فرم است. بانک مادر با شناسه ۱۲۱ فقط به‌عنوان یک مدخل شناسنامه‌دار در فهرست بانک‌های داده معاونت معرفی می‌شود. ابزارها پس از بررسی خبرگان، تحلیل مرکز، تأیید معاون، آموزش و ابلاغ مدیریتی در فهرست رسمی ابزارهای اختصاصی قرار می‌گیرند. داده‌های این صفحه فعلاً در حافظه محلی مرورگر نگهداری می‌شوند؛ برای انتقال بین دستگاه‌ها نسخه پشتیبان تهیه کنید.</div>
 <footer class="portal-footer">معاونت هفت · مرکز اشراف، راهبری و بهبود عملکرد · بانک کاربرگ‌ها، صورتجلسه‌ها و فرم‌ها</footer>
 </main>
 <script src="../../assets/js/center-tarhha-shell.js?v=20261129-10"></script>
-<script src="../../assets/js/workbook-registry.js?v=20261129-5"></script>
+<script src="../../assets/js/workbook-registry.js?v=20261129-6"></script>
 </body></html>
