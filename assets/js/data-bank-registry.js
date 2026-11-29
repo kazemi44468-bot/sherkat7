@@ -96,7 +96,7 @@ async function importBackup(file){
   if(!payload||payload.format!=='sherkat7-bank-registry'||![1,2,3].includes(payload.version)||!Array.isArray(payload.data)||(payload.deletedIds!==undefined&&(!Array.isArray(payload.deletedIds)||!payload.deletedIds.every(x=>typeof x==='string')))||!payload.data.every(x=>x&&x.kind==='bank'&&x.id&&x.title&&x.code&&Array.isArray(x.links))){msg('registry-status','فایل معتبر نیست؛ اطلاعات فعلی تغییری نکرد.');return}
   const codes=payload.data.map(x=>String(x.code));
   if(!codes.every(x=>x.length===3&&/^[0-9]+$/.test(x)&&Number(x)>=100&&Number(x)<=999)){msg('registry-status','شناسه همه بانک‌ها باید عدد انگلیسی سه‌رقمی از 100 به بالا باشد؛ اطلاعات فعلی حفظ شد.');return}
-  if(new Set(codes).size!==codes.length||new Set(payload.data.map(x=>x.id)).size!==payload.data.length||payload.data.some(x=>records.some(y=>y.code===x.code&&y.id!==x.id))){msg('registry-status','در فایل کد تکراری یا متعارض وجود دارد؛ اطلاعات فعلی حفظ شد.');return}
+  if(new Set(codes).size!==codes.length||new Set(payload.data.map(x=>x.id)).size!==payload.data.length||(Array.isArray(payload.deletedIds)&&payload.data.some(x=>payload.deletedIds.includes(x.id)))){msg('registry-status','در فایل کد تکراری یا متعارض وجود دارد؛ اطلاعات فعلی حفظ شد.');return}
   if(!w.confirm('این عملیات فهرست فعلی را با نسخه پشتیبان جایگزین می‌کند. قبل از ادامه، از اطلاعات فعلی نسخه پشتیبان بگیرید. ادامه می‌دهید؟'))return;
   let restored=0;
   const incomingIds=new Set(payload.data.map(x=>x.id));
