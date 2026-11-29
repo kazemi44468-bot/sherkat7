@@ -28,7 +28,7 @@ const nav=[
 {id:'workbooks-list',label:'فهرست ابزارها',href:'workbooks.html',icon:'۰۲'}
 ]},
 {id:'deputy',label:'معاونت',href:'#deputy',icon:'۰۶',children:[
-{id:'deputy-office',label:'دفتر معاونت',icon:'۰۱'},
+{id:'deputy-office',label:'دفتر معاونت',href:'deputy-office.html',icon:'۰۱'},
 {id:'deputy-command',label:'مرکز راهبری',icon:'۰۲'},
 {id:'managements',label:'مدیریت اداره‌ها',icon:'۰۳',children:[
 {id:'management-01',label:'اداره اول | اداری و پشتیبانی',href:'management-01.html',icon:'۰۱'},
@@ -172,9 +172,9 @@ const architectureRoot=d.getElementById('relationship-map');
  read();render();
 }
 
-/* ویرایشگر عمومی و سبک محتوای ثابت همه صفحات مرکز */
+/* ویرایشگر عمومی محتوا با کلیدهای پایدار؛ جلوگیری از جابه‌جایی متن پس از تغییر ساختار صفحه */
 (()=>{
- const storagePrefix='sherkat7.center.page-copy.v1:';
+ const storagePrefix='sherkat7.center.page-copy.v2:';
  const pageKey=storagePrefix+location.pathname.replace(/\\/g,'/');
  const style=d.createElement('style');
  style.textContent='.sp-page-editing [data-center-editable]{outline:1px dashed #a6b5a4;outline-offset:3px;border-radius:3px;cursor:text}.sp-page-editing [data-center-editable]:focus{outline:2px solid #6f8974;background:#fffef8}.sp-page-edit-tools{position:relative;flex:0 0 auto;width:100%;z-index:2;display:flex;align-items:center;justify-content:center;gap:4px;margin:6px 0 2px;padding:3px;background:transparent;border:0;border-radius:8px;box-shadow:none}.sp-page-edit-tools button{font:inherit;font-size:10px;border:1px solid #e5e8e1;background:#fff;color:#526657;border-radius:7px;padding:5px 9px;min-height:27px;cursor:pointer}.sp-page-edit-tools .sp-edit-start{min-width:64px;padding:5px 9px;font-size:10px}.sp-page-edit-tools .sp-edit-save{background:#526d5d;color:#fff;border-color:#526d5d}.sp-page-edit-tools[hidden],.sp-page-edit-tools button[hidden]{display:none!important}@media print{.sp-page-edit-tools{display:none!important}}';
@@ -185,27 +185,36 @@ const architectureRoot=d.getElementById('relationship-map');
  const start=tools.querySelector('.sp-edit-start'),save=tools.querySelector('.sp-edit-save'),close=tools.querySelector('.sp-edit-close');
  const selector='main h1,main h2,main h3,main h4,main h5,main p,main li,main th,main td,main label,main summary,main .portal-eyebrow,main .portal-stat b,main .portal-stat span,main .portal-footer,main .page-nav a,main .page-nav b,aside .sp-label,aside .sp-brand-text strong,aside .sp-brand-text small,aside .sp-brand-purpose';
  let nodes=[],before=[];
+ const hashText=value=>{let h=2166136261;for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
  const collect=()=>{
+  const counts=new Map();
   nodes=[...d.querySelectorAll(selector)].filter(el=>{
    if(el.closest('form,[hidden],.topic-card,.topic-toolbar,.topic-summary,.map-node-list,.registry-card,.process-card,.workbook-card,.interaction-card,.map-node,.sp-page-edit-tools,[contenteditable="true"]'))return false;
    if(el.querySelector('input,textarea,select,button'))return false;
    return el.textContent.trim().length>0;
   });
-  nodes.forEach((el,i)=>{el.dataset.centerEditable=String(i)});
+  nodes.forEach(el=>{
+   const section=el.closest('main [id]'),link=el.closest('a[href]');
+   const scope=section?section.id:'main',href=link?link.getAttribute('href'):'';
+   const base=[scope,el.tagName.toLowerCase(),href,hashText(el.textContent.trim())].join('|');
+   const count=counts.get(base)||0;counts.set(base,count+1);
+   el.dataset.centerEditKey=base+'|'+count;el.dataset.centerEditable='true';
+  });
  };
  const restore=()=>{
   let values={};try{values=JSON.parse(localStorage.getItem(pageKey)||'{}')}catch(e){}
-  nodes.forEach((el,i)=>{if(Object.prototype.hasOwnProperty.call(values,String(i)))el.textContent=values[String(i)]});
+  if(!values||typeof values!=='object'||Array.isArray(values))return;
+  nodes.forEach(el=>{const key=el.dataset.centerEditKey;if(Object.prototype.hasOwnProperty.call(values,key))el.textContent=values[key]});
  };
  const mode=on=>{
   b.classList.toggle('sp-page-editing',on);
   nodes.forEach(el=>{el.contentEditable=on?'plaintext-only':'false';el.spellcheck=on});
-  start.textContent=on?'✎':'✎';start.hidden=on;save.hidden=!on;close.hidden=!on;
+  start.hidden=on;save.hidden=!on;close.hidden=!on;
  };
  collect();restore();
  start.addEventListener('click',()=>{before=nodes.map(el=>el.textContent);mode(true);});
  save.addEventListener('click',()=>{
-  const values={};nodes.forEach((el,i)=>values[String(i)]=el.textContent);
+  const values={};nodes.forEach(el=>values[el.dataset.centerEditKey]=el.textContent);
   try{localStorage.setItem(pageKey,JSON.stringify(values));before=nodes.map(el=>el.textContent);}
   catch(e){alert('ذخیره‌سازی در این مرورگر انجام نشد. فضای ذخیره‌سازی را بررسی کنید.');}
  });
