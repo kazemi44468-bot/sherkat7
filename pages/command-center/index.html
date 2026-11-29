@@ -458,7 +458,7 @@
  let saved={};
  try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){saved={};}
  const rows=[...root.querySelectorAll('[data-dept-progress]')];
- const fa=n=>String(n).replace(/\\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+ const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
  function refresh(){
   let total=0,done=0,started=0,all=0;
   rows.forEach(row=>{
