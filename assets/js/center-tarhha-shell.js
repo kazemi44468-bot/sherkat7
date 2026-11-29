@@ -27,7 +27,10 @@ const nav=[
 {id:'workbooks-intro',label:'معرفی و راهبری بانک',href:'workbooks-intro.html',icon:'۰۱'},
 {id:'workbooks-list',label:'فهرست ابزارها',href:'workbooks.html',icon:'۰۲'}
 ]},
-{id:'managements',label:'مدیریت اداره‌ها',href:'#managements',icon:'۰۶',children:[
+{id:'deputy',label:'معاونت',href:'#deputy',icon:'۰۶',children:[
+{id:'deputy-office',label:'دفتر معاونت',href:'../../pages/deputy-office.html',icon:'۰۱'},
+{id:'deputy-command',label:'مرکز راهبری',href:'index.html',icon:'۰۲'},
+{id:'managements',label:'مدیریت اداره‌ها',href:'#managements',icon:'۰۳',children:[
 {id:'management-01',label:'اداره اول | اداری و پشتیبانی',href:'management-01.html',icon:'۰۱'},
 {id:'management-02',label:'اداره دوم | تحقیق و توسعه',href:'management-02.html',icon:'۰۲'},
 {id:'management-03',label:'اداره سوم | پارکبان و معبربانان',href:'management-03.html',icon:'۰۳'},
@@ -36,6 +39,7 @@ const nav=[
 {id:'management-06',label:'اداره ششم | فاوا و خدمات فنی',href:'management-06.html',icon:'۰۶'},
 {id:'management-07',label:'اداره هفتم | جمع‌آوری و بازیافت پسماند',href:'management-07.html',icon:'۰۷'},
 {id:'management-08',label:'اداره هشتم | بازرسی و تحقیقات محلی',href:'management-08.html',icon:'۰۸'}
+]}
 ]}
 ];
 const has=x=>x.id===page||(x.children||[]).some(has);
