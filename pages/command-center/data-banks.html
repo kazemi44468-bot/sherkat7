@@ -74,12 +74,32 @@
 .data-bank-page .backup-row small{color:#788076;font-size:9px}
 @media(max-width:680px){.data-bank-page .registry-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.data-bank-page .bank-list{grid-template-columns:1fr}.data-bank-page .bank-list.list-view .bank-card{grid-template-columns:1fr;gap:5px}.data-bank-page .bank-list.list-view .bank-card-top{display:flex}.data-bank-page .bank-list.list-view .bank-meta{display:flex;gap:7px 12px}.data-bank-page .bank-list.list-view .bank-relations{display:flex}.data-bank-page .form-grid,.data-bank-page .relation-pick{grid-template-columns:1fr}}
 @media print{.data-bank-page .editor-panel,.data-bank-page .registry-toolbar,.data-bank-page .bank-card-actions,.data-bank-page .backup-row{display:none!important}.data-bank-page .bank-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.data-bank-page .registry-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0 2px;padding:10px 12px;border:1px solid #e5e9e2;border-radius:9px;background:#fbfcfa}
+.data-bank-page .pagination-info{color:#70796f;font-size:10px}
+.data-bank-page .pagination-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.data-bank-page .page-btn{min-width:31px;height:31px;padding:0 8px;border:1px solid #dfe5dc;border-radius:7px;background:#fff;color:#526457;font:inherit;font-size:10px}
+.data-bank-page .page-btn[aria-current="page"]{background:#526d5d;border-color:#526d5d;color:#fff}
+.data-bank-page .page-btn:disabled{opacity:.4;cursor:not-allowed}
+.data-bank-page .page-size{display:flex;align-items:center;gap:7px;color:#70796f;font-size:10px}
+.data-bank-page .page-size select{width:auto;min-width:70px;padding:6px}
+.editor-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(38,48,40,.38);backdrop-filter:blur(3px)}
+.editor-overlay[hidden]{display:none!important}
+.editor-dialog{width:min(760px,100%);max-height:min(88vh,850px);overflow:auto;padding:20px;border:1px solid #e0e6dc;border-radius:15px;background:#fff;box-shadow:0 22px 70px rgba(35,48,38,.2);animation:bank-dialog-in .18s ease-out}
+.editor-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #edf0eb}
+.editor-dialog-head h2{margin:4px 0 0;color:#405b4d;font-size:17px}
+.editor-close{width:34px;height:34px;border:1px solid #e2e7df;border-radius:8px;background:#fafbf9;color:#69766a;font-size:22px;line-height:1}
+.editor-dialog .form-grid{gap:12px}
+@keyframes bank-dialog-in{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:680px){.editor-overlay{padding:8px;align-items:flex-end}.editor-dialog{max-height:94vh;padding:14px;border-radius:14px 14px 8px 8px}.data-bank-page .registry-pagination{align-items:flex-start}.data-bank-page .pagination-controls{order:3;width:100%}}
+@media print{.editor-overlay,.data-bank-page .registry-pagination{display:none!important}}
+
 </style>
 </head>
 <body class="sp-main" data-sidebar-page="data-banks-list">
 <main class="wrap data-bank-page">
 <nav class="portal-page-nav" aria-label="بخش‌های بانک داده‌ها">
- <div class="page-nav-group"><strong>بانک‌های داده معاونت</strong><div><a href="data-banks-intro.html">معرفی و راهبری بانک‌ها</a><a href="#registry-list">فهرست بانک‌ها</a><a href="#registry-editor">ثبت بانک جدید</a></div></div>
+ <div class="page-nav-group"><strong>بانک‌های داده معاونت</strong><div><a href="data-banks-intro.html">معرفی و راهبری بانک‌ها</a><a href="#registry-list">فهرست بانک‌ها</a><a href="#registry-list" id="nav-new-bank">ثبت بانک جدید</a></div></div>
  <div class="page-nav-group"><strong>معماری و ارتباطات</strong><div><a href="design-repository.html#banks">بانک‌ها در ساختار معاونت</a><a href="design-repository.html#relationships">نقشه ارتباطات</a></div></div>
 </nav>
 <section class="portal-hero" id="registry-overview">
@@ -111,33 +131,26 @@
   <button class="action-btn primary" id="new-bank" type="button">ثبت بانک جدید</button>
  </div>
  <div class="bank-list" id="bank-list" aria-live="polite"><div class="empty-state">در حال بارگذاری دفتر بانک‌ها…</div></div>
+ <div class="registry-pagination" id="bank-pagination" aria-label="صفحه‌بندی بانک‌ها"></div>
  <div class="table-scroll" id="bank-table-wrap" hidden><table class="bank-table"><thead><tr><th>شناسه</th><th>نام بانک</th><th>دسته‌بندی</th><th>متولی</th><th>موضوع و دامنه اطلاعات</th><th>وضعیت</th><th>ارتباطات</th><th>عملیات</th></tr></thead><tbody id="bank-table-body"></tbody></table></div>
  <div class="backup-row"><small id="registry-status">محل ذخیره: Local Storage مرورگر · کلید: sherkat7.architecture.registry.v1</small><div class="editor-actions"><button class="action-btn soft" id="export-banks" type="button">دریافت پشتیبان بانک‌ها</button><button class="action-btn" id="import-banks" type="button">بازیابی بانک‌ها</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
 </section>
-<section class="portal-section" id="registry-editor">
- <div class="structure-section-head"><div><span class="structure-kicker">ثبت و نگهداری شناسنامه</span><h2>فرم بانک اطلاعاتی</h2></div><p>هر تغییر با دکمه ثبت در دفتر ذخیره می‌شود</p></div>
- <div class="editor-panel" id="bank-editor" hidden>
-  <h3 id="editor-title">ثبت بانک جدید</h3>
-  <form id="bank-form">
-   <div class="form-grid">
-    <div class="field"><label for="bank-title">نام بانک</label><input id="bank-title" required maxlength="120" placeholder="عنوان دقیق بانک"></div>
-    <div class="field"><label for="bank-code">شناسه اختصاصی بانک</label><input id="bank-code" required maxlength="3" inputmode="numeric" dir="ltr" placeholder="100"></div>
-    <div class="field"><label for="bank-owner">مالک / اداره متولی</label><select id="bank-owner" required>
-     <option value="مرکز راهبری">مرکز راهبری</option><option value="مرکز راهبری و اداره مجری">مرکز راهبری و اداره مجری</option>
-     <option value="اداره ۰۱">اداره ۰۱</option><option value="اداره ۰۲">اداره ۰۲</option><option value="اداره ۰۳">اداره ۰۳</option><option value="اداره ۰۴">اداره ۰۴</option><option value="اداره ۰۵">اداره ۰۵</option><option value="اداره ۰۶">اداره ۰۶</option><option value="اداره ۰۷">اداره ۰۷</option><option value="اداره ۰۸">اداره ۰۸</option>
-    </select></div>
-    <div class="field"><label for="bank-scope">دامنه بانک</label><select id="bank-scope"><option>مشترک</option><option>تخصصی</option><option>بین‌اداره‌ای</option></select></div>
-    <div class="field full"><label for="bank-topic">موضوع کلی و محتوای بانک</label><textarea id="bank-topic" rows="3" required maxlength="600" placeholder="موضوع، نوع داده‌ها و کاربرد اصلی بانک"></textarea></div>
-    <div class="field"><label for="bank-status">وضعیت توسعه</label><select id="bank-status"><option>فعال</option><option>در حال توسعه</option><option>پیشنهادی</option><option>متوقف</option><option>بایگانی</option></select></div>
-    <div class="field"><label for="bank-module">ماژول / مسیر مرتبط (در صورت وجود)</label><input id="bank-module" maxlength="160" placeholder="مثلاً مدیریت اداره دوم"></div>
-    <div class="field full"><label>ارتباط با سایر اجزا</label><div class="relation-pick" id="bank-relations"><span>فهرست ارتباطات در حال بارگذاری…</span></div></div>
-   </div>
-   <div class="editor-actions"><button class="action-btn primary" type="submit" id="save-bank">ثبت و ذخیره بانک</button><button class="action-btn" type="button" id="cancel-edit">انصراف</button></div>
-   <small id="form-status" role="status"></small>
-  </form>
- </div>
- <div class="registry-note">بانک‌های پیشنهادی به معنی فعال بودن سامانه اجرایی نیستند. ثبت و ویرایش با دکمه «ثبت و ذخیره بانک» در حافظه محلی مرورگر انجام می‌شود. برای انتقال اطلاعات به دستگاه دیگر، از نسخه پشتیبان استفاده کنید.</div>
-</section>
+<div class="editor-overlay" id="bank-editor-overlay" hidden>
+ <section class="editor-dialog" id="bank-editor" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+  <div class="editor-dialog-head"><div><span class="structure-kicker">شناسنامه بانک اطلاعاتی</span><h2 id="editor-title">ثبت بانک جدید</h2></div><button class="editor-close" id="close-editor" type="button" aria-label="بستن پنجره">×</button></div>
+  <form id="bank-form"><div class="form-grid">
+   <div class="field"><label for="bank-title">نام بانک</label><input id="bank-title" required maxlength="120" placeholder="عنوان دقیق بانک"></div>
+   <div class="field"><label for="bank-code">شناسه اختصاصی بانک</label><input id="bank-code" required maxlength="3" inputmode="numeric" dir="ltr" placeholder="100"></div>
+   <div class="field"><label for="bank-owner">مالک / اداره متولی</label><select id="bank-owner" required><option value="مرکز راهبری">مرکز راهبری</option><option value="مرکز راهبری و اداره مجری">مرکز راهبری و اداره مجری</option><option value="اداره ۰۱">اداره ۰۱</option><option value="اداره ۰۲">اداره ۰۲</option><option value="اداره ۰۳">اداره ۰۳</option><option value="اداره ۰۴">اداره ۰۴</option><option value="اداره ۰۵">اداره ۰۵</option><option value="اداره ۰۶">اداره ۰۶</option><option value="اداره ۰۷">اداره ۰۷</option><option value="اداره ۰۸">اداره ۰۸</option></select></div>
+   <div class="field"><label for="bank-scope">دامنه بانک</label><select id="bank-scope"><option>مشترک</option><option>تخصصی</option><option>بین‌اداره‌ای</option></select></div>
+   <div class="field full"><label for="bank-topic">موضوع کلی و محتوای بانک</label><textarea id="bank-topic" rows="3" required maxlength="600" placeholder="موضوع، نوع داده‌ها و کاربرد اصلی بانک"></textarea></div>
+   <div class="field"><label for="bank-status">وضعیت توسعه</label><select id="bank-status"><option>فعال</option><option>در حال توسعه</option><option>پیشنهادی</option><option>متوقف</option><option>بایگانی</option></select></div>
+   <div class="field"><label for="bank-module">ماژول / مسیر مرتبط (در صورت وجود)</label><input id="bank-module" maxlength="160" placeholder="مثلاً مدیریت اداره دوم"></div>
+   <div class="field full"><label>ارتباط با سایر اجزا</label><div class="relation-pick" id="bank-relations"><span>فهرست ارتباطات در حال بارگذاری…</span></div></div>
+  </div><div class="editor-actions"><button class="action-btn primary" type="submit" id="save-bank">ثبت و ذخیره بانک</button><button class="action-btn" type="button" id="cancel-edit">انصراف</button></div><small id="form-status" role="status"></small></form>
+ </section>
+</div>
+<div class="registry-note">بانک‌های اطلاعاتی که در هر یک از مدیریت‌ها و ماژول‌های معاونت ایجاد یا تکمیل می‌شوند، باید در این فهرست شناسنامه‌دار شوند و ارتباط آن‌ها نیز هم‌زمان در نقشه ساختار و تعاملات به‌روزرسانی شود. این دفتر، فهرست مرجع بانک‌هاست؛ ثبت هر بانک در مبدأ باید با شناسه و مالک مشخص به این فهرست متصل شود.</div>
 <footer class="portal-footer">معاونت هفت · مرکز اشراف، راهبری و بهبود عملکرد · دفتر بانک داده‌ها</footer>
 </main>
 <script type="application/json" id="architecture-seed">
@@ -182,7 +195,7 @@
 ]
 }
 </script>
-<script src="../../assets/js/center-tarhha-shell.js?v=tarhha-shell-20261129-6" defer></script>
-<script src="../../assets/js/data-bank-registry.js?v=20261129-8" defer></script>
+<script src="../../assets/js/center-tarhha-shell.js?v=tarhha-shell-20261129-7" defer></script>
+<script src="../../assets/js/data-bank-registry.js?v=20261129-9" defer></script>
 </body>
 </html>
