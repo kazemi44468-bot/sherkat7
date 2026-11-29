@@ -7,6 +7,14 @@ const nav=[
 {id:'intro',label:'طرح معرفی و شناخت مرکز',href:'index.html',icon:'۰۱'},
 {id:'structure',label:'ساختار و تعاملات معاونت',href:'design-repository.html',icon:'۰۳'}
 ]},
+{id:'issues',label:'نظام مسائل معاونت',href:'#issues',icon:'۰۲',children:[
+{id:'issues-plan',label:'طرح نظام مسائل معاونت',href:'issue-system.html',icon:'۰۱'},
+{id:'performance',label:'نظام اشراف عملکرد',href:'performance-plan.html',icon:'۰۲'}
+]},
+{id:'topic-followups',label:'موضوعات پیگیری',href:'topic-followups.html',icon:'۰۳',children:[
+{id:'topic-followups-list',label:'فهرست موضوعات پیگیری',href:'topic-followups.html',icon:'۰۱'},
+{id:'executive-dashboard',label:'داشبورد مدیریتی معاون',href:'executive-dashboard-plan.html',icon:'۰۲'}
+]},
 {id:'data-banks',label:'بانک‌های داده معاونت',href:'data-banks-intro.html',icon:'۰۴',children:[
 {id:'data-banks-intro',label:'معرفی بانک‌های داده',href:'data-banks-intro.html',icon:'۰۱'},
 {id:'data-banks-list',label:'فهرست بانک‌های داده',href:'data-banks.html',icon:'۰۲'}
@@ -15,13 +23,7 @@ const nav=[
 {id:'workbooks-intro',label:'معرفی و راهبری بانک',href:'workbooks-intro.html',icon:'۰۱'},
 {id:'workbooks-list',label:'فهرست ابزارها',href:'workbooks.html',icon:'۰۲'}
 ]},
-{id:'issues',label:'نظام مسائل معاونت',href:'#issues',icon:'۰۲',children:[
-{id:'issues-plan',label:'طرح نظام مسائل معاونت',href:'issue-system.html',icon:'۰۱'},
-{id:'performance',label:'نظام اشراف عملکرد',href:'performance-plan.html',icon:'۰۲'},
-{id:'executive-dashboard',label:'داشبورد مدیریتی معاون',href:'executive-dashboard-plan.html',icon:'۰۳'},
-{id:'topic-followups',label:'موضوعات پیگیری',href:'topic-followups.html',icon:'۰۴'}
-]},
-{id:'managements',label:'مدیریت اداره‌ها',href:'#managements',icon:'۰۳',children:[
+{id:'managements',label:'مدیریت اداره‌ها',href:'#managements',icon:'۰۶',children:[
 {id:'management-01',label:'اداره اول | اداری و پشتیبانی',href:'management-01.html',icon:'۰۱'},
 {id:'management-02',label:'اداره دوم | تحقیق و توسعه',href:'management-02.html',icon:'۰۲'},
 {id:'management-03',label:'اداره سوم | پارکبان و معبربانان',href:'management-03.html',icon:'۰۳'},
