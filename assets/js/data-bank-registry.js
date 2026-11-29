@@ -85,7 +85,7 @@ function deleteBank(id){
 function markSaved(){try{localStorage.setItem('sherkat7.bank-registry.last-saved.v1',new Date().toLocaleString('fa-IR'))}catch(e){}}
 
 function exportBackup(){
- const payload={format:'sherkat7-bank-registry',version:2,createdAt:new Date().toISOString(),storageKey:'sherkat7.architecture.registry.v1',data:records,deletedIds:api.tombstones('bank')};
+ const payload={format:'sherkat7-bank-registry',version:3,createdAt:new Date().toISOString(),storageKey:'sherkat7.architecture.registry.v1',data:records,deletedIds:api.tombstones('bank'),nextCode:Number(localStorage.getItem(storageKey)||Math.max(100,...records.map(x=>Number(x.code)||99))+1)};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=d.createElement('a');
  a.href=url;a.download='sherkat7-bank-registry-backup-'+new Date().toISOString().slice(0,10)+'.json';d.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
  msg('registry-status','نسخه پشتیبان بانک‌ها آماده شد. فایل را در محل امن نگهداری کنید.');
@@ -93,17 +93,17 @@ function exportBackup(){
 async function importBackup(file){
  try{
   const payload=JSON.parse(await file.text());
-  if(!payload||payload.format!=='sherkat7-bank-registry'||![1,2].includes(payload.version)||!Array.isArray(payload.data)||!payload.data.every(x=>x&&x.kind==='bank'&&x.id&&x.title&&x.code&&Array.isArray(x.links))){msg('registry-status','فایل معتبر نیست؛ اطلاعات فعلی تغییری نکرد.');return}
+  if(!payload||payload.format!=='sherkat7-bank-registry'||![1,2,3].includes(payload.version)||!Array.isArray(payload.data)||(payload.deletedIds!==undefined&&(!Array.isArray(payload.deletedIds)||!payload.deletedIds.every(x=>typeof x==='string')))||!payload.data.every(x=>x&&x.kind==='bank'&&x.id&&x.title&&x.code&&Array.isArray(x.links))){msg('registry-status','فایل معتبر نیست؛ اطلاعات فعلی تغییری نکرد.');return}
   const codes=payload.data.map(x=>String(x.code));
   if(!codes.every(x=>x.length===3&&/^[0-9]+$/.test(x)&&Number(x)>=100&&Number(x)<=999)){msg('registry-status','شناسه همه بانک‌ها باید عدد انگلیسی سه‌رقمی از 100 به بالا باشد؛ اطلاعات فعلی حفظ شد.');return}
-  if(new Set(codes).size!==codes.length||payload.data.some(x=>records.some(y=>y.code===x.code&&y.id!==x.id))){msg('registry-status','در فایل کد تکراری یا متعارض وجود دارد؛ اطلاعات فعلی حفظ شد.');return}
+  if(new Set(codes).size!==codes.length||new Set(payload.data.map(x=>x.id)).size!==payload.data.length||payload.data.some(x=>records.some(y=>y.code===x.code&&y.id!==x.id))){msg('registry-status','در فایل کد تکراری یا متعارض وجود دارد؛ اطلاعات فعلی حفظ شد.');return}
   if(!w.confirm('این عملیات فهرست فعلی را با نسخه پشتیبان جایگزین می‌کند. قبل از ادامه، از اطلاعات فعلی نسخه پشتیبان بگیرید. ادامه می‌دهید؟'))return;
   let restored=0;
   const incomingIds=new Set(payload.data.map(x=>x.id));
   records.filter(x=>!incomingIds.has(x.id)).forEach(x=>api.remove('bank',x.id));
   for(const x of payload.data){if(!api.register('bank',x))break;restored++}
   (Array.isArray(payload.deletedIds)?payload.deletedIds:[]).forEach(id=>api.remove('bank',id));
-  const max=codes.reduce((n,x)=>Math.max(n,Number(x)),99);try{localStorage.setItem(storageKey,String(Math.max(Number(localStorage.getItem(storageKey)||100),max+1)))}catch(e){}
+  const max=codes.reduce((n,x)=>Math.max(n,Number(x)),99);const importedNext=Number(payload.nextCode)||max+1;try{localStorage.setItem(storageKey,String(Math.max(Number(localStorage.getItem(storageKey)||100),importedNext,max+1)))}catch(e){}
   markSaved();render();msg('registry-status',restored===payload.data.length?'بازیابی کامل شد؛ '+fa(restored)+' شناسنامه جایگزین شد.':'بازیابی ناقص ماند؛ '+fa(restored)+' شناسنامه ثبت شد. فضای ذخیره‌سازی را بررسی کنید.');
  }catch(e){msg('registry-status','خواندن فایل ممکن نشد؛ فایل JSON را بررسی کنید.')}
 }
