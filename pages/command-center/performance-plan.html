@@ -67,6 +67,115 @@
 @media(max-width:480px){.performance-architecture-map,.performance-cycle{grid-template-columns:1fr}}
 @media print{.performance-architecture-map{grid-template-columns:repeat(3,minmax(0,1fr))}.performance-cycle{grid-template-columns:repeat(4,minmax(0,1fr))}.performance-five-levels{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
+
+<style id="performance-flowchart-enhancements">
+/* نمودارهای مرحله‌ای و مسیرهای تقدم و تأخر */
+.performance-cycle{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-template-rows:repeat(4,minmax(92px,auto));gap:22px 30px!important;
+ direction:rtl;position:relative;margin:20px 0 24px!important
+}
+.performance-cycle article{min-height:104px;display:flex;flex-direction:column;justify-content:center;padding:13px 14px 12px 34px!important;border-radius:12px!important;box-shadow:0 2px 8px rgba(50,70,55,.045);border-top:3px solid #a9b99e!important}
+.performance-cycle article:nth-child(1),.performance-cycle article:nth-child(12){border-top-color:#b9975b!important;background:#faf7ef!important}
+.performance-cycle article:nth-child(4),.performance-cycle article:nth-child(5),.performance-cycle article:nth-child(6){border-top-color:#9aaea2!important}
+.performance-cycle article:nth-child(7),.performance-cycle article:nth-child(8),.performance-cycle article:nth-child(9){border-top-color:#c1ad82!important}
+.performance-cycle article:nth-child(10),.performance-cycle article:nth-child(11){border-top-color:#9ba9b4!important}
+.performance-cycle article:nth-child(1){grid-column:3;grid-row:1}
+.performance-cycle article:nth-child(2){grid-column:2;grid-row:1}
+.performance-cycle article:nth-child(3){grid-column:1;grid-row:1}
+.performance-cycle article:nth-child(4){grid-column:1;grid-row:2}
+.performance-cycle article:nth-child(5){grid-column:2;grid-row:2}
+.performance-cycle article:nth-child(6){grid-column:3;grid-row:2}
+.performance-cycle article:nth-child(7){grid-column:3;grid-row:3}
+.performance-cycle article:nth-child(8){grid-column:2;grid-row:3}
+.performance-cycle article:nth-child(9){grid-column:1;grid-row:3}
+.performance-cycle article:nth-child(10){grid-column:1;grid-row:4}
+.performance-cycle article:nth-child(11){grid-column:2;grid-row:4}
+.performance-cycle article:nth-child(12){grid-column:3;grid-row:4}
+.performance-cycle article:after{position:absolute;z-index:2;font-style:normal;font-size:22px;font-weight:700;color:#b3945d;line-height:1}
+.performance-cycle article:nth-child(1):after,.performance-cycle article:nth-child(2):after,.performance-cycle article:nth-child(7):after,.performance-cycle article:nth-child(8):after{content:"←";left:-25px;top:calc(50% - 11px)}
+.performance-cycle article:nth-child(4):after,.performance-cycle article:nth-child(5):after,.performance-cycle article:nth-child(10):after,.performance-cycle article:nth-child(11):after{content:"→";right:-25px;top:calc(50% - 11px)}
+.performance-cycle article:nth-child(3):after,.performance-cycle article:nth-child(6):after,.performance-cycle article:nth-child(9):after{content:"↓";left:calc(50% - 7px);bottom:-23px}
+.performance-cycle article:nth-child(12):after{content:"↶";left:-27px;bottom:-22px;font-size:25px;color:#8d9d88}
+.performance-cycle article em{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#f0ecdf;color:#806b45;font-weight:700}
+.performance-cycle article b{font-size:11px!important}
+.performance-cycle article p{font-size:10px!important}
+.performance-flow-band{counter-reset:flowstep;gap:7px 6px!important;padding:15px!important;background:linear-gradient(135deg,#f7f8f4,#f3f5ef)!important}
+.performance-flow-band span{counter-increment:flowstep;display:flex;align-items:center;gap:7px;min-height:38px;padding:8px 10px!important;border-radius:8px!important;box-shadow:0 1px 3px rgba(40,60,45,.04);font-weight:600}
+.performance-flow-band span:before{content:counter(flowstep,decimal-leading-zero);display:grid;place-items:center;width:21px;height:21px;flex:0 0 21px;border-radius:6px;background:#edf0e8;color:#8a754e;font-size:9px}
+.performance-flow-band i{font-size:17px!important;font-weight:700}
+.performance-architecture-map{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+.performance-architecture-map article{border-radius:11px!important;border-top:3px solid #a9b99e!important;box-shadow:0 2px 8px rgba(50,70,55,.035)}
+.performance-architecture-map article:nth-child(3n+1){background:#fbfcf9}
+.performance-architecture-map article:nth-child(3n+2){background:#f8faf8}
+.performance-architecture-map article:nth-child(3n){background:#fbf9f4;border-top-color:#c4ad7d!important}
+.performance-five-levels{gap:16px!important}
+.performance-five-levels article{position:relative;border-radius:11px!important;border-top:3px solid #9eaf9f!important;min-height:105px;display:flex;flex-direction:column;justify-content:center}
+.performance-five-levels article:not(:last-child):after{content:"←";position:absolute;left:-15px;top:calc(50% - 12px);font-size:18px;font-weight:700;color:#b3945d}
+.performance-gate{gap:9px!important}
+.performance-gate div{min-height:65px;display:flex;flex-direction:column;justify-content:center;border-radius:10px!important}
+.performance-gate i{font-size:18px;font-weight:700}
+.performance-roadmap{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 20px!important;direction:rtl;counter-reset:roadmap;margin:18px 0!important}
+.performance-roadmap article{counter-increment:roadmap;position:relative;min-width:0;padding:13px 12px 12px!important;border:1px solid #e0e6dc!important;border-top:3px solid #9eaf9f!important;border-radius:11px!important;background:#fff!important;box-shadow:0 2px 8px rgba(50,70,55,.035)}
+.performance-roadmap article:before{content:counter(roadmap,decimal-leading-zero);display:grid;place-items:center;width:27px;height:27px;margin-bottom:8px;border-radius:8px;background:#f0ecdf;color:#806b45;font-size:10px;font-weight:700}
+.performance-roadmap article:nth-child(1),.performance-roadmap article:nth-child(10){border-top-color:#b9975b!important;background:#fcfaf5!important}
+.performance-roadmap article:nth-child(1){grid-column:5;grid-row:1}
+.performance-roadmap article:nth-child(2){grid-column:4;grid-row:1}
+.performance-roadmap article:nth-child(3){grid-column:3;grid-row:1}
+.performance-roadmap article:nth-child(4){grid-column:2;grid-row:1}
+.performance-roadmap article:nth-child(5){grid-column:1;grid-row:1}
+.performance-roadmap article:nth-child(6){grid-column:1;grid-row:2}
+.performance-roadmap article:nth-child(7){grid-column:2;grid-row:2}
+.performance-roadmap article:nth-child(8){grid-column:3;grid-row:2}
+.performance-roadmap article:nth-child(9){grid-column:4;grid-row:2}
+.performance-roadmap article:nth-child(10){grid-column:5;grid-row:2}
+.performance-roadmap article:nth-child(-n+4):after{content:"←";position:absolute;left:-18px;top:42%;font-size:18px;font-weight:700;color:#b3945d}
+.performance-roadmap article:nth-child(5):after{content:"↓";position:absolute;left:calc(50% - 5px);bottom:-22px;font-size:18px;color:#b3945d}
+.performance-roadmap article:nth-child(n+6):not(:last-child):after{content:"→";position:absolute;right:-18px;top:42%;font-size:18px;font-weight:700;color:#b3945d}
+.performance-roadmap article span{display:block;color:#8b754d;font-size:9.5px!important;margin-bottom:7px}
+.performance-roadmap article b{display:block;color:#3d5b4e;font-size:10.5px!important;line-height:1.8}
+.performance-roadmap article p{font-size:9.5px!important;line-height:1.85!important}
+.performance-roadmap article small{display:block;margin-top:8px;padding-top:7px;border-top:1px solid #e9ece6;font-size:8.8px!important;line-height:1.8}
+.performance-stages{display:flex!important;flex-direction:column;gap:17px!important;max-width:900px;margin:18px auto!important}
+.performance-stages article{position:relative;display:grid;grid-template-columns:minmax(145px,.34fr) 1fr;align-items:center;gap:10px;padding:12px 15px!important;border:1px solid #e1e7dd!important;border-right:4px solid #9eaf9f!important;border-radius:10px!important;background:#fbfcf9!important}
+.performance-stages article:not(:last-child):after{content:"↓";position:absolute;bottom:-19px;right:50%;font-size:16px;font-weight:700;color:#b3945d}
+.performance-stages article b{font-size:10.5px!important;color:#3d5b4e}
+.performance-stages article p{font-size:9.5px!important;margin:0!important}
+.department-sequence,.performance-exec-flow{position:relative;direction:rtl}
+.department-sequence article,.performance-exec-flow article{position:relative;border-radius:11px!important;box-shadow:0 2px 7px rgba(50,70,55,.035)}
+.department-sequence article:nth-child(1):after,.department-sequence article:nth-child(2):after,.department-sequence article:nth-child(3):after,.performance-exec-flow article:nth-child(1):after,.performance-exec-flow article:nth-child(2):after,.performance-exec-flow article:nth-child(3):after{content:"←";position:absolute;left:-17px;top:42%;font-size:17px;font-weight:700;color:#b3945d}
+.department-sequence article:nth-child(4):after,.performance-exec-flow article:nth-child(4):after{content:"↓";position:absolute;left:48%;bottom:-20px;font-size:17px;font-weight:700;color:#b3945d}
+.department-sequence article:nth-child(5):after,.department-sequence article:nth-child(6):after,.department-sequence article:nth-child(7):after,.performance-exec-flow article:nth-child(5):after,.performance-exec-flow article:nth-child(6):after,.performance-exec-flow article:nth-child(7):after{content:"→";position:absolute;right:-17px;top:42%;font-size:17px;font-weight:700;color:#b3945d}
+@media(max-width:900px){
+ .performance-architecture-map{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .performance-roadmap{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .performance-roadmap article{grid-column:auto!important;grid-row:auto!important}
+ .performance-roadmap article:after{display:none!important}
+ .performance-stages article{grid-template-columns:1fr;gap:4px}
+}
+@media(max-width:760px){
+ .performance-cycle{grid-template-columns:1fr!important;grid-template-rows:none!important;gap:16px!important}
+ .performance-cycle article{grid-column:1!important;grid-row:auto!important;min-height:0}
+ .performance-cycle article:after{content:"↓"!important;left:calc(50% - 7px)!important;right:auto!important;top:auto!important;bottom:-17px!important;font-size:16px!important}
+ .performance-cycle article:last-child:after{content:"↶"!important;bottom:-22px!important}
+ .performance-five-levels{grid-template-columns:1fr!important;gap:13px!important}
+ .performance-five-levels article:not(:last-child):after{content:"↓";left:calc(50% - 6px);top:auto;bottom:-17px}
+ .department-sequence,.performance-exec-flow{grid-template-columns:1fr!important}
+ .department-sequence article:after,.performance-exec-flow article:after{content:"↓"!important;left:calc(50% - 6px)!important;right:auto!important;top:auto!important;bottom:-18px!important}
+ .department-sequence article:last-child:after,.performance-exec-flow article:last-child:after{display:none!important}
+}
+@media(max-width:480px){
+ .performance-architecture-map,.performance-roadmap{grid-template-columns:1fr!important}
+ .performance-flow-band{justify-content:stretch}
+ .performance-flow-band span{width:100%;justify-content:flex-start}
+ .performance-flow-band i{transform:rotate(90deg);align-self:center}
+}
+@media print{
+ .performance-cycle{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(4,auto)!important}
+ .performance-roadmap{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ .performance-stages{gap:14px!important}
+}
+</style>
 </head><body class="sp-main" data-sidebar-page="performance"><main class="wrap">
 <nav class="portal-page-nav" aria-label="بخش‌های طرح جامع">
 <div class="page-nav-group"><strong>چارچوب و معماری</strong><div><a href="#scope">تعریف و دامنه</a><a href="#components">اجزای طرح جامع</a><a href="#management-cycle">چرخه مدیریتی</a><a href="#operating-cycle">چرخه عملیاتی</a><a href="#assessment-model">مدل سنجش و ارزیابی</a><a href="#architecture">معماری و بانک‌ها</a></div></div>
