@@ -22,6 +22,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fa=n=>Number(n||0).toLocaleString('fa-IR');
 const legacyRoleMap={'رئیس اداره':'ROLE-DEPT-MANAGER','مدیر اداره':'ROLE-DEPT-MANAGER','کارشناس':'ROLE-SPECIALIST','تکمیل‌کننده':'ROLE-RECORDER','ثبت‌کننده':'ROLE-RECORDER','بازبین':'ROLE-REVIEWER','تأییدکننده':'ROLE-APPROVER','مشاهده‌گر':'ROLE-OBSERVER','تحلیل‌گر':'ROLE-ANALYST'};
 const roleLabels={'ROLE-DEPT-MANAGER':'مدیر اداره','ROLE-CENTER-OWNER':'مسئول مرکز','ROLE-SPECIALIST':'کارشناس تخصصی','ROLE-RECORDER':'ثبت‌کننده','ROLE-REVIEWER':'بازبین','ROLE-APPROVER':'تأییدکننده','ROLE-OBSERVER':'مشاهده‌گر','ROLE-ANALYST':'تحلیل‌گر'};
+const reference=()=>w.Sherkat7AccessReference||{groups:[],roles:[]};
 const norm=s=>String(s||'').trim().toLocaleLowerCase('fa');
 const msg=(id,value)=>{const el=$(id);if(el)el.textContent=value};
 const getBanks=()=>api.all().filter(x=>x.kind==='bank');
@@ -99,7 +100,7 @@ function openEditor(id=null){
 function openPreview(id){
  const x=records.find(y=>y.id===id);if(!x)return;
  const a=x.access||{},chips=arr=>(arr&&arr.length?arr.map(v=>'<span class="preview-chip">'+esc(v)+'</span>').join(''):'<span class="preview-chip">تعیین نشده</span>');
- const items=[['شناسه بانک',x.code||'—'],['نام بانک',x.title||'—'],['مالک / متولی',x.owner||'—'],['دامنه',x.scope||'—'],['وضعیت',x.status||'—'],['نگارنده شناسنامه',x.author||'تعیین نشده'],['موضوع و دامنه اطلاعات',x.topic||x.description||'—'],['ماژول مرتبط',x.module||'—'],['گروه‌های کاربری مجاز',a.groups?'<span>'+esc(a.groups).replace(/\\n/g,'<br>')+'</span>':'تعیین نشده'],['اداره‌های مجاز',chips(a.departments)],['نقش‌های مجاز',chips((a.roles||[]).map(v=>roleLabels[v]||v))],['عملیات مجاز',chips(a.operations)],['کارکنان مشخص',a.personnel?'<span>'+esc(a.personnel).replace(/\n/g,'<br>')+'</span>':'تعیین نشده'],['محدودیت و توضیحات دسترسی',a.notes||'—']];
+ const items=[['شناسه بانک',x.code||'—'],['نام بانک',x.title||'—'],['مالک / متولی',x.owner||'—'],['دامنه',x.scope||'—'],['وضعیت',x.status||'—'],['نگارنده شناسنامه',x.author||'تعیین نشده'],['موضوع و دامنه اطلاعات',x.topic||x.description||'—'],['ماژول مرتبط',x.module||'—'],['گروه‌های کاربری مجاز',a.groups?'<span>'+a.groups.split(/\r?\n/).map(id=>{const g=reference().groups.find(x=>x.id===id);return esc(g?g.name+' ('+id+')':id)}).join('<br>')+'</span>':'تعیین نشده'],['اداره‌های مجاز',chips(a.departments)],['نقش‌های مجاز',chips((a.roles||[]).map(v=>roleLabels[v]||v))],['عملیات مجاز',chips(a.operations)],['کارکنان مشخص',a.personnel?'<span>'+esc(a.personnel).replace(/\n/g,'<br>')+'</span>':'تعیین نشده'],['محدودیت و توضیحات دسترسی',a.notes||'—']];
  $('bank-preview-content').innerHTML='<div class="preview-grid">'+items.map((v,i)=>'<div class="preview-item '+([6,8,9,10,11,12].includes(i)?'preview-wide':'')+'"><small>'+v[0]+'</small><strong>'+v[1]+'</strong></div>').join('')+'</div>';
  $('bank-preview-overlay').hidden=false;d.body.style.overflow='hidden';
 }
@@ -158,9 +159,12 @@ function init(){
   if(!title||code.length!==3||!/^[0-9]+$/.test(code)||Number(code)<100||Number(code)>999||!$('bank-topic').value.trim()){msg('form-status','نام و موضوع بانک الزامی است و شناسه باید عدد انگلیسی سه‌رقمی از 100 به بالا باشد.');return}
   if(records.some(x=>x.code===code&&x.id!==editing)){msg('form-status','این شناسه قبلاً برای بانک دیگری ثبت شده است.');return}
   const old=editing?records.find(x=>x.id===editing):null,links=[...$('bank-relations').querySelectorAll('input:checked')].map(x=>x.value);
-  const accessDepartments=[...d.querySelectorAll('input[name="access-department"]:checked')].map(x=>x.value),accessRoles=[...d.querySelectorAll('input[name="access-role"]:checked')].map(x=>x.value),accessOperations=[...d.querySelectorAll('input[name="access-operation"]:checked')].map(x=>x.value);
+  const accessDepartments=[...d.querySelectorAll('input[name="access-department"]:checked')].map(x=>x.value),accessRoles=[...d.querySelectorAll('input[name="access-role"]:checked')].map(x=>x.value),accessOperations=[...d.querySelectorAll('input[name="access-operation"]:checked')].map(x=>x.value),accessGroups=$('bank-access-groups').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),ref=reference(),validGroups=new Set(ref.groups.map(x=>x.id)),validRoles=new Set(ref.roles.map(x=>x.id));
   if(!accessDepartments.length||!accessRoles.length||!accessOperations.length){msg('form-status','برای تکمیل شناسنامه، حداقل یک اداره، یک نقش و یک عملیات مجاز را مشخص کنید.');return}
-  const record={id:old?.id||'bank-'+Date.now().toString(36),kind:'bank',code,title,owner:$('bank-owner').value,ownerUnit:$('bank-owner').value,scope:$('bank-scope').value,status:$('bank-status').value,topic:$('bank-topic').value.trim(),description:$('bank-topic').value.trim(),module:$('bank-module').value.trim(),author:$('bank-author').value.trim(),access:{groups:$('bank-access-groups').value.trim(),departments:accessDepartments,roles:accessRoles,operations:accessOperations,personnel:$('bank-access-personnel').value.trim(),notes:$('bank-access-notes').value.trim()},links};
+  if(!accessGroups.length&&!$('bank-access-personnel').value.trim()){msg('form-status','حداقل یک گروه کاربری مرجع یا یک کارمند مشخص را تعیین کنید.');return}
+  if(accessGroups.some(id=>!validGroups.has(id))){msg('form-status','شناسه گروه نامعتبر است؛ شناسه را از فهرست مرجع گروه‌ها انتخاب و هر شناسه را در یک خط وارد کنید.');return}
+  if(accessRoles.some(id=>!validRoles.has(id))){msg('form-status','یکی از نقش‌های انتخاب‌شده در کتابخانه مرجع وجود ندارد؛ صفحه را تازه‌سازی کنید.');return}
+  const record={id:old?.id||'bank-'+Date.now().toString(36),kind:'bank',code,title,owner:$('bank-owner').value,ownerUnit:$('bank-owner').value,scope:$('bank-scope').value,status:$('bank-status').value,topic:$('bank-topic').value.trim(),description:$('bank-topic').value.trim(),module:$('bank-module').value.trim(),author:$('bank-author').value.trim(),access:{groups:accessGroups.join('\n'),departments:accessDepartments,roles:accessRoles,operations:accessOperations,personnel:$('bank-access-personnel').value.trim(),notes:$('bank-access-notes').value.trim()},links};
   if(!api.register('bank',record)){msg('form-status','ثبت اطلاعات انجام نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کنید.');return}
   markSaved();
   if(!old){try{localStorage.setItem(storageKey,String(Number(code)+1))}catch(e){}}
