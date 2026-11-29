@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fffaf5">
+<meta name="description" content="بانک شناسنامه کاربرگ‌ها و فرم‌های معاونت هفت">
+<title>بانک کاربرگ‌ها و فرم‌های معاونت | معاونت هفت</title>
+<link rel="preload" href="../../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=tarhha-shell-20261129-7"><link rel="icon" href="../../favicon.ico" sizes="any">
+<style>
+
+.data-bank-page [hidden]{display:none!important}
+.data-bank-page .registry-intro{max-width:1000px;color:#687268;line-height:2}
+.data-bank-page .registry-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0}
+.data-bank-page .registry-kpis>div{padding:12px;border:1px solid #e2e7df;border-radius:10px;background:#fbfcf9;text-align:center}
+.data-bank-page .registry-kpis strong{display:block;color:#405b4d;font-size:19px}
+.data-bank-page .registry-kpis span{display:block;margin-top:4px;color:#788076;font-size:10px}
+.data-bank-page .registry-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.data-bank-page input,.data-bank-page select,.data-bank-page textarea{width:100%;min-width:0;border:1px solid #dfe5dc;border-radius:8px;background:#fff;padding:9px 10px;color:#435247;font:inherit;font-size:11px;outline:none}
+.data-bank-page input:focus,.data-bank-page select:focus,.data-bank-page textarea:focus{border-color:#9daf9b;box-shadow:0 0 0 2px #edf2eb}
+.data-bank-page .registry-toolbar input{flex:1 1 240px}
+.data-bank-page .registry-toolbar select{flex:0 1 180px}
+.data-bank-page button{font:inherit;cursor:pointer}
+.data-bank-page .action-btn{border:1px solid #d5ddd2;border-radius:8px;background:#fff;color:#49604e;padding:8px 12px;font-size:10px}
+.data-bank-page .action-btn.primary{background:#526d5d;border-color:#526d5d;color:#fff}
+.data-bank-page .action-btn.soft{background:#f1eee4;border-color:#e3dbc8;color:#705f40}
+.data-bank-page .action-btn:disabled{opacity:.45;cursor:not-allowed}
+.data-bank-page .table-scroll{overflow:auto;border:1px solid #e1e6dd;border-radius:10px;background:#fff}
+.data-bank-page .bank-table{width:100%;min-width:900px;border-collapse:collapse;font-size:10px}
+.data-bank-page .bank-table th,.data-bank-page .bank-table td{padding:10px 9px;border-bottom:1px solid #edf0ea;text-align:right;vertical-align:top;line-height:1.8}
+.data-bank-page .bank-table th{background:#f5f7f2;color:#536457;font-weight:700;white-space:nowrap}
+.data-bank-page .bank-table td{color:#626e63}
+.data-bank-page .bank-table .table-code{font-weight:700;color:#806c48;direction:ltr;white-space:nowrap}
+.data-bank-page .bank-table .table-title{font-weight:700;color:#405b4d;min-width:145px}
+.data-bank-page .bank-table .table-links{min-width:130px}
+.data-bank-page .bank-table td:last-child{white-space:nowrap}
+.data-bank-page .bank-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.data-bank-page .bank-list.list-view{grid-template-columns:1fr}
+.data-bank-page .bank-list.list-view .bank-card{display:grid;grid-template-columns:78px minmax(150px,1.1fr) minmax(180px,2fr) minmax(150px,1fr) auto;align-items:center;gap:8px;padding:9px 12px}
+.data-bank-page .bank-list.list-view .bank-card-top{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.data-bank-page .bank-list.list-view .bank-card h3{margin:0;font-size:11px}
+.data-bank-page .bank-list.list-view .bank-card p{margin:0}
+.data-bank-page .bank-list.list-view .bank-meta{margin:0;padding:0;border:0;display:grid;gap:2px}
+.data-bank-page .bank-list.list-view .bank-relations{display:none}
+.data-bank-page .bank-list.list-view .bank-card-actions{margin:0;white-space:nowrap}
+.data-bank-page .action-btn.danger{border-color:#ead6d2;color:#9a554d;background:#fffafa}
+.data-bank-page .bank-card{padding:13px;border:1px solid #e1e6dd;border-radius:10px;background:#fff;min-width:0}
+.data-bank-page .bank-card-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.data-bank-page .bank-card h3{margin:5px 0 6px;color:#405b4d;font-size:13px;line-height:1.8}
+.data-bank-page .bank-card p{margin:0;color:#6b756b;font-size:10px;line-height:1.9}
+.data-bank-page .bank-code{font-size:10px;color:#806c48;font-weight:700;direction:ltr;display:inline-block}
+.data-bank-page .bank-type{font-size:9px;color:#6e796d;background:#f2f4ef;border-radius:5px;padding:3px 7px}
+.data-bank-page .bank-status{font-size:9px;border-radius:5px;padding:3px 7px;background:#f5f3ed;color:#77694c;white-space:nowrap}
+.data-bank-page .bank-meta{display:flex;gap:7px 12px;flex-wrap:wrap;margin-top:9px;padding-top:8px;border-top:1px solid #eef0eb;color:#788076;font-size:9px}
+.data-bank-page .bank-relations{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.data-bank-page .bank-relations span{font-size:9px;color:#526657;background:#f3f6f1;border:1px solid #e6ece3;border-radius:5px;padding:3px 6px}
+.data-bank-page .bank-card-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:10px}
+.data-bank-page .editor-panel{margin-top:16px;padding:15px;border:1px solid #dfe5dc;border-radius:11px;background:#fbfcf9}
+.data-bank-page .editor-panel[hidden]{display:none}
+.data-bank-page .editor-panel h3{margin:0 0 12px;color:#405b4d;font-size:14px}
+.data-bank-page .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.data-bank-page .field{display:grid;gap:5px;min-width:0}
+.data-bank-page .field.full{grid-column:1/-1}
+.data-bank-page .field label{font-size:10px;color:#59675b;font-weight:700}
+.data-bank-page .relation-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:190px;overflow:auto;padding:9px;border:1px solid #e1e6dd;border-radius:8px;background:#fff}
+.data-bank-page .relation-pick label{display:flex;align-items:center;gap:6px;font-size:9.5px;color:#626e63}
+.data-bank-page .relation-pick input{width:14px;height:14px;flex:0 0 14px;margin:0;accent-color:#718a76}
+.data-bank-page .editor-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.data-bank-page .registry-note{margin-top:12px;padding:10px 12px;border-right:3px solid #b69a66;border-radius:7px;background:#f8f6ef;color:#6c6b5c;font-size:10px;line-height:1.9}
+.data-bank-page .empty-state{padding:22px;text-align:center;color:#7b8378;border:1px dashed #d9e0d6;border-radius:9px;grid-column:1/-1;font-size:11px}
+.data-bank-page .backup-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:11px;border:1px solid #e1e6dd;border-radius:9px;background:#fbfcf9}
+.data-bank-page .backup-row small{color:#788076;font-size:9px}
+@media(max-width:680px){.data-bank-page .registry-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.data-bank-page .bank-list{grid-template-columns:1fr}.data-bank-page .bank-list.list-view .bank-card{grid-template-columns:1fr;gap:5px}.data-bank-page .bank-list.list-view .bank-card-top{display:flex}.data-bank-page .bank-list.list-view .bank-meta{display:flex;gap:7px 12px}.data-bank-page .bank-list.list-view .bank-relations{display:flex}.data-bank-page .form-grid,.data-bank-page .relation-pick{grid-template-columns:1fr}}
+@media print{.data-bank-page .editor-panel,.data-bank-page .registry-toolbar,.data-bank-page .bank-card-actions,.data-bank-page .backup-row{display:none!important}.data-bank-page .bank-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.data-bank-page .registry-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0 2px;padding:10px 12px;border:1px solid #e5e9e2;border-radius:9px;background:#fbfcfa}
+.data-bank-page .pagination-info{color:#70796f;font-size:10px}
+.data-bank-page .pagination-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.data-bank-page .page-btn{min-width:31px;height:31px;padding:0 8px;border:1px solid #dfe5dc;border-radius:7px;background:#fff;color:#526457;font:inherit;font-size:10px}
+.data-bank-page .page-btn[aria-current="page"]{background:#526d5d;border-color:#526d5d;color:#fff}
+.data-bank-page .page-btn:disabled{opacity:.4;cursor:not-allowed}
+.data-bank-page .page-size{display:flex;align-items:center;gap:7px;color:#70796f;font-size:10px}
+.data-bank-page .page-size select{width:auto;min-width:70px;padding:6px}
+.editor-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(38,48,40,.38);backdrop-filter:blur(3px)}
+.editor-overlay[hidden]{display:none!important}
+.editor-dialog{width:min(760px,100%);max-height:min(88vh,850px);overflow:auto;padding:20px;border:1px solid #e0e6dc;border-radius:15px;background:#fff;box-shadow:0 22px 70px rgba(35,48,38,.2);animation:bank-dialog-in .18s ease-out}
+.editor-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #edf0eb}
+.editor-dialog-head h2{margin:4px 0 0;color:#405b4d;font-size:17px}
+.editor-close{width:34px;height:34px;border:1px solid #e2e7df;border-radius:8px;background:#fafbf9;color:#69766a;font-size:22px;line-height:1}
+.editor-dialog .form-grid{gap:12px}
+@keyframes bank-dialog-in{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:680px){.editor-overlay{padding:8px;align-items:flex-end}.editor-dialog{max-height:94vh;padding:14px;border-radius:14px 14px 8px 8px}.data-bank-page .registry-pagination{align-items:flex-start}.data-bank-page .pagination-controls{order:3;width:100%}}
+@media print{.editor-overlay,.data-bank-page .registry-pagination{display:none!important}}
+
+
+.workbook-list-page .bank-card{display:flex;flex-direction:column;gap:5px}
+.workbook-list-page .bank-card h3{font-size:12px}
+.workbook-list-page .workbook-meta{display:flex;gap:6px 12px;flex-wrap:wrap;color:#778075;font-size:9px;margin-top:5px}
+.workbook-list-page .bank-card .bank-card-actions{margin-top:auto;padding-top:8px}
+.workbook-list-page .registry-toolbar input{flex:1 1 210px}
+.workbook-list-page .editor-dialog{width:min(820px,100%)}
+.workbook-list-page .field textarea{min-height:74px}
+.workbook-list-page .registry-note{margin-top:12px}
+</style>
+</head>
+<body class="sp-main" data-sidebar-page="workbooks-list">
+<main class="wrap data-bank-page workbook-list-page">
+<nav class="portal-page-nav" aria-label="بخش‌های کاربرگ‌ها و فرم‌ها">
+<div class="page-nav-group"><strong>کاربرگ‌ها و فرم‌های معاونت</strong><div><a href="workbooks-intro.html">معرفی و راهبری</a><a href="#registry-list">فهرست کاربرگ‌ها و فرم‌ها</a><a href="#registry-list" id="new-workbook-link">ثبت کاربرگ یا فرم</a></div></div>
+<div class="page-nav-group"><strong>بانک‌های داده معاونت</strong><div><a href="data-banks-intro.html">معرفی بانک‌ها</a><a href="data-banks.html">فهرست بانک‌ها</a></div></div>
+</nav>
+<section class="portal-hero"><span class="portal-eyebrow">دفتر شناسنامه ابزارهای اجرایی · معاونت هفت</span><h1>بانک کاربرگ‌ها و فرم‌های معاونت</h1><p>فهرست مرجع فرم‌ها، کاربرگ‌ها، چک‌لیست‌ها و الگوهای گزارش‌دهی مرکز و اداره‌ها. هر ابزار با شناسه، مالک، هدف، نسخه، وضعیت و ارتباط با بانک داده و فرایند مرتبط ثبت می‌شود.</p><div class="portal-hero-stats"><div class="portal-stat"><b>شناسنامه و نسخه معتبر</b><span>عنوان، مالک، وضعیت و تاریخ بازنگری</span></div><div class="portal-stat"><b>اتصال به معماری</b><span>ارتباط با بانک داده، فرایند و اداره مالک</span></div><div class="portal-stat"><b>کنترل ابزارهای اجرایی</b><span>کاهش فرم‌های موازی و ثبت‌های تکراری</span></div></div></section>
+<section class="portal-section"><div class="registry-kpis"><div><strong id="wb-count">۰</strong><span>کل ابزارهای ثبت‌شده</span></div><div><strong id="wb-active">۰</strong><span>فعال و معتبر</span></div><div><strong id="wb-draft">۰</strong><span>در حال طراحی</span></div><div><strong id="wb-proposed">۰</strong><span>پیشنهادی</span></div></div></section>
+<section class="portal-section" id="registry-list">
+<div class="structure-section-head"><div><span class="structure-kicker">دفتر شناسنامه کاربرگ‌ها</span><h2>فهرست کاربرگ‌ها و فرم‌ها</h2></div><p>جست‌وجو بر اساس عنوان، شناسه، اداره و موضوع</p></div>
+<div class="registry-toolbar"><button class="action-btn" id="wb-cards" type="button" aria-pressed="true">نمای دو ستونه</button><button class="action-btn" id="wb-list" type="button" aria-pressed="false">نمای لیستی</button><input id="wb-search" type="search" placeholder="جست‌وجوی عنوان، شناسه یا موضوع…"><select id="wb-owner-filter"><option value="">همه اداره‌ها</option></select><select id="wb-type-filter"><option value="">همه انواع</option><option>فرم</option><option>کاربرگ</option><option>چک‌لیست</option><option>گزارش</option><option>الگوی گردش کار</option></select><select id="wb-status-filter"><option value="">همه وضعیت‌ها</option><option>فعال</option><option>در حال طراحی</option><option>پیشنهادی</option><option>بازنگری</option><option>بایگانی</option></select><button class="action-btn primary" id="new-workbook" type="button">ثبت کاربرگ یا فرم</button></div>
+<div class="bank-list" id="wb-listing" aria-live="polite"></div><div class="registry-pagination" id="wb-pagination"></div>
+<div class="backup-row"><small id="wb-storage">محل ذخیره: حافظه محلی مرورگر</small><div class="editor-actions"><button class="action-btn soft" id="wb-export" type="button">دریافت پشتیبان</button><button class="action-btn" id="wb-import" type="button">بازیابی</button><input type="file" id="wb-file" accept=".json,application/json" hidden></div></div>
+</section>
+<div class="editor-overlay" id="wb-overlay" hidden><section class="editor-dialog" role="dialog" aria-modal="true" aria-labelledby="wb-editor-title">
+<div class="editor-dialog-head"><div><span class="structure-kicker">شناسنامه ابزار اجرایی</span><h2 id="wb-editor-title">ثبت کاربرگ یا فرم</h2></div><button class="editor-close" id="wb-close" type="button" aria-label="بستن">×</button></div>
+<form id="wb-form"><div class="form-grid">
+<div class="field"><label for="wb-title">عنوان کاربرگ / فرم</label><input id="wb-title" required maxlength="140"></div>
+<div class="field"><label for="wb-code">شناسه</label><input id="wb-code" readonly dir="ltr"></div>
+<div class="field"><label for="wb-type">نوع ابزار</label><select id="wb-type"><option>کاربرگ</option><option>فرم</option><option>چک‌لیست</option><option>گزارش</option><option>الگوی گردش کار</option></select></div>
+<div class="field"><label for="wb-owner">اداره مالک</label><select id="wb-owner"><option>مرکز راهبری</option><option>مشترک بین اداره‌ها</option><option>اداره ۰۱</option><option>اداره ۰۲</option><option>اداره ۰۳</option><option>اداره ۰۴</option><option>اداره ۰۵</option><option>اداره ۰۶</option><option>اداره ۰۷</option><option>اداره ۰۸</option></select></div>
+<div class="field full"><label for="wb-purpose">هدف و کاربرد</label><textarea id="wb-purpose" rows="2" required maxlength="700"></textarea></div>
+<div class="field"><label for="wb-bank">بانک داده مرتبط</label><input id="wb-bank" maxlength="120" placeholder="مثلاً بانک نظام مسائل"></div>
+<div class="field"><label for="wb-process">فرایند / گردش کار مرتبط</label><input id="wb-process" maxlength="140"></div>
+<div class="field"><label for="wb-version">نسخه</label><input id="wb-version" maxlength="30" placeholder="۱.۰"></div>
+<div class="field"><label for="wb-status">وضعیت</label><select id="wb-status"><option>پیشنهادی</option><option>در حال طراحی</option><option>فعال</option><option>بازنگری</option><option>بایگانی</option></select></div>
+<div class="field"><label for="wb-date">تاریخ تصویب / اجرا</label><input id="wb-date" maxlength="20" placeholder="۱۴۰۵/۰۹/۰۸"></div>
+<div class="field"><label for="wb-review">مسئول بازنگری</label><input id="wb-review" maxlength="100"></div>
+<div class="field full"><label for="wb-notes">توضیحات تکمیلی و الزامات ثبت</label><textarea id="wb-notes" rows="2" maxlength="700"></textarea></div>
+</div><div class="editor-actions"><button class="action-btn primary" type="submit" id="wb-save">ثبت و ذخیره</button><button class="action-btn" type="button" id="wb-cancel">انصراف</button></div><small id="wb-message" role="status"></small></form>
+</section></div>
+<div class="registry-note">هر کاربرگ یا فرم که در هر اداره ایجاد یا اصلاح شود باید در این بانک شناسنامه‌دار شود. بانک کاربرگ‌ها نیز به‌عنوان بانک رسمی با شناسه ۱۲۱ در فهرست بانک‌های داده معاونت ثبت شده است. اطلاعات این صفحه در حافظه محلی همین مرورگر نگهداری می‌شود؛ برای انتقال یا نگهداری بلندمدت از نسخه پشتیبان استفاده کنید.</div>
+<footer class="portal-footer">معاونت هفت · مرکز اشراف، راهبری و بهبود عملکرد · بانک کاربرگ‌ها و فرم‌ها</footer>
+</main>
+<script src="../../assets/js/center-tarhha-shell.js?v=tarhha-shell-20261129-7"></script>
+<script src="../../assets/js/workbook-registry.js?v=20261129-1"></script>
+</body></html>
