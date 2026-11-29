@@ -28,9 +28,9 @@ const nav=[
 {id:'workbooks-list',label:'فهرست ابزارها',href:'workbooks.html',icon:'۰۲'}
 ]},
 {id:'deputy',label:'معاونت',href:'#deputy',icon:'۰۶',children:[
-{id:'deputy-office',label:'دفتر معاونت',href:'../../pages/deputy-office.html',icon:'۰۱'},
-{id:'deputy-command',label:'مرکز راهبری',href:'index.html',icon:'۰۲'},
-{id:'managements',label:'مدیریت اداره‌ها',href:'#managements',icon:'۰۳',children:[
+{id:'deputy-office',label:'دفتر معاونت',icon:'۰۱'},
+{id:'deputy-command',label:'مرکز راهبری',icon:'۰۲'},
+{id:'managements',label:'مدیریت اداره‌ها',icon:'۰۳',children:[
 {id:'management-01',label:'اداره اول | اداری و پشتیبانی',href:'management-01.html',icon:'۰۱'},
 {id:'management-02',label:'اداره دوم | تحقیق و توسعه',href:'management-02.html',icon:'۰۲'},
 {id:'management-03',label:'اداره سوم | پارکبان و معبربانان',href:'management-03.html',icon:'۰۳'},
@@ -46,7 +46,7 @@ const has=x=>x.id===page||(x.children||[]).some(has);
 const render=(items,level=0)=>items.map(x=>{
  const active=x.id===page,child=!!(x.children&&x.children.length),open=child&&has(x);
  const tag=level?'sp-subitem':'sp-item';
- const link='<a class="'+tag+(active?' active':'')+'" href="'+x.href+'"'+(active?' aria-current="page"':'')+(child?' aria-expanded="'+open+'"':'')+'><span class="sp-icon" aria-hidden="true">'+x.icon+'</span><span class="sp-label">'+x.label+'</span></a>';
+ const link=x.href?'<a class="'+tag+(active?' active':'')+'" href="'+x.href+'"'+(active?' aria-current="page"':'')+(child?' aria-expanded="'+open+'"':'')+'><span class="sp-icon" aria-hidden="true">'+x.icon+'</span><span class="sp-label">'+x.label+'</span></a>':'<div class="'+tag+' sp-placeholder"'+(child?' aria-expanded="'+open+'"':'')+'><span class="sp-icon" aria-hidden="true">'+x.icon+'</span><span class="sp-label">'+x.label+'</span></div>';
  return '<div class="sp-group sp-depth-'+level+(open?' has-active':'')+'"><div class="sp-item-wrap">'+link+'</div>'+(child?'<div class="sp-sub'+(open?' is-open':'')+'">'+render(x.children,level+1)+'</div>':'')+'</div>';
 }).join('');
 const side=d.createElement('aside');side.className='sp-sidebar menu-expanded';side.setAttribute('aria-label','منوی کناری مرکز اشراف و راهبری');
