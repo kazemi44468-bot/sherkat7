@@ -7,6 +7,13 @@ on:
       - ".github/workflows/build-center-pdf.yml"
       - "pages/command-center/**"
       - "assets/fonts/Vazirmatn-*.ttf"
+  pull_request:
+    branches: [main]
+    paths:
+      - "tools/export_center_pdf.py"
+      - ".github/workflows/build-center-pdf.yml"
+      - "pages/command-center/**"
+      - "assets/fonts/Vazirmatn-*.ttf"
   workflow_dispatch:
 permissions:
   contents: read
