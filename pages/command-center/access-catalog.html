@@ -47,17 +47,17 @@
 </section>
 <nav class="portal-page-nav" aria-label="بخش‌های فهرست مرجع">
 <div class="page-nav-group"><strong>فهرست‌های مرجع</strong><div><a href="#groups">گروه‌های کاربری</a><a href="#roles">کتابخانه نقش‌ها</a><a href="#systems">فهرست سامانه‌ها</a></div></div>
-<div class="page-nav-group"><strong>قواعد استفاده</strong><div><a href="#rules">قواعد شناسه‌گذاری و نگهداری</a><a href="#integration">اتصال به سایر بخش‌ها</a></div></div>
+<div class="page-nav-group"><strong>قواعد استفاده</strong><div><a href="#rules">قواعد شناسه‌گذاری و نگهداری</a><a href="#migration">تطبیق سامانه کاربران فعلی</a><a href="#integration">اتصال به سایر بخش‌ها</a></div></div>
 </nav>
 <section class="portal-section" id="groups">
 <h2>۱. مرجع گروه‌های کاربری</h2>
 <p>عضویت گروهی باید به هویت کاربر و مبنای سازمانی یا مأموریتی او متصل شود. گروه به‌تنهایی مجوز نیست؛ نقش‌های تخصیص‌یافته و دامنه سامانه، تعیین‌کننده مجوز نهایی هستند.</p>
-<div class="catalog-table-wrap"><table><thead><tr><th>شناسه</th><th>عنوان گروه</th><th>خانواده</th><th>مبنای عضویت</th><th>قاعده دامنه</th><th>وضعیت</th></tr></thead><tbody id="groups-body"></tbody></table></div>
+<div class="catalog-table-wrap"><table><thead><tr><th>شناسه</th><th>عنوان گروه</th><th>خانواده</th><th>نقش پایه پیشنهادی</th><th>مبنای عضویت</th><th>قاعده دامنه</th><th>وضعیت</th></tr></thead><tbody id="groups-body"></tbody></table></div>
 </section>
 <section class="portal-section" id="roles">
 <h2>۲. کتابخانه نقش‌ها</h2>
 <p>نقش‌ها بسته‌های استاندارد اختیار هستند. ترکیب نقش‌ها برای هر کاربر یا گروه باید متناسب با شرح وظیفه و با رعایت تفکیک وظایف انجام شود.</p>
-<div class="catalog-table-wrap"><table><thead><tr><th>شناسه</th><th>عنوان نقش</th><th>خانواده</th><th>هدف و اختیار</th><th>محدودیت</th><th>وضعیت</th></tr></thead><tbody id="roles-body"></tbody></table></div>
+<div class="catalog-table-wrap"><table><thead><tr><th>شناسه</th><th>عنوان نقش</th><th>خانواده</th><th>هدف و اختیار</th><th>مجوزهای اتمی</th><th>محدودیت</th><th>وضعیت</th></tr></thead><tbody id="roles-body"></tbody></table></div>
 </section>
 <section class="portal-section" id="systems">
 <h2>۳. فهرست مرجع وب‌سایت‌ها و سامانه‌ها</h2>
@@ -76,8 +76,17 @@
 <li>تغییرات مرجع باید نسخه، تاریخ، دلیل تغییر، پیشنهاددهنده و مرجع تصویب داشته باشند.</li>
 </ul>
 </section>
+<section class="portal-section" id="migration">
+<h2>۵. تطبیق مرجع جدید با مدیریت کاربران فعلی</h2>
+<p>در مدیریت کاربران فعلی، تعدادی شناسه گروه و نقش از قبل وجود دارد. این جدول مسیر تطبیق آن‌ها با شناسه‌های مرجع را مشخص می‌کند؛ این تطبیق فعلاً نقشه مهاجرت است و به معنی تغییر خودکار حساب‌ها یا مجوزهای فعلی نیست.</p>
+<h3>تطبیق گروه‌ها</h3>
+<div class="catalog-table-wrap"><table><thead><tr><th>شناسه فعلی</th><th>شناسه یا گروه مرجع</th><th>قاعده مهاجرت</th></tr></thead><tbody id="legacy-groups-body"></tbody></table></div>
+<h3>تطبیق نقش‌ها</h3>
+<div class="catalog-table-wrap"><table><thead><tr><th>شناسه نقش فعلی</th><th>نقش مرجع</th><th>قاعده مهاجرت</th></tr></thead><tbody id="legacy-roles-body"></tbody></table></div>
+<div class="catalog-note">پیش از اتصال نهایی، باید اعضای هر گروه فعلی، دامنه واقعی دسترسی و مجوزهای هر نقش بررسی شود. نقش ترکیبی مدیر فنی فعلی نباید بدون تفکیک به یک نقش با اختیارات بیش از نیاز تبدیل شود؛ همچنین گروه مدیران اداره‌ها باید بر اساس اداره واقعی اعضا تفکیک شود.</div>
+</section>
 <section class="portal-section" id="integration">
-<h2>۵. اتصال به بانک‌ها، کاربرگ‌ها و مدیریت کاربران</h2>
+<h2>۶. اتصال به بانک‌ها، کاربرگ‌ها و مدیریت کاربران</h2>
 <div class="catalog-note">شناسنامه بانک داده و کاربرگ باید شناسه گروه‌های مجاز و نقش‌های قابل استفاده را از این مرجع ثبت کند. مدیریت کاربران نیز باید به‌جای ساخت نقش یا گروه تکراری، از همین شناسه‌ها استفاده کند. در مرحله یکپارچه‌سازی، این مرجع به منبع اصلی کاتالوگ هویت و مجوزها تبدیل می‌شود.</div>
 <ul>
 <li><a href="access-center.html">مرکز جامع دسترسی‌ها</a> مرجع قواعد و حاکمیت است.</li>
@@ -88,6 +97,6 @@
 <footer class="portal-footer">معاونت هفت · مرجع گروه‌های کاربری، نقش‌ها و سامانه‌ها</footer>
 </main>
 <script src="../../assets/js/center-tarhha-shell.js?v=20261129-13" defer></script>
-<script src="../../assets/js/access-reference-catalog.js?v=20261129-1" defer></script>
+<script src="../../assets/js/access-reference-catalog.js?v=20261129-2" defer></script>
 </body>
 </html>
