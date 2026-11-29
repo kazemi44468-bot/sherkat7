@@ -12,8 +12,8 @@ const nav=[
 {id:'data-banks-list',label:'فهرست بانک‌های داده',href:'data-banks.html',icon:'۰۲'}
 ]},
 {id:'workbooks',label:'بانک کاربرگ، صورتجلسه، فرم معاونت',href:'workbooks-intro.html',icon:'۰۵',children:[
-{id:'workbooks-intro',label:'معرفی و راهبری کاربرگ‌ها',href:'workbooks-intro.html',icon:'۰۱'},
-{id:'workbooks-list',label:'بانک کاربرگ‌ها و فرم‌ها',href:'workbooks.html',icon:'۰۲'}
+{id:'workbooks-intro',label:'معرفی و راهبری بانک',href:'workbooks-intro.html',icon:'۰۱'},
+{id:'workbooks-list',label:'فهرست ابزارها',href:'workbooks.html',icon:'۰۲'}
 ]},
 {id:'issues',label:'نظام مسائل معاونت',href:'#issues',icon:'۰۲',children:[
 {id:'issues-plan',label:'طرح نظام مسائل معاونت',href:'issue-system.html',icon:'۰۱'},
