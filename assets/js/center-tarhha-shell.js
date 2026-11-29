@@ -9,13 +9,8 @@ const nav=[
 ]},
 {id:'issues',label:'نظام مسائل معاونت',href:'#issues',icon:'۰۲',children:[
 {id:'issues-plan',label:'طرح نظام مسائل معاونت',href:'issue-system.html',icon:'۰۱'},
-{id:'performance',label:'نظام اشراف عملکرد',href:'#performance',icon:'۰۲',children:[
-{id:'performance-plan',label:'طرح نظام اشراف عملکرد',href:'performance-plan.html',icon:'۰۱'}
-]},
-{id:'executive-dashboard',label:'داشبورد مدیریتی معاون',href:'#executive-dashboard',icon:'۰۳',children:[
-{id:'executive-dashboard-plan',label:'طرح داشبورد مدیریتی معاون',href:'executive-dashboard-plan.html',icon:'۰۱'},
-{id:'performance-dashboard',label:'داشبورد مدیریتی معاون',href:'performance-dashboard.html',icon:'۰۲'}
-]}
+{id:'performance',label:'نظام اشراف عملکرد',href:'performance-plan.html',icon:'۰۲'},
+{id:'executive-dashboard',label:'داشبورد مدیریتی معاون',href:'executive-dashboard-plan.html',icon:'۰۳'}
 ]},
 {id:'managements',label:'مدیریت اداره‌ها',href:'#managements',icon:'۰۳',children:[
 {id:'management-01',label:'اداره اول | اداری و پشتیبانی',href:'management-01.html',icon:'۰۱'},
