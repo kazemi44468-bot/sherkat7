@@ -55,10 +55,20 @@ b.prepend(side);b.classList.add('sp-main','menu-body-expanded');
 side.querySelectorAll('.sp-item,.sp-subitem').forEach(a=>{
  const label=a.querySelector('.sp-label');if(label){a.title=label.textContent.trim()}
  a.addEventListener('click',e=>{
+  /* کلیک هر ردیف فقط در همان سطح مدیریت شود؛ مانع بلعیده‌شدن کلیک اداره‌ها توسط والدها */
+  e.stopPropagation();
   const group=a.closest('.sp-group'),sub=group&&group.querySelector(':scope > .sp-sub');
-  if(!sub)return;
-  e.preventDefault();e.stopPropagation();
-  const open=sub.classList.toggle('is-open');a.setAttribute('aria-expanded',String(open));group.classList.toggle('has-open',open);
+  if(sub){
+   e.preventDefault();
+   const open=sub.classList.toggle('is-open');
+   a.setAttribute('aria-expanded',String(open));
+   group.classList.toggle('has-open',open);
+   return;
+  }
+  if(a.matches('a[href]')&&innerWidth<=850){
+   side.classList.remove('is-open');
+   const overlay=d.querySelector('.sp-overlay');if(overlay)overlay.classList.remove('is-open');
+  }
  });
 });
 const toggle=side.querySelector('.sp-toggle');
