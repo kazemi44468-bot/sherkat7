@@ -4,15 +4,17 @@ const page=b.dataset.sidebarPage||location.pathname.split('/').pop().replace('.h
 const nav=[
 {id:'gateway',label:'ورود به معاونت',href:'../../index.html',icon:'۰۰'},
 {id:'intro-group',label:'معرفی و شناخت مرکز',href:'#intro-group',icon:'۰۱',children:[
-{id:'intro',label:'معرفی',href:'index.html',icon:'۰۱'},
-{id:'issues',label:'نظام مسائل معاونت',href:'issue-system.html',icon:'۰۲'},
+{id:'intro',label:'طرح معرفی و شناخت مرکز',href:'index.html',icon:'۰۱'},
 {id:'structure',label:'ساختار و تعاملات معاونت',href:'design-repository.html',icon:'۰۳'}
- ]},
-{id:'performance',label:'نظام اشراف عملکرد',href:'#performance',icon:'۰۳',children:[
-{id:'performance-plan',label:'طرح جامع استقرار',href:'performance-plan.html',icon:'۰۱'},
-{id:'performance-dashboard',label:'داشبورد مدیریتی معاون',href:'performance-dashboard.html',icon:'۰۲'}
 ]},
-{id:'managements',label:'مدیریت اداره‌ها',href:'#managements',icon:'۰۲',children:[
+{id:'issues',label:'نظام مسائل معاونت',href:'#issues',icon:'۰۲',children:[
+{id:'issues-plan',label:'طرح نظام مسائل معاونت',href:'issue-system.html',icon:'۰۱'},
+{id:'performance',label:'نظام اشراف عملکرد',href:'#performance',icon:'۰۲',children:[
+{id:'performance-plan',label:'طرح نظام اشراف عملکرد',href:'performance-plan.html',icon:'۰۱'},
+{id:'performance-dashboard',label:'داشبورد مدیریتی معاون',href:'performance-dashboard.html',icon:'۰۲'}
+]}
+]},
+{id:'managements',label:'مدیریت اداره‌ها',href:'#managements',icon:'۰۳',children:[
 {id:'management-01',label:'اداره اول | اداری و پشتیبانی',href:'management-01.html',icon:'۰۱'},
 {id:'management-02',label:'اداره دوم | تحقیق و توسعه',href:'management-02.html',icon:'۰۲'},
 {id:'management-03',label:'اداره سوم | پارکبان و معبربانان',href:'management-03.html',icon:'۰۳'},
