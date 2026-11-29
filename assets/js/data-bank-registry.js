@@ -99,7 +99,7 @@ $('cancel-edit').addEventListener('click',closeEditor);
 $('bank-form').addEventListener('submit',e=>{
  e.preventDefault();
  const title=$('bank-title').value.trim(),code=$('bank-code').value.trim().toUpperCase();
- if(!title||!(new RegExp('^[0-9]{3}$')).test(code)||Number(code)<100||!$('bank-topic').value.trim()){statusText('form-status','نام و موضوع بانک الزامی است و شناسه باید عدد انگلیسی سه‌رقمی از 100 به بالا باشد.');return}
+ if(!title||code.length!==3||!/^[0-9]+$/.test(code)||Number(code)<100||!$('bank-topic').value.trim()){statusText('form-status','نام و موضوع بانک الزامی است و شناسه باید عدد انگلیسی سه‌رقمی از 100 به بالا باشد.');return}
  if(records.some(x=>x.code===code&&x.id!==editing)){statusText('form-status','این کد قبلاً برای بانک دیگری ثبت شده است.');return}
  const old=editing?records.find(x=>x.id===editing):null;
  const links=[...$('bank-relations').querySelectorAll('input:checked')].map(x=>x.value);
@@ -123,7 +123,7 @@ async function importBackup(file){
   const payload=JSON.parse(await file.text());
   if(!payload||payload.format!=='sherkat7-bank-registry'||payload.version!==1||!Array.isArray(payload.data)||!payload.data.every(x=>x&&x.kind==='bank'&&x.id&&x.title&&x.code&&Array.isArray(x.links))){statusText('registry-status','فایل معتبر نیست؛ اطلاعات فعلی تغییری نکرد.');return}
   const incomingCodes=payload.data.map(x=>x.code);
-  if(!incomingCodes.every(x=>(new RegExp('^[0-9]{3}$')).test(String(x))&&Number(x)>=100)){statusText('registry-status','شناسه همه بانک‌ها باید عدد انگلیسی سه‌رقمی از 100 به بالا باشد؛ اطلاعات فعلی حفظ شد.');return}
+  if(!incomingCodes.every(x=>String(x).length===3&&/^[0-9]+$/.test(String(x))&&Number(x)>=100)){statusText('registry-status','شناسه همه بانک‌ها باید عدد انگلیسی سه‌رقمی از 100 به بالا باشد؛ اطلاعات فعلی حفظ شد.');return}
   if(new Set(incomingCodes).size!==incomingCodes.length||payload.data.some(x=>records.some(current=>current.code===x.code&&current.id!==x.id))){statusText('registry-status','در فایل کد تکراری یا متعارض وجود دارد؛ اطلاعات فعلی حفظ شد.');return}
   if(!w.confirm('بانک‌های داخل فایل به دفتر فعلی اضافه یا با رکورد هم‌کد خود به‌روزرسانی می‌شوند. ادامه می‌دهید؟'))return;
   let restored=0;for(const x of payload.data){if(!api.register('bank',x))break;restored++}
