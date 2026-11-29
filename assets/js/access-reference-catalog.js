@@ -33,7 +33,7 @@ const rolePermissions={
 'ROLE-SERVICE-IDENTITY':['api_read_scoped','api_write_scoped']
 };
 C.roles.forEach(r=>{r.permissions=rolePermissions[r.id]||[];});
-const faDigits=s=>String(s??'').replace(/\\d/g,n=>'۰۱۲۳۴۵۶۷۸۹'[Number(n)]);
+const faDigits=s=>String(s??'').replace(/\d/g,n=>'۰۱۲۳۴۵۶۷۸۹'[Number(n)]);
 C.groups.forEach(g=>{g.name=faDigits(g.name);g.membership=faDigits(g.membership);});
 C.systems.forEach(x=>{x.name=faDigits(x.name);x.description=faDigits(x.description);});
 const permissionLabels={manage_platform:'مدیریت کل پلتفرم',manage_users:'مدیریت کاربران',manage_access:'مدیریت مجوزها',manage_schema:'مدیریت ساختار داده',manage_backup:'پشتیبان‌گیری و بازیابی',manage_integration:'مدیریت اتصال‌ها',review_requests:'بررسی درخواست دسترسی',assign_roles:'انتساب نقش',revoke_access:'لغو دسترسی',view_audit:'مشاهده سوابق ممیزی',view:'مشاهده',create:'ایجاد',edit:'ویرایش',approve:'تأیید',assign:'ارجاع و تخصیص',export_approved:'خروجی مجاز',comment:'ثبت نظر',attach:'پیوست مستند',edit_own_draft:'ویرایش پیش‌نویس خود',request_revision:'درخواست اصلاح',reject:'رد',refer:'ارجاع',aggregate:'تجمیع',analyze:'تحلیل',manage_config:'مدیریت پیکربندی',view_technical_logs:'مشاهده گزارش فنی',api_read_scoped:'خواندن API در دامنه',api_write_scoped:'ثبت API در دامنه',view_records_scoped:'مشاهده رکوردهای مجاز',export_audit:'خروجی سوابق ممیزی'};
