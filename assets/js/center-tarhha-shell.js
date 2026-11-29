@@ -11,6 +11,10 @@ const nav=[
 {id:'data-banks-intro',label:'معرفی بانک‌های داده',href:'data-banks-intro.html',icon:'۰۱'},
 {id:'data-banks-list',label:'فهرست بانک‌های داده',href:'data-banks.html',icon:'۰۲'}
 ]},
+{id:'workbooks',label:'کاربرگ‌ها و فرم‌های معاونت',href:'workbooks-intro.html',icon:'۰۵',children:[
+{id:'workbooks-intro',label:'معرفی و راهبری کاربرگ‌ها',href:'workbooks-intro.html',icon:'۰۱'},
+{id:'workbooks-list',label:'بانک کاربرگ‌ها و فرم‌ها',href:'workbooks.html',icon:'۰۲'}
+]},
 {id:'issues',label:'نظام مسائل معاونت',href:'#issues',icon:'۰۲',children:[
 {id:'issues-plan',label:'طرح نظام مسائل معاونت',href:'issue-system.html',icon:'۰۱'},
 {id:'performance',label:'نظام اشراف عملکرد',href:'performance-plan.html',icon:'۰۲'},
