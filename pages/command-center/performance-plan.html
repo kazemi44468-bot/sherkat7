@@ -38,11 +38,40 @@
 @media(max-width:480px){.performance-exec-flow,.department-sequence{grid-template-columns:1fr}}
 @media print{.performance-exec-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.department-sequence{grid-template-columns:repeat(2,minmax(0,1fr))}.performance-gate{grid-template-columns:1fr auto 1fr auto 1fr}}
 </style>
+<style>
+/* معماری مفهومی و چرخه‌های مدیریتی نظام اشراف */
+.performance-architecture-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.performance-architecture-map article{padding:12px;border:1px solid #e1e6dc;border-radius:10px;background:#fff;min-width:0;break-inside:avoid}
+.performance-architecture-map article b{display:block;color:#36594c;font-size:11px;margin-bottom:5px}
+.performance-architecture-map article p{font-size:10px!important;margin:0!important;line-height:1.85!important}
+.performance-architecture-map article small{display:block;color:#927548;font-size:9px;margin-top:6px}
+.performance-cycle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.performance-cycle article{position:relative;padding:11px 10px 10px 27px;border:1px solid #dfe6de;border-radius:10px;background:#fbfcf9;min-width:0;break-inside:avoid}
+.performance-cycle article b{display:block;color:#3e5d50;font-size:10.5px;margin-bottom:4px}
+.performance-cycle article p{font-size:9.5px!important;margin:0!important;line-height:1.85!important}
+.performance-cycle article em{position:absolute;left:8px;top:9px;font-style:normal;color:#b08b50;font-size:11px}
+.performance-cycle article small{display:block;margin-top:6px;color:#8a7047;font-size:9px}
+.performance-cycle .cycle-start{background:#f5f2e8;border-color:#e9dfc9}
+.performance-flow-band{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;padding:13px;margin:12px 0;background:#f4f6f1;border:1px solid #e1e7df;border-radius:11px}
+.performance-flow-band span{padding:7px 9px;border:1px solid #dce4db;border-radius:7px;background:#fff;color:#456157;font-size:9.5px}
+.performance-flow-band i{font-style:normal;color:#ae8a50}
+.performance-five-levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:12px 0}
+.performance-five-levels article{padding:10px 8px;text-align:center;border:1px solid #e1e6dd;border-radius:9px;background:#fbfcf9}
+.performance-five-levels b{display:block;color:#3d5c4e;font-size:10px}
+.performance-five-levels p{font-size:9px!important;margin:4px 0 0!important;line-height:1.7!important}
+.performance-gate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.performance-gate-grid article{padding:11px;border:1px solid #e7e1d4;border-radius:9px;background:#fbf9f3}
+.performance-gate-grid b{display:block;color:#775f39;font-size:10.5px}
+.performance-gate-grid p{font-size:9.5px!important;margin:4px 0 0!important}
+@media(max-width:760px){.performance-architecture-map{grid-template-columns:repeat(2,minmax(0,1fr))}.performance-cycle{grid-template-columns:repeat(2,minmax(0,1fr))}.performance-five-levels{grid-template-columns:repeat(2,minmax(0,1fr))}.performance-gate-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.performance-architecture-map,.performance-cycle{grid-template-columns:1fr}}
+@media print{.performance-architecture-map{grid-template-columns:repeat(3,minmax(0,1fr))}.performance-cycle{grid-template-columns:repeat(4,minmax(0,1fr))}.performance-five-levels{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
 </head><body class="sp-main" data-sidebar-page="performance"><main class="wrap">
 <nav class="portal-page-nav" aria-label="بخش‌های طرح جامع">
-<div class="page-nav-group"><strong>چارچوب طرح</strong><div><a href="#charter">تعریف و اهداف</a><a href="#scope">دامنه و اصول</a><a href="#architecture">معماری اجرایی</a></div></div>
-<div class="page-nav-group"><strong>برنامه اجرا</strong><div><a href="#phases">فازهای استقرار</a><a href="#department-cycle">چرخه بررسی هشت اداره</a><a href="#workstreams">بسته‌های کاری</a><a href="#governance">حاکمیت و مسئولیت‌ها</a></div></div>
-<div class="page-nav-group"><strong>کنترل و تحویل</strong><div><a href="#acceptance">معیارهای پذیرش</a><a href="#risks">ریسک‌ها</a><a href="#dashboard">مرز ارتباط با داشبورد مدیریتی</a></div></div>
+<div class="page-nav-group"><strong>چارچوب و معماری</strong><div><a href="#scope">تعریف و دامنه</a><a href="#components">اجزای طرح جامع</a><a href="#management-cycle">چرخه مدیریتی</a><a href="#operating-cycle">چرخه عملیاتی</a><a href="#architecture">معماری و بانک‌ها</a></div></div>
+<div class="page-nav-group"><strong>شناخت و استقرار</strong><div><a href="#phases">نقشه راه ده‌فازی</a><a href="#department-cycle">شناخت هشت اداره</a><a href="#workstreams">بسته‌های کاری</a></div></div>
+<div class="page-nav-group"><strong>حاکمیت و کنترل</strong><div><a href="#governance">حاکمیت</a><a href="#acceptance">معیارهای پذیرش</a><a href="#risks">ریسک‌ها</a><a href="#dashboard">ارتباط با داشبورد</a></div></div>
 </nav>
 <section class="portal-hero" id="charter">
 <span class="portal-eyebrow">سند برنامه‌ریزی و استقرار · معاونت هفت</span>
@@ -73,8 +102,74 @@
 <div class="performance-warning"><b>مرزبندی:</b> مرکز اشراف متولی روش و یکپارچگی نظام است؛ مالکیت اجرای تخصصی و صحت گزارش عملکرد حوزه بر عهده اداره مربوط است. داشبورد، ابزار نمایش و تصمیم‌سازی است و جایگزین مسئولیت مدیران نمی‌شود.</div>
 </section>
 
-<section class="portal-section" id="architecture"><h2>۲. معماری اجرایی نظام</h2>
-<p>نظام در هفت لایه به‌هم‌پیوسته طراحی می‌شود. هر لایه باید شناسه‌ها و پیوندهای مشخصی با لایه قبل و بعد داشته باشد تا ردیابی از هدف تا شاهد نتیجه ممکن باشد.</p>
+
+<section class="portal-section" id="components"><h2>۲. اجزای اصلی طرح جامع نظام اشراف عملکرد</h2>
+<p>نظام اشراف عملکرد یک داشبورد یا مجموعه‌ای از فرم‌ها نیست؛ یک نظام مدیریتی کامل است که از شناخت سازمان آغاز می‌شود، جهت‌گیری و هدف‌گذاری را به برنامه و اقدام پیوند می‌دهد، عملکرد را با شواهد می‌سنجد و تصمیم اصلاحی را تا حصول نتیجه دنبال می‌کند. اجزای زیر باید به‌صورت یکپارچه طراحی و اجرا شوند.</p>
+<div class="performance-architecture-map">
+<article><b>۱. شناخت سازمان و مأموریت</b><p>شناخت ساختار، مأموریت رسمی و واقعی، وظایف، خدمات، ظرفیت، منابع و ذی‌نفعان هر اداره.</p><small>محصول: شناسنامه وضع موجود</small></article>
+<article><b>۲. شناخت و طبقه‌بندی عملکرد</b><p>شناسایی فعالیت‌ها، اقدامات، پروژه‌ها، فرایندها، خروجی‌ها، نتایج و تعهدات جاری.</p><small>محصول: نقشه جامع عملکرد</small></article>
+<article><b>۳. جهت‌گیری و انتظارات معاون</b><p>تبدیل اولویت‌ها، انتظارات و سیاست‌های معاون به جهت‌گیری‌های روشن و قابل ابلاغ.</p><small>محصول: منشور راهبری و اولویت‌ها</small></article>
+<article><b>۴. نظام هدف‌گذاری</b><p>ترجمه جهت‌گیری‌ها به اهداف کلان، اهداف اداره‌ای، نتایج مورد انتظار و تعهدات دوره‌ای.</p><small>محصول: نقشه اهداف و نتایج</small></article>
+<article><b>۵. معماری مسئولیت و پاسخ‌گویی</b><p>تعیین مالک هر هدف، فرایند، اقدام، داده و نتیجه؛ رفع تداخل و خلأ مسئولیت.</p><small>محصول: ماتریس مسئولیت و اختیار</small></article>
+<article><b>۶. مدیریت برنامه و اقدامات</b><p>تبدیل اهداف به برنامه‌ها، پروژه‌ها و اقدامات زمان‌دار با مسئول، منابع، خروجی و معیار پذیرش.</p><small>محصول: سبد برنامه‌ها و تعهدات</small></article>
+<article><b>۷. نظام شاخص‌ها و سنجش</b><p>تعریف شاخص‌های نتیجه، خروجی، کیفیت، زمان، هزینه، بهره‌وری و توسعه با شناسنامه معتبر.</p><small>محصول: فرهنگ شاخص‌ها</small></article>
+<article><b>۸. نظام گزارش‌دهی و داده</b><p>تعیین منابع مرجع، مالک داده، تناوب، کیفیت، سطح دسترسی و قالب گزارش‌های مدیریتی.</p><small>محصول: معماری داده و گزارش</small></article>
+<article><b>۹. پایش، کنترل و مدیریت ریسک</b><p>رصد پیشرفت، انحراف، تأخیر، کیفیت، تعهدات، ریسک‌ها و نقاط نیازمند مداخله.</p><small>محصول: نظام پایش و هشدار</small></article>
+<article><b>۱۰. ارزیابی عملکرد</b><p>ارزیابی منصفانه و شواهدمحور اداره‌ها، مدیران، فرایندها و در حدود ضوابط، نقش‌های فردی.</p><small>محصول: چارچوب ارزیابی و گزارش نتیجه</small></article>
+<article><b>۱۱. اصلاح و بهبود مستمر</b><p>تحلیل علت ریشه‌ای، اقدام اصلاحی، بازبینی فرایند، سنجش اثربخشی اصلاح و ثبت درس‌آموخته.</p><small>محصول: سبد بهبود و پیگیری اثربخشی</small></article>
+<article><b>۱۲. یادگیری و هوشمندسازی</b><p>تبدیل داده و تجربه به دانش، تحلیل روند، هشدار هوشمند و پیشنهاد تصمیم با نظارت انسانی.</p><small>محصول: قابلیت‌های تحلیلی و هوشمند</small></article>
+</div>
+<div class="performance-note"><b>اصل یکپارچگی:</b> هیچ‌یک از این اجزا به‌تنهایی نظام اشراف نیست. ارتباط آن‌ها باید از طریق شناسه‌های مشترک هدف، اداره، فرایند، برنامه، اقدام، شاخص، داده، ریسک، تصمیم و مستند برقرار شود.</div>
+</section>
+
+<section class="portal-section" id="management-cycle"><h2>۳. چرخه مدیریتی اشراف عملکرد؛ از جهت‌دهی تا بهبود</h2>
+<p>چرخه مدیریتی، منطق اصلی کار نظام اشراف است. معاون جهت و اولویت را تعیین می‌کند؛ اداره‌ها در چارچوب آن هدف و تعهد می‌پذیرند؛ اقدامات اجرا و با شواهد پایش می‌شوند؛ انحراف‌ها تحلیل و برای آن‌ها تصمیم گرفته می‌شود؛ سپس نتیجه مداخله ارزیابی و آموخته‌ها به برنامه‌ریزی بعدی بازمی‌گردد.</p>
+<div class="performance-cycle">
+<article class="cycle-start"><em>۰۱</em><b>جهت‌گیری و اولویت معاون</b><p>تعیین اولویت‌ها، انتظارات، سیاست‌ها و نتایج مهم مورد مطالبه.</p><small>مرجع: معاون</small></article>
+<article><em>۰۲</em><b>تعیین اهداف و نتایج</b><p>تبدیل جهت‌گیری به اهداف روشن، قابل سنجش و زمان‌دار.</p><small>مرجع: معاون و مرکز</small></article>
+<article><em>۰۳</em><b>تخصیص مسئولیت اداره‌ها</b><p>تعیین مالک هدف، سهم هر اداره و حدود اختیار و پاسخ‌گویی.</p><small>مرجع: رؤسای اداره‌ها</small></article>
+<article><em>۰۴</em><b>برنامه‌ریزی و تعهد اقدام</b><p>تبدیل هدف به برنامه، پروژه، اقدام، زمان و منابع.</p><small>مرجع: مدیران و مالکان اقدام</small></article>
+<article><em>۰۵</em><b>اجرا و ثبت شواهد</b><p>اجرای کار، ثبت پیشرفت، خروجی، مستندات و موانع.</p><small>مرجع: مجریان</small></article>
+<article><em>۰۶</em><b>پایش و کنترل عملکرد</b><p>مقایسه پیشرفت و نتیجه با برنامه، شاخص و استاندارد.</p><small>مرجع: اداره و مرکز اشراف</small></article>
+<article><em>۰۷</em><b>تحلیل انحراف و علت‌یابی</b><p>تشخیص فاصله، ریشه مسئله، اثر و سطح مداخله مورد نیاز.</p><small>مرجع: مرکز و مالک عملکرد</small></article>
+<article><em>۰۸</em><b>تصمیم و مداخله مدیریتی</b><p>رفع مانع، اصلاح اولویت، تخصیص منابع یا ارجاع تصمیم.</p><small>مرجع: مقام دارای اختیار</small></article>
+<article><em>۰۹</em><b>اقدام اصلاحی و پیگیری</b><p>تعیین مسئول و موعد، اجرای اصلاح و کنترل تحقق تصمیم.</p><small>مرجع: مالک اقدام اصلاحی</small></article>
+<article><em>۱۰</em><b>ارزیابی نتیجه مداخله</b><p>سنجش اینکه اصلاح انجام‌شده مسئله را حل کرده و نتیجه را بهبود داده است یا خیر.</p><small>مرجع: مرکز و مالک شاخص</small></article>
+<article><em>۱۱</em><b>گزارش و درس‌آموخته</b><p>ثبت نتیجه، تجربه، ریسک تکرار و تغییر لازم در روش کار.</p><small>مرجع: مرکز اشراف</small></article>
+<article class="cycle-start"><em>۱۲</em><b>بازنگری و هدف‌گذاری مجدد</b><p>اصلاح هدف، برنامه، شاخص یا تخصیص منابع و آغاز دور بعدی چرخه.</p><small>مرجع: معاون و مدیران</small></article>
+</div>
+<div class="performance-flow-band"><span>جهت‌گیری</span><i>←</i><span>هدف</span><i>←</i><span>تعهد</span><i>←</i><span>اقدام</span><i>←</i><span>شواهد</span><i>←</i><span>پایش</span><i>←</i><span>تحلیل</span><i>←</i><span>تصمیم</span><i>←</i><span>اصلاح</span><i>↺</i><span>هدف‌گذاری مجدد</span></div>
+<h3>سه سطح گردش چرخه</h3>
+<div class="performance-gate-grid">
+<article><b>سطح راهبردی · فصلی و سالانه</b><p>بازنگری جهت‌گیری‌ها، اهداف کلان، اولویت‌ها، منابع و اثربخشی کل معاونت.</p></article>
+<article><b>سطح مدیریتی · ماهانه</b><p>مرور نتایج اداره‌ها، انحراف‌ها، ریسک‌ها، تصمیم‌های مورد نیاز و اقدامات اصلاحی.</p></article>
+<article><b>سطح عملیاتی · هفتگی و روزانه</b><p>پیگیری اقدامات، مهلت‌ها، نقاط کنترل، موانع، شواهد و تحویل خروجی‌ها.</p></article>
+</div>
+</section>
+
+<section class="portal-section" id="operating-cycle"><h2>۴. چرخه عملیاتی مرکز اشراف؛ چگونه اشراف را اعمال می‌کنیم؟</h2>
+<p>چرخه مدیریتی بالا جهت و منطق تصمیم‌گیری را مشخص می‌کند. چرخه عملیاتی زیر روش کار روزمره مرکز اشراف برای جمع‌آوری و اعتبارسنجی اطلاعات، تحلیل، گزارش‌دهی و پیگیری تصمیم‌هاست.</p>
+<div class="performance-flow-band"><span>دریافت داده از منابع مرجع</span><i>←</i><span>کنترل کیفیت و کامل‌بودن</span><i>←</i><span>تجمیع و پیوند اطلاعات</span><i>←</i><span>تحلیل عملکرد و انحراف</span><i>←</i><span>تولید گزارش و هشدار</span><i>←</i><span>طرح در جلسه مدیریتی</span><i>←</i><span>ثبت تصمیم و ارجاع</span><i>←</i><span>پیگیری تا حصول نتیجه</span><i>↺</i><span>به‌روزرسانی تصویر عملکرد</span></div>
+<div class="performance-grid">
+<article><b>دریافت از منبع مرجع</b><p>اطلاعات از سامانه‌ها، بانک‌های اداره‌ها، گزارش مصوب و مستندات معتبر دریافت می‌شود؛ ثبت موازی و تکراری داده تا حد امکان ممنوع است.</p></article>
+<article><b>کنترل کیفیت و اعتبار</b><p>کامل‌بودن، تازگی، سازگاری، مستندات، مالک و وضعیت تأیید هر داده کنترل و مغایرت ثبت می‌شود.</p></article>
+<article><b>تجمیع و تحلیل</b><p>داده‌ها بر اساس شناسه‌های مشترک به هدف، اداره، اقدام، شاخص، فرایند و تعهد پیوند می‌خورند.</p></article>
+<article><b>گزارش و هشدار</b><p>وضعیت عادی، نیازمند توجه، بحرانی و فاقد داده معتبر با قواعد روشن تفکیک می‌شود.</p></article>
+<article><b>طرح مسئله و تصمیم</b><p>موضوع همراه با شواهد، علت احتمالی، گزینه‌های مداخله و سطح اختیار به مرجع تصمیم ارائه می‌شود.</p></article>
+<article><b>پیگیری و بستن حلقه</b><p>تصمیم به مسئول، موعد و معیار نتیجه متصل می‌شود و فقط پس از بررسی نتیجه و ثبت شاهد بسته خواهد شد.</p></article>
+</div>
+<h3>قاعده وضعیت‌دهی و کنترل داده</h3>
+<div class="performance-table-wrap"><table class="performance-table"><thead><tr><th>وضعیت</th><th>معنا</th><th>اقدام مرکز اشراف</th></tr></thead><tbody>
+<tr><td>معتبر و به‌روز</td><td>منبع، مالک، زمان و شواهد داده مشخص و کنترل شده است.</td><td>استفاده در گزارش و تحلیل عملکرد</td></tr>
+<tr><td>نیازمند تأیید</td><td>داده دریافت شده اما تأیید مالک یا مرجع مربوط تکمیل نیست.</td><td>نمایش با برچسب و عدم استفاده در نتیجه قطعی</td></tr>
+<tr><td>ناقص یا متعارض</td><td>فیلد ضروری خالی یا منابع داده با هم ناسازگارند.</td><td>ارجاع برای رفع مغایرت و ثبت سابقه</td></tr>
+<tr><td>منقضی یا دیرهنگام</td><td>از موعد به‌روزرسانی مورد انتظار عبور کرده است.</td><td>هشدار تازگی داده و پیگیری متولی</td></tr>
+<tr><td>فاقد منبع معتبر</td><td>مبنای قابل اتکا برای محاسبه یا تأیید وجود ندارد.</td><td>ثبت شکاف داده؛ عدم جایگزینی مقدار صفر یا تخمین بی‌مبنا</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="portal-section" id="architecture"><h2>۵. معماری اجرایی و بانک‌های اطلاعاتی نظام</h2>
+<p>معماری هفت‌لایه زیر، لایه‌بندی اطلاعات و عملیات نظام را نشان می‌دهد؛ اجزای دوازده‌گانه بخش قبل، حوزه‌های مدیریتی نظام هستند. این دو دسته‌بندی مکمل یکدیگرند. هر لایه باید شناسه‌ها و پیوندهای مشخصی با لایه قبل و بعد داشته باشد تا ردیابی از هدف تا شاهد نتیجه ممکن باشد.</p>
 <div class="performance-stages">
 <article><b>لایه ۱ · راهبری</b><p>چشم‌انداز معاون، سیاست‌ها، اولویت‌ها، حدود اختیار و تصمیم‌های کلیدی.</p></article>
 <article><b>لایه ۲ · شناخت</b><p>شناسنامه اداره، مأموریت، وظایف، خدمات، ظرفیت‌ها، مسائل و وضع موجود.</p></article>
@@ -96,11 +191,11 @@
 <tr><td>بانک ریسک و مسائل</td><td>ریسک، احتمال، اثر، کنترل، مالک و اقدام کاهنده</td><td>هدف، فرایند، پروژه، تصمیم</td></tr>
 <tr><td>مخزن شواهد و دانش</td><td>اسناد، خروجی‌ها، تأییدها، تجربه‌ها و درس‌آموخته‌ها</td><td>تمام رکوردهای عملیاتی</td></tr>
 </tbody></table></div>
-<h3>چرخه حیات هر اقدام</h3>
+<h3>چرخه حیات هر اقدام در سطح اجرا</h3>
 <div class="performance-chain"><span>ثبت درخواست</span><i>←</i><span>تحلیل و اولویت</span><i>←</i><span>طراحی و تصویب</span><i>←</i><span>تخصیص مسئول و منابع</span><i>←</i><span>اجرا و پایش</span><i>←</i><span>کنترل و اصلاح</span><i>←</i><span>تحویل و ارزیابی</span><i>←</i><span>اختتام و یادگیری</span></div>
 </section>
 
-<section class="portal-section" id="phases"><h2>۳. فازهای برنامه‌ریزی و اقدام اجرایی</h2>
+<section class="portal-section" id="phases"><h2>۶. نقشه راه ده‌فازی برنامه‌ریزی و استقرار</h2>
 <p>فازها به ترتیب منطقی اجرا می‌شوند. شناخت اداره‌ها در فاز یک بر اساس چرخه نوبتی و استانداردی که در بخش بعد آمده انجام می‌شود؛ بنابراین پرونده هر اداره پیش از آغاز بررسی تفصیلی اداره بعدی باید به نقطه تأیید برسد. عبور از هر فاز نیز منوط به تأیید خروجی‌های آن است. زمان‌ها برآورد اولیه‌اند و پس از آغاز طرح و سنجش حجم واقعی کار نهایی می‌شوند.</p>
 <div class="performance-roadmap">
 <article><span>فاز صفر · راه‌اندازی و حاکمیت</span><b>تثبیت مأموریت، تیم و قواعد مدیریت طرح</b><p>تعیین حامی و مدیر طرح، تشکیل تیم راهبری، تعیین دامنه، نقش‌ها، ذی‌نفعان، روش تصمیم‌گیری، برنامه جلسات، مدیریت ریسک و الگوی کنترل پیشرفت.</p><small>برآورد: ۱ تا ۲ هفته · خروجی: منشور طرح، ساختار راهبری و برنامه تفصیلی</small></article>
@@ -118,7 +213,7 @@
 </section>
 
 
-<section class="portal-section" id="department-cycle"><h2>۴. قاعده اجرایی شناخت و تحلیل اداره‌ها؛ از اداره ۱ تا اداره ۸</h2>
+<section class="portal-section" id="department-cycle"><h2>۷. قاعده اجرایی شناخت و تحلیل اداره‌ها؛ از اداره ۱ تا اداره ۸</h2>
 <p>شناخت سازمانی، نقطه شروع واقعی استقرار نظام اشراف است. این فعالیت باید به‌صورت یک مأموریت میدانی و تحلیلی منظم انجام شود؛ نه صرفاً دریافت شرح وظایف یا تکمیل چند فرم. برای حفظ قابلیت مقایسه، تمام اداره‌ها با یک الگوی ثابت بررسی می‌شوند و ترتیب بررسی آن‌ها از اداره ۱ آغاز و تا اداره ۸ ادامه می‌یابد.</p>
 <div class="performance-note"><b>قاعده حاکم:</b> یک الگوی واحد، هشت پرونده مستقل، بررسی نوبتی، تأیید رسمی هر پرونده و در پایان تحلیل تجمیعی معاونت. هیچ اداره‌ای صرفاً با دریافت چند فایل «شناخته‌شده» تلقی نمی‌شود.</div>
 <h3>نمودار مسیر اجرایی بررسی اداره‌ها</h3>
@@ -191,7 +286,7 @@
 <div class="performance-warning"><b>اصل انعطاف:</b> ترتیب اداره‌ها در این طرح ۱ تا ۸ است؛ اگر معاون به دلیل فوریت مأموریتی ترتیب دیگری را تصویب کند، تغییر ترتیب باید در برنامه طرح ثبت شود. الگوی شناخت، معیارهای پذیرش و محتوای پرونده برای همه اداره‌ها ثابت می‌ماند تا قابلیت مقایسه از بین نرود.</div>
 </section>
 
-<section class="portal-section" id="workstreams"><h2>۵. بسته‌های کاری و محصولات قابل تحویل</h2>
+<section class="portal-section" id="workstreams"><h2>۸. بسته‌های کاری و محصولات قابل تحویل</h2>
 <div class="performance-table-wrap"><table class="performance-table"><thead><tr><th>بسته کاری</th><th>اقدامات اصلی</th><th>محصول تحویلی</th><th>مالک اصلی</th></tr></thead><tbody>
 <tr><td>مدیریت طرح</td><td>برنامه‌ریزی، هماهنگی، ریسک، گزارش پیشرفت و کنترل تغییر</td><td>منشور، برنامه زمان‌بندی، گزارش وضعیت و ثبت تصمیم</td><td>مدیر طرح در مرکز</td></tr>
 <tr><td>شناخت سازمانی</td><td>مصاحبه، تحلیل سند، بازدید، شناخت خدمات و سنجش بلوغ</td><td>پرونده شناخت هشت اداره و گزارش شکاف</td><td>مرکز با همکاری رؤسای اداره‌ها</td></tr>
@@ -204,7 +299,7 @@
 </tbody></table></div>
 </section>
 
-<section class="portal-section" id="governance"><h2>۶. حاکمیت طرح و تقسیم مسئولیت</h2>
+<section class="portal-section" id="governance"><h2>۹. حاکمیت طرح و تقسیم مسئولیت</h2>
 <div class="performance-grid">
 <article><b>معاون · حامی و مرجع تصویب</b><p>تصویب منشور و اولویت‌ها، رفع موانع بین‌اداره‌ای، تأیید اهداف کلیدی و تصمیم درباره پذیرش خروجی‌های مدیریتی.</p></article>
 <article><b>مرکز اشراف · مالک نظام</b><p>مدیریت طرح، شناخت و تحلیل، طراحی چارچوب‌ها، کنترل کیفیت، راهبری استقرار و ارائه تصویر عملکرد به معاون.</p></article>
@@ -223,7 +318,7 @@
 </ul>
 </section>
 
-<section class="portal-section" id="acceptance"><h2>۷. معیارهای پذیرش و تعریف پایان کار</h2>
+<section class="portal-section" id="acceptance"><h2>۱۰. معیارهای پذیرش و تعریف پایان کار</h2>
 <p>پروژه زمانی وارد بهره‌برداری پایدار می‌شود که شواهد زیر ارائه و توسط مرجع مربوط تأیید شده باشند:</p>
 <div class="performance-grid">
 <article><b>شناخت تأییدشده</b><p>برای هر هشت اداره پرونده شناخت دارای مالک، تاریخ بازبینی و تأیید رئیس اداره وجود داشته باشد؛ پرونده‌ها با الگوی واحد و ترتیب اجرایی ثبت شده باشند.</p></article>
@@ -237,7 +332,7 @@
 </div>
 </section>
 
-<section class="portal-section" id="risks"><h2>۸. ریسک‌های اجرای طرح و پاسخ کنترلی</h2>
+<section class="portal-section" id="risks"><h2>۱۱. ریسک‌های اجرای طرح و پاسخ کنترلی</h2>
 <div class="performance-table-wrap"><table class="performance-table"><thead><tr><th>ریسک</th><th>پیامد</th><th>پاسخ کنترلی</th></tr></thead><tbody>
 <tr><td>شناخت ناقص یا برداشت متفاوت از مأموریت</td><td>هدف‌گذاری نادرست و مقاومت اداره‌ها</td><td>مصاحبه، بررسی سند، کارگاه مشترک و تأیید رسمی شناسنامه</td></tr>
 <tr><td>تبدیل شاخص‌ها به آمار فعالیت</td><td>نمایش حجم کار به‌جای ارزش و نتیجه</td><td>ترکیب شاخص ورودی، فرایند، خروجی، پیامد و اثر</td></tr>
@@ -250,7 +345,7 @@
 </tbody></table></div>
 </section>
 
-<section class="portal-section" id="dashboard"><h2>۹. مرز ارتباط نظام اشراف با داشبورد مدیریتی معاون</h2>
+<section class="portal-section" id="dashboard"><h2>۱۲. مرز ارتباط نظام اشراف با داشبورد مدیریتی معاون</h2>
 <p>طراحی و استقرار داشبورد مدیریتی معاون، یک مسئله مستقل در نظام مسائل معاونت و دارای طرح، معماری و مسیر اجرایی جداگانه است. نظام اشراف عملکرد مالک تولید و اعتبارسنجی داده‌های عملکردی و تحلیل‌های تخصصی است؛ داشبورد مدیریتی، اطلاعات مورد نیاز تصمیم‌گیری معاون را از این نظام و سایر منابع سازمانی دریافت می‌کند.</p>
 <div class="performance-grid">
 <article><b>نمای کلان معاونت</b><p>وضعیت اهداف راهبردی، سلامت اداره‌ها، تعهدات مهم، روند عملکرد و موارد نیازمند توجه.</p></article>
