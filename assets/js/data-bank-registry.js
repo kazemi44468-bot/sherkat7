@@ -50,7 +50,7 @@ function relationChoices(selected=[]){
  $('bank-relations').innerHTML=all.map(x=>'<label><input type="checkbox" value="'+esc(x.id)+'" '+(selected.includes(x.id)?'checked':'')+'> '+esc(x.title)+'</label>').join('')||'<span>جزء دیگری برای ارتباط ثبت نشده است.</span>';
 }
 function nextCode(owner){
- const prefix=owner==='مرکز راهبری'||owner==='مرکز راهبری و اداره مجری'?'CC':(String(owner).match(/۰([۱-۸])|0([1-8])/)||[]).slice(1).find(Boolean)||'01';
+ const raw=String(owner).match(/[۰-۹0-9]{2}/)?.[0]||'01';const prefix=owner==='مرکز راهبری'||owner==='مرکز راهبری و اداره مجری'?'CC':raw.replace(/[۰-۹]/g,ch=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(ch));
  const codes=records.map(x=>x.code||'').filter(x=>x.startsWith('S7-'+prefix+'-BNK-'));
  const max=codes.reduce((n,x)=>Math.max(n,Number(x.split('-').pop())||0),0);
  return 'S7-'+prefix+'-BNK-'+String(max+1).padStart(3,'0');
@@ -100,6 +100,8 @@ async function importBackup(file){
  try{
   const payload=JSON.parse(await file.text());
   if(!payload||payload.format!=='sherkat7-bank-registry'||payload.version!==1||!Array.isArray(payload.data)||!payload.data.every(x=>x&&x.kind==='bank'&&x.id&&x.title&&x.code&&Array.isArray(x.links))){statusText('registry-status','فایل معتبر نیست؛ اطلاعات فعلی تغییری نکرد.');return}
+  const incomingCodes=payload.data.map(x=>x.code);
+  if(new Set(incomingCodes).size!==incomingCodes.length||payload.data.some(x=>records.some(current=>current.code===x.code&&current.id!==x.id))){statusText('registry-status','در فایل کد تکراری یا متعارض وجود دارد؛ اطلاعات فعلی حفظ شد.');return}
   if(!w.confirm('بانک‌های داخل فایل به دفتر فعلی اضافه یا با رکورد هم‌کد خود به‌روزرسانی می‌شوند. ادامه می‌دهید؟'))return;
   for(const x of payload.data)api.register('bank',x);
   render();statusText('registry-status','بازیابی انجام شد؛ '+fa(payload.data.length)+' شناسنامه بررسی و در دفتر محلی ثبت شد.');
