@@ -43,21 +43,21 @@ function render(){
  $('count-development').textContent=fa(records.filter(x=>x.status==='در حال توسعه').length);
  $('count-proposed').textContent=fa(records.filter(x=>['پیشنهادی','متوقف'].includes(x.status)).length);
  const list=$('bank-list'),tableWrap=$('bank-table-wrap'),tableBody=$('bank-table-body');
- list.hidden=viewMode!=='cards';if(tableWrap)tableWrap.hidden=viewMode!=='table';
+ list.hidden=viewMode==='table';list.classList.toggle('list-view',viewMode==='list');if(tableWrap)tableWrap.hidden=viewMode!=='table';
  list.innerHTML=filtered.length?[...filtered].sort((a,b)=>Number(a.code)-Number(b.code)).map(x=>{
   const rel=(x.links||[]).map(id=>api.all().find(y=>y.id===id)).filter(Boolean);
   return '<article class="bank-card"><div class="bank-card-top"><span class="bank-code">'+esc(x.code||'بدون شناسه')+'</span><span class="bank-type">'+esc(x.scope||'تعریف‌نشده')+'</span></div><h3>'+esc(x.title)+'</h3><p>'+esc(x.topic||x.description||'موضوع بانک هنوز تکمیل نشده است')+'</p><div class="bank-meta"><span>متولی: '+esc(x.owner||'تعریف نشده')+'</span><span>وضعیت: '+esc(x.status||'نیازمند تعیین')+'</span>'+(x.module?'<span>ماژول: '+esc(x.module)+'</span>':'')+'</div><div class="bank-relations">'+(rel.length?rel.map(y=>'<span>'+esc(y.title)+'</span>').join(''):'<span>ارتباطی ثبت نشده</span>')+'</div><div class="bank-card-actions"><button class="action-btn" type="button" data-edit="'+esc(x.id)+'">ویرایش شناسنامه</button></div></article>';
  }).join(''):'<div class="empty-state">بانکی با این مشخصات پیدا نشد.</div>';
- list.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openEditor(b.dataset.edit)));
+ list.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openEditor(b.dataset.edit)));\n list.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deleteBank(b.dataset.delete)));
  if(tableBody)tableBody.innerHTML=filtered.length?[...filtered].sort((a,b)=>Number(a.code)-Number(b.code)).map(x=>{
   const rel=(x.links||[]).map(id=>api.all().find(y=>y.id===id)).filter(Boolean);
   return '<tr><td class="table-code">'+esc(x.code)+'</td><td class="table-title">'+esc(x.title)+'</td><td>'+esc(x.scope||'—')+'</td><td>'+esc(x.owner||'—')+'</td><td>'+esc(x.topic||x.description||'—')+'</td><td>'+esc(x.status||'—')+'</td><td class="table-links">'+(rel.map(y=>esc(y.title)).join('، ')||'—')+'</td><td><button class="action-btn" type="button" data-edit="'+esc(x.id)+'">ویرایش</button></td></tr>';
  }).join(''):'<tr><td colspan="8">بانکی با این مشخصات پیدا نشد.</td></tr>';
- if(tableBody)tableBody.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openEditor(b.dataset.edit)));
+ if(tableBody)tableBody.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openEditor(b.dataset.edit)));\n if(tableBody)tableBody.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deleteBank(b.dataset.delete)));
  const owners=[...new Set(records.map(x=>x.owner).filter(Boolean))].sort(),select=$('bank-owner-filter'),previous=select.value;
  select.innerHTML='<option value="">همه متولیان</option>'+owners.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
  select.value=owners.includes(previous)?previous:'';
- msg('registry-status','دفتر شامل '+fa(records.length)+' شناسنامه بانک است. اطلاعات در حافظه محلی همین مرورگر ثبت می‌شود و در نقشه ساختار و تعاملات نیز نمایش داده می‌شود.');
+ msg('registry-status',''+fa(records.length)+' بانک ثبت‌شده · محل ذخیره: حافظه محلی مرورگر · آخرین ثبت: '+(localStorage.getItem('sherkat7.bank-registry.last-saved.v1')||'هنوز ثبت نشده'));
 }
 function relationChoices(selected=[]){
  const all=api.all().filter(x=>x.kind!=='bank'||x.id!==editing);
@@ -72,8 +72,17 @@ function openEditor(id=null){
  relationChoices(x?.links||[]);msg('form-status','');$('registry-editor').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function closeEditor(){editing=null;$('bank-form').reset();$('bank-code').disabled=false;$('bank-editor').hidden=true;msg('form-status','')}
+function deleteBank(id){
+ const item=records.find(x=>x.id===id);if(!item)return;
+ if(!w.confirm('بانک «'+item.title+'» از فهرست فعال حذف و در سوابق شناسه‌ها نگهداری می‌شود. ادامه می‌دهید؟'))return;
+ if(!api.remove('bank',id)){msg('registry-status','حذف ثبت نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کنید.');return}
+ if(editing===id)closeEditor();
+ render();msg('registry-status','بانک «'+item.title+'» حذف شد. شناسه آن برای جلوگیری از استفاده مجدد محفوظ مانده است.');
+}
+function markSaved(){try{localStorage.setItem('sherkat7.bank-registry.last-saved.v1',new Date().toLocaleString('fa-IR'))}catch(e){}}
+
 function exportBackup(){
- const payload={format:'sherkat7-bank-registry',version:1,createdAt:new Date().toISOString(),data:records};
+ const payload={format:'sherkat7-bank-registry',version:2,createdAt:new Date().toISOString(),storageKey:'sherkat7.architecture.registry.v1',data:records,deletedIds:api.tombstones('bank')};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=d.createElement('a');
  a.href=url;a.download='sherkat7-bank-registry-backup-'+new Date().toISOString().slice(0,10)+'.json';d.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
  msg('registry-status','نسخه پشتیبان بانک‌ها آماده شد. فایل را در محل امن نگهداری کنید.');
@@ -81,23 +90,27 @@ function exportBackup(){
 async function importBackup(file){
  try{
   const payload=JSON.parse(await file.text());
-  if(!payload||payload.format!=='sherkat7-bank-registry'||payload.version!==1||!Array.isArray(payload.data)||!payload.data.every(x=>x&&x.kind==='bank'&&x.id&&x.title&&x.code&&Array.isArray(x.links))){msg('registry-status','فایل معتبر نیست؛ اطلاعات فعلی تغییری نکرد.');return}
+  if(!payload||payload.format!=='sherkat7-bank-registry'||![1,2].includes(payload.version)||!Array.isArray(payload.data)||!payload.data.every(x=>x&&x.kind==='bank'&&x.id&&x.title&&x.code&&Array.isArray(x.links))){msg('registry-status','فایل معتبر نیست؛ اطلاعات فعلی تغییری نکرد.');return}
   const codes=payload.data.map(x=>String(x.code));
   if(!codes.every(x=>x.length===3&&/^[0-9]+$/.test(x)&&Number(x)>=100&&Number(x)<=999)){msg('registry-status','شناسه همه بانک‌ها باید عدد انگلیسی سه‌رقمی از 100 به بالا باشد؛ اطلاعات فعلی حفظ شد.');return}
   if(new Set(codes).size!==codes.length||payload.data.some(x=>records.some(y=>y.code===x.code&&y.id!==x.id))){msg('registry-status','در فایل کد تکراری یا متعارض وجود دارد؛ اطلاعات فعلی حفظ شد.');return}
-  if(!w.confirm('بانک‌های داخل فایل به دفتر فعلی اضافه یا با رکورد هم‌ شناسه خود به‌روزرسانی می‌شوند. ادامه می‌دهید؟'))return;
-  let restored=0;for(const x of payload.data){if(!api.register('bank',x))break;restored++}
-  const max=codes.reduce((n,x)=>Math.max(n,Number(x)),99);try{localStorage.setItem(storageKey,String(max+1))}catch(e){}
-  render();msg('registry-status',restored===payload.data.length?'بازیابی انجام شد؛ '+fa(restored)+' شناسنامه در دفتر محلی ثبت شد.':'بازیابی ناقص ماند؛ '+fa(restored)+' شناسنامه ثبت شد. فضای ذخیره‌سازی را بررسی کنید.');
+  if(!w.confirm('این عملیات فهرست فعلی را با نسخه پشتیبان جایگزین می‌کند. قبل از ادامه، از اطلاعات فعلی نسخه پشتیبان بگیرید. ادامه می‌دهید؟'))return;
+  let restored=0;
+  const incomingIds=new Set(payload.data.map(x=>x.id));
+  records.filter(x=>!incomingIds.has(x.id)).forEach(x=>api.remove('bank',x.id));
+  for(const x of payload.data){if(!api.register('bank',x))break;restored++}
+  (Array.isArray(payload.deletedIds)?payload.deletedIds:[]).forEach(id=>api.remove('bank',id));
+  const max=codes.reduce((n,x)=>Math.max(n,Number(x)),99);try{localStorage.setItem(storageKey,String(Math.max(Number(localStorage.getItem(storageKey)||100),max+1)))}catch(e){}
+  markSaved();render();msg('registry-status',restored===payload.data.length?'بازیابی کامل شد؛ '+fa(restored)+' شناسنامه جایگزین شد.':'بازیابی ناقص ماند؛ '+fa(restored)+' شناسنامه ثبت شد. فضای ذخیره‌سازی را بررسی کنید.');
  }catch(e){msg('registry-status','خواندن فایل ممکن نشد؛ فایل JSON را بررسی کنید.')}
 }
 function init(){
  api=w.Sherkat7Architecture;
- if(!api||typeof api.all!=='function'){msg('registry-status','دفتر معماری بارگذاری نشد؛ صفحه را دوباره بارگذاری کنید.');return}
+ if(!api||typeof api.all!=='function'||typeof api.tombstones!=='function'){msg('registry-status','دفتر معماری بارگذاری نشد؛ صفحه را دوباره بارگذاری کنید.');return}
  ensureSeed();render();
  $('new-bank').addEventListener('click',()=>openEditor());
  $('show-cards').addEventListener('click',()=>{viewMode='cards';$('show-cards').setAttribute('aria-pressed','true');$('show-table').setAttribute('aria-pressed','false');render()});
- $('show-table').addEventListener('click',()=>{viewMode='table';$('show-cards').setAttribute('aria-pressed','false');$('show-table').setAttribute('aria-pressed','true');render()});
+ $('show-table').addEventListener('click',()=>{viewMode='table';$('show-cards').setAttribute('aria-pressed','false');$('show-list').setAttribute('aria-pressed','false');$('show-table').setAttribute('aria-pressed','true');render()});\n $('show-list').addEventListener('click',()=>{viewMode='list';$('show-cards').setAttribute('aria-pressed','false');$('show-list').setAttribute('aria-pressed','true');$('show-table').setAttribute('aria-pressed','false');render()});\n $('show-cards').addEventListener('click',()=>{viewMode='cards';$('show-cards').setAttribute('aria-pressed','true');$('show-list').setAttribute('aria-pressed','false');$('show-table').setAttribute('aria-pressed','false');render()});
  $('cancel-edit').addEventListener('click',closeEditor);
  $('bank-form').addEventListener('submit',e=>{
   e.preventDefault();const title=$('bank-title').value.trim(),code=$('bank-code').value.trim();
