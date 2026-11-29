@@ -67,13 +67,13 @@ function relationChoices(selected=[]){
 }
 function openEditor(id=null){
  editing=id;const x=id?records.find(y=>y.id===id):null;
- $('bank-editor').hidden=false;$('editor-title').textContent=x?'ویرایش شناسنامه بانک':'ثبت بانک جدید';
+ $('bank-editor').hidden=false;$('editor-title').textContent=x?'ویرایش شناسنامه بانک':'ثبت بانک جدید';$('save-bank').textContent=x?'ثبت تغییرات':'ثبت و ذخیره بانک';
  $('bank-title').value=x?.title||'';$('bank-code').value=x?.code||nextCode();$('bank-code').disabled=Boolean(x);$('bank-owner').value=x?.owner||'مرکز راهبری';
  $('bank-scope').value=x?.scope||'مشترک';$('bank-topic').value=x?.topic||x?.description||'';
  $('bank-status').value=x?.status||'پیشنهادی';$('bank-module').value=x?.module||'';
  relationChoices(x?.links||[]);msg('form-status','');$('registry-editor').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function closeEditor(){editing=null;$('bank-form').reset();$('bank-code').disabled=false;$('bank-editor').hidden=true;msg('form-status','')}
+function closeEditor(){editing=null;$('bank-form').reset();$('bank-code').disabled=false;$('save-bank').textContent='ثبت و ذخیره بانک';$('bank-editor').hidden=true;msg('form-status','')}
 function deleteBank(id){
  const item=records.find(x=>x.id===id);if(!item)return;
  if(!w.confirm('بانک «'+item.title+'» از فهرست فعال حذف و در سوابق شناسه‌ها نگهداری می‌شود. ادامه می‌دهید؟'))return;
