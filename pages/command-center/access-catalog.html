@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffaf5">
+<meta name="description" content="فهرست مرجع گروه‌های کاربری، کتابخانه نقش‌ها و شناسنامه سامانه‌های معاونت هفت">
+<title>فهرست مرجع گروه‌ها، نقش‌ها و سامانه‌ها | معاونت هفت</title>
+<link rel="preload" href="../../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=tarhha-shell-20261129-11">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<style>
+.access-catalog .catalog-intro{max-width:1000px;color:#687268;line-height:2}
+.access-catalog .catalog-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.access-catalog input{flex:1 1 260px;min-width:0;border:1px solid #dfe5dc;border-radius:8px;padding:10px;background:#fff;color:#435247;font:inherit;font-size:11px}
+.access-catalog button{border:1px solid #d5ddd2;border-radius:8px;background:#fff;color:#49604e;padding:9px 13px;font:inherit;font-size:10px;cursor:pointer}
+.access-catalog .catalog-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.access-catalog .catalog-counts>div{padding:12px;border:1px solid #e2e7df;border-radius:9px;background:#fbfcf9;text-align:center}
+.access-catalog .catalog-counts b{display:block;color:#405b4d;font-size:18px}
+.access-catalog .catalog-counts span{color:#788076;font-size:10px}
+.access-catalog .catalog-table-wrap{overflow:auto;border:1px solid #e1e6dd;border-radius:10px;background:#fff}
+.access-catalog table{width:100%;min-width:760px;border-collapse:collapse;font-size:10px}
+.access-catalog th,.access-catalog td{padding:9px 10px;border-bottom:1px solid #edf0ea;text-align:right;vertical-align:top;line-height:1.9}
+.access-catalog th{background:#f5f7f2;color:#536457;white-space:nowrap}
+.access-catalog td{color:#626e63}
+.access-catalog td:first-child{font-weight:700;color:#806c48;direction:ltr;white-space:nowrap}
+.access-catalog code{font-size:9px;direction:ltr;display:inline-block;white-space:nowrap;color:#687568}
+.access-catalog .catalog-note{padding:11px 13px;border-right:3px solid #b69a66;border-radius:7px;background:#f8f6ef;color:#6c6b5c;font-size:10px;line-height:2}
+.access-catalog .portal-section h2{margin-bottom:10px}
+@media(max-width:650px){.access-catalog .catalog-counts{grid-template-columns:1fr}.access-catalog .catalog-toolbar{align-items:stretch}.access-catalog .catalog-toolbar input{flex-basis:100%}}
+@media print{.access-catalog .catalog-toolbar,.access-catalog .portal-page-nav{display:none!important}.access-catalog .catalog-table-wrap{overflow:visible}.access-catalog table{min-width:0;font-size:8px}}
+</style>
+</head>
+<body class="sp-main" data-sidebar-page="access-catalog">
+<main class="wrap access-catalog">
+<section class="portal-hero" id="overview">
+<span class="portal-eyebrow">معاونت هفت · مرجع داده‌های حاکمیت دسترسی</span>
+<h1>فهرست مرجع گروه‌های کاربری، نقش‌ها و سامانه‌ها</h1>
+<p class="catalog-intro">این صفحه واژه‌نامه و مرجع واحد شناسه‌هاست. گروه‌ها، نقش‌ها و دارایی‌های دیجیتال باید با شناسه ثابت از این فهرست ارجاع داده شوند تا در بانک‌های داده، فرم‌ها، سامانه‌ها و مدیریت کاربران، نام‌گذاری و مفهوم یکسان داشته باشند.</p>
+<div class="catalog-counts">
+<div><b id="count-groups">۰</b><span>گروه کاربری مرجع</span></div>
+<div><b id="count-roles">۰</b><span>نقش مرجع</span></div>
+<div><b id="count-systems">۰</b><span>سامانه و دارایی شناسایی‌شده</span></div>
+</div>
+<div class="catalog-toolbar"><input id="catalog-search" type="search" placeholder="جست‌وجو در شناسه، عنوان، شرح و دامنه..."><button id="catalog-export" type="button">خروجی JSON فهرست مرجع</button></div>
+</section>
+<nav class="portal-page-nav" aria-label="بخش‌های فهرست مرجع">
+<div class="page-nav-group"><strong>فهرست‌های مرجع</strong><div><a href="#groups">گروه‌های کاربری</a><a href="#roles">کتابخانه نقش‌ها</a><a href="#systems">فهرست سامانه‌ها</a></div></div>
+<div class="page-nav-group"><strong>قواعد استفاده</strong><div><a href="#rules">قواعد شناسه‌گذاری و نگهداری</a><a href="#integration">اتصال به سایر بخش‌ها</a></div></div>
+</nav>
+<section class="portal-section" id="groups">
+<h2>۱. مرجع گروه‌های کاربری</h2>
+<p>عضویت گروهی باید به هویت کاربر و مبنای سازمانی یا مأموریتی او متصل شود. گروه به‌تنهایی مجوز نیست؛ نقش‌های تخصیص‌یافته و دامنه سامانه، تعیین‌کننده مجوز نهایی هستند.</p>
+<div class="catalog-table-wrap"><table><thead><tr><th>شناسه</th><th>عنوان گروه</th><th>خانواده</th><th>مبنای عضویت</th><th>قاعده دامنه</th><th>وضعیت</th></tr></thead><tbody id="groups-body"></tbody></table></div>
+</section>
+<section class="portal-section" id="roles">
+<h2>۲. کتابخانه نقش‌ها</h2>
+<p>نقش‌ها بسته‌های استاندارد اختیار هستند. ترکیب نقش‌ها برای هر کاربر یا گروه باید متناسب با شرح وظیفه و با رعایت تفکیک وظایف انجام شود.</p>
+<div class="catalog-table-wrap"><table><thead><tr><th>شناسه</th><th>عنوان نقش</th><th>خانواده</th><th>هدف و اختیار</th><th>محدودیت</th><th>وضعیت</th></tr></thead><tbody id="roles-body"></tbody></table></div>
+</section>
+<section class="portal-section" id="systems">
+<h2>۳. فهرست مرجع وب‌سایت‌ها و سامانه‌ها</h2>
+<p>هر منبع دیجیتال باید یک شناسه یکتا، مالک کسب‌وکاری، متولی فنی و مسیر قابل ردیابی داشته باشد. زیرسامانه‌ها، صفحات و بانک‌ها در نسخه‌های بعدی به‌عنوان اجزای فرزند همین دارایی ثبت می‌شوند.</p>
+<div class="catalog-table-wrap"><table><thead><tr><th>شناسه</th><th>نام دارایی</th><th>طبقه</th><th>مسیر</th><th>شرح و دامنه</th><th>وضعیت</th></tr></thead><tbody id="systems-body"></tbody></table></div>
+</section>
+<section class="portal-section" id="rules">
+<h2>۴. قواعد شناسه‌گذاری و نگهداری</h2>
+<ul>
+<li>شناسه هر گروه با پیشوند <code>GRP-</code>، هر نقش با <code>ROLE-</code> و هر سامانه با <code>SYS-</code> آغاز می‌شود.</li>
+<li>شناسه پس از ایجاد تغییر نمی‌کند؛ تغییر عنوان یا شرح، شناسه را عوض نمی‌کند.</li>
+<li>گروه‌های اداره‌ای بر اساس کد اداره ساخته می‌شوند؛ عضویت افراد باید از فهرست معتبر کارکنان یا ابلاغ سازمانی دریافت شود.</li>
+<li>نقش‌ها با مجوزهای اتمی تعریف می‌شوند؛ «مدیر» بودن به معنی دسترسی نامحدود نیست.</li>
+<li>سامانه‌ها باید مالک کسب‌وکاری و متولی فنی جداگانه داشته باشند؛ مالک محتوا لزوماً مدیر فنی نیست.</li>
+<li>گروه، نقش یا سامانه حذف فیزیکی نمی‌شود؛ در صورت عدم استفاده، وضعیت آن به غیرفعال یا بازنشسته تغییر می‌کند و سوابق انتساب حفظ می‌شود.</li>
+<li>تغییرات مرجع باید نسخه، تاریخ، دلیل تغییر، پیشنهاددهنده و مرجع تصویب داشته باشند.</li>
+</ul>
+</section>
+<section class="portal-section" id="integration">
+<h2>۵. اتصال به بانک‌ها، کاربرگ‌ها و مدیریت کاربران</h2>
+<div class="catalog-note">شناسنامه بانک داده و کاربرگ باید شناسه گروه‌های مجاز و نقش‌های قابل استفاده را از این مرجع ثبت کند. مدیریت کاربران نیز باید به‌جای ساخت نقش یا گروه تکراری، از همین شناسه‌ها استفاده کند. در مرحله یکپارچه‌سازی، این مرجع به منبع اصلی کاتالوگ هویت و مجوزها تبدیل می‌شود.</div>
+<ul>
+<li><a href="access-center.html">مرکز جامع دسترسی‌ها</a> مرجع قواعد و حاکمیت است.</li>
+<li><a href="data-banks.html">فهرست بانک‌های داده</a> و <a href="workbooks.html">فهرست کاربرگ‌ها و فرم‌ها</a> باید شناسه گروه و نقش را در شناسنامه خود نگهداری کنند.</li>
+<li><a href="../../users.html">مدیریت کاربران فعلی</a> دارای سازوکار مستقل است؛ اتصال آن به این مرجع و یکسان‌سازی داده‌ها در فاز یکپارچه‌سازی انجام می‌شود.</li>
+</ul>
+</section>
+<footer class="portal-footer">معاونت هفت · مرجع گروه‌های کاربری، نقش‌ها و سامانه‌ها</footer>
+</main>
+<script src="../../assets/js/center-tarhha-shell.js?v=20261129-13" defer></script>
+<script src="../../assets/js/access-reference-catalog.js?v=20261129-1" defer></script>
+</body>
+</html>
