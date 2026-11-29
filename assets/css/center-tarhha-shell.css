@@ -449,3 +449,18 @@ body.sp-main .portal-main{width:100%;max-width:1200px;margin:0 auto;padding:28px
  a{color:inherit!important;text-decoration:none!important}
  img,svg{max-width:100%!important}
 }
+
+
+/* منوی محتوایی واحد صفحات مرکز: در ابتدا زیر سربرگ و پس از پیمایش چسبیده به بالای صفحه */
+.portal-page-nav{position:sticky;top:0;z-index:1200;display:flex;align-items:stretch;justify-content:flex-start;flex-wrap:wrap;gap:7px;margin:0 0 18px;padding:9px 11px;background:rgba(255,253,249,.97);border:1px solid rgba(29,41,40,.13);border-radius:13px;box-shadow:0 6px 20px rgba(29,41,40,.09);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);direction:rtl}
+.portal-page-nav .page-nav-group{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:0 9px;border-left:1px solid rgba(29,41,40,.10)}
+.portal-page-nav .page-nav-group:last-child{border-left:0}
+.portal-page-nav .page-nav-group>strong{display:block;color:#53645d;font-size:10px;font-weight:700;line-height:1.6;white-space:nowrap}
+.portal-page-nav .page-nav-group>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.portal-page-nav a{display:inline-flex;align-items:center;min-height:29px;padding:4px 9px;border:1px solid transparent;border-radius:7px;background:transparent;color:#244b43;text-decoration:none;font-size:10px;font-weight:600;line-height:1.6;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
+.portal-page-nav a:hover,.portal-page-nav a:focus-visible{background:#edf3ef;border-color:#d4e0d8;color:#176b67;outline:none}
+.portal-page-nav a:focus-visible{box-shadow:0 0 0 2px rgba(23,107,103,.16)}
+.portal-section[id],section[id]{scroll-margin-top:76px}
+@media(max-width:850px){.portal-page-nav{gap:6px;padding:8px;margin-bottom:14px}.portal-page-nav .page-nav-group{flex:1 1 45%;border-left:0;padding:3px 4px}.portal-page-nav .page-nav-group>div{gap:3px}.portal-page-nav a{font-size:10px;min-height:28px;padding:4px 7px}}
+@media(max-width:520px){.portal-page-nav{display:grid;grid-template-columns:1fr 1fr;gap:7px}.portal-page-nav .page-nav-group{min-width:0}.portal-page-nav .page-nav-group>strong{white-space:normal}.portal-page-nav .page-nav-group>div{align-items:stretch}.portal-page-nav a{white-space:normal;min-height:30px}}
+@media print{.portal-page-nav{display:none!important}}
