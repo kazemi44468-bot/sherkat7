@@ -89,10 +89,55 @@
 @media(max-width:560px){#departments .dept-backup-tools{align-items:stretch}#departments .dept-backup-actions button{flex:1}}
 </style>
 
+<style id="center-intro-layout">
+.center-intro .wrap{max-width:1160px;padding-top:22px}
+.center-intro .portal-hero{position:relative;overflow:hidden;padding:27px 30px 23px;border-radius:17px;background:linear-gradient(115deg,#254d43 0%,#34776b 100%);box-shadow:0 8px 24px rgba(37,77,67,.09)}
+.center-intro .portal-hero:after{content:"";position:absolute;left:-42px;bottom:-92px;width:230px;height:230px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 45px rgba(255,255,255,.025);pointer-events:none}
+.center-intro .portal-hero h1{max-width:800px;margin:7px 0 10px;font-size:clamp(21px,2.2vw,28px);line-height:1.55}
+.center-intro .portal-hero>p{max-width:980px;font-size:12px;line-height:2.05}
+.center-intro .portal-hero-stats{position:relative;z-index:1;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:19px}
+.center-intro .portal-stat{padding:10px 12px;background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2)}
+.center-intro .page-nav{margin:0 0 14px;border-radius:11px;box-shadow:0 3px 12px rgba(35,57,47,.045)}
+.center-intro .center-flow{margin:0 0 15px;padding:17px 18px;border:1px solid #e1e8df;border-radius:14px;background:#fff;box-shadow:0 5px 16px rgba(35,57,47,.035)}
+.center-intro .center-flow-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.center-intro .center-flow-head>span{padding:3px 8px;border-radius:5px;background:#f1eee4;color:#8b7047;font-size:9px}
+.center-intro .center-flow-head h2{margin:0;color:#355b4c;font-size:16px}
+.center-intro .center-flow-head p{flex-basis:100%;margin:0;color:#707b72;font-size:10.5px;line-height:1.9}
+.center-intro .center-flow-steps{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr);align-items:stretch;gap:5px}
+.center-intro .center-flow-steps article{min-width:0;padding:10px 8px;border:1px solid #e6e9e2;border-radius:9px;background:#fbfcf9}
+.center-intro .center-flow-steps article>span{display:inline-grid;place-items:center;width:23px;height:23px;margin-bottom:6px;border-radius:7px;background:#f0ebdf;color:#94794f;font-size:9px}
+.center-intro .center-flow-steps b{display:block;color:#3e5d4e;font-size:10.5px}
+.center-intro .center-flow-steps small{display:block;margin-top:4px;color:#7a8379;font-size:9px;line-height:1.7}
+.center-intro .center-flow-steps>i{align-self:center;color:#b49a6b;font-size:14px;font-style:normal;text-align:center}
+.center-intro .center-flow-foot{margin-top:11px;padding-top:10px;border-top:1px solid #edf0e9;color:#6c776d;font-size:9.5px;line-height:1.8}
+.center-intro .center-flow-foot b{color:#456151}
+.center-intro .portal-section{padding:19px 21px;margin-bottom:13px}
+.center-intro .portal-section h2{font-size:18px}
+.center-intro .portal-grid{gap:9px}
+.center-intro .portal-card{padding:11px 13px}
+.center-intro .portal-card b{font-size:11.5px}
+.center-intro .portal-card p{font-size:10.8px;line-height:1.9}
+@media(max-width:900px){.center-intro .center-flow-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.center-intro .center-flow-steps>i{display:none}}
+@media(max-width:600px){.center-intro .wrap{padding:66px 12px 40px}.center-intro .portal-hero{padding:19px 16px;border-radius:13px}.center-intro .portal-hero-stats{grid-template-columns:1fr;gap:6px}.center-intro .portal-stat{padding:8px 10px}.center-intro .center-flow{padding:13px}.center-intro .center-flow-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.center-intro .center-flow-steps article{padding:9px 8px}.center-intro .portal-section{padding:14px 13px}.center-intro .portal-grid{grid-template-columns:1fr}}
+@media print{.center-intro .center-flow-steps{grid-template-columns:repeat(5,minmax(0,1fr))}.center-intro .center-flow-steps>i{display:none}.center-intro .center-flow{break-inside:avoid}}
+</style>
 </head>
-<body class="sp-main" data-sidebar-page="intro">
+<body class="sp-main center-intro" data-sidebar-page="intro">
 <main class="wrap">
-  <nav class="portal-page-nav" aria-label="دسته‌بندی بخش‌های مرکز">
+
+
+ <section class="portal-hero" id="introduction">
+  <span class="portal-eyebrow">معاونت ۷ شرکت هفت · طرح راهبری و بهبود عملکرد</span>
+  <h1>مرکز اشراف، راهبری و بهبود عملکرد</h1>
+  <p>مرکز اشراف، راهبری و بهبود عملکرد، کانون برنامه‌ریزی راهبردی، تصمیم‌سازی مدیریتی و یکپارچه‌سازی نظام اداره معاونت هفت است. این مرکز با شناخت دقیق مأموریت‌ها و اولویت‌های معاون، مسائل و فرصت‌ها را تحلیل می‌کند؛ جهت‌گیری‌ها را به راهبرد، هدف و برنامه عملیاتی تبدیل می‌سازد؛ میان اداره‌ها و ظرفیت‌های سازمانی هماهنگی ایجاد می‌کند و با استقرار سازوکارهای نظارت، کنترل و مدیریت عملکرد، تحقق برنامه‌ها و دستیابی به نتایج را دنبال می‌کند. غایت این مأموریت، ارتقای اثربخشی تصمیم‌ها، افزایش بهره‌وری منابع، بهبود مستمر فرایندها و فراهم‌کردن زمینه تعالی حرفه‌ای و سازمانی کارکنان است.</p>
+  <div class="portal-hero-stats">
+   <div class="portal-stat"><b>راهبرد و برنامه‌ریزی</b><span>تعیین جهت‌گیری، هدف‌گذاری و طراحی نقشه راه</span></div>
+   <div class="portal-stat"><b>یکپارچه‌سازی و راهبری</b><span>هم‌افزایی اداره‌ها، هماهنگی برنامه‌ها و مدیریت وابستگی‌ها</span></div>
+   <div class="portal-stat"><b>نظارت، کنترل و تعالی</b><span>مدیریت عملکرد، ارتقای بهره‌وری و بهبود مستمر</span></div>
+  </div>
+ </section>
+
+ <nav class="portal-page-nav" aria-label="دسته‌بندی بخش‌های مرکز">
   <div class="page-nav-group"><strong>شناخت و راهبری مرکز</strong><div>
    <a href="#introduction">نمای کلی مرکز</a><a href="#mission">مأموریت و جایگاه</a><a href="#responsibilities">مسئولیت‌ها</a><a href="#domains">راهکارهای اصلی</a>
   </div></div>
@@ -107,15 +152,20 @@
   </div></div>
  </nav>
 
- <section class="portal-hero" id="introduction">
-  <span class="portal-eyebrow">معاونت ۷ شرکت هفت · طرح راهبری و بهبود عملکرد</span>
-  <h1>مرکز اشراف، راهبری و بهبود عملکرد</h1>
-  <p>مرکز اشراف، راهبری و بهبود عملکرد، کانون برنامه‌ریزی راهبردی، تصمیم‌سازی مدیریتی و یکپارچه‌سازی نظام اداره معاونت هفت است. این مرکز با شناخت دقیق مأموریت‌ها و اولویت‌های معاون، مسائل و فرصت‌ها را تحلیل می‌کند؛ جهت‌گیری‌ها را به راهبرد، هدف و برنامه عملیاتی تبدیل می‌سازد؛ میان اداره‌ها و ظرفیت‌های سازمانی هماهنگی ایجاد می‌کند و با استقرار سازوکارهای نظارت، کنترل و مدیریت عملکرد، تحقق برنامه‌ها و دستیابی به نتایج را دنبال می‌کند. غایت این مأموریت، ارتقای اثربخشی تصمیم‌ها، افزایش بهره‌وری منابع، بهبود مستمر فرایندها و فراهم‌کردن زمینه تعالی حرفه‌ای و سازمانی کارکنان است.</p>
-  <div class="portal-hero-stats">
-   <div class="portal-stat"><b>راهبرد و برنامه‌ریزی</b><span>تعیین جهت‌گیری، هدف‌گذاری و طراحی نقشه راه</span></div>
-   <div class="portal-stat"><b>یکپارچه‌سازی و راهبری</b><span>هم‌افزایی اداره‌ها، هماهنگی برنامه‌ها و مدیریت وابستگی‌ها</span></div>
-   <div class="portal-stat"><b>نظارت، کنترل و تعالی</b><span>مدیریت عملکرد، ارتقای بهره‌وری و بهبود مستمر</span></div>
+ <section class="center-flow" aria-labelledby="center-flow-title">
+  <div class="center-flow-head"><span>منطق عملکرد مرکز</span><h2 id="center-flow-title">از شناخت تا تحقق نتیجه</h2><p>مرکز، زنجیره مدیریت معاونت را به‌صورت پیوسته طراحی و راهبری می‌کند؛ هر مرحله ورودی مرحله بعد و مبنای بازنگری تصمیم‌هاست.</p></div>
+  <div class="center-flow-steps">
+   <article><span>۰۱</span><b>شناخت و تحلیل</b><small>مأموریت، وضعیت موجود، مسائل و ظرفیت‌ها</small></article>
+   <i aria-hidden="true">←</i>
+   <article><span>۰۲</span><b>راهبرد و هدف</b><small>اولویت‌ها، جهت‌گیری و نتیجه مورد انتظار</small></article>
+   <i aria-hidden="true">←</i>
+   <article><span>۰۳</span><b>برنامه و مسئولیت</b><small>اقدام، زمان‌بندی، منابع و مالک اجرا</small></article>
+   <i aria-hidden="true">←</i>
+   <article><span>۰۴</span><b>هماهنگی و اجرا</b><small>رفع موانع و هم‌راستاسازی اداره‌ها</small></article>
+   <i aria-hidden="true">←</i>
+   <article><span>۰۵</span><b>سنجش و اصلاح</b><small>ارزیابی نتیجه و بهبود مسیر</small></article>
   </div>
+  <div class="center-flow-foot"><b>نقش مرکز:</b> طراحی چارچوب، یکپارچه‌سازی، راهبری و اشراف مدیریتی <span>·</span> <b>نقش اداره‌ها:</b> اجرای تخصصی و پاسخ‌گویی نسبت به نتیجه</div>
  </section>
 
  <section class="portal-section" id="mission">
