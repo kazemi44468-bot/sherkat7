@@ -5,7 +5,8 @@ const nav=[
 {id:'gateway',label:'ورود به معاونت',href:'../../index.html',icon:'۰۰'},
 {id:'intro-group',label:'معرفی و شناخت مرکز',href:'#intro-group',icon:'۰۱',children:[
 {id:'intro',label:'طرح معرفی و شناخت مرکز',href:'index.html',icon:'۰۱'},
-{id:'structure',label:'ساختار و تعاملات معاونت',href:'design-repository.html',icon:'۰۳'}
+{id:'structure',label:'ساختار و تعاملات معاونت',href:'design-repository.html',icon:'۰۳'},
+{id:'data-banks',label:'بانک داده‌ها',href:'data-banks.html',icon:'۰۴'}
 ]},
 {id:'issues',label:'نظام مسائل معاونت',href:'#issues',icon:'۰۲',children:[
 {id:'issues-plan',label:'طرح نظام مسائل معاونت',href:'issue-system.html',icon:'۰۱'},
