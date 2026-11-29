@@ -32,16 +32,7 @@
 
 
 
-.data-bank-page .bank-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.data-bank-page .bank-list.list-view{grid-template-columns:1fr}
-.data-bank-page .bank-list.list-view .bank-card{display:grid;grid-template-columns:78px minmax(150px,1.1fr) minmax(180px,2fr) minmax(150px,1fr) auto;align-items:center;gap:8px;padding:9px 12px}
-.data-bank-page .bank-list.list-view .bank-card-top{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
-.data-bank-page .bank-list.list-view .bank-card h3{margin:0;font-size:11px}
-.data-bank-page .bank-list.list-view .bank-card p{margin:0}
-
-
-.data-bank-page .bank-list.list-view .bank-card-actions{margin:0;white-space:nowrap}
-.data-bank-page .action-btn.danger{border-color:#ead6d2;color:#9a554d;background:#fffafa}
+.data-bank-page .bank-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.data-bank-page .action-btn.danger{border-color:#ead6d2;color:#9a554d;background:#fffafa}
 .data-bank-page .bank-card{padding:13px;border:1px solid #e1e6dd;border-radius:10px;background:#fff;min-width:0}
 .data-bank-page .bank-card-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .data-bank-page .bank-card h3{margin:5px 0 6px;color:#405b4d;font-size:13px;line-height:1.8}
@@ -68,7 +59,7 @@
 .data-bank-page .empty-state{padding:22px;text-align:center;color:#7b8378;border:1px dashed #d9e0d6;border-radius:9px;grid-column:1/-1;font-size:11px}
 .data-bank-page .backup-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:11px;border:1px solid #e1e6dd;border-radius:9px;background:#fbfcf9}
 .data-bank-page .backup-row small{color:#788076;font-size:9px}
-@media(max-width:680px){.data-bank-page .registry-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.data-bank-page .bank-list{grid-template-columns:1fr}.data-bank-page .bank-list.list-view .bank-card{grid-template-columns:1fr;gap:5px}.data-bank-page .bank-list.list-view .bank-card-top{display:flex}.data-bank-page .form-grid{grid-template-columns:1fr}}
+@media(max-width:680px){.data-bank-page .registry-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.data-bank-page .bank-list{grid-template-columns:1fr}.data-bank-page .form-grid{grid-template-columns:1fr}}
 @media print{.data-bank-page .registry-toolbar,.data-bank-page .bank-card-actions,.data-bank-page .backup-row{display:none!important}.data-bank-page .bank-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .data-bank-page .registry-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0 2px;padding:10px 12px;border:1px solid #e5e9e2;border-radius:9px;background:#fbfcfa}
@@ -112,10 +103,14 @@
 
 
 
-.workbook-list-page .workbook-view-toolbar{align-items:center;gap:7px}
-.workbook-list-page .workbook-view-toolbar .view-label{color:#7a8578;font-size:10px;margin-left:3px}
 .workbook-list-page .view-option{min-width:68px;transition:background .15s ease,border-color .15s ease,color .15s ease}
 .workbook-list-page .view-option.is-active,.workbook-list-page .view-option[aria-pressed="true"]{background:#526d5d;border-color:#526d5d;color:#fff;box-shadow:0 2px 7px rgba(68,91,72,.12)}
+.workbook-list-page .workbook-view-row{display:flex;align-items:center;gap:5px;margin:10px 0 5px;min-height:32px}
+.workbook-list-page .workbook-view-row .view-label{font-size:10px;color:#788276;margin-left:4px}
+.workbook-list-page .view-option{width:31px;height:29px;display:inline-flex;align-items:center;justify-content:center;padding:5px;border:1px solid #dfe5dc;border-radius:7px;background:#fff;color:#687568;transition:background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease}
+.workbook-list-page .view-option svg{width:16px;height:16px;fill:currentColor;stroke:currentColor;stroke-width:1}
+.workbook-list-page .view-option.is-active,.workbook-list-page .view-option[aria-pressed="true"]{background:#f3e8cb;border:1px solid #b18a45;color:#624b22;box-shadow:inset 0 0 0 1px rgba(177,138,69,.18),0 1px 5px rgba(105,79,31,.12)}
+.workbook-list-page .view-option:not(.is-active):hover{background:#f7f8f4;border-color:#b9c4b7;color:#465b4b}
 .workbook-list-page .bank-list.grid-view{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .workbook-list-page .bank-list.linear-view{grid-template-columns:1fr;gap:8px}
 .workbook-list-page .bank-list.linear-view .bank-card{display:grid;grid-template-columns:82px minmax(150px,1fr) minmax(180px,1.35fr) minmax(190px,1.3fr) auto;align-items:center;column-gap:12px;row-gap:5px;padding:12px 14px}
@@ -125,34 +120,11 @@
 .workbook-list-page .bank-list.linear-view .workbook-meta:nth-of-type(2){grid-column:2;grid-row:2}
 .workbook-list-page .bank-list.linear-view .workbook-meta:nth-of-type(3){grid-column:3;grid-row:2}
 .workbook-list-page .bank-list.linear-view .workbook-meta:nth-of-type(4){grid-column:4;grid-row:1 / span 2;align-self:center}
-.workbook-list-page .bank-list.linear-view .bank-card .bank-card-actions{grid-column:5;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:stretch;margin:0;padding:0;white-space:nowrap}
-.workbook-list-page .bank-list.list-view{grid-template-columns:1fr;gap:5px}
-.workbook-list-page .bank-list.list-view .bank-card{display:grid;grid-template-columns:64px minmax(150px,1.1fr) minmax(180px,1.6fr) minmax(150px,1fr) auto;align-items:center;gap:8px;padding:8px 11px;border-radius:8px;background:#fcfdfa}
-.workbook-list-page .bank-list.list-view .bank-card-top{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
-.workbook-list-page .bank-list.list-view .bank-card h3{margin:0;font-size:10.5px}
-.workbook-list-page .bank-list.list-view .bank-card>p{margin:0;font-size:9px;line-height:1.7}
-.workbook-list-page .bank-list.list-view .workbook-meta{gap:3px 8px;margin:0;font-size:8.5px}
-.workbook-list-page .bank-list.list-view .workbook-meta:nth-of-type(2){grid-column:2;grid-row:2}
-.workbook-list-page .bank-list.list-view .workbook-meta:nth-of-type(3){grid-column:3;grid-row:2}
-.workbook-list-page .bank-list.list-view .workbook-meta:nth-of-type(4){grid-column:4;grid-row:1 / span 2}
-.workbook-list-page .bank-list.list-view .bank-card .bank-card-actions{display:flex;gap:4px;margin:0;white-space:nowrap}
-.workbook-list-page .bank-list.list-view .bank-card .bank-card-actions .action-btn{padding:6px 8px;font-size:9px}
-@media(max-width:1050px){
+.workbook-list-page .bank-list.linear-view .bank-card .bank-card-actions{grid-column:5;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:stretch;margin:0;padding:0;white-space:nowrap}@media(max-width:1050px){
  .workbook-list-page .bank-list.linear-view .bank-card{grid-template-columns:76px minmax(150px,1fr) minmax(170px,1.2fr) auto}
  .workbook-list-page .bank-list.linear-view .workbook-meta:nth-of-type(4){grid-column:2 / 4;grid-row:3}
- .workbook-list-page .bank-list.linear-view .bank-card .bank-card-actions{grid-column:4;grid-row:1 / span 3}
- .workbook-list-page .bank-list.list-view .bank-card{grid-template-columns:60px minmax(130px,1fr) minmax(150px,1.2fr) auto}
- .workbook-list-page .bank-list.list-view .workbook-meta:nth-of-type(4){grid-column:2 / 4;grid-row:3}
- .workbook-list-page .bank-list.list-view .bank-card .bank-card-actions{grid-column:4;grid-row:1 / span 3;flex-direction:column}
-}
-@media(max-width:680px){
- .workbook-list-page .workbook-view-toolbar{width:100%}
- .workbook-list-page .workbook-view-toolbar .view-label{width:100%}
- .workbook-list-page .bank-list.linear-view .bank-card,.workbook-list-page .bank-list.list-view .bank-card{grid-template-columns:1fr;gap:6px}
- .workbook-list-page .bank-list.linear-view .bank-card>* ,.workbook-list-page .bank-list.list-view .bank-card>*{grid-column:1!important;grid-row:auto!important}
- .workbook-list-page .bank-list.linear-view .bank-card-top,.workbook-list-page .bank-list.list-view .bank-card-top{flex-direction:row;align-items:center}
- .workbook-list-page .bank-list.linear-view .bank-card .bank-card-actions,.workbook-list-page .bank-list.list-view .bank-card .bank-card-actions{flex-direction:row;flex-wrap:wrap}
-}
+ .workbook-list-page .bank-list.linear-view .bank-card .bank-card-actions{grid-column:4;grid-row:1 / span 3}}
+@media(max-width:680px){}
 </style>
 </head>
 <body class="sp-main" data-sidebar-page="workbooks-list">
@@ -168,7 +140,7 @@
 <section class="portal-section"><div class="registry-kpis"><div><strong id="wb-count">۰</strong><span>کل ابزارهای ثبت‌شده</span></div><div><strong id="wb-active">۰</strong><span>فعال و معتبر</span></div><div><strong id="wb-draft">۰</strong><span>در حال طراحی</span></div><div><strong id="wb-proposed">۰</strong><span>پیشنهادی</span></div></div></section>
 <section class="portal-section" id="registry-list">
 <div class="structure-section-head"><div><span class="structure-kicker">دفتر شناسنامه کاربرگ‌ها</span><h2>فهرست کاربرگ‌ها، صورتجلسه‌ها و فرم‌ها</h2></div><p>جست‌وجو بر اساس عنوان، شناسه، اداره و موضوع</p></div>
-<div class="registry-toolbar workbook-view-toolbar" role="group" aria-label="نحوه نمایش کاربرگ‌ها"><span class="view-label">نحوه نمایش</span><button class="action-btn view-option is-active" id="wb-cards" type="button" aria-pressed="true">دوستونه</button><button class="action-btn view-option" id="wb-linear" type="button" aria-pressed="false">خطی</button><button class="action-btn view-option" id="wb-list" type="button" aria-pressed="false">فهرستی</button><input id="wb-search" type="search" placeholder="جست‌وجوی عنوان، شناسه یا موضوع…"><select id="wb-owner-filter"><option value="">همه اداره‌ها</option></select><select id="wb-type-filter"><option value="">همه انواع</option><option>فرم</option><option>صورتجلسه</option><option>کاربرگ</option><option>چک‌لیست</option><option>گزارش</option><option>الگوی گردش کار</option></select><select id="wb-status-filter"><option value="">همه مراحل</option><option>ابزارهای رسمی</option><option>در چرخه بررسی</option></select><button class="action-btn primary" id="new-workbook" type="button">ثبت کاربرگ، صورتجلسه یا فرم</button></div>
+<div class="workbook-view-row" role="group" aria-label="نحوه نمایش کاربرگ‌ها"><span class="view-label">نمایش</span><button class="view-option is-active" id="wb-cards" type="button" aria-label="نمایش دوستونه" title="نمایش دوستونه" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.4"/><rect x="13" y="3" width="8" height="8" rx="1.4"/><rect x="3" y="13" width="8" height="8" rx="1.4"/><rect x="13" y="13" width="8" height="8" rx="1.4"/></svg></button><button class="view-option" id="wb-linear" type="button" aria-label="نمایش خطی" title="نمایش خطی" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="5" rx="1"/><path d="M11 6.5h10M3 12h18M3 17.5h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="registry-toolbar"><input id="wb-search" type="search" placeholder="جست‌وجوی عنوان، شناسه یا موضوع…"><select id="wb-owner-filter"><option value="">همه اداره‌ها</option></select><select id="wb-type-filter"><option value="">همه انواع</option><option>فرم</option><option>صورتجلسه</option><option>کاربرگ</option><option>چک‌لیست</option><option>گزارش</option><option>الگوی گردش کار</option></select><select id="wb-status-filter"><option value="">همه مراحل</option><option>ابزارهای رسمی</option><option>در چرخه بررسی</option></select><button class="action-btn primary" id="new-workbook" type="button">ثبت کاربرگ، صورتجلسه یا فرم</button></div>
 <div class="bank-list" id="wb-listing" aria-live="polite"></div><div class="registry-pagination" id="wb-pagination"></div>
 <div class="backup-row"><small id="wb-storage">محل ذخیره: حافظه محلی مرورگر</small><div class="editor-actions"><button class="action-btn soft" id="wb-export" type="button">دریافت پشتیبان</button><button class="action-btn" id="wb-import" type="button">بازیابی</button><input type="file" id="wb-file" accept=".json,application/json" hidden></div></div>
 </section>
