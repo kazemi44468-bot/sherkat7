@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffaf5">
+<meta name="description" content="نیازسنجی تصمیم‌گیری معاون و سناریوهای استفاده از داشبورد مدیریتی معاونت هفت">
+<title>نیازسنجی تصمیم‌گیری معاون | معاونت هفت</title>
+<link rel="preload" href="../../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=tarhha-shell-20261129-2">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<style>
+.decision-intro{background:#f8faf6;border:1px solid #e1e8df;border-right:4px solid #9dad9e;border-radius:11px;padding:15px;margin:15px 0}
+.decision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.decision-card{border:1px solid #e1e7df;border-radius:11px;padding:13px;background:#fff}
+.decision-card h3{margin:0 0 7px;color:#496253;font-size:13px}
+.decision-card p,.decision-card li{font-size:11px;line-height:2}
+.decision-card ul{margin:6px 0;padding-right:18px}
+.decision-flow{display:flex;align-items:stretch;gap:7px;margin:15px 0}
+.decision-flow article{flex:1;min-width:0;text-align:center;background:#fafbf8;border:1px solid #e1e7df;border-radius:9px;padding:11px}
+.decision-flow b{display:block;font-size:10.5px;color:#496253}
+.decision-flow small{display:block;font-size:9px;color:#778278;line-height:1.8;margin-top:5px}
+.decision-flow i{align-self:center;color:#ad9465;font-style:normal}
+.decision-table-wrap{overflow-x:auto;margin:12px 0}
+.decision-table{width:100%;border-collapse:collapse;min-width:720px;font-size:10.5px}
+.decision-table th,.decision-table td{border:1px solid #e2e7df;padding:9px;vertical-align:top;line-height:1.9;text-align:right}
+.decision-table th{background:#f4f7f2;color:#496253}
+.decision-table td:first-child{font-weight:bold;white-space:nowrap}
+.decision-tag{display:inline-block;border:1px solid #e3e8df;border-radius:20px;padding:2px 8px;margin:2px;font-size:9px;color:#667469}
+.decision-roadmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.decision-roadmap article{border:1px solid #e1e7df;border-radius:10px;padding:11px;background:#fff}
+.decision-roadmap b{display:block;color:#496253;font-size:11px;margin-bottom:5px}
+.decision-roadmap p{font-size:10px;line-height:1.9;margin:0}
+@media(max-width:720px){.decision-grid,.decision-roadmap{grid-template-columns:1fr}.decision-flow{flex-direction:column}.decision-flow i{transform:rotate(90deg);align-self:center}}
+@media print{.decision-card,.decision-roadmap article{break-inside:avoid}.decision-intro{background:#fff}}
+</style>
+</head>
+<body class="sp-main" data-sidebar-page="executive-dashboard">
+<main class="wrap">
+<nav class="portal-page-nav" aria-label="بخش‌های نیازسنجی تصمیم‌گیری">
+<div class="page-nav-group"><strong>چارچوب تصمیم‌گیری</strong><div>
+<a href="#purpose">هدف و اصول</a><a href="#daily">مرور روزانه</a><a href="#weekly">جلسه هفتگی</a><a href="#monthly">جمع‌بندی ماهانه</a><a href="#quarterly">ارزیابی فصلی</a>
+</div></div>
+<div class="page-nav-group"><strong>اطلاعات و تصمیم‌ها</strong><div>
+<a href="#decision-matrix">ماتریس نیاز و تصمیم</a><a href="#decision-record">پرونده تصمیم</a><a href="#alerts">هشدار و اولویت</a><a href="#data-contract">قرارداد داده</a><a href="#acceptance">معیار پذیرش</a>
+</div></div>
+</nav>
+<section class="portal-hero" id="purpose">
+<span class="portal-eyebrow">سند نیازسنجی محصول · معاونت هفت</span>
+<h1>نیازسنجی تصمیم‌گیری معاون</h1>
+<p>این سند مشخص می‌کند معاون در موقعیت‌های مدیریتی مختلف به چه تصویری نیاز دارد، چه پرسش‌هایی را باید پاسخ دهد و بر مبنای چه شواهدی تصمیم بگیرد. خروجی این مرحله، مبنای طراحی تجربه کاربری، اولویت‌بندی قابلیت‌ها و تعیین منابع داده داشبورد است.</p>
+<div class="portal-hero-stats">
+<div class="portal-stat"><b>کاربر محوری</b><span>معاون</span></div>
+<div class="portal-stat"><b>موقعیت‌ها</b><span>روزانه · هفتگی · ماهانه · فصلی</span></div>
+<div class="portal-stat"><b>خروجی اصلی</b><span>تصمیم معتبر و قابل پیگیری</span></div>
+</div>
+</section>
+<section class="portal-section">
+<h2>۱. هدف و اصول طراحی</h2>
+<div class="decision-intro"><b>اصل راهنما:</b> هر صفحه، گزارش یا هشدار باید به یک پرسش مدیریتی مشخص پاسخ دهد؛ اگر اطلاعاتی در تصمیم، تشخیص وضعیت، پیشگیری از ریسک یا پیگیری نتیجه نقشی ندارد، در نمای اصلی معاون قرار نمی‌گیرد.</div>
+<div class="decision-grid">
+<article class="decision-card"><h3>تمرکز بر استثناها</h3><p>موارد خارج از برنامه، انحراف بااهمیت، تعهدات معوق، ریسک رو به افزایش و تصمیم‌های متوقف‌شده در اولویت نمایش باشند؛ نه انبوه فعالیت‌های عادی.</p></article>
+<article class="decision-card"><h3>حرکت از کل به جزء</h3><p>معاون ابتدا تصویر کل معاونت را ببیند و سپس بتواند به اداره، هدف، اقدام، شاخص، پرونده و سند پشتیبان برسد.</p></article>
+<article class="decision-card"><h3>تفکیک واقعیت از تحلیل</h3><p>داده ثبت‌شده، محاسبه سامانه، تحلیل کارشناسی و پیشنهاد هوشمند با برچسب روشن از هم جدا شوند.</p></article>
+<article class="decision-card"><h3>تصمیم همراه با مسئولیت</h3><p>هیچ هشدار یا تصمیمی بدون مالک رسیدگی، موعد، سطح اختیار، اقدام بعدی و معیار خاتمه رها نشود.</p></article>
+<article class="decision-card"><h3>نمایش اعتبار داده</h3><p>تاریخ به‌روزرسانی، منبع، مالک داده، کامل‌بودن و محدودیت مقایسه در کنار اطلاعات مهم دیده شود.</p></article>
+<article class="decision-card"><h3>حفظ مرز سامانه‌ها</h3><p>داشبورد مصرف‌کننده و یکپارچه‌کننده داده است؛ ثبت اصلی در سامانه تخصصی مالک داده انجام می‌شود و از ایجاد بانک موازی جلوگیری می‌شود.</p></article>
+</div>
+<h3>چرخه ثابت در تمام موقعیت‌ها</h3>
+<div class="decision-flow">
+<article><b>مشاهده</b><small>وضعیت و تغییر معنادار</small></article><i>←</i>
+<article><b>تشخیص</b><small>علت، اثر و فوریت</small></article><i>←</i>
+<article><b>تصمیم</b><small>گزینه، اختیار و منابع</small></article><i>←</i>
+<article><b>ابلاغ</b><small>مسئول و موعد</small></article><i>←</i>
+<article><b>پیگیری</b><small>پیشرفت و مانع</small></article><i>←</i>
+<article><b>سنجش نتیجه</b><small>اثر و خاتمه یا بازگشت</small></article>
+</div>
+</section>
+<section class="portal-section" id="daily">
+<h2>۲. موقعیت اول؛ مرور روزانه معاون</h2>
+<p>هدف مرور روزانه، دریافت گزارش تفصیلی نیست؛ معاون باید در چند دقیقه بداند چه موضوعی امروز نیازمند توجه، تصمیم یا مداخله است.</p>
+<div class="decision-grid">
+<article class="decision-card"><h3>پرسش‌های مدیریتی</h3><ul><li>امروز چه تصمیم‌هایی در انتظار من است؟</li><li>کدام تعهد یا اقدام از موعد عبور کرده یا در آستانه تأخیر است؟</li><li>کدام ریسک شدت گرفته یا مانع اجرای برنامه شده است؟</li><li>کدام موضوع بین دو یا چند اداره متوقف مانده است؟</li><li>امروز چه جلسه، ابلاغ، گزارش یا موعد مهمی دارم؟</li><li>چه موضوعی باید به مقام بالاتر ارجاع شود؟</li></ul></article>
+<article class="decision-card"><h3>اطلاعات لازم</h3><ul><li>فهرست تصمیم‌های باز با مدت انتظار و فوریت.</li><li>تعهدات سررسیدشده و نزدیک موعد، به تفکیک مالک.</li><li>هشدارهای معتبر با شدت، روند و اقدام کنترلی.</li><li>وابستگی‌های بین‌اداره‌ای و طرف پاسخ‌گو.</li><li>تقویم روز و هفته و پرونده‌های آماده جلسه.</li><li>خلاصه تغییرات از آخرین مشاهده معاون.</li></ul></article>
+<article class="decision-card"><h3>تصمیم‌های قابل اتخاذ</h3><ul><li>تعیین تکلیف درخواست تصمیم و انتخاب گزینه.</li><li>رفع مانع یا ارجاع به اداره مسئول.</li><li>تغییر اولویت در حدود اختیار.</li><li>تعیین مسئول پاسخ‌گو و موعد جدید با ثبت علت.</li><li>درخواست تحلیل یا مستند تکمیلی.</li><li>ارجاع موضوع خارج از اختیار به مرجع صالح.</li></ul></article>
+<article class="decision-card"><h3>خروجی مورد انتظار</h3><ul><li>فهرست تصمیم‌های ثبت‌شده و ابلاغ‌شده.</li><li>اقدام‌های فوری دارای مسئول و موعد.</li><li>موضوعات ارجاع‌شده و علت ارجاع.</li><li>مواردی که باید در جلسه هفتگی بررسی شوند.</li><li>نمای تغییر وضعیت از روز قبل.</li></ul></article>
+</div>
+<h3>چیدمان پیشنهادی صفحه روزانه</h3>
+<div class="decision-roadmap">
+<article><b>اولویت‌های امروز</b><p>حداکثر موارد مهم و تصمیم‌خواه؛ همراه با علت برجسته‌شدن و اقدام پیشنهادی.</p></article>
+<article><b>موعدها و تعهدات</b><p>موارد امروز، معوق و نزدیک سررسید؛ با امکان ورود به پرونده اصلی.</p></article>
+<article><b>تصمیم‌های باز</b><p>موضوع، اداره درخواست‌کننده، مدت انتظار، گزینه‌ها و سطح اختیار.</p></article>
+<article><b>ریسک و مانع</b><p>شدت، احتمال، روند تغییر، اثر بر هدف و مالک اقدام کنترلی.</p></article>
+<article><b>تقویم و جلسات</b><p>جلسات، دستور جلسه، اسناد پیش‌خوان و تصمیم‌های جلسه قبل.</p></article>
+<article><b>تغییرات مهم</b><p>تغییرات جدید از آخرین مراجعه؛ بدون تکرار اعلان‌های مشاهده‌شده مگر با تغییر وضعیت.</p></article>
+</div>
+</section>
+<section class="portal-section" id="weekly">
+<h2>۳. موقعیت دوم؛ جلسه هفتگی معاون</h2>
+<p>جلسه هفتگی برای کنترل تعهدات، رفع موانع و هماهنگی بین اداره‌هاست. خروجی آن باید تصمیم و تعهد روشن باشد، نه صرفاً ارائه گزارش شفاهی.</p>
+<div class="decision-grid">
+<article class="decision-card"><h3>پرسش‌های مدیریتی</h3><ul><li>تعهدات هفته قبل چه میزان محقق شده‌اند؟</li><li>چه مواردی عقب افتاده و علت واقعی چیست؟</li><li>کدام اداره به تصمیم، منبع یا همکاری اداره دیگر نیاز دارد؟</li><li>کدام هدف یا پروژه در معرض انحراف قرار گرفته است؟</li><li>آیا تصمیم‌های جلسه قبل اثر مورد انتظار را داشته‌اند؟</li><li>برای هفته آینده چه اولویت‌هایی باید تثبیت شود؟</li></ul></article>
+<article class="decision-card"><h3>بسته اطلاعات جلسه</h3><ul><li>مصوبات جلسه قبل و وضعیت اجرای هرکدام.</li><li>اقدامات تکمیل‌شده، معوق و متوقف با شواهد.</li><li>نمای هشت اداره و تغییرات مهم هر اداره.</li><li>وابستگی‌ها، گلوگاه‌ها و درخواست‌های بین‌اداره‌ای.</li><li>روند کوتاه‌مدت پروژه‌ها و شاخص‌های حساس.</li><li>فهرست موضوعات تصمیم‌خواه با گزینه‌های آماده.</li></ul></article>
+<article class="decision-card"><h3>تصمیم‌های قابل اتخاذ</h3><ul><li>تعیین اولویت مشترک و توالی اقدامات.</li><li>رفع تعارض مسئولیت یا وابستگی بین اداره‌ها.</li><li>تخصیص یا درخواست جابه‌جایی منابع در حدود اختیار.</li><li>تغییر برنامه یا موعد با ثبت توجیه و اثر.</li><li>تصویب اقدام اصلاحی یا درخواست بررسی ریشه‌ای.</li><li>تثبیت تعهدات هفته آینده.</li></ul></article>
+<article class="decision-card"><h3>خروجی مورد انتظار</h3><ul><li>صورت‌جلسه ساختاریافته و تصمیم‌های مصوب.</li><li>فهرست اقدام‌ها با مالک، همکار، موعد و تحویل‌دادنی.</li><li>موارد ارجاعی و نیازمند پیگیری معاون.</li><li>موضوعات حل‌نشده با علت و زمان بازبینی.</li><li>برنامه جلسه بعد بر اساس تعهدات باز.</li></ul></article>
+</div>
+<h3>چرخه بسته جلسه هفتگی</h3>
+<div class="decision-flow">
+<article><b>پیش از جلسه</b><small>داده به‌روز و دستور جلسه</small></article><i>←</i>
+<article><b>بررسی</b><small>انحراف، مانع و وابستگی</small></article><i>←</i>
+<article><b>تصمیم</b><small>گزینه و مسئولیت</small></article><i>←</i>
+<article><b>ابلاغ</b><small>مصوبه و موعد</small></article><i>←</i>
+<article><b>پیگیری بین جلسات</b><small>گزارش پیشرفت و هشدار</small></article><i>←</i>
+<article><b>ارزیابی جلسه بعد</b><small>نتیجه و اثربخشی تصمیم</small></article>
+</div>
+</section>
+<section class="portal-section" id="monthly">
+<h2>۴. موقعیت سوم؛ جمع‌بندی ماهانه معاون</h2>
+<p>مرور ماهانه باید تصویر قابل اتکایی از عملکرد معاونت، روند اداره‌ها، تحقق برنامه‌ها و کیفیت مدیریت ارائه کند؛ مقایسه‌ها فقط بر اساس تعریف و دوره یکسان انجام می‌شود.</p>
+<div class="decision-grid">
+<article class="decision-card"><h3>پرسش‌های مدیریتی</h3><ul><li>اهداف و برنامه‌های ماه چه میزان محقق شده‌اند؟</li><li>عملکرد کدام اداره بهتر یا ضعیف‌تر از روند مورد انتظار بوده و چرا؟</li><li>کیفیت و اثربخشی خروجی‌ها چه تغییری کرده است؟</li><li>منابع و ظرفیت‌ها متناسب با اولویت‌ها توزیع شده‌اند؟</li><li>چه تصمیم‌هایی اجرا شده و نتیجه واقعی آن‌ها چیست؟</li><li>چه مسئله‌ای باید به برنامه ماه بعد منتقل شود؟</li></ul></article>
+<article class="decision-card"><h3>اطلاعات لازم</h3><ul><li>هدف، خط مبنا، مقدار واقعی، میزان تحقق و روند.</li><li>عملکرد اداره‌ها با توضیح تفاوت مأموریت و شاخص.</li><li>خروجی و کیفیت اقدامات، نه صرفاً تعداد فعالیت.</li><li>وضعیت پروژه، هزینه، نقاط عطف و تأخیر.</li><li>ظرفیت نیروی انسانی و بارکاری در سطح دسترسی مجاز.</li><li>کیفیت داده، تأخیر گزارش و مغایرت منابع.</li></ul></article>
+<article class="decision-card"><h3>تصمیم‌های قابل اتخاذ</h3><ul><li>اصلاح برنامه ماه آینده و بازتخصیص اولویت.</li><li>تصویب برنامه بهبود برای انحراف‌های مهم.</li><li>درخواست بازنگری شاخص یا هدف نامتناسب.</li><li>تصمیم درباره رفع محدودیت منابع یا وابستگی.</li><li>تعیین موضوعات نیازمند بررسی تخصصی یا حسابرسی.</li><li>تأیید بسته گزارش مدیریتی ماهانه.</li></ul></article>
+<article class="decision-card"><h3>خروجی مورد انتظار</h3><ul><li>گزارش عملکرد ماهانه معاونت و اداره‌ها.</li><li>تحلیل انحراف و علل ریشه‌ای اولویت‌دار.</li><li>تصمیم‌ها و برنامه‌های اصلاحی ماه بعد.</li><li>فهرست شاخص‌ها و داده‌های نیازمند اصلاح.</li><li>تصویر تعهدات و ریسک‌های انتقالی به دوره بعد.</li></ul></article>
+</div>
+<h3>ساختار گزارش ماهانه</h3>
+<div class="decision-roadmap">
+<article><b>خلاصه مدیریتی</b><p>نتایج کلیدی، استثناها، تصمیم‌های مهم و وضعیت کلی تحقق مأموریت.</p></article>
+<article><b>نمای هشت اداره</b><p>اهداف، اقدامات، خروجی‌ها، مسائل، تعهدات و کیفیت داده هر اداره.</p></article>
+<article><b>روند شاخص‌ها</b><p>مقایسه با خط مبنا، هدف و دوره قبل همراه با محدودیت‌های تفسیر.</p></article>
+<article><b>پروژه و منابع</b><p>پیشرفت، نقاط عطف، هزینه، ظرفیت و علل تأخیر یا توقف.</p></article>
+<article><b>تصمیم و اثر</b><p>تصمیم‌های صادرشده، میزان اجرا و شواهد اثربخشی آن‌ها.</p></article>
+<article><b>برنامه دوره بعد</b><p>اولویت‌ها، مسئولان، موعدها و ریسک‌های نیازمند مداخله.</p></article>
+</div>
+</section>
+<section class="portal-section" id="quarterly">
+<h2>۵. موقعیت چهارم؛ ارزیابی فصلی معاون</h2>
+<p>ارزیابی فصلی از سطح کنترل کارهای جاری فراتر می‌رود و میزان تحقق مأموریت، اثربخشی اداره‌ها، تناسب ساختار و منابع و کارآمدی تصمیم‌های مدیریتی را بررسی می‌کند.</p>
+<div class="decision-grid">
+<article class="decision-card"><h3>پرسش‌های مدیریتی</h3><ul><li>آیا معاونت در مسیر تحقق مأموریت و اهداف راهبردی قرار دارد؟</li><li>کدام نتایج پایدار و کدام دستاوردها مقطعی بوده‌اند؟</li><li>آیا ساختار، مسئولیت‌ها و فرایندها پاسخ‌گوی مأموریت هستند؟</li><li>کدام شاخص‌ها واقعاً کیفیت و اثر را می‌سنجند؟</li><li>چه ظرفیت یا مهارتی در اداره‌ها کمبود دارد؟</li><li>کدام تصمیم‌های مدیریتی اثربخش نبوده و چرا؟</li><li>چه تغییر راهبردی برای فصل بعد ضروری است؟</li></ul></article>
+<article class="decision-card"><h3>اطلاعات لازم</h3><ul><li>روند فصلی و تجمعی اهداف و شاخص‌های کلیدی.</li><li>نتایج و آثار قابل اثبات در کنار خروجی‌ها.</li><li>تحلیل عملکرد اداره‌ها با توجه به مأموریت و منابع.</li><li>ظرفیت، بارکاری، مهارت و وابستگی‌های ساختاری.</li><li>ریسک‌های راهبردی و سناریوهای پیش‌رو.</li><li>اثربخشی تصمیم‌ها و برنامه‌های اصلاحی قبلی.</li><li>کیفیت نظام داده، گزارش‌دهی و ارزیابی.</li></ul></article>
+<article class="decision-card"><h3>تصمیم‌های قابل اتخاذ</h3><ul><li>بازنگری جهت‌گیری و اولویت‌های فصل بعد.</li><li>پیشنهاد اصلاح ساختار، مأموریت یا مرزبندی مسئولیت.</li><li>تصویب برنامه توسعه توانمندی و ظرفیت.</li><li>بازطراحی شاخص‌های کم‌اثر یا نامعتبر.</li><li>تعیین پروژه‌های تحول و بهبود میان‌مدت.</li><li>تصمیم درباره تقدیر یا رسیدگی اداری در مسیر قانونی و با تأیید انسانی.</li></ul></article>
+<article class="decision-card"><h3>خروجی مورد انتظار</h3><ul><li>گزارش ارزیابی فصلی معاونت و هشت اداره.</li><li>تصویر تحقق مأموریت و روند اثربخشی.</li><li>تصمیم‌های راهبردی و اولویت‌های فصل بعد.</li><li>برنامه بهبود ساختاری و توسعه منابع.</li><li>بازنگری مصوب در اهداف، شاخص‌ها و برنامه‌ها.</li></ul></article>
+</div>
+</section>
+<section class="portal-section" id="decision-matrix">
+<h2>۶. ماتریس نیاز و تصمیم در چهار دوره</h2>
+<div class="decision-table-wrap"><table class="decision-table">
+<thead><tr><th>موقعیت</th><th>کانون توجه</th><th>داده کلیدی</th><th>تصمیم اصلی</th><th>خروجی الزامی</th></tr></thead>
+<tbody>
+<tr><td>روزانه</td><td>استثنا و فوریت</td><td>تصمیم باز، تعهد معوق، ریسک، موعد امروز و تغییر جدید</td><td>تعیین تکلیف، ارجاع، رفع مانع و تعیین مسئول</td><td>اقدام فوری و فهرست پیگیری</td></tr>
+<tr><td>هفتگی</td><td>تعهد و هماهنگی</td><td>مصوبات قبل، اقدامات، وابستگی و گلوگاه</td><td>حل تعارض، تثبیت اولویت و تعهد هفته بعد</td><td>صورت‌جلسه و برنامه اقدام</td></tr>
+<tr><td>ماهانه</td><td>عملکرد و انحراف</td><td>هدف، خط مبنا، خروجی، کیفیت، منابع و روند</td><td>اصلاح برنامه و تصویب بهبود</td><td>گزارش عملکرد و برنامه ماه بعد</td></tr>
+<tr><td>فصلی</td><td>مأموریت و اثربخشی</td><td>نتایج پایدار، اثر، ظرفیت، ساختار و روند راهبردی</td><td>بازنگری جهت‌گیری و تحول</td><td>ارزیابی فصلی و اولویت‌های فصل بعد</td></tr>
+</tbody></table></div>
+<h3>ترتیب اهمیت اطلاعات در صفحه معاون</h3>
+<div class="decision-flow">
+<article><b>اثر بر مأموریت</b><small>آیا نتیجه کلیدی در خطر است؟</small></article><i>←</i>
+<article><b>فوریت و ریسک</b><small>چه زمانی برای مداخله باقی است؟</small></article><i>←</i>
+<article><b>اختیار و گزینه</b><small>چه تصمیمی در اختیار معاون است؟</small></article><i>←</i>
+<article><b>منابع و مسئول</b><small>چه کسی و با چه ظرفیتی اجرا می‌کند؟</small></article><i>←</i>
+<article><b>نتیجه</b><small>موفقیت چگونه اثبات می‌شود؟</small></article>
+</div>
+</section>
+<section class="portal-section" id="decision-record">
+<h2>۷. پرونده استاندارد تصمیم مدیریتی</h2>
+<p>هر موضوع تصمیم‌خواه باید یک پرونده یکتا داشته باشد؛ هشدار، ارجاع، مصوبه و اقدام اصلاحی به همان پرونده متصل می‌شوند و برای یک موضوع، گردش موازی ساخته نمی‌شود.</p>
+<div class="decision-grid">
+<article class="decision-card"><h3>الف) شناسنامه موضوع</h3><ul><li>شناسه یکتا، عنوان و شرح مسئله.</li><li>اداره مالک، اداره‌های همکار و درخواست‌کننده.</li><li>تاریخ ایجاد، سطح فوریت، محرمانگی و طبقه‌بندی.</li><li>پیوند به هدف، شاخص، پروژه، تعهد یا پرونده مرجع.</li></ul></article>
+<article class="decision-card"><h3>ب) شواهد و تحلیل</h3><ul><li>منبع داده، زمان استخراج و اعتبار اطلاعات.</li><li>خط مبنا، وضعیت فعلی و فاصله از هدف.</li><li>علت‌های محتمل و علت ریشه‌ای تأییدشده.</li><li>گزینه‌ها، پیامدها، هزینه و ریسک هر گزینه.</li></ul></article>
+<article class="decision-card"><h3>ج) تصمیم و ابلاغ</h3><ul><li>متن تصمیم و مرجع دارای اختیار.</li><li>مسئول اصلی، همکاران و تحویل‌دادنی.</li><li>موعد، منابع و شروط اجرا.</li><li>تاریخ ابلاغ و پیوند به مصوبه یا مکاتبه.</li></ul></article>
+<article class="decision-card"><h3>د) اجرا و اثربخشی</h3><ul><li>وضعیت، پیشرفت مستند و موانع.</li><li>تغییر موعد یا دامنه همراه با علت و تأیید.</li><li>معیار موفقیت و زمان سنجش اثر.</li><li>تأیید خاتمه، بازگشایی یا ارجاع مجدد.</li></ul></article>
+</div>
+<h3>وضعیت‌های استاندارد پرونده</h3>
+<p><span class="decision-tag">ثبت‌شده</span><span class="decision-tag">در حال بررسی</span><span class="decision-tag">آماده تصمیم</span><span class="decision-tag">تصمیم‌شده</span><span class="decision-tag">ابلاغ‌شده</span><span class="decision-tag">در حال اجرا</span><span class="decision-tag">نیازمند مداخله</span><span class="decision-tag">در انتظار تأیید نتیجه</span><span class="decision-tag">مختومه</span><span class="decision-tag">بازگشایی‌شده</span></p>
+</section>
+<section class="portal-section" id="alerts">
+<h2>۸. قواعد هشدار، اولویت و ارجاع</h2>
+<div class="decision-table-wrap"><table class="decision-table">
+<thead><tr><th>سطح</th><th>شرط نمونه</th><th>رفتار داشبورد</th><th>انتظار از مدیریت</th></tr></thead>
+<tbody>
+<tr><td>بحرانی</td><td>تهدید مأموریت، ریسک فوری، تعهد حیاتی معوق یا توقف اثرگذار</td><td>نمایش برجسته و اعلان به مسئول و سطح مجاز</td><td>بررسی فوری و ثبت تصمیم یا ارجاع</td></tr>
+<tr><td>بالا</td><td>انحراف مهم، تأخیر مؤثر یا ریسک با روند افزایشی</td><td>قرارگیری در اولویت روزانه و بسته جلسه</td><td>تعیین اقدام کنترلی و موعد</td></tr>
+<tr><td>متوسط</td><td>انحراف قابل کنترل یا نزدیک‌شدن به آستانه</td><td>نمایش در پایش دوره‌ای و گزارش اداره</td><td>پیگیری توسط مالک و تشدید در صورت تداوم</td></tr>
+<tr><td>اطلاع</td><td>تغییر عادی بدون نیاز به مداخله</td><td>ثبت در روند و گزارش، بدون اخلال در نمای اصلی</td><td>اقدام مدیریتی لازم نیست مگر با تغییر شرایط</td></tr>
+</tbody></table></div>
+<p><b>قاعده مهم:</b> آستانه‌ها باید برای هر شاخص و نوع تعهد جداگانه تصویب شوند. یک عدد یا درصد ثابت برای همه اداره‌ها معتبر نیست. هشدار خودکار صرفاً نشانه نیاز به بررسی است و به‌تنهایی حکم قصور، تخلف یا مبنای پرداخت و کسر مزایا محسوب نمی‌شود.</p>
+</section>
+<section class="portal-section" id="data-contract">
+<h2>۹. قرارداد داده موردنیاز برای هر قلم اطلاعاتی</h2>
+<p>برای آنکه تصمیم معاون بر داده قابل اتکا استوار باشد، هر داده‌ای که در نمای مدیریتی استفاده می‌شود باید حداقل مشخصات زیر را داشته باشد:</p>
+<div class="decision-table-wrap"><table class="decision-table">
+<thead><tr><th>مشخصه</th><th>الزام</th><th>کاربرد مدیریتی</th></tr></thead>
+<tbody>
+<tr><td>شناسه و منبع مرجع</td><td>شناسه پایدار و نشانی سامانه مالک</td><td>جلوگیری از ثبت تکراری و امکان ردیابی</td></tr>
+<tr><td>مالک داده</td><td>اداره و مسئول پاسخ‌گو</td><td>پیگیری اصلاح و تأیید داده</td></tr>
+<tr><td>زمان</td><td>تاریخ ایجاد، آخرین تغییر و دوره پوشش</td><td>تشخیص تازگی و مقایسه صحیح</td></tr>
+<tr><td>تعریف و واحد</td><td>تعریف روشن، واحد سنجش و قواعد محاسبه</td><td>جلوگیری از برداشت و مقایسه نادرست</td></tr>
+<tr><td>کیفیت</td><td>کامل‌بودن، اعتبار، مغایرت و وضعیت تأیید</td><td>سنجش قابلیت اتکا پیش از تصمیم</td></tr>
+<tr><td>محرمانگی</td><td>طبقه‌بندی و سطح دسترسی</td><td>حفاظت از اطلاعات حساس</td></tr>
+<tr><td>شواهد</td><td>پیوند سند، رکورد یا تأییدکننده</td><td>امکان رسیدگی و حسابرسی</td></tr>
+</tbody></table></div>
+</section>
+<section class="portal-section" id="acceptance">
+<h2>۱۰. معیار پذیرش نیازسنجی و تحویل به طراحی</h2>
+<ul class="performance-rules">
+<li>چهار سناریوی روزانه، هفتگی، ماهانه و فصلی به‌صورت مستقل تعریف شده باشند.</li>
+<li>برای هر سناریو، پرسش مدیریتی، داده موردنیاز، تصمیم و خروجی مشخص باشد.</li>
+<li>تمام تصمیم‌ها به پرونده یکتا، مالک اجرا، موعد و معیار نتیجه متصل باشند.</li>
+<li>مرز داده مرجع و داشبورد یکپارچه‌ساز روشن باشد و ثبت موازی ایجاد نشود.</li>
+<li>سطوح هشدار، آستانه‌ها و قواعد تشدید برای انواع داده قابل تنظیم باشند.</li>
+<li>منبع، مالک، تازگی و کیفیت داده در اطلاعات اثرگذار بر تصمیم قابل مشاهده باشد.</li>
+<li>نمای اصلی معاون بر اولویت‌ها و استثناها متمرکز باشد و جزئیات در لایه‌های بعد ارائه شود.</li>
+<li>گزارش ماهانه و فصلی امکان مقایسه روندی با ذکر محدودیت‌ها و تفاوت مأموریت اداره‌ها داشته باشد.</li>
+<li>هیچ تصمیم حساس منابع انسانی، انضباطی یا مالی بدون بررسی و تأیید انسانی و مقام مجاز اجرا نشود.</li>
+</ul>
+<h3>گام بعد از تصویب نیازسنجی</h3>
+<div class="decision-flow">
+<article><b>۱ · تأیید سناریوها</b><small>تثبیت پرسش‌ها و اولویت‌ها</small></article><i>←</i>
+<article><b>۲ · نقشه داده</b><small>تطبیق هر نیاز با منبع واقعی</small></article><i>←</i>
+<article><b>۳ · وایرفریم</b><small>طراحی صفحات و مسیرها</small></article><i>←</i>
+<article><b>۴ · نمونه اولیه</b><small>آزمون با سناریوهای واقعی</small></article><i>←</i>
+<article><b>۵ · پذیرش معاون</b><small>تأیید پیش از توسعه عملیاتی</small></article>
+</div>
+</section>
+<div class="performance-note"><b>مرزبندی:</b> این سند نیازمندی‌های تصمیم‌گیری را مشخص می‌کند و به‌تنهایی به معنای ساخت داشبورد عملیاتی یا اتصال داده‌های واقعی نیست. پس از تأیید نیازها، باید برای هر قلم اطلاعاتی منبع واقعی آن در هشت اداره و سامانه‌های مرجع شناسایی شود.</div>
+<footer class="portal-footer">معاونت هفت · نیازسنجی تصمیم‌گیری معاون</footer>
+</main>
+<script src="../../assets/js/center-tarhha-shell.js?v=tarhha-shell-20261129-2" defer></script>
+</body>
+</html>
