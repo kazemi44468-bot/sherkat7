@@ -11,9 +11,13 @@ const nav=[
 {id:'issues-plan',label:'طرح نظام مسائل معاونت',href:'issue-system.html',icon:'۰۱'},
 {id:'performance',label:'نظام اشراف عملکرد',href:'performance-plan.html',icon:'۰۲'}
 ]},
-{id:'topic-followups',label:'موضوعات پیگیری',href:'topic-followups.html',icon:'۰۳',children:[
-{id:'topic-followups-list',label:'فهرست موضوعات پیگیری',href:'topic-followups.html',icon:'۰۱'},
-{id:'executive-dashboard',label:'داشبورد مدیریتی معاون',href:'executive-dashboard-plan.html',icon:'۰۲'}
+{id:'decision-support',label:'نظام تصمیم‌سازی و پشتیبانی تصمیم',href:'#decision-support',icon:'۰۳',children:[
+{id:'decision-support-intro',label:'معرفی و چارچوب نظام',href:'decision-support-system.html',icon:'۰۱'},
+{id:'decision-needs',label:'نیازسنجی تصمیم‌گیری معاون',href:'executive-decision-needs.html',icon:'۰۲'},
+{id:'executive-dashboard',label:'طرح داشبورد مدیریتی معاون',href:'executive-dashboard-plan.html',icon:'۰۳'}
+]},
+{id:'topic-followups',label:'موضوعات پیگیری',href:'topic-followups.html',icon:'۰۴',children:[
+{id:'topic-followups-list',label:'فهرست موضوعات پیگیری',href:'topic-followups.html',icon:'۰۱'}
 ]},
 {id:'data-banks',label:'بانک‌های داده معاونت',href:'data-banks-intro.html',icon:'۰۴',children:[
 {id:'data-banks-intro',label:'معرفی بانک‌های داده',href:'data-banks-intro.html',icon:'۰۱'},
