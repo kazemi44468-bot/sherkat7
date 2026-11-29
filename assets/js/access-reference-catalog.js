@@ -33,6 +33,10 @@ const rolePermissions={
 'ROLE-SERVICE-IDENTITY':['api_read_scoped','api_write_scoped']
 };
 C.roles.forEach(r=>{r.permissions=rolePermissions[r.id]||[];});
+const faDigits=s=>String(s??'').replace(/\\d/g,n=>'۰۱۲۳۴۵۶۷۸۹'[Number(n)]);
+C.groups.forEach(g=>{g.name=faDigits(g.name);g.membership=faDigits(g.membership);});
+C.systems.forEach(x=>{x.name=faDigits(x.name);x.description=faDigits(x.description);});
+const permissionLabels={manage_platform:'مدیریت کل پلتفرم',manage_users:'مدیریت کاربران',manage_access:'مدیریت مجوزها',manage_schema:'مدیریت ساختار داده',manage_backup:'پشتیبان‌گیری و بازیابی',manage_integration:'مدیریت اتصال‌ها',review_requests:'بررسی درخواست دسترسی',assign_roles:'انتساب نقش',revoke_access:'لغو دسترسی',view_audit:'مشاهده سوابق ممیزی',view:'مشاهده',create:'ایجاد',edit:'ویرایش',approve:'تأیید',assign:'ارجاع و تخصیص',export_approved:'خروجی مجاز',comment:'ثبت نظر',attach:'پیوست مستند',edit_own_draft:'ویرایش پیش‌نویس خود',request_revision:'درخواست اصلاح',reject:'رد',refer:'ارجاع',aggregate:'تجمیع',analyze:'تحلیل',manage_config:'مدیریت پیکربندی',view_technical_logs:'مشاهده گزارش فنی',api_read_scoped:'خواندن API در دامنه',api_write_scoped:'ثبت API در دامنه',view_records_scoped:'مشاهده رکوردهای مجاز',export_audit:'خروجی سوابق ممیزی'};
 C.legacyMappings={
 groups:[
 {legacyId:'group-system-admin',canonicalIds:['GRP-TECH-ADMIN'],note:'پس از بررسی مسئولیت واقعی اعضا؛ دسترسی فنی و دسترسی مدیریت مجوز از هم تفکیک شود.'},
@@ -57,7 +61,7 @@ const columns={
  systems:[['id','شناسه دارایی'],['name','نام سامانه یا منبع'],['type','طبقه'],['path','مسیر'],['description','شرح و دامنه'],['status','وضعیت']]
 };
 const roleName=id=>C.roles.find(r=>r.id===id)?.name||id;
-function render(key){const q=$('catalog-search').value.trim().toLocaleLowerCase('fa');const rows=C[key].filter(x=>Object.values(x).join(' ').toLocaleLowerCase('fa').includes(q));$(key+'-body').innerHTML=rows.map(x=>'<tr>'+columns[key].map(([k])=>'<td>'+(k==='path'&&x[k]!=='—'?'<code>'+esc(x[k])+'</code>':k==='roleIds'?esc((x.roleIds||[]).map(roleName).join('، ')):k==='permissions'?esc((x.permissions||[]).join('، ')):esc(x[k]))+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="'+columns[key].length+'">موردی با این عبارت یافت نشد.</td></tr>';$('count-'+key).textContent=new Intl.NumberFormat('fa-IR').format(C[key].length);}
+function render(key){const q=$('catalog-search').value.trim().toLocaleLowerCase('fa');const rows=C[key].filter(x=>Object.values(x).join(' ').toLocaleLowerCase('fa').includes(q));$(key+'-body').innerHTML=rows.map(x=>'<tr>'+columns[key].map(([k])=>'<td>'+(k==='path'&&x[k]!=='—'?'<code>'+esc(x[k])+'</code>':k==='roleIds'?esc((x.roleIds||[]).map(roleName).join('، ')):k==='permissions'?esc((x.permissions||[]).map(p=>permissionLabels[p]||p).join('، ')):esc(x[k]))+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="'+columns[key].length+'">موردی با این عبارت یافت نشد.</td></tr>';$('count-'+key).textContent=new Intl.NumberFormat('fa-IR').format(C[key].length);}
 function exportCatalog(){const blob=new Blob([JSON.stringify(C,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=d.createElement('a');a.href=url;a.download='sherkat7-access-reference-catalog-v1.json';d.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);}
 function renderLegacy(){['groups','roles'].forEach(k=>{$('legacy-'+k+'-body').innerHTML=C.legacyMappings[k].map(x=>'<tr><td><code>'+esc(x.legacyId)+'</code></td><td>'+esc(x.canonicalIds.map(id=>k==='groups'?C.groups.find(g=>g.id===id)?.name||id:roleName(id)).join('، '))+'</td><td>'+esc(x.note)+'</td></tr>').join('');});}
 if($('catalog-search'))d.addEventListener('DOMContentLoaded',()=>{['groups','roles','systems'].forEach(render);renderLegacy();$('catalog-search').addEventListener('input',()=>['groups','roles','systems'].forEach(render));$('catalog-export').addEventListener('click',exportCatalog);});
