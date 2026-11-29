@@ -29,7 +29,7 @@ function syncOne(x){
  const digits=t=>String(t||'').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
  const audience=digits((x.owner||'')+' '+(x.beneficiaries||''));
  all.filter(v=>v.kind==='department').forEach(dep=>{
-  const n=String(dep.id||'').match(/(\\d+)$/)?.[1];if(!n)return;
+  const n=String(dep.id||'').match(/(\d+)$/)?.[1];if(!n)return;
   const fa=String(Number(n)).padStart(2,'0');
   if(audience.includes('اداره '+fa)||audience.includes('اداره '+n))links.push(dep.id);
  });
