@@ -2,21 +2,21 @@
 const d=document,w=window;
 const $=id=>d.getElementById(id);
 const statusText=(id,msg)=>{const el=$(id);if(el)el.textContent=msg};
-const owners=['مرکز راهبری','مرکز راهبری و اداره مجری','اداره ۰۱','اداره ۰۲','اداره ۰۳','اداره ۰۴','اداره ۰۵','اداره ۰۶','اداره ۰۷','اداره ۰۸'];
+const nextNumberKey='sherkat7.bank-registry.next-number.v1';\nconst legacyCodeMap={"S7-CC-BNK-001":"100","S7-CC-BNK-002":"101","S7-CC-BNK-003":"102","S7-CC-BNK-004":"103","S7-CC-BNK-005":"104","S7-CC-BNK-006":"105","S7-01-BNK-001":"106","S7-06-BNK-001":"107","S7-CC-BNK-007":"108","S7-01-BNK-002":"109","S7-01-BNK-003":"110","S7-02-BNK-001":"111","S7-02-BNK-002":"112","S7-03-BNK-001":"113","S7-04-BNK-001":"114","S7-07-BNK-001":"115","S7-08-BNK-001":"116","S7-01-BNK-004":"117","S7-01-BNK-005":"118","S7-01-BNK-006":"119","S7-02-BNK-003":"120"};\nconst owners=['مرکز راهبری','مرکز راهبری و اداره مجری','اداره ۰۱','اداره ۰۲','اداره ۰۳','اداره ۰۴','اداره ۰۵','اداره ۰۶','اداره ۰۷','اداره ۰۸'];
 const proposed=[
-{id:'bank-interaction-tracker',code:'S7-CC-BNK-007',title:'بانک پیگیری تعاملات با اداره‌ها',owner:'مرکز راهبری',description:'جلسات، مراحل شناخت، توافق‌ها و پیشرفت تعامل با هشت اداره',topic:'ثبت جلسات، مراحل بررسی، مسئول پیگیری، جمع‌بندی و وضعیت اقدام با هر اداره',scope:'مشترک',status:'فعال',links:['department-01','department-02','department-03','department-04','department-05','department-06','department-07','department-08']},
-{id:'bank-assets-01',code:'S7-01-BNK-002',title:'بانک اموال و تجهیزات',owner:'اداره ۰۱',description:'دارایی‌ها، تحویل، تحول، محل استقرار و وضعیت تجهیزات',topic:'شناسنامه اموال، تخصیص، تحویل و تحول، تعمیر و اسقاط',scope:'تخصصی',status:'پیشنهادی',links:['department-01','bank-people']},
-{id:'bank-missions-01',code:'S7-01-BNK-003',title:'بانک مأموریت‌ها و احکام اداری',owner:'اداره ۰۱',description:'درخواست‌ها، احکام، مأموریت‌ها و سوابق اداری مرتبط',topic:'ثبت درخواست، مجوز، حکم، گزارش انجام و سوابق اداری',scope:'تخصصی',status:'پیشنهادی',links:['department-01','bank-people']},
-{id:'bank-procedures-02',code:'S7-02-BNK-001',title:'بانک شیوه‌نامه‌ها و فرایندها',owner:'اداره ۰۲',description:'شیوه‌نامه‌ها، گردش تصویب، فرایندها و نسخه‌های معتبر',topic:'تهیه، بررسی، ارسال، تصویب، ابلاغ و بازنگری اسناد و فرایندها',scope:'تخصصی',status:'پیشنهادی',links:['department-02','process-improvement']},
-{id:'bank-ideas-02',code:'S7-02-BNK-002',title:'بانک طرح‌ها و ایده‌ها',owner:'اداره ۰۲',description:'ایده‌ها، پیشنهادها، ارزیابی، تصمیم و مسیر توسعه',topic:'ثبت ایده، بررسی کارشناسی، اولویت‌بندی، تصویب و پیگیری اجرا',scope:'تخصصی',status:'پیشنهادی',links:['department-02','bank-projects','bank-knowledge']},
-{id:'bank-field-03',code:'S7-03-BNK-001',title:'بانک عملیات پارکبان و معبربانان',owner:'اداره ۰۳',description:'عملیات میدانی، نیروها، محدوده‌ها و گزارش‌های خدمت',topic:'ثبت عملیات، تخصیص نیرو، محدوده خدمت، عملکرد و رخدادهای میدانی',scope:'تخصصی',status:'پیشنهادی',links:['department-03','bank-performance']},
-{id:'bank-facilities-04',code:'S7-04-BNK-001',title:'بانک تأسیسات و نگهداری',owner:'اداره ۰۴',description:'تجهیزات، درخواست تعمیر، سرویس و سوابق نگهداری',topic:'شناسنامه تأسیسات، برنامه نگهداری، خرابی، تعمیر و هزینه‌ها',scope:'تخصصی',status:'پیشنهادی',links:['department-04','bank-projects']},
-{id:'bank-waste-07',code:'S7-07-BNK-001',title:'بانک عملیات پسماند و بازیافت',owner:'اداره ۰۷',description:'عملیات جمع‌آوری، انتقال، نگهداری و بازیافت',topic:'ثبت عملیات، مسیرها، ظرفیت، مقدار، کیفیت و خروجی بازیافت',scope:'تخصصی',status:'پیشنهادی',links:['department-07','bank-performance']},
-{id:'bank-inspection-08',code:'S7-08-BNK-001',title:'بانک بازرسی و تحقیقات محلی',owner:'اداره ۰۸',description:'بازرسی‌ها، مأموریت‌های میدانی، یافته‌ها و پیگیری اصلاح',topic:'برنامه بازرسی، گزارش، مستندات، ارجاع، پاسخ و نتیجه رسیدگی',scope:'تخصصی',status:'پیشنهادی',links:['department-08','bank-issues','bank-performance']},
-{id:'bank-fleet-01',code:'S7-01-BNK-004',title:'بانک خودرو و ناوگان',owner:'اداره ۰۱',description:'شناسنامه خودروها و موتورسیکلت‌ها، تخصیص، بیمه و سرویس',topic:'مشخصات ناوگان، تحویل و تحول، کارکرد، بیمه، سرویس، تعمیرات و برنامه نوسازی',scope:'تخصصی',status:'پیشنهادی',links:['department-01','bank-assets-01','bank-performance']},
-{id:'bank-finance-01',code:'S7-01-BNK-005',title:'بانک امور مالی و هزینه‌ها',owner:'اداره ۰۱',description:'اعتبارات، هزینه‌ها، اسناد مالی و گزارش‌های مالی',topic:'ثبت درخواست و تعهد مالی، اسناد، پرداخت‌ها، هزینه‌ها و گزارش کنترل مالی',scope:'تخصصی',status:'پیشنهادی',links:['department-01','bank-actions','bank-performance']},
-{id:'bank-compensation-01',code:'S7-01-BNK-006',title:'بانک اضافه‌کار و کارانه',owner:'اداره ۰۱',description:'کارکرد، مستندات، تأییدها و محاسبات پرداخت‌های انگیزشی',topic:'ثبت کارکرد و مستندات، کنترل سقف‌ها، تأیید مدیران و سوابق پرداخت اضافه‌کار و کارانه',scope:'تخصصی',status:'پیشنهادی',links:['department-01','bank-people','bank-performance']},
-{id:'bank-training-02',code:'S7-02-BNK-003',title:'بانک آموزش و توانمندسازی',owner:'اداره ۰۲',description:'نیازسنجی آموزشی، دوره‌ها، حضور و ارزیابی اثربخشی',topic:'نیازسنجی، برنامه آموزشی، دوره‌ها، مدرس، حضور، گواهی و ارزیابی اثربخشی',scope:'تخصصی',status:'پیشنهادی',links:['department-02','bank-knowledge','bank-performance']}
+{id:'bank-interaction-tracker',code:'108',title:'بانک پیگیری تعاملات با اداره‌ها',owner:'مرکز راهبری',description:'جلسات، مراحل شناخت، توافق‌ها و پیشرفت تعامل با هشت اداره',topic:'ثبت جلسات، مراحل بررسی، مسئول پیگیری، جمع‌بندی و وضعیت اقدام با هر اداره',scope:'مشترک',status:'فعال',links:['department-01','department-02','department-03','department-04','department-05','department-06','department-07','department-08']},
+{id:'bank-assets-01',code:'109',title:'بانک اموال و تجهیزات',owner:'اداره ۰۱',description:'دارایی‌ها، تحویل، تحول، محل استقرار و وضعیت تجهیزات',topic:'شناسنامه اموال، تخصیص، تحویل و تحول، تعمیر و اسقاط',scope:'تخصصی',status:'پیشنهادی',links:['department-01','bank-people']},
+{id:'bank-missions-01',code:'110',title:'بانک مأموریت‌ها و احکام اداری',owner:'اداره ۰۱',description:'درخواست‌ها، احکام، مأموریت‌ها و سوابق اداری مرتبط',topic:'ثبت درخواست، مجوز، حکم، گزارش انجام و سوابق اداری',scope:'تخصصی',status:'پیشنهادی',links:['department-01','bank-people']},
+{id:'bank-procedures-02',code:'111',title:'بانک شیوه‌نامه‌ها و فرایندها',owner:'اداره ۰۲',description:'شیوه‌نامه‌ها، گردش تصویب، فرایندها و نسخه‌های معتبر',topic:'تهیه، بررسی، ارسال، تصویب، ابلاغ و بازنگری اسناد و فرایندها',scope:'تخصصی',status:'پیشنهادی',links:['department-02','process-improvement']},
+{id:'bank-ideas-02',code:'112',title:'بانک طرح‌ها و ایده‌ها',owner:'اداره ۰۲',description:'ایده‌ها، پیشنهادها، ارزیابی، تصمیم و مسیر توسعه',topic:'ثبت ایده، بررسی کارشناسی، اولویت‌بندی، تصویب و پیگیری اجرا',scope:'تخصصی',status:'پیشنهادی',links:['department-02','bank-projects','bank-knowledge']},
+{id:'bank-field-03',code:'113',title:'بانک عملیات پارکبان و معبربانان',owner:'اداره ۰۳',description:'عملیات میدانی، نیروها، محدوده‌ها و گزارش‌های خدمت',topic:'ثبت عملیات، تخصیص نیرو، محدوده خدمت، عملکرد و رخدادهای میدانی',scope:'تخصصی',status:'پیشنهادی',links:['department-03','bank-performance']},
+{id:'bank-facilities-04',code:'114',title:'بانک تأسیسات و نگهداری',owner:'اداره ۰۴',description:'تجهیزات، درخواست تعمیر، سرویس و سوابق نگهداری',topic:'شناسنامه تأسیسات، برنامه نگهداری، خرابی، تعمیر و هزینه‌ها',scope:'تخصصی',status:'پیشنهادی',links:['department-04','bank-projects']},
+{id:'bank-waste-07',code:'115',title:'بانک عملیات پسماند و بازیافت',owner:'اداره ۰۷',description:'عملیات جمع‌آوری، انتقال، نگهداری و بازیافت',topic:'ثبت عملیات، مسیرها، ظرفیت، مقدار، کیفیت و خروجی بازیافت',scope:'تخصصی',status:'پیشنهادی',links:['department-07','bank-performance']},
+{id:'bank-inspection-08',code:'116',title:'بانک بازرسی و تحقیقات محلی',owner:'اداره ۰۸',description:'بازرسی‌ها، مأموریت‌های میدانی، یافته‌ها و پیگیری اصلاح',topic:'برنامه بازرسی، گزارش، مستندات، ارجاع، پاسخ و نتیجه رسیدگی',scope:'تخصصی',status:'پیشنهادی',links:['department-08','bank-issues','bank-performance']},
+{id:'bank-fleet-01',code:'117',title:'بانک خودرو و ناوگان',owner:'اداره ۰۱',description:'شناسنامه خودروها و موتورسیکلت‌ها، تخصیص، بیمه و سرویس',topic:'مشخصات ناوگان، تحویل و تحول، کارکرد، بیمه، سرویس، تعمیرات و برنامه نوسازی',scope:'تخصصی',status:'پیشنهادی',links:['department-01','bank-assets-01','bank-performance']},
+{id:'bank-finance-01',code:'118',title:'بانک امور مالی و هزینه‌ها',owner:'اداره ۰۱',description:'اعتبارات، هزینه‌ها، اسناد مالی و گزارش‌های مالی',topic:'ثبت درخواست و تعهد مالی، اسناد، پرداخت‌ها، هزینه‌ها و گزارش کنترل مالی',scope:'تخصصی',status:'پیشنهادی',links:['department-01','bank-actions','bank-performance']},
+{id:'bank-compensation-01',code:'119',title:'بانک اضافه‌کار و کارانه',owner:'اداره ۰۱',description:'کارکرد، مستندات، تأییدها و محاسبات پرداخت‌های انگیزشی',topic:'ثبت کارکرد و مستندات، کنترل سقف‌ها، تأیید مدیران و سوابق پرداخت اضافه‌کار و کارانه',scope:'تخصصی',status:'پیشنهادی',links:['department-01','bank-people','bank-performance']},
+{id:'bank-training-02',code:'120',title:'بانک آموزش و توانمندسازی',owner:'اداره ۰۲',description:'نیازسنجی آموزشی، دوره‌ها، حضور و ارزیابی اثربخشی',topic:'نیازسنجی، برنامه آموزشی، دوره‌ها، مدرس، حضور، گواهی و ارزیابی اثربخشی',scope:'تخصصی',status:'پیشنهادی',links:['department-02','bank-knowledge','bank-performance']}
 ];
 let api=null,records=[],editing=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -66,7 +66,7 @@ function openEditor(id=null){
  $('bank-editor').hidden=false;
  $('editor-title').textContent=x?'ویرایش شناسنامه بانک':'ثبت بانک جدید';
  $('bank-title').value=x?.title||'';
- $('bank-code').value=x?.code||nextCode('مرکز راهبری');
+ $('bank-code').value=x?.code||nextCode();
  $('bank-owner').value=x?.owner||'مرکز راهبری';
  $('bank-scope').value=x?.scope||'مشترک';
  $('bank-topic').value=x?.topic||x?.description||'';
@@ -78,12 +78,14 @@ function openEditor(id=null){
 }
 function closeEditor(){editing=null;$('bank-form').reset();$('bank-editor').hidden=true;statusText('form-status','')}
 $('new-bank').addEventListener('click',()=>openEditor());
+$('show-cards')?.addEventListener('click',()=>{viewMode='cards';$('show-cards').setAttribute('aria-pressed','true');$('show-table').setAttribute('aria-pressed','false');render()});
+$('show-table')?.addEventListener('click',()=>{viewMode='table';$('show-cards').setAttribute('aria-pressed','false');$('show-table').setAttribute('aria-pressed','true');render()});
 $('cancel-edit').addEventListener('click',closeEditor);
-$('bank-owner').addEventListener('change',()=>{if(!editing)$('bank-code').value=nextCode($('bank-owner').value)});
+
 $('bank-form').addEventListener('submit',e=>{
  e.preventDefault();
  const title=$('bank-title').value.trim(),code=$('bank-code').value.trim().toUpperCase();
- if(!title||!code||!$('bank-topic').value.trim()){statusText('form-status','نام، کد و موضوع بانک الزامی است.');return}
+ if(!title||!/^\\d{3}$/.test(code)||!$('bank-topic').value.trim()){statusText('form-status','نام و موضوع بانک الزامی است و شناسه باید عدد انگلیسی سه‌رقمی باشد.');return}
  if(records.some(x=>x.code===code&&x.id!==editing)){statusText('form-status','این کد قبلاً برای بانک دیگری ثبت شده است.');return}
  const old=editing?records.find(x=>x.id===editing):null;
  const links=[...$('bank-relations').querySelectorAll('input:checked')].map(x=>x.value);
@@ -105,11 +107,11 @@ async function importBackup(file){
  try{
   const payload=JSON.parse(await file.text());
   if(!payload||payload.format!=='sherkat7-bank-registry'||payload.version!==1||!Array.isArray(payload.data)||!payload.data.every(x=>x&&x.kind==='bank'&&x.id&&x.title&&x.code&&Array.isArray(x.links))){statusText('registry-status','فایل معتبر نیست؛ اطلاعات فعلی تغییری نکرد.');return}
-  const incomingCodes=payload.data.map(x=>x.code);
+  const incomingCodes=payload.data.map(x=>x.code);\n  if(!incomingCodes.every(x=>/^\\d{3}$/.test(String(x)))){statusText('registry-status','شناسه همه بانک‌ها باید عدد انگلیسی سه‌رقمی باشد؛ اطلاعات فعلی حفظ شد.');return}
   if(new Set(incomingCodes).size!==incomingCodes.length||payload.data.some(x=>records.some(current=>current.code===x.code&&current.id!==x.id))){statusText('registry-status','در فایل کد تکراری یا متعارض وجود دارد؛ اطلاعات فعلی حفظ شد.');return}
   if(!w.confirm('بانک‌های داخل فایل به دفتر فعلی اضافه یا با رکورد هم‌کد خود به‌روزرسانی می‌شوند. ادامه می‌دهید؟'))return;
   let restored=0;for(const x of payload.data){if(!api.register('bank',x))break;restored++}
-  render();statusText('registry-status',restored===payload.data.length?'بازیابی انجام شد؛ '+fa(restored)+' شناسنامه در دفتر محلی ثبت شد.':'بازیابی ناقص ماند؛ '+fa(restored)+' شناسنامه ثبت شد. فضای ذخیره‌سازی را بررسی کنید.');
+  try{localStorage.setItem(nextNumberKey,String(Math.max(...payload.data.map(x=>Number(x.code)||99))+1))}catch(e){}\n  render();statusText('registry-status',restored===payload.data.length?'بازیابی انجام شد؛ '+fa(restored)+' شناسنامه در دفتر محلی ثبت شد.':'بازیابی ناقص ماند؛ '+fa(restored)+' شناسنامه ثبت شد. فضای ذخیره‌سازی را بررسی کنید.');
  }catch(e){statusText('registry-status','خواندن فایل ممکن نشد؛ فایل JSON را بررسی کنید.')}
 }
 $('export-banks').addEventListener('click',exportBackup);
