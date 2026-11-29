@@ -24,9 +24,10 @@ const fa=n=>Number(n||0).toLocaleString('fa-IR');
 const norm=s=>String(s||'').trim().toLocaleLowerCase('fa');
 const getBanks=()=>api.all().filter(x=>x.kind==='bank');
 function ensureSeed(){
- const existing=getBanks();
- proposed.forEach(item=>{if(!existing.some(x=>x.id===item.id))api.register('bank',item)});
+ const existing=getBanks();let failed=false;
+ proposed.forEach(item=>{if(!existing.some(x=>x.id===item.id)&&!api.register('bank',item))failed=true});
  records=getBanks();
+ if(failed)statusText('registry-status','ذخیره برخی بانک‌های پایه در حافظه محلی انجام نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کنید.');
 }
 function labelFor(x){return x.code?x.code+' · '+x.title:x.title}
 function render(){
@@ -107,8 +108,8 @@ async function importBackup(file){
   const incomingCodes=payload.data.map(x=>x.code);
   if(new Set(incomingCodes).size!==incomingCodes.length||payload.data.some(x=>records.some(current=>current.code===x.code&&current.id!==x.id))){statusText('registry-status','در فایل کد تکراری یا متعارض وجود دارد؛ اطلاعات فعلی حفظ شد.');return}
   if(!w.confirm('بانک‌های داخل فایل به دفتر فعلی اضافه یا با رکورد هم‌کد خود به‌روزرسانی می‌شوند. ادامه می‌دهید؟'))return;
-  for(const x of payload.data)api.register('bank',x);
-  render();statusText('registry-status','بازیابی انجام شد؛ '+fa(payload.data.length)+' شناسنامه بررسی و در دفتر محلی ثبت شد.');
+  let restored=0;for(const x of payload.data){if(!api.register('bank',x))break;restored++}
+  render();statusText('registry-status',restored===payload.data.length?'بازیابی انجام شد؛ '+fa(restored)+' شناسنامه در دفتر محلی ثبت شد.':'بازیابی ناقص ماند؛ '+fa(restored)+' شناسنامه ثبت شد. فضای ذخیره‌سازی را بررسی کنید.');
  }catch(e){statusText('registry-status','خواندن فایل ممکن نشد؛ فایل JSON را بررسی کنید.')}
 }
 $('export-banks').addEventListener('click',exportBackup);
