@@ -23,7 +23,7 @@ const fa=n=>Number(n||0).toLocaleString('fa-IR');
 const norm=s=>String(s||'').trim().toLocaleLowerCase('fa');
 const msg=(id,value)=>{const el=$(id);if(el)el.textContent=value};
 const getBanks=()=>api.all().filter(x=>x.kind==='bank');
-function nextCode(){const max=records.reduce((n,x)=>Math.max(n,Number(x.code)||0),99);let n=max+1;try{n=Math.max(n,Number(localStorage.getItem(storageKey)||n))}catch(e){}return String(n).padStart(3,'0')}
+function nextCode(){const max=records.reduce((n,x)=>Math.max(n,Number(x.code)||0),99);let n=max+1;try{n=Math.max(n,Number(localStorage.getItem(storageKey)||n))}catch(e){}return n>999?'':String(n).padStart(3,'0')}
 function ensureSeed(){
  let current=getBanks(),failed=false;
  current.forEach(x=>{const code=legacyCodes[x.code];if(code&&!api.register('bank',{...x,code}))failed=true});
@@ -66,12 +66,12 @@ function relationChoices(selected=[]){
 function openEditor(id=null){
  editing=id;const x=id?records.find(y=>y.id===id):null;
  $('bank-editor').hidden=false;$('editor-title').textContent=x?'ویرایش شناسنامه بانک':'ثبت بانک جدید';
- $('bank-title').value=x?.title||'';$('bank-code').value=x?.code||nextCode();$('bank-owner').value=x?.owner||'مرکز راهبری';
+ $('bank-title').value=x?.title||'';$('bank-code').value=x?.code||nextCode();$('bank-code').disabled=Boolean(x);$('bank-owner').value=x?.owner||'مرکز راهبری';
  $('bank-scope').value=x?.scope||'مشترک';$('bank-topic').value=x?.topic||x?.description||'';
  $('bank-status').value=x?.status||'پیشنهادی';$('bank-module').value=x?.module||'';
  relationChoices(x?.links||[]);msg('form-status','');$('registry-editor').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function closeEditor(){editing=null;$('bank-form').reset();$('bank-editor').hidden=true;msg('form-status','')}
+function closeEditor(){editing=null;$('bank-form').reset();$('bank-code').disabled=false;$('bank-editor').hidden=true;msg('form-status','')}
 function exportBackup(){
  const payload={format:'sherkat7-bank-registry',version:1,createdAt:new Date().toISOString(),data:records};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=d.createElement('a');
@@ -83,7 +83,7 @@ async function importBackup(file){
   const payload=JSON.parse(await file.text());
   if(!payload||payload.format!=='sherkat7-bank-registry'||payload.version!==1||!Array.isArray(payload.data)||!payload.data.every(x=>x&&x.kind==='bank'&&x.id&&x.title&&x.code&&Array.isArray(x.links))){msg('registry-status','فایل معتبر نیست؛ اطلاعات فعلی تغییری نکرد.');return}
   const codes=payload.data.map(x=>String(x.code));
-  if(!codes.every(x=>x.length===3&&/^[0-9]+$/.test(x)&&Number(x)>=100)){msg('registry-status','شناسه همه بانک‌ها باید عدد انگلیسی سه‌رقمی از 100 به بالا باشد؛ اطلاعات فعلی حفظ شد.');return}
+  if(!codes.every(x=>x.length===3&&/^[0-9]+$/.test(x)&&Number(x)>=100&&Number(x)<=999)){msg('registry-status','شناسه همه بانک‌ها باید عدد انگلیسی سه‌رقمی از 100 به بالا باشد؛ اطلاعات فعلی حفظ شد.');return}
   if(new Set(codes).size!==codes.length||payload.data.some(x=>records.some(y=>y.code===x.code&&y.id!==x.id))){msg('registry-status','در فایل کد تکراری یا متعارض وجود دارد؛ اطلاعات فعلی حفظ شد.');return}
   if(!w.confirm('بانک‌های داخل فایل به دفتر فعلی اضافه یا با رکورد هم‌ شناسه خود به‌روزرسانی می‌شوند. ادامه می‌دهید؟'))return;
   let restored=0;for(const x of payload.data){if(!api.register('bank',x))break;restored++}
@@ -101,7 +101,7 @@ function init(){
  $('cancel-edit').addEventListener('click',closeEditor);
  $('bank-form').addEventListener('submit',e=>{
   e.preventDefault();const title=$('bank-title').value.trim(),code=$('bank-code').value.trim();
-  if(!title||code.length!==3||!/^[0-9]+$/.test(code)||Number(code)<100||!$('bank-topic').value.trim()){msg('form-status','نام و موضوع بانک الزامی است و شناسه باید عدد انگلیسی سه‌رقمی از 100 به بالا باشد.');return}
+  if(!title||code.length!==3||!/^[0-9]+$/.test(code)||Number(code)<100||Number(code)>999||!$('bank-topic').value.trim()){msg('form-status','نام و موضوع بانک الزامی است و شناسه باید عدد انگلیسی سه‌رقمی از 100 به بالا باشد.');return}
   if(records.some(x=>x.code===code&&x.id!==editing)){msg('form-status','این شناسه قبلاً برای بانک دیگری ثبت شده است.');return}
   const old=editing?records.find(x=>x.id===editing):null,links=[...$('bank-relations').querySelectorAll('input:checked')].map(x=>x.value);
   const record={id:old?.id||'bank-'+Date.now().toString(36),kind:'bank',code,title,owner:$('bank-owner').value,ownerUnit:$('bank-owner').value,scope:$('bank-scope').value,status:$('bank-status').value,topic:$('bank-topic').value.trim(),description:$('bank-topic').value.trim(),module:$('bank-module').value.trim(),links};
