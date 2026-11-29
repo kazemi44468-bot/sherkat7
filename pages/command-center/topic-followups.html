@@ -146,7 +146,43 @@ const fa=n=>Number(n||0).toLocaleString('fa-IR');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const seedRecord={id:'TOP-MX1GCT4M',title:'مدیریت شفاف و راحت اضافه کاری معاونت',source:'درخواست مستقیم معاون',priority:'متوسط',status:'در حال بررسی',owner:'خودم',department:'اداره یکم',date:'',due:'',need:'مشخص شدن وضعیت واقعی و امار واقعی اضافه کاری های پرسنل ادارات و معاونت. شفافیت در میزان عملکرد و حضور و نمره رضایت بخش در میزان عملکرد یا کمیت حضور',outcome:'یک فایل اکسل یا سامانه تخصصی اضافه کار که بتواند نموداری لحظه ای عملکرد مربوطه رو در ماه یا ماهای گذشته و تفکییک اداره ها نمایش بده',scenario:'1- ترسیم نیازمندی ها\\n2-پیاده سازی در اکسل\\n3 پیاده سازی در سامانه\\n4-راه اندازی و اجرای تستی در اداره و بررسی بازخوردها و عملکرد\\n5- ارانه اموزش های لازم و اطلاع رسانی در سطح معاونت\\n6-راه اندازی و اجرای کامل در معاونت',next:'',doneStages:['شناخت و جمع‌آوری اطلاعات','تحلیل و تعیین مسئله'],updatedAt:'2026-11-29T06:22:44.855Z'};
 const seedFlag='sherkat7.command-center.topic-followups.seed.v1';
-const read=()=>{try{const x=JSON.parse(localStorage.getItem(key)||'[]');records=Array.isArray(x)?x:[]}catch(e){records=[]}try{if(localStorage.getItem(seedFlag)!=='1'){if(!records.some(x=>x&&x.id===seedRecord.id)){records.unshift(seedRecord);localStorage.setItem(key,JSON.stringify(records))}localStorage.setItem(seedFlag,'1')}}catch(e){if(!records.some(x=>x&&x.id===seedRecord.id))records.unshift(seedRecord)}};
+const dashboardSeed={
+ id:'TOP-EXEC-DASHBOARD',
+ title:'داشبورد مدیریتی معاون',
+ source:'نیاز راهبردی معاونت',
+ priority:'بالا',
+ status:'در حال برنامه‌ریزی',
+ owner:'مرکز اشراف، راهبری و بهبود عملکرد',
+ department:'مرکز اشراف',
+ date:'',
+ due:'',
+ need:'ایجاد یک داشبورد مدیریتی یکپارچه و روزآمد برای معاونت هفت تا معاون بتواند وضعیت عملکرد اداره‌ها، اولویت‌ها، موضوعات باز، تصمیم‌ها، تعهدات، ریسک‌ها، اقدامات معوق و نتایج را در یک نمای مدیریتی مشاهده کند و از تصویر کلان به پرونده‌ها و مستندات برسد.',
+ outcome:'داشبورد مدیریتی معاون با نماهای کل معاونت و اداره‌ها، شاخص‌های معتبر، هشدارها، پیگیری تصمیم‌ها و امکان مشاهده شواهد و گزارش‌های دوره‌ای.',
+ scenario:'نیازسنجی و تعیین پرسش‌های مدیریتی؛ طراحی معماری داده و شاخص‌ها؛ اتصال بانک‌ها و ماژول‌های عملیاتی؛ طراحی و پیاده‌سازی داشبورد؛ آزمون صحت داده و دسترسی‌ها؛ راه‌اندازی آزمایشی؛ آموزش و استقرار؛ پایش و بهبود مستمر.',
+ next:'تکمیل نیازسنجی مدیریتی و تعیین منابع داده و شاخص‌های مصوب.',
+ doneStages:[],
+ updatedAt:new Date().toISOString()
+};
+const dashboardSeedFlag='sherkat7.command-center.topic-followups.dashboard-seed.v1';
+const read=()=>{
+ try{const x=JSON.parse(localStorage.getItem(key)||'[]');records=Array.isArray(x)?x:[]}catch(e){records=[]}
+ try{
+  if(localStorage.getItem(seedFlag)!=='1'){
+   if(!records.some(x=>x&&x.id===seedRecord.id)){records.unshift(seedRecord);localStorage.setItem(key,JSON.stringify(records))}
+   localStorage.setItem(seedFlag,'1');
+  }
+  if(localStorage.getItem(dashboardSeedFlag)!=='1'){
+   if(!records.some(x=>x&&x.id===dashboardSeed.id)){
+    records.unshift(dashboardSeed);
+    localStorage.setItem(key,JSON.stringify(records));
+   }
+   localStorage.setItem(dashboardSeedFlag,'1');
+  }
+ }catch(e){
+  if(!records.some(x=>x&&x.id===seedRecord.id))records.unshift(seedRecord);
+  if(!records.some(x=>x&&x.id===dashboardSeed.id))records.unshift(dashboardSeed);
+ }
+};
 const save=()=>{localStorage.setItem(key,JSON.stringify(records));render()};
 const progress=x=>{const a=Array.isArray(x.doneStages)?x.doneStages:[];return Math.round(a.length/stages.length*100)};
 const badgeClass=p=>p==='فوری'?'urgent':p==='بالا'?'high':'';
