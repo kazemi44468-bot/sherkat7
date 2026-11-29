@@ -158,7 +158,7 @@ const architectureRoot=d.getElementById('relationship-map');
  let nodes=[],before=[];
  const collect=()=>{
   nodes=[...d.querySelectorAll(selector)].filter(el=>{
-   if(el.closest('form,[hidden],.topic-card,.topic-toolbar,.topic-summary,.map-node-list,.sp-page-edit-tools,[contenteditable="true"]'))return false;
+   if(el.closest('form,[hidden],.topic-card,.topic-toolbar,.topic-summary,.map-node-list,.registry-card,.process-card,.workbook-card,.interaction-card,.map-node,.sp-page-edit-tools,[contenteditable="true"]'))return false;
    if(el.querySelector('input,textarea,select,button'))return false;
    return el.textContent.trim().length>0;
   });
