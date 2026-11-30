@@ -55,6 +55,36 @@
 .bank-intro-page .classification-grid span{display:block;color:#778176;font-size:9.5px;line-height:1.9}
 @media(max-width:760px){.bank-intro-page .benefit-grid,.bank-intro-page .classification-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bank-intro-page .intro-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.bank-intro-page .governance{grid-template-columns:1fr}}
 @media(max-width:560px){.bank-intro-page .intro-grid,.bank-intro-page .rule-list{grid-template-columns:1fr}.bank-intro-page .benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.bank-intro-page .intro-flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 12px}
+.bank-intro-page .flow-step{min-height:116px;align-items:flex-start;text-align:right;padding:13px 14px 12px 12px;border-radius:12px;background:#fff;box-shadow:0 3px 12px rgba(55,72,58,.035);border-top:3px solid #a9b49f}
+.bank-intro-page .flow-step:nth-child(6),.bank-intro-page .flow-step:nth-child(7),.bank-intro-page .flow-step:nth-child(8){border-top-color:#b49a68}
+.bank-intro-page .flow-step:nth-child(9){border-top-color:#6f8a75;background:#f7faf6}
+.bank-intro-page .flow-step b{width:27px;height:27px;margin-bottom:8px;background:#f1eee5;color:#7d6944;font-size:11px}
+.bank-intro-page .flow-step strong{font-size:11px;color:#40574a}
+.bank-intro-page .flow-step small{font-size:9.5px;line-height:1.85;text-align:right}
+.bank-intro-page .flow-stage-tag{display:inline-block;margin-top:7px;padding:3px 7px;border-radius:5px;background:#f5f6f1;color:#687767;font-size:8.5px}
+.bank-intro-page .access-matrix-heading{display:flex;align-items:center;gap:10px;margin:19px 0 9px}
+.bank-intro-page .access-matrix-heading:before{content:"";width:4px;height:25px;border-radius:4px;background:#b49a68}
+.bank-intro-page .access-matrix-heading h3{margin:0;font-family:Shekasteh,TarhhaBody,serif;font-size:22px;font-weight:400;color:#40574a;line-height:1.7}
+.bank-intro-page .access-matrix-shell{overflow:hidden;border:1px solid #e1e6dd;border-radius:13px;background:#fff;box-shadow:0 4px 15px rgba(55,72,58,.045)}
+.bank-intro-page .access-matrix-caption{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 14px;background:#f7f8f4;border-bottom:1px solid #e8ece5;color:#5b6b5d;font-size:9.5px}
+.bank-intro-page .access-matrix-caption b{color:#40574a;font-size:10.5px}
+.bank-intro-page .access-matrix-scroll{overflow-x:auto}
+.bank-intro-page table.access-matrix{width:100%;min-width:790px;border-collapse:separate;border-spacing:0;font-size:9.5px;line-height:1.9}
+.bank-intro-page .access-matrix th{padding:10px 9px;background:#f2f5ef;color:#4c6252;text-align:right;white-space:nowrap;font-size:9px;border-bottom:1px solid #e3e9df}
+.bank-intro-page .access-matrix td{padding:11px 9px;color:#687469;text-align:right;vertical-align:top;border-bottom:1px solid #edf0eb}
+.bank-intro-page .access-matrix tbody tr:last-child td{border-bottom:0}
+.bank-intro-page .access-matrix tbody tr:nth-child(even){background:#fcfdfb}
+.bank-intro-page .access-matrix td:first-child{font-weight:700;color:#465d4d;white-space:nowrap}
+.bank-intro-page .access-matrix .access-chip{display:inline-block;margin:1px 2px 2px 0;padding:2px 6px;border:1px solid #e2e8df;border-radius:5px;background:#f7f9f5;color:#596e5d;font-size:8.5px;white-space:nowrap}
+.bank-intro-page .access-matrix .approval-chip{border-color:#eadfc8;background:#faf7ef;color:#806c46}
+.bank-intro-page .access-matrix-note{display:flex;gap:8px;align-items:flex-start;padding:10px 13px;border-top:1px solid #edf0eb;background:#fbfaf6;color:#6c6b5c;font-size:9px;line-height:1.9}
+.bank-intro-page .access-matrix-note b{color:#806c46;white-space:nowrap}
+@media(max-width:760px){.bank-intro-page .intro-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.bank-intro-page .intro-flow{grid-template-columns:1fr}.bank-intro-page .flow-step{min-height:0}.bank-intro-page .access-matrix-heading h3{font-size:20px}}
+@media print{.bank-intro-page .access-matrix-shell,.bank-intro-page .access-matrix tr{break-inside:avoid}.bank-intro-page .access-matrix-scroll{overflow:visible}.bank-intro-page table.access-matrix{min-width:0;font-size:7pt}.bank-intro-page .access-matrix th,.bank-intro-page .access-matrix td{padding:1.5mm;font-size:7pt}}
+
 @media print{.bank-intro-page .intro-actions,.bank-intro-page .portal-page-nav{display:none!important}.bank-intro-page .intro-card,.bank-intro-page .benefit,.bank-intro-page .flow-step{break-inside:avoid}}
 
 .bank-intro-page .portal-hero h1{font-family:Shekasteh,TarhhaBody,serif;font-size:29px;font-weight:400;line-height:1.75;letter-spacing:0}
@@ -150,17 +180,20 @@
 
 <section class="portal-section" id="creation">
 <div class="structure-section-head"><div><span class="structure-kicker">از نیاز تا بهره‌برداری</span><h2>یک بانک داده چگونه ایجاد می‌شود؟</h2></div><p>ایجاد بانک با شناخت نیاز آغاز می‌شود، نه با ساختن یک فرم یا فایل</p></div>
-<p class="section-lead">هر بانک علاوه بر تعیین گروه‌های کاربری مجاز، اداره‌ها، نقش‌ها و کارکنان مجاز، باید به شناسه‌های استاندارد گروه و نقش در مرکز جامع دسترسی‌ها متصل شود. شناسه گروه و نقش در شناسنامه بانک ثبت می‌شود تا با تغییر اعضا، نیاز به بازتعریف دسترسی تک‌تک بانک‌ها نباشد. <a href="access-catalog.html">فهرست مرجع گروه‌ها و نقش‌ها</a>.</p>
+<p class="section-lead">هر بانک علاوه بر تعیین گروه‌های کاربری مجاز، اداره‌ها، نقش‌ها و کارکنان مجاز، باید به شناسه‌های استاندارد گروه و نقش در مرکز جامع دسترسی‌ها متصل شود. شناسه گروه و نقش در شناسنامه بانک ثبت می‌شود تا با تغییر اعضا، نیاز به بازتعریف دسترسی تک‌تک بانک‌ها نباشد.</p>
 <p class="section-lead">پیش از ایجاد بانک جدید، ابتدا بررسی می‌کنیم آیا اطلاعات مورد نیاز در بانک موجود ثبت می‌شود یا خیر. اگر خلأ واقعی وجود داشته باشد، بانک با دامنه، مالکیت و قواعد روشن طراحی و پس از بررسی و تأیید، وارد چرخه بهره‌برداری می‌شود.</p>
-<div class="intro-flow">
-<div class="flow-step"><b>۱</b><strong>شناسایی نیاز</strong><small>چه مسئله‌ای باید حل شود؟</small></div>
-<div class="flow-step"><b>۲</b><strong>بررسی موجودی</strong><small>آیا بانک مشابه داریم؟</small></div>
-<div class="flow-step"><b>۳</b><strong>طراحی شناسنامه</strong><small>موضوع، داده و کاربران</small></div>
-<div class="flow-step"><b>۴</b><strong>تعیین مالکیت</strong><small>مالک، متولی و همکاران</small></div>
-<div class="flow-step"><b>۵</b><strong>طراحی ساختار</strong><small>فیلدها و قواعد ثبت</small></div>
-<div class="flow-step"><b>۶</b><strong>بررسی و تصویب</strong><small>کنترل و تأیید راه‌اندازی</small></div>
-<div class="flow-step"><b>۷</b><strong>راه‌اندازی و پایش</strong><small>آموزش، ثبت و بهبود</small></div>
+<div class="intro-flow" aria-label="فرایند بررسی و تصویب ایجاد بانک داده">
+<div class="flow-step"><b>۱</b><strong>ثبت پیشنهاد و نیاز</strong><small>مسئله، هدف، خروجی مورد انتظار و متقاضی مشخص می‌شود.</small><span class="flow-stage-tag">آغاز درخواست</span></div>
+<div class="flow-step"><b>۲</b><strong>بررسی بانک‌های موجود</strong><small>تکراری نبودن موضوع و امکان توسعه بانک فعلی بررسی می‌شود.</small><span class="flow-stage-tag">کنترل هم‌پوشانی</span></div>
+<div class="flow-step"><b>۳</b><strong>تکمیل شناسنامه اولیه</strong><small>دامنه، داده‌ها، مالک، متولی، بهره‌برداران و حساسیت تعیین می‌شود.</small><span class="flow-stage-tag">تعریف نیازمندی</span></div>
+<div class="flow-step"><b>۴</b><strong>طراحی ساختار و دسترسی</strong><small>فیلدها، گردش کار، گزارش‌ها، نقش‌ها و عملیات مجاز طراحی می‌شود.</small><span class="flow-stage-tag">طراحی تخصصی و فنی</span></div>
+<div class="flow-step"><b>۵</b><strong>اظهارنظر اداره مالک</strong><small>مدیر اداره ضرورت، مالکیت، منابع و آمادگی بهره‌برداری را بررسی می‌کند.</small><span class="flow-stage-tag">تأیید تخصصی اداره</span></div>
+<div class="flow-step"><b>۶</b><strong>بررسی مرکز راهبری</strong><small>هم‌راستایی با معماری معاونت، استانداردها و بانک‌های مرتبط کنترل می‌شود.</small><span class="flow-stage-tag">کنترل یکپارچگی</span></div>
+<div class="flow-step"><b>۷</b><strong>اعلام نظر معاون</strong><small>پیشنهاد، آثار سازمانی، اولویت و ضرورت ایجاد بانک برای معاون ارسال می‌شود.</small><span class="flow-stage-tag">نظر مدیریتی معاون</span></div>
+<div class="flow-step"><b>۸</b><strong>تأیید نهایی معاون</strong><small>پس از ثبت نظر، تصمیم نهایی معاون برای تصویب یا عدم تصویب ثبت می‌شود.</small><span class="flow-stage-tag">تصویب ایجاد بانک</span></div>
+<div class="flow-step"><b>۹</b><strong>راه‌اندازی و پایش</strong><small>بانک طبق شناسنامه مصوب ایجاد، آموزش و در چرخه ارزیابی قرار می‌گیرد.</small><span class="flow-stage-tag">بهره‌برداری کنترل‌شده</span></div>
 </div>
+<div class="intro-callout"><b>نقطه کنترل مدیریتی:</b> «اعلام نظر معاون» و «تأیید نهایی معاون» دو اقدام مستقل‌اند. نظر معاون می‌تواند شامل اصلاح، تکمیل یا ارجاع باشد؛ ایجاد بانک فقط پس از ثبت تصمیم نهایی و تأیید صریح معاون مجاز است. نتیجه هر مرحله، تاریخ، مسئول و مستند تصمیم باید در پرونده پیشنهاد نگهداری شود.</div>
 <div class="intro-grid">
 <article class="intro-card"><h3>درخواست ایجاد بانک باید چه چیزی را روشن کند؟</h3><ul><li>نیاز یا مسئله‌ای که بانک برای حل آن پیشنهاد شده است.</li><li>اطلاعاتی که باید ثبت شود و منبع تولید آن‌ها.</li><li>اداره مالک و اداره‌های استفاده‌کننده.</li><li>گزارش‌ها، فرایندها و تصمیم‌هایی که به این اطلاعات نیاز دارند.</li><li>تناوب ثبت و به‌روزرسانی و سطح محرمانگی اطلاعات.</li></ul></article>
 <article class="intro-card"><h3>پیش از راه‌اندازی چه چیزهایی کنترل می‌شود؟</h3><ul><li>تکراری یا موازی نبودن بانک با منابع موجود.</li><li>کامل‌بودن شناسنامه و روشن‌بودن مسئولیت‌ها.</li><li>قابل فهم و قابل استفاده بودن ساختار اطلاعات.</li><li>تعیین گروه‌های کاربری مجاز، نقش‌های منتسب، اداره‌ها و کارکنان استثنایی در هماهنگی با مرکز جامع دسترسی‌ها.</li><li>تعیین پشتیبان‌گیری و روش کنترل کیفیت.</li><li>آمادگی کاربران و مشخص‌بودن روش بهره‌برداری.</li></ul></article>
@@ -214,13 +247,17 @@
 <article class="intro-card"><h3>چه عملیاتی مجاز است؟</h3><ul><li>مشاهده فهرست و مشاهده جزئیات یا پیش‌نمایش رکورد.</li><li>ایجاد رکورد و ثبت اطلاعات یا پیوست.</li><li>ویرایش، اصلاح، تأیید، ارجاع یا بستن رکورد.</li><li>حذف، ابطال یا بایگانی، با تعیین محدودیت و ثبت علت.</li><li>چاپ، دریافت خروجی، اشتراک‌گذاری یا مشاهده اطلاعات حساس.</li></ul></article>
 </div>
 <div class="intro-callout"><b>الزام شناسنامه:</b> برای هر گروه یا شخص، اداره، نقش، دامنه رکوردهای قابل دسترسی، عملیات مجاز، محدودیت فیلد و پیوست، سطح حساسیت، مرجع تأیید و تاریخ شروع و پایان مجوز مشخص می‌شود. عبارت‌هایی مانند «دسترسی اداره» یا «قابل استفاده برای مدیران» به‌تنهایی کافی نیست و باید به نقش و عملیات دقیق تبدیل شود.</div>
-<h3>الگوی ثبت سطح دسترسی در شناسنامه</h3>
-<div class="table-scroll"><table class="bank-table"><thead><tr><th>اداره / شخص</th><th>نقش</th><th>دامنه دسترسی</th><th>عملیات مجاز</th><th>محدودیت</th><th>تأیید و اعتبار</th></tr></thead><tbody>
-<tr><td>اداره مالک</td><td>مدیر و متولی بانک</td><td>همه رکوردهای حوزه مسئولیت</td><td>مشاهده، ثبت، اصلاح و بازبینی طبق تفویض</td><td>تغییرات حساس نیازمند ثبت سابقه</td><td>تأیید مقام مجاز؛ بازبینی دوره‌ای</td></tr>
-<tr><td>اداره بهره‌بردار</td><td>کارشناس مرتبط</td><td>رکوردهای ارجاع‌شده یا مورد نیاز</td><td>مشاهده و ثبت پاسخ در محدوده ارجاع</td><td>بدون دسترسی به سایر پرونده‌ها</td><td>تأیید مالک؛ مدت متناسب با مأموریت</td></tr>
-<tr><td>مرکز راهبری</td><td>تحلیل‌گر / ناظر</td><td>داده‌های لازم برای پایش و تحلیل</td><td>مشاهده، تحلیل و گزارش‌گیری</td><td>ترجیح داده تجمیعی یا حداقل داده لازم</td><td>طبق مأموریت و سطح مصوب</td></tr>
-<tr><td>کاربر مشخص</td><td>نقش استثنایی</td><td>رکورد یا فیلد تعیین‌شده</td><td>عملیات تصریح‌شده در مجوز</td><td>محدود به شخص و بازه زمانی</td><td>درخواست مستند و تاریخ انقضا</td></tr>
+<div class="access-matrix-heading"><h3>الگوی ثبت سطح دسترسی در شناسنامه</h3></div>
+<div class="access-matrix-shell">
+<div class="access-matrix-caption"><b>ماتریس نمونه تعیین مجوز بانک</b><span>ثبت دامنه، عملیات، محدودیت و مرجع تأیید برای هر گروه یا شخص</span></div>
+<div class="access-matrix-scroll"><table class="access-matrix"><thead><tr><th>اداره / شخص</th><th>نقش</th><th>دامنه دسترسی</th><th>عملیات مجاز</th><th>محدودیت و کنترل</th><th>تأیید و اعتبار</th></tr></thead><tbody>
+<tr><td>اداره مالک</td><td>مدیر و متولی بانک</td><td>تمام رکوردهای حوزه مسئولیت</td><td><span class="access-chip">مشاهده</span><span class="access-chip">ثبت</span><span class="access-chip">اصلاح</span><span class="access-chip">بازبینی</span></td><td>تغییرات حساس با ثبت سابقه و علت</td><td><span class="access-chip approval-chip">تأیید مقام مجاز</span><br>بازبینی دوره‌ای</td></tr>
+<tr><td>اداره بهره‌بردار</td><td>کارشناس مرتبط</td><td>رکوردهای ارجاع‌شده یا مورد نیاز</td><td><span class="access-chip">مشاهده</span><span class="access-chip">ثبت پاسخ</span></td><td>بدون دسترسی به پرونده‌های خارج از ارجاع</td><td><span class="access-chip approval-chip">تأیید مالک</span><br>مدت متناسب با مأموریت</td></tr>
+<tr><td>مرکز راهبری</td><td>تحلیل‌گر / ناظر</td><td>داده‌های لازم برای پایش و تحلیل</td><td><span class="access-chip">مشاهده</span><span class="access-chip">تحلیل</span><span class="access-chip">گزارش‌گیری</span></td><td>ترجیح داده تجمیعی یا حداقل داده لازم</td><td><span class="access-chip approval-chip">طبق مأموریت مصوب</span><br>بازبینی در تغییر مأموریت</td></tr>
+<tr><td>کاربر مشخص</td><td>نقش استثنایی</td><td>رکورد یا فیلد تعیین‌شده</td><td><span class="access-chip">عملیات تصریح‌شده</span></td><td>محدود به شخص، دامنه و بازه زمانی</td><td><span class="access-chip approval-chip">درخواست مستند</span><br>دارای تاریخ انقضا</td></tr>
 </tbody></table></div>
+<div class="access-matrix-note"><b>قاعده کنترل:</b><span>برای هر انتساب، شناسه کاربر یا گروه، اداره، نقش، دامنه رکورد، عملیات مجاز، محدودیت فیلد و پیوست، مرجع تأیید و تاریخ شروع و پایان باید مشخص باشد.</span></div>
+</div>
 <p class="intro-copy">سطح دسترسی به‌صورت پیش‌فرض برای همه کارکنان باز نیست. اصل طراحی، حداقل دسترسی لازم است؛ دسترسی بین‌اداره‌ای یا فردی باید دلیل کاری، مالک پاسخ‌گو و تاریخ بازبینی داشته باشد. در صورت تغییر سمت، اداره، مأموریت یا وضعیت همکاری، مجوزها باید بازبینی شوند.</p>
 </section>
 <section class="portal-section" id="record-preview">
@@ -237,12 +274,11 @@
 <p class="intro-copy">در دفتر بانک‌ها، برای هر بانک شناسنامه و شناسه یکتا ثبت می‌شود. می‌توان بانک جدید پیشنهاد کرد، اطلاعات و ارتباطات را تکمیل کرد، وضعیت را به‌روزرسانی کرد و از فهرست نسخه پشتیبان گرفت. شناسه هر بانک پس از تخصیص ثابت می‌ماند؛ تغییر نام یا متولی، شناسه آن را تغییر نمی‌دهد.</p>
 <div class="intro-actions">
 <a class="primary" href="data-banks.html">ورود به فهرست و مدیریت بانک‌ها</a>
-<a href="design-repository.html#banks">مشاهده بانک‌ها در ساختار معاونت</a>
-<a href="design-repository.html#relationships">مشاهده نقشه ارتباطات</a>
+
 </div>
 </section>
 <footer class="portal-footer">معاونت هفت · مرکز راهبرد و راهبری معاونت هفت · نظام بانک‌های داده</footer>
 </main>
-<script src="../../assets/js/center-tarhha-shell.js?v=20261129-13" defer></script>
+<script src="../../assets/js/center-tarhha-shell.js?v=20261130-14" defer></script>
 </body>
 </html>
