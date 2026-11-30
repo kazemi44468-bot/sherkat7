@@ -771,3 +771,102 @@ body.dept1-unified-shell #lv-filter-section select:focus{
  body.dept1-unified-shell #lv-filter-section .lv-filter-secondary{grid-template-columns:1fr!important}
  body.dept1-unified-shell #lv-filter-section .lv-search-field{grid-column:auto!important}
 }
+
+
+/* Compact refinement: leave filter controls and dropdown indicator */
+body.dept1-unified-shell #lv-filter-section{
+  padding:9px 11px!important;
+  border-radius:7px!important;
+}
+body.dept1-unified-shell #lv-filter-section .ot-filter-heading{
+  margin-bottom:7px!important;
+  gap:8px!important;
+}
+body.dept1-unified-shell #lv-filter-section .ot-filter-heading b{
+  font-size:10px!important;
+}
+body.dept1-unified-shell #lv-filter-section #lv-reset{
+  min-height:24px!important;height:24px!important;
+  padding:2px 8px!important;font-size:9px!important;
+  border-radius:4px!important;
+}
+body.dept1-unified-shell #lv-filter-section .lv-filter-primary{
+  grid-template-columns:minmax(125px,.72fr) minmax(135px,.78fr) minmax(230px,1.5fr)!important;
+  gap:7px!important;
+}
+body.dept1-unified-shell #lv-filter-section .ot-filter-field,
+body.dept1-unified-shell #lv-filter-section .lv-search-field{
+  gap:3px!important;font-size:9px!important;
+}
+body.dept1-unified-shell #lv-filter-section .ot-filter-caption{
+  font-size:9px!important;line-height:1.35!important;
+}
+body.dept1-unified-shell #lv-filter-section .ot-multiselect{
+  position:relative!important;width:100%!important;min-width:0!important;
+}
+body.dept1-unified-shell #lv-filter-section .ot-multiselect-trigger{
+  position:relative!important;justify-content:space-between!important;
+  min-height:28px!important;height:28px!important;
+  padding:4px 8px 4px 26px!important;
+  font-size:9px!important;line-height:1.3!important;
+  border-radius:4px!important;text-align:right!important;
+}
+body.dept1-unified-shell #lv-filter-section .ot-multiselect-trigger:after{
+  content:""!important;position:absolute!important;
+  left:10px!important;right:auto!important;top:50%!important;
+  width:6px!important;height:6px!important;
+  border-left:1.3px solid #91a2a1!important;
+  border-bottom:1.3px solid #91a2a1!important;
+  transform:translateY(-68%) rotate(-45deg)!important;
+  transition:transform .15s ease!important;
+}
+body.dept1-unified-shell #lv-filter-section .ot-multiselect.is-open .ot-multiselect-trigger:after{
+  transform:translateY(-28%) rotate(135deg)!important;
+}
+body.dept1-unified-shell #lv-filter-section #lv-search{
+  min-height:28px!important;height:28px!important;
+  padding:4px 8px!important;font-size:9px!important;
+  border-radius:4px!important;
+}
+body.dept1-unified-shell #lv-filter-section .lv-advanced-filters{
+  margin-top:6px!important;
+}
+body.dept1-unified-shell #lv-filter-section .lv-advanced-filters>summary{
+  min-height:24px!important;padding:4px 0 1px!important;
+  font-size:9px!important;gap:7px!important;
+}
+body.dept1-unified-shell #lv-filter-section .lv-advanced-filters>summary b{font-size:9px!important}
+body.dept1-unified-shell #lv-filter-section .lv-advanced-filters>summary span{font-size:8px!important}
+body.dept1-unified-shell #lv-filter-section .lv-filter-secondary{
+  grid-template-columns:repeat(6,minmax(90px,1fr))!important;
+  gap:6px!important;padding:6px 0 0!important;
+}
+body.dept1-unified-shell #lv-filter-section .lv-filter-secondary select,
+body.dept1-unified-shell #lv-filter-section .lv-filter-secondary .ot-multiselect-trigger{
+  min-height:27px!important;height:27px!important;
+  padding:3px 7px!important;font-size:9px!important;
+}
+body.dept1-unified-shell #lv-filter-section .ot-multiselect-menu{
+  min-width:100%!important;padding:5px!important;
+  border-radius:5px!important;
+}
+body.dept1-unified-shell #lv-filter-section .ot-multiselect-option{
+  min-height:25px!important;padding:4px 5px!important;
+  gap:6px!important;font-size:9px!important;
+}
+body.dept1-unified-shell #lv-filter-section .ot-multiselect-option input{
+  width:12px!important;height:12px!important;
+}
+@media(max-width:850px){
+  body.dept1-unified-shell #lv-filter-section .lv-filter-secondary{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:520px){
+  body.dept1-unified-shell #lv-filter-section .lv-filter-primary,
+  body.dept1-unified-shell #lv-filter-section .lv-filter-secondary{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  body.dept1-unified-shell #lv-filter-section .lv-search-field{grid-column:1/-1!important}
+  body.dept1-unified-shell #lv-filter-section .lv-filter-secondary>label:last-child{grid-column:1/-1!important}
+}
