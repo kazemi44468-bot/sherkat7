@@ -153,7 +153,7 @@ function setupMobileSidebar(aside){
  const close=()=>{aside.classList.remove("is-open");overlay.classList.remove("is-open");mobile.setAttribute("aria-expanded","false")};
  mobile.addEventListener("click",()=>{aside.classList.add("is-open");overlay.classList.add("is-open");mobile.setAttribute("aria-expanded","true")});
  overlay.addEventListener("click",close);
- aside.querySelectorAll(".d2-nav-sub-link,.dept1-home-group .d2-nav-link").forEach(a=>a.addEventListener("click",close));
+ aside.querySelectorAll("a:not([data-branch])").forEach(a=>a.addEventListener("click",close));
 }
 if(num===1){
  const footer=main.querySelector(".ops-footer");
