@@ -224,3 +224,48 @@ body.ops-page.dept1-unified-shell .ot-report-foot{padding:10px 12px;margin-top:1
  body.ops-page.dept1-unified-shell .ot-intro-note{flex-direction:column;gap:4px}
  body.ops-page.dept1-unified-shell .ot-bulk-tools>*{max-width:100%}
 }
+
+
+/* Refined individual-row batch entry, Excel-compatible import and filtered HR analytics */
+body.ops-page.dept1-unified-shell .ot-filter-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;color:#314638;font-size:12px}
+body.ops-page.dept1-unified-shell .ot-filter-grid{grid-template-columns:repeat(4,minmax(115px,1fr))}
+body.ops-page.dept1-unified-shell .ot-filter-grid label{min-width:0}
+body.ops-page.dept1-unified-shell .ot-filter-grid input,body.ops-page.dept1-unified-shell .ot-filter-grid select{min-width:0}
+body.ops-page.dept1-unified-shell .ot-chart-controls,body.ops-page.dept1-unified-shell .ot-bulk-settings{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:10px;margin:12px 0;padding:12px;border:1px solid #e5ebe4;border-radius:9px;background:#fafcf9}
+body.ops-page.dept1-unified-shell .ot-chart-controls label,body.ops-page.dept1-unified-shell .ot-bulk-settings label{display:flex;flex-direction:column;gap:5px;color:#405045;font-size:10px;font-weight:700}
+body.ops-page.dept1-unified-shell .ot-chart-controls select,body.ops-page.dept1-unified-shell .ot-bulk-settings input,body.ops-page.dept1-unified-shell .ot-bulk-settings select{min-height:35px;padding:6px 9px;border:1px solid #dfe6df;border-radius:7px;background:#fff;color:#26372b;font:inherit;font-size:11px;min-width:0}
+body.ops-page.dept1-unified-shell .ot-upload-label{display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+body.ops-page.dept1-unified-shell .ot-action-row>div{align-items:center}
+body.ops-page.dept1-unified-shell .ot-action-row>small{max-width:320px;line-height:1.9}
+body.ops-page.dept1-unified-shell .ot-bulk-actions{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+body.ops-page.dept1-unified-shell .ot-bulk-table-wrap{width:100%;overflow:auto;border:1px solid #e3e9e2;border-radius:8px;background:#fff}
+body.ops-page.dept1-unified-shell .ot-bulk-table{min-width:900px;margin:0}
+body.ops-page.dept1-unified-shell .ot-bulk-table td{vertical-align:middle}
+body.ops-page.dept1-unified-shell .ot-bulk-table input[type="number"],body.ops-page.dept1-unified-shell .ot-bulk-table select{width:100%;min-width:90px;min-height:33px;padding:5px 7px;border:1px solid #dfe6df;border-radius:6px;background:#fff;color:#26372b;font:inherit;font-size:10px}
+body.ops-page.dept1-unified-shell .ot-bulk-table input[type="checkbox"]{accent-color:#628c68}
+body.ops-page.dept1-unified-shell .ot-bulk-submit{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px;border:1px solid #e2eae1;border-radius:8px;background:#f7faf6;color:#415646;font-size:11px}
+body.ops-page.dept1-unified-shell .ot-bulk-submit span{font-weight:700}
+body.ops-page.dept1-unified-shell .ot-custom-chart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+body.ops-page.dept1-unified-shell .ot-custom-bar{padding:10px 12px;border:1px solid #e5ebe4;border-radius:8px;background:#fff;min-width:0}
+body.ops-page.dept1-unified-shell .ot-custom-bar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:#445449;font-size:10px}
+body.ops-page.dept1-unified-shell .ot-custom-bar-head span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.ops-page.dept1-unified-shell .ot-custom-bar-head b{white-space:nowrap;color:#294c32;font-size:10px}
+body.ops-page.dept1-unified-shell .ot-custom-track{height:9px;overflow:hidden;border-radius:8px;background:#eef3ed}
+body.ops-page.dept1-unified-shell .ot-custom-track i{display:block;height:100%;border-radius:8px;background:#83a988}
+body.ops-page.dept1-unified-shell .ot-sample-tag{display:inline-block!important;width:max-content;padding:1px 5px;border-radius:4px;background:#f2f4e9;color:#7a7138!important}
+body.ops-page.dept1-unified-shell .ot-table{min-width:1050px}
+body.ops-page.dept1-unified-shell .ot-bulk-editor{margin:12px 0}
+body.ops-page.dept1-unified-shell .ot-bulk-settings{margin:8px 0 12px}
+body.ops-page.dept1-unified-shell .ot-report-panel{scroll-margin-top:20px}
+@media(max-width:1000px){
+ body.ops-page.dept1-unified-shell .ot-filter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body.ops-page.dept1-unified-shell .ot-chart-controls,body.ops-page.dept1-unified-shell .ot-bulk-settings{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ body.ops-page.dept1-unified-shell .ot-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.ops-page.dept1-unified-shell .ot-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.ops-page.dept1-unified-shell .ot-chart-controls,body.ops-page.dept1-unified-shell .ot-bulk-settings{grid-template-columns:1fr 1fr}
+ body.ops-page.dept1-unified-shell .ot-custom-chart{grid-template-columns:1fr}
+ body.ops-page.dept1-unified-shell .ot-bulk-submit{align-items:flex-start;flex-direction:column}
+ body.ops-page.dept1-unified-shell .ot-action-row>div{width:100%}
+}
