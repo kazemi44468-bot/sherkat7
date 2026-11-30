@@ -5737,7 +5737,7 @@ body.sp-main .pf-section h3{
 }
 
 /* Consistent Persian section-title treatment across remaining page layouts */
-body.sp-main:not(.sp-main) h2:not(.login-panel h2):not(.intro-admin-panel h2){
+body.sp-main h2:not(.login-panel h2):not(.intro-admin-panel h2){
  font-family:ShekastehDisplay,'Vazirmatn',sans-serif!important;
  font-weight:400!important;
  letter-spacing:0;
