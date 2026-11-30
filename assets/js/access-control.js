@@ -4,7 +4,7 @@
 (()=>{"use strict";
 const KEY="sherkat7.identityAccess.v1";
 const TECHNICAL=new Set(["manageUsers","manageSchema","manageBackup","manageDepartments","manageAppearance","manageEvents","manageDatabases","manageForms","manageWorkflows","manageReports","manageLayout","manageTransfer","managePersonnel","managePages"]);
-const read=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||"null");return d&&d.version===2?d:null}catch{return null}};
+const read=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||"null");return d&&Number(d.version)>=2?d:null}catch{return null}};
 const normDept=u=>[...(u?.deptIds||[]),...(u?.dept!=null?[String(u.dept)]:[])].map(String).filter((x,i,a)=>a.indexOf(x)===i);
 const activeGrant=(g,today)=>g&&g.active!==false&&(!g.expiresAt||String(g.expiresAt)>=today);
 function evaluate(userId,permission,resource={}){
@@ -12,7 +12,7 @@ function evaluate(userId,permission,resource={}){
  const user=(db.users||[]).find(x=>x.id===userId);if(!user||user.status!=="active")return{allowed:false,reason:"inactive-or-missing-user"};
  const baseRole=(db.roles||[]).find(x=>x.id===(user.role||user.roleId));if(!baseRole)return{allowed:false,reason:"role-not-found"};
  const deptId=resource.departmentId==null?null:String(resource.departmentId),resourceId=String(resource.id||resource.resourceId||resource.pageId||"");
- const today=new Date().toISOString().slice(0,10),groups=(user.groupIds||[]).map(id=>(db.groups||[]).find(g=>g.id===id)).filter(g=>g&&g.status!=="inactive");
+ const today=new Date().toISOString().slice(0,10),groups=(user.groupIds||[]).map(id=>(db.groups||[]).find(g=>g.id===id)).filter(g=>g&&g.status!=="inactive"&&(!g.validFrom||g.validFrom<=today)&&(!g.validUntil||g.validUntil>=today));
  const roleSet=[baseRole,...groups.map(g=>(db.roles||[]).find(r=>r.id===g.roleId)).filter(Boolean)];
  const rolePermissions=new Set(roleSet.flatMap(r=>r.permissions||r.grants||[]));
  if(!rolePermissions.has(permission))return{allowed:false,reason:"role-permission-not-granted"};
