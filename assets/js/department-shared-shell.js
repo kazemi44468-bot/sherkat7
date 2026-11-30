@@ -47,17 +47,18 @@ if(num===1){
  {label:"مأموریت‌ها و اعزام",items:[["بانک مأموریت‌ها","missions"],["ثبت مأموریت","mission-new"],["گزارش و تسویه","mission-reports"]].map(x=>({label:x[0],href:"department-1.html?module="+x[1]}))},
  {label:"پشتیبانی و دبیرخانه",items:[["خدمات پشتیبانی","support"],["تدارکات","procurement"],["قراردادها","contracts"],["دبیرخانه","correspondence"],["ارجاعات","referrals"]].map(x=>({label:x[0],href:"department-1.html?module="+x[1]}))},
  {label:"گزارش‌ها و نظارت",items:[{label:"گزارش‌های اداره",href:"department-1.html?module=reports"}]}
- ];const aside=makeSidebar(groups);wrap(main,aside);
+ ];const aside=makeSidebar(groups);wrap(main,aside);markCurrent(aside);
 }else if(num===2){
  // اداره دوم منوی چندسطحی مستقل خود را در فضای کاری فعلی تولید می‌کند.
 }else{
  const sections=$$("section[id]",main).filter(s=>s.id!=="");const groups=[];
  sections.forEach((section,i)=>{const heading=$("h2",section)||$("h3",section);if(!heading)return;const items=[{label:"نمایش بخش",href:"#"+section.id}];$$("h3,h4",section).forEach((h,j)=>{if(h===heading)return;if(!h.id)h.id="dept-"+num+"-"+section.id+"-"+j;items.push({label:h.textContent.trim(),href:"#"+h.id})});groups.push({label:heading.textContent.trim(),items})});
  if(!groups.length)groups.push({label:"نمای کلی",items:[{label:"نمایش صفحه",href:"#dept-page-top"}]});
- const aside=makeSidebar(groups);wrap(main,aside);
+ const aside=makeSidebar(groups);wrap(main,aside);markCurrent(aside);
  // منوی موبایل به صورت کشویی
  const mobile=document.createElement("button");mobile.type="button";mobile.className="dept-mobile-menu";mobile.textContent="منوی اداره";mobile.setAttribute("aria-expanded","false");document.body.append(mobile);const overlay=document.createElement("div");overlay.className="dept-sidebar-overlay";document.body.append(overlay);const close=()=>{aside.classList.remove("is-mobile-open");overlay.classList.remove("is-visible");mobile.setAttribute("aria-expanded","false")};mobile.addEventListener("click",()=>{aside.classList.toggle("is-mobile-open");overlay.classList.toggle("is-visible");mobile.setAttribute("aria-expanded",String(aside.classList.contains("is-mobile-open")))});overlay.addEventListener("click",close);navCloseOnLinks(aside,close);
 }
-function navCloseOnLinks(aside,fn){$$("a",aside).forEach(a=>a.addEventListener("click",fn))}
+function markCurrent(aside){const module=new URL(location.href).searchParams.get("module")||"overview";$("a",aside).forEach(a=>{const u=new URL(a.href,location.href);if(u.searchParams.get("module")===module||(location.hash&&u.hash===location.hash))a.classList.add("is-current")})}
+function navCloseOnLinks(aside,fn){$("a",aside).forEach(a=>a.addEventListener("click",fn))}
 document.body.classList.add("dept-unified-shell","dept-no-top-overflow");
 })();
