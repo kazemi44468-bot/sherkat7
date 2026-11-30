@@ -934,3 +934,67 @@ body.dept1-unified-shell .lv-page-nav{
  body.dept1-unified-shell .lv-hero-actions small{grid-column:1/-1}
  body.dept1-unified-shell .lv-hero-watermark{left:auto;right:4px;top:-35px;font-size:190px}
 }
+
+
+/* Department 01 — fixed page standard: intro, local section navigation, and light controls */
+body.ops-page.dept1-unified-shell :is(.dept2-page-head,.ops-intro){
+  position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:18px!important;min-height:112px!important;margin:0 0 14px!important;padding:20px 22px!important;
+  overflow:hidden!important;border:1px solid #e4ece9!important;border-right:3px solid #b9ded8!important;
+  border-radius:12px!important;background:linear-gradient(110deg,#fff 0%,#fbfdfc 72%,#f3faf8 100%)!important;
+  box-shadow:0 3px 12px rgba(40,78,70,.035)!important;
+}
+body.ops-page.dept1-unified-shell :is(.dept2-page-head,.ops-intro)>div:first-child{position:relative;z-index:1;min-width:0}
+body.ops-page.dept1-unified-shell :is(.dept2-page-head,.ops-intro) :is(.dept2-kicker,.eyebrow){
+  display:inline-flex!important;align-items:center!important;gap:6px!important;margin:0 0 7px!important;
+  color:#64877f!important;font-size:10px!important;font-weight:700!important;letter-spacing:0!important;
+}
+body.ops-page.dept1-unified-shell :is(.dept2-page-head,.ops-intro) h1{
+  margin:0!important;color:#263d39!important;font-size:21px!important;font-weight:800!important;line-height:1.65!important;
+}
+body.ops-page.dept1-unified-shell :is(.dept2-page-head,.ops-intro) p{
+  max-width:760px!important;margin:5px 0 0!important;color:#71817c!important;font-size:11px!important;line-height:1.9!important;
+}
+body.ops-page.dept1-unified-shell :is(.dept2-page-head,.ops-intro) :is(.dept2-demo-state,.dept2-status,.intro-stamp,.finance-sample-tag){
+  position:relative!important;z-index:1;flex:0 0 auto!important;border:1px solid #e1ece8!important;
+  border-radius:9px!important;background:#f8fcfa!important;color:#58766e!important;
+}
+body.ops-page.dept1-unified-shell :is(.portal-page-nav,.profile-quick-nav){
+  position:sticky!important;top:8px!important;z-index:30!important;display:flex!important;align-items:center!important;
+  flex-wrap:wrap!important;gap:5px!important;width:fit-content!important;max-width:100%!important;
+  margin:0 0 14px!important;padding:5px!important;border:1px solid #e5ece9!important;border-radius:10px!important;
+  background:rgba(255,255,255,.96)!important;box-shadow:0 3px 12px rgba(40,78,70,.045)!important;
+  backdrop-filter:blur(8px)!important;
+}
+body.ops-page.dept1-unified-shell :is(.portal-page-nav,.profile-quick-nav) a{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:30px!important;
+  padding:5px 11px!important;border:1px solid transparent!important;border-radius:7px!important;
+  background:#f8faf9!important;color:#61736d!important;font-size:10px!important;font-weight:650!important;
+  text-decoration:none!important;transition:background .15s ease,border-color .15s ease,color .15s ease!important;
+}
+body.ops-page.dept1-unified-shell :is(.portal-page-nav,.profile-quick-nav) a:hover,
+body.ops-page.dept1-unified-shell :is(.portal-page-nav,.profile-quick-nav) a.active,
+body.ops-page.dept1-unified-shell :is(.portal-page-nav,.profile-quick-nav) a[aria-current="location"]{
+  border-color:#d8eae5!important;background:#edf7f4!important;color:#386e63!important;
+}
+body.ops-page.dept1-unified-shell :is(.dept2-btn,.quiet,.profile-print,.finance-period-choice){
+  box-shadow:none!important;
+}
+body.ops-page.dept1-unified-shell :is(.dept2-btn,.quiet,.profile-print){
+  border-color:#dce9e5!important;background:#f8fbfa!important;color:#55756d!important;
+}
+body.ops-page.dept1-unified-shell :is(.dept2-btn.primary,.dept2-btn.primary:hover){
+  border-color:#cfe6df!important;background:#eaf6f2!important;color:#386f63!important;
+}
+@media(max-width:760px){
+  body.ops-page.dept1-unified-shell :is(.dept2-page-head,.ops-intro){
+    align-items:flex-start!important;flex-direction:column!important;gap:10px!important;
+    min-height:0!important;padding:15px 14px!important;
+  }
+  body.ops-page.dept1-unified-shell :is(.dept2-page-head,.ops-intro) h1{font-size:18px!important}
+  body.ops-page.dept1-unified-shell :is(.portal-page-nav,.profile-quick-nav){
+    top:4px!important;width:100%!important;overflow-x:auto!important;flex-wrap:nowrap!important;
+    scrollbar-width:thin!important;
+  }
+  body.ops-page.dept1-unified-shell :is(.portal-page-nav,.profile-quick-nav) a{flex:0 0 auto!important}
+}
