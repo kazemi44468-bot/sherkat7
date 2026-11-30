@@ -181,32 +181,47 @@ function buildPageNavigation(){
   (isDepartmentHome?'':'<a href="#'+(intro&&intro.id?intro.id:"dept-page-top")+'" class="active" aria-current="page">'+current+'</a>');
 }
 function buildLocalPageNavigation(){
- const file=location.pathname.split("/").pop();
- if(file==="personnel-profile.html"||file==="mission-create.html"||main.querySelector(".ot-workspace-tabs,.mission-tabs"))return;
- const hero=main.querySelector(".department-intro,.ops-intro,.dept2-page-head,.survey-hero,.company-service-intro");
+ const pageRoot=main.querySelector(".dept2-main,.dept1-content")||main;
+ const hero=pageRoot.querySelector(".lv-intro-hero,.department-intro,.ops-intro,.dept2-page-head,.survey-hero,.company-service-intro");
  if(!hero)return;
- let nav=main.querySelector(":scope > .portal-page-nav,:scope > .survey-local-nav");
+ if(!hero.id)hero.id="dept-page-top";
+ let nav=pageRoot.querySelector(".ot-workspace-tabs,.portal-page-nav,.survey-local-nav,.mission-tabs");
  if(nav){
   if(hero.nextElementSibling!==nav)hero.after(nav);
  }else{
-  const headings=$("h2",main).filter(h=>{
+  const headings=$$("h2",pageRoot).filter(h=>{
    const text=h.textContent.trim();
-   return text&&!h.closest("[hidden]")&&!h.closest(".profile-result")&&!h.closest("#workArea")&&!h.closest(".mission-tabs")&&!h.closest(".ops-footer");
-  }).slice(0,12);
-  if(!headings.length)return;
-  nav=document.createElement("nav");nav.className="portal-page-nav generated-page-nav";
+   return text&&!h.closest("[hidden]")&&!h.closest(".profile-result")&&!h.closest("#workArea")&&!h.closest(".ops-footer")&&!h.closest(".mission-tabs")&&!h.closest(".dept-panel-head")?.closest(".dept-panel")?.matches(".profile-result");
+  });
+  const sections=[];
+  headings.forEach(h=>{
+   const section=h.closest("section[id],article[id],.dept-panel[id],.finance-panel[id],.mission-report-panel[id]")||h.closest("section,article")||h.parentElement;
+   if(!section||section===hero||section.contains(hero))return;
+   if(!sections.some(x=>x.section===section))sections.push({section,label:textLabel(h)});
+  });
+  if(sections.length<3)return;
+  nav=document.createElement("nav");
+  nav.className="portal-page-nav generated-page-nav dept-local-page-nav";
   nav.setAttribute("aria-label","بخش‌های همین صفحه");
-  headings.forEach((h,i)=>{
-   if(!h.id)h.id="dept-section-"+(i+1);
-   const a=document.createElement("a");if(i===0)a.classList.add("active");a.href="#"+h.id;a.textContent=h.textContent.trim().replace(/\s+/g," ").slice(0,34);
+  sections.slice(0,9).forEach(({section,label},i)=>{
+   if(!section.id)section.id="dept-section-"+(i+1);
+   const a=document.createElement("a");
+   if(i===0)a.classList.add("active");
+   a.href="#"+section.id;
+   a.textContent=label.slice(0,32);
    nav.append(a);
   });
   hero.after(nav);
  }
- if(!nav.querySelector("a.active"))nav.querySelector("a")?.classList.add("active");
+ nav.classList.add("dept-local-page-nav");
+ if(!nav.querySelector(".active,[aria-selected='true']")){
+  const first=nav.querySelector("a,button");
+  first?.classList.add("active");
+ }
  nav.querySelectorAll("a[href^='#']").forEach(a=>a.addEventListener("click",()=>{
   nav.querySelectorAll("a").forEach(x=>x.classList.toggle("active",x===a));
  }));
+ function textLabel(node){return node.textContent.trim().replace(/\\s+/g," ").replace(/[▦▧⌁◷]/g,"").trim()}
 }
 function markDepartmentOneSidebar(aside){
  const here=new URL(location.href),page=here.pathname.split("/").pop(),module=here.searchParams.get("module")||"overview";
