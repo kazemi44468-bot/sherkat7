@@ -139,7 +139,7 @@ const inPages=location.pathname.includes('/pages/');
    '</div></details><details class="nav-dropdown"><summary>ماموریت‌ها</summary><div class="nav-menu"><a href="'+urls.missions+'">بانک مأموریت‌ها</a><a href="'+urls.missionCreate+'">ایجاد مأموریت</a><a href="'+urls.missionReports+'">گزارش مأموریت‌ها</a><a href="'+urls.missionStorage+'">مدیریت داده‌های محلی</a></div></details><details class="nav-dropdown"><summary>مرکز خدمات</summary><div class="nav-menu">'+
    [[urls.services,'نمای کلی خدمات'],[urls.communications,'ارتباطات کارکنان'],[urls.welfare,'خدمات رفاهی'],[urls.coop,'فروشگاه تعاونی'],[urls.economic,'برنامه‌ریزی اقتصادی'],[urls.retirees,'خدمات بازنشستگان'],...customMenuLinks("خدمات")].map(x=>'<a href="'+x[0]+'">'+x[1]+'</a>').join('')+
    '</div></details><details class="nav-dropdown"><summary>گزارش‌ها</summary><div class="nav-menu">'+
-   [[urls.reports,'گزارش تلفیقی'],[urls.participation,'نظرسنجی'],...customMenuLinks("گزارش‌ها")].map(x=>'<a href="'+x[0]+'">'+x[1]+'</a>').join('')+
+   [[urls.reports,'گزارش تلفیقی'],[urls.participation,'مرکز نظرسنجی'],...customMenuLinks("گزارش‌ها")].map(x=>'<a href="'+x[0]+'">'+x[1]+'</a>').join('')+
    '</div></details>'+(otherCustomPages.length?'<details class="nav-dropdown"><summary>سایر صفحات</summary><div class="nav-menu">'+otherCustomPages.map(([href,label])=>'<a href="'+href+'">'+label+'</a>').join('')+'</div></details>':'');
   const navPathKey=href=>normalizePagePath(href).split("/").pop();
   pageCatalog.filter(p=>p.kind==="static"&&p.id!=="entry"&&p.status==="published"&&!String(p.path||"").endsWith("personnel-registry.html")).forEach(p=>{
