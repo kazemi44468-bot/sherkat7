@@ -3,193 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f7f6f1">
-<meta name="description" content="پورتال اطلاع‌رسانی معاونت هفت؛ اخبار، اطلاعیه‌ها، گفت‌وگوها، یادداشت‌ها و گزارش‌های عمومی">
+<meta name="theme-color" content="#fff8f1">
+<meta name="description" content="پورتال اطلاع‌رسانی معاونت هفت؛ اخبار، اطلاعیه‌ها، گزارش‌ها، گفت‌وگوها و رسانه">
 <title>پورتال اطلاع‌رسانی معاونت هفت</title>
 <link rel="preload" href="../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/department-1-portal.css?v=20261130-1">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <style>
-:root{--ink:#263d4c;--muted:#75818a;--line:#e6e7e1;--paper:#fff;--canvas:#f7f6f1;--gold:#b99a64;--sage:#71877a;--soft:#f0f2ed}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--canvas);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;font-size:13px;line-height:1.9}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-.info-header{position:sticky;top:0;z-index:30;background:#fffefaed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-.info-head-inner{width:min(1180px,calc(100% - 36px));min-height:70px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.info-brand{display:flex;align-items:center;gap:11px;min-width:0}
-.info-mark{width:39px;height:39px;display:grid;place-items:center;border:1px solid #d8c8a7;border-radius:12px;background:#f5f0e5;color:#826c46;font-size:17px;font-weight:700}
-.info-brand b{display:block;font-size:13px;color:#29465a}
-.info-brand small{display:block;color:#8a918e;font-size:9px}
-.info-nav{display:flex;align-items:center;gap:17px;white-space:nowrap}
-.info-nav a{font-size:10px;color:#63717a;transition:color .2s}
-.info-nav a:hover{color:#9a7b49}
-.info-head-actions{display:flex;align-items:center;gap:8px}
-.info-head-actions a{padding:7px 11px;border:1px solid #e1e3dc;border-radius:8px;color:#526875;font-size:10px}
-.info-head-actions a:first-child{background:#f3efe5;border-color:#e4d7bc;color:#705c39}
-.info-wrap{width:min(1180px,calc(100% - 36px));margin:24px auto 50px}
-.info-hero{position:relative;overflow:hidden;min-height:300px;padding:35px 38px;border:1px solid #e4e2d8;border-radius:20px;background:linear-gradient(112deg,#f2f0e8 0%,#fbfaf6 54%,#e9eee8 100%);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.75fr);align-items:center;gap:25px}
-.info-hero:before{content:"";position:absolute;width:330px;height:330px;border:1px solid #c9b88f55;border-radius:50%;left:-115px;top:-170px;box-shadow:0 0 0 28px #c9b88f12,0 0 0 58px #c9b88f0c}
-.info-eyebrow{display:inline-flex;align-items:center;gap:8px;color:#8d7448;font-size:10px;font-weight:700}
-.info-eyebrow:before{content:"";width:23px;border-top:1px solid #b99a64}
-.info-hero h1{max-width:650px;margin:12px 0 9px;color:#263f52;font-size:clamp(23px,3vw,30px);line-height:1.55}
-.info-hero p{max-width:680px;margin:0;color:#68767c;font-size:12px;line-height:2.15}
-.info-hero-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}
-.info-hero-links a{display:inline-flex;align-items:center;gap:12px;padding:9px 13px;border:1px solid #d8c9a8;border-radius:8px;background:#fffdf8;color:#665638;font-size:10px}
-.info-hero-links a.secondary{border-color:#dce2dc;background:#fff;color:#526a5c}
-.info-hero-art{position:relative;z-index:1;min-height:205px;display:flex;align-items:center;justify-content:center}
-.info-art-card{width:min(100%,300px);padding:18px;border:1px solid #fff;border-radius:16px;background:#ffffffa8;box-shadow:0 18px 40px #4b59451a;transform:rotate(-2deg)}
-.info-art-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:11px;border-bottom:1px solid #e7e5dd}
-.info-art-top span{font-size:9px;color:#8a7958}
-.info-art-top b{font-size:11px;color:#3f5d50}
-.info-art-lines{display:grid;gap:9px;padding:15px 0}
-.info-art-lines i{height:7px;border-radius:10px;background:#e8ebe4}
-.info-art-lines i:nth-child(1){width:82%;background:#d9c9a7}
-.info-art-lines i:nth-child(2){width:100%}
-.info-art-lines i:nth-child(3){width:91%}
-.info-art-lines i:nth-child(4){width:64%}
-.info-art-foot{display:flex;align-items:center;justify-content:space-between;color:#78857e;font-size:9px}
-.info-art-seal{width:48px;height:48px;display:grid;place-items:center;border:1px solid #c9b88f;border-radius:50%;color:#8d7448;font-size:13px;font-weight:700}
-.info-quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0 28px}
-.info-quick{display:flex;align-items:center;gap:11px;min-height:69px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff;transition:transform .18s,border-color .18s}
-.info-quick:hover{transform:translateY(-2px);border-color:#d3c29e}
-.info-quick-mark{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;border-radius:9px;background:#f3f0e7;color:#8a7249;font-size:12px}
-.info-quick b{display:block;color:#3a5362;font-size:11px}
-.info-quick small{display:block;margin-top:2px;color:#89928f;font-size:9px}
-.info-section{margin:26px 0}
-.info-section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:12px}
-.info-section-head h2{margin:0;color:#304b5d;font-size:17px}
-.info-section-head p{margin:3px 0 0;color:#85908d;font-size:10px}
-.info-section-head>a{font-size:10px;color:#987b4d}
-.info-feature-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:11px}
-.info-feature{min-height:205px;padding:21px;border:1px solid #e5e3da;border-radius:13px;background:#fff;display:flex;flex-direction:column;justify-content:space-between}
-.info-feature.primary{background:linear-gradient(135deg,#fff 0%,#f5f4ed 100%)}
-.info-label{display:inline-flex;align-self:flex-start;padding:4px 8px;border-radius:5px;background:#f1eee5;color:#8b7248;font-size:9px}
-.info-feature h3{margin:11px 0 5px;color:#354f5e;font-size:15px}
-.info-feature p{max-width:680px;margin:0;color:#788580;font-size:10px;line-height:2}
-.info-feature-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding-top:11px;border-top:1px solid #e9e8e1;color:#939b96;font-size:9px}
-.info-side-stack{display:grid;gap:11px}
-.info-side-item{padding:15px;border:1px solid #e5e5de;border-radius:12px;background:#fff}
-.info-side-item b{display:block;color:#405b68;font-size:11px}
-.info-side-item p{margin:5px 0 0;color:#818c87;font-size:9px;line-height:1.9}
-.info-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.info-category{min-height:144px;padding:15px;border:1px solid #e5e6df;border-radius:12px;background:#fff}
-.info-category-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.info-category-top b{font-size:12px;color:#3d5665}
-.info-category-top span{font-size:9px;color:#a18a5d}
-.info-category p{margin:8px 0 0;color:#7e8985;font-size:10px;line-height:2}
-.info-category a{display:inline-block;margin-top:12px;color:#94784a;font-size:9px}
-.info-empty{padding:18px 16px;border:1px dashed #d9ddd5;border-radius:10px;background:#fbfbf8;color:#858f89;font-size:10px;text-align:center}
-.info-publication-note{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.info-note-card{padding:15px;border:1px solid #e4e6df;border-radius:11px;background:#fdfdfa}
-.info-note-card b{display:block;color:#486153;font-size:11px}
-.info-note-card p{margin:5px 0 0;color:#7c8880;font-size:9.5px;line-height:2}
-.info-members{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:19px 21px;border:1px solid #e1d9c8;border-radius:13px;background:#f4f0e7}
-.info-members b{display:block;color:#5e523d;font-size:13px}
-.info-members p{margin:4px 0 0;color:#7e7769;font-size:10px}
-.info-members .lock{flex:0 0 auto;padding:7px 11px;border:1px solid #d9c9a8;border-radius:7px;background:#fffaf0;color:#846d44;font-size:9px}
-.info-footer{margin-top:34px;padding:19px 0;border-top:1px solid #e4e5de;display:flex;justify-content:space-between;gap:15px;color:#87918c;font-size:9px}
-.info-footer nav{display:flex;flex-wrap:wrap;gap:14px}
-.info-footer a:hover{color:#8c7144}
-.info-backtop{position:fixed;left:19px;bottom:19px;width:40px;height:40px;border:1px solid #dcd6c8;border-radius:9px;background:#fffdf8;color:#826d48;box-shadow:0 5px 18px #344b3a18;cursor:pointer}
-@media(max-width:900px){.info-nav{gap:10px}.info-nav a{font-size:9px}.info-hero{grid-template-columns:1fr minmax(190px,.6fr);padding:26px}.info-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:680px){.info-head-inner{width:calc(100% - 24px);min-height:62px}.info-nav{display:none}.info-head-actions a{padding:6px 8px;font-size:9px}.info-wrap{width:calc(100% - 24px);margin-top:13px}.info-hero{grid-template-columns:1fr;padding:22px 18px;gap:7px}.info-hero h1{font-size:23px}.info-hero-art{min-height:145px}.info-art-card{max-width:270px}.info-quick-grid{gap:7px;margin-bottom:22px}.info-quick{min-height:62px;padding:9px}.info-feature-grid{grid-template-columns:1fr}.info-side-stack{grid-template-columns:1fr 1fr}.info-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.info-publication-note{grid-template-columns:1fr}.info-section-head h2{font-size:15px}.info-footer{flex-direction:column}.info-members{align-items:flex-start;flex-direction:column}}
-@media(max-width:390px){.info-quick b{font-size:10px}.info-quick small{font-size:8px}.info-category-grid,.info-side-stack{grid-template-columns:1fr}.info-hero-links a{font-size:9px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-@media print{.info-header{position:static}.info-nav,.info-head-actions,.info-backtop{display:none!important}.info-wrap{width:100%;margin:10px auto}.info-hero,.info-feature,.info-category,.info-side-item,.info-quick,.info-members{break-inside:avoid;box-shadow:none}.info-hero{min-height:0}.info-footer{margin-top:15px}}
+@font-face{font-family:Vazirmatn;src:url('../assets/fonts/Vazirmatn-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url('../assets/fonts/Vazirmatn-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{--ink:#253c50;--muted:#71808b;--line:#e9e7e2;--paper:#fff;--bg:#fffaf5;--coral:#ef806c;--orange:#f2ad65;--teal:#4d9b91;--blue:#6e9db7;--lilac:#a18ab8;--gold:#d2a45e;--shadow:0 12px 32px #5c49300c}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.9 Vazirmatn,Tahoma,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}img{display:block;max-width:100%}
+.topline{height:5px;background:linear-gradient(90deg,var(--coral),var(--orange),#e8ce7b,var(--teal),var(--blue),var(--lilac))}
+.site-header{position:sticky;top:0;z-index:40;background:#fffefaed;backdrop-filter:blur(16px);border-bottom:1px solid #eee9e1}
+.header-main{width:min(1240px,calc(100% - 40px));min-height:78px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;min-width:230px}.brand-symbol{position:relative;width:46px;height:46px;display:grid;place-items:center;border-radius:15px 15px 15px 5px;background:linear-gradient(145deg,#f28c73,#eab45f);color:white;font-size:21px;font-weight:700;box-shadow:0 7px 16px #e99a6d40}.brand-symbol:after{content:"";position:absolute;inset:5px;border:1px solid #ffffff80;border-radius:11px 11px 11px 3px}.brand b{display:block;font-size:14px;color:#2b485d}.brand small{display:block;color:#92918b;font-size:9px}
+.header-tools{display:flex;align-items:center;gap:8px}.header-tools a{padding:8px 12px;border-radius:9px;font-size:10px;border:1px solid #e9e4da;color:#65747b;background:#fff}.header-tools .member-link{background:#fff3e8;border-color:#f4d9c4;color:#a66a50}
+.nav-wrap{border-top:1px solid #f3eee7}.main-nav{width:min(1240px,calc(100% - 40px));min-height:46px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}.nav-links{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.nav-links a{position:relative;padding:8px 12px;border-radius:8px;color:#65737d;font-size:10px;transition:.2s}.nav-links a:hover,.nav-links a.active{background:#fff1e8;color:#b86f55}.nav-links a.active:after{content:"";position:absolute;bottom:-1px;left:25%;right:25%;height:2px;border-radius:3px;background:var(--coral)}.nav-date{color:#a1a19a;font-size:9px;white-space:nowrap}
+.page{width:min(1240px,calc(100% - 40px));margin:22px auto 55px}
+.breaking{display:flex;align-items:center;gap:12px;padding:8px 13px;border:1px solid #f1e5d7;border-radius:10px;background:#fff;margin-bottom:16px;box-shadow:var(--shadow);overflow:hidden}.breaking-label{flex:0 0 auto;padding:3px 10px;border-radius:6px;background:#fff0e9;color:#c76f56;font-size:9px;font-weight:700}.breaking-track{min-width:0;overflow:hidden;color:#65737c;font-size:10px;white-space:nowrap}.breaking-track span{display:inline-block;padding-right:28px;animation:ticker 25s linear infinite}@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(100%)}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.75fr);gap:14px}
+.hero-slider{position:relative;min-height:420px;overflow:hidden;border-radius:19px;background:#344b5b;box-shadow:var(--shadow);isolation:isolate}.hero-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .65s ease}.hero-slide.active{opacity:1;visibility:visible}.hero-slide img{width:100%;height:100%;min-height:420px;object-fit:cover}.hero-slide:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#162c40e8 0%,#162c4060 42%,#162c4005 100%)}.hero-content{position:absolute;z-index:2;right:32px;left:32px;bottom:30px;color:white}.hero-kicker{display:inline-flex;padding:4px 10px;border-radius:6px;background:#f18b70;color:#fff;font-size:9px}.hero-content h1{max-width:680px;margin:12px 0 8px;font-size:clamp(20px,3vw,29px);line-height:1.55}.hero-content p{max-width:650px;margin:0;color:#f1f3f1d9;font-size:11px}.hero-meta{display:flex;align-items:center;gap:15px;margin-top:13px;color:#ffffffbd;font-size:9px}.hero-ctrl{position:absolute;z-index:5;top:18px;left:18px;display:flex;gap:7px}.round-btn{width:34px;height:34px;display:grid;place-items:center;border:1px solid #ffffff70;border-radius:50%;background:#ffffff20;color:#fff;backdrop-filter:blur(8px)}.hero-dots{position:absolute;z-index:5;left:32px;bottom:35px;display:flex;gap:6px}.hero-dots button{width:7px;height:7px;padding:0;border:0;border-radius:8px;background:#ffffff85;transition:.2s}.hero-dots button.active{width:23px;background:#fff}
+.hero-side{display:grid;grid-template-rows:1fr 1fr;gap:14px}.side-story{position:relative;min-height:202px;overflow:hidden;border-radius:16px;background:#6d7f83;box-shadow:var(--shadow)}.side-story img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .5s}.side-story:hover img{transform:scale(1.05)}.side-story:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1e3949d9,#1e394900 80%)}.side-story-copy{position:absolute;z-index:2;right:17px;left:17px;bottom:14px;color:#fff}.side-story-copy small{color:#ffd5bd;font-size:9px}.side-story-copy b{display:block;margin-top:4px;font-size:12px;line-height:1.7}
+.section{margin-top:34px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:14px}.section-title{display:flex;align-items:center;gap:10px}.section-title:before{content:"";width:5px;height:29px;border-radius:5px;background:linear-gradient(var(--coral),var(--orange))}.section-title h2{margin:0;color:#29465a;font-size:18px}.section-title p{margin:2px 0 0;color:#92958f;font-size:9px}.more-link{color:#bd795d;font-size:10px;white-space:nowrap}
+.tabs{display:flex;gap:7px;overflow:auto;padding:3px 1px 10px;scrollbar-width:thin}.tab{flex:0 0 auto;padding:7px 15px;border:1px solid #eae5dc;border-radius:20px;background:#fff;color:#75828a;font-size:10px;transition:.2s}.tab.active,.tab:hover{border-color:#f1b9a5;background:#fff0e9;color:#b76d54}
+.news-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.75fr);gap:14px}.news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.news-card{overflow:hidden;border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}.news-card:hover{transform:translateY(-3px);border-color:#e7c4a7}.news-image{position:relative;height:155px;overflow:hidden;background:linear-gradient(135deg,#f7d8c8,#e7e8d5)}.news-image img{width:100%;height:100%;object-fit:cover;transition:transform .45s}.news-card:hover .news-image img{transform:scale(1.04)}.tag{position:absolute;top:11px;right:11px;padding:4px 9px;border-radius:6px;background:#fffdf0eF;color:#a66c51;font-size:8px}.news-copy{padding:13px 14px 14px}.news-copy h3{margin:0 0 6px;color:#344e61;font-size:12px;line-height:1.9}.news-copy p{margin:0;color:#89918f;font-size:9px;line-height:2}.news-meta{display:flex;justify-content:space-between;gap:8px;margin-top:12px;padding-top:9px;border-top:1px solid #f0eee8;color:#a1a19a;font-size:8px}
+.news-aside{display:grid;align-content:start;gap:10px}.aside-panel{padding:16px;border:1px solid #ece5d9;border-radius:13px;background:#fff}.aside-panel h3{margin:0 0 10px;color:#385366;font-size:12px}.brief-item{display:flex;gap:10px;padding:9px 0;border-top:1px solid #f1eee8}.brief-item:first-of-type{border-top:0}.brief-no{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;border-radius:8px;background:#fff0e9;color:#cb795d;font-size:9px}.brief-item b{display:block;color:#536875;font-size:10px}.brief-item small{display:block;color:#a0a39d;font-size:8px;margin-top:2px}
+.photo-gallery{display:grid;grid-template-columns:1.25fr .8fr .8fr;grid-template-rows:165px 165px;gap:10px}.photo-tile{position:relative;overflow:hidden;border-radius:13px;background:linear-gradient(135deg,#f2c8b4,#b6d5d0)}.photo-tile:first-child{grid-row:span 2}.photo-tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.photo-tile:hover img{transform:scale(1.06)}.photo-tile:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(0deg,#203b4cba,transparent)}.photo-caption{position:absolute;z-index:2;right:14px;bottom:11px;color:white;font-size:10px}.gallery-controls{display:flex;gap:6px}.gallery-controls button{width:31px;height:31px;border:1px solid #e9e2d7;border-radius:8px;background:white;color:#6c7c83}
+.video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.video-card{overflow:hidden;border:1px solid #e9e5de;border-radius:13px;background:#fff;box-shadow:var(--shadow)}.video-poster{position:relative;height:165px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#d7e9e5,#e9d5c7 52%,#e9dff0)}.video-poster:before,.video-poster:after{content:"";position:absolute;border:1px solid #ffffff80;border-radius:50%;width:190px;height:190px;transform:rotate(-22deg)}.video-poster:after{width:130px;height:130px}.video-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.74}.play-button{position:relative;z-index:2;width:48px;height:48px;display:grid;place-items:center;padding-right:3px;border:1px solid #ffffffa8;border-radius:50%;background:#ffffffd9;color:#d37c62;font-size:17px;box-shadow:0 5px 20px #34485a24}.video-type{position:absolute;z-index:2;right:12px;top:11px;padding:3px 8px;border-radius:5px;background:#ffffffd9;color:#64757b;font-size:8px}.video-copy{padding:12px 14px}.video-copy b{display:block;color:#3a5668;font-size:11px}.video-copy small{color:#9a9d96;font-size:8px}
+.feature-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.feature-box{position:relative;min-height:128px;overflow:hidden;padding:15px;border:1px solid #ece6dc;border-radius:12px;background:#fff}.feature-box:after{content:"";position:absolute;width:72px;height:72px;left:-17px;bottom:-24px;border:13px solid #f6e8db;border-radius:50%}.feature-box:nth-child(2):after{border-color:#e2efea}.feature-box:nth-child(3):after{border-color:#e9e3f1}.feature-box:nth-child(4):after{border-color:#f7e9c9}.feature-box span{display:block;color:#c17d5e;font-size:9px}.feature-box b{display:block;margin-top:9px;color:#3b5667;font-size:12px}.feature-box p{margin:4px 0 0;color:#929993;font-size:9px}
+.member-banner{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 25px;border-radius:15px;background:linear-gradient(110deg,#e6f1eb,#fff0e5 58%,#f4e9f2);border:1px solid #e8e4db}.member-banner:after{content:"۷";position:absolute;left:13%;top:-45px;font-size:155px;line-height:1;color:#ffffff80;font-weight:700}.member-banner>div{position:relative;z-index:1}.member-banner b{display:block;color:#345568;font-size:14px}.member-banner p{margin:5px 0 0;color:#778681;font-size:10px}.member-banner a{position:relative;z-index:2;padding:9px 13px;border:1px solid #e5c9b7;border-radius:8px;background:#fff9;color:#9d6b50;font-size:9px;white-space:nowrap}
+.site-footer{margin-top:50px;background:#29495c;color:#e9f0ed;position:relative;overflow:hidden}.site-footer:before{content:"";position:absolute;left:-80px;top:-150px;width:360px;height:360px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06}.footer-main{position:relative;z-index:1;width:min(1240px,calc(100% - 40px));margin:auto;padding:36px 0 27px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:35px}.footer-brand{display:flex;align-items:center;gap:10px}.footer-brand .brand-symbol{width:39px;height:39px;box-shadow:none}.footer-brand b{display:block;font-size:13px}.footer-brand small{display:block;color:#c3d0d0;font-size:9px}.footer-about p{max-width:370px;margin:13px 0 0;color:#c1d0d0;font-size:10px;line-height:2.1}.footer-col h4{margin:0 0 11px;color:#ffcfaa;font-size:11px}.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.footer-links a{color:#d0dcd9;font-size:9px}.footer-links a:hover{color:#ffd4ae}.footer-bottom{position:relative;z-index:1;border-top:1px solid #ffffff20}.footer-bottom-inner{width:min(1240px,calc(100% - 40px));min-height:48px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#b8c9c8;font-size:8px}
+.backtop{position:fixed;left:18px;bottom:18px;z-index:30;width:41px;height:41px;border:0;border-radius:12px;background:#f18b70;color:white;box-shadow:0 7px 20px #e98e6d55;font-size:17px}
+.empty-media{display:grid;place-items:center;align-content:center;gap:8px;color:#72868c;text-align:center}.empty-media strong{font-size:11px}.empty-media small{font-size:8px;color:#9da6a2}.empty-symbol{width:42px;height:42px;display:grid;place-items:center;border:1px dashed #a9c3bd;border-radius:14px;color:#6f9d93;font-size:17px}
+@media(max-width:980px){.header-main{min-height:70px}.main-nav{align-items:flex-start;padding:7px 0}.nav-links{gap:1px}.nav-links a{padding:7px 8px}.hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(230px,.75fr)}.hero-slider,.hero-slide img{min-height:380px}.side-story{min-height:183px}.news-layout{grid-template-columns:1fr}.news-aside{grid-template-columns:1fr 1fr}.feature-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.header-main{width:calc(100% - 24px);min-height:65px}.brand{min-width:0}.brand-symbol{width:39px;height:39px}.brand b{font-size:12px}.brand small{font-size:8px}.header-tools a{padding:6px 8px;font-size:8px}.main-nav{width:calc(100% - 24px);overflow:auto}.nav-date{display:none}.nav-links{flex-wrap:nowrap;min-width:max-content}.page{width:calc(100% - 24px);margin-top:13px}.hero-grid{grid-template-columns:1fr}.hero-slider,.hero-slide img{min-height:370px}.hero-side{grid-template-columns:1fr 1fr;grid-template-rows:155px}.side-story{min-height:155px}.hero-content{right:18px;left:18px;bottom:24px}.hero-content h1{font-size:20px}.hero-dots{left:18px;bottom:29px}.section{margin-top:27px}.section-title h2{font-size:15px}.news-grid{gap:8px}.news-image{height:120px}.news-copy{padding:10px}.news-copy h3{font-size:10px}.news-copy p{font-size:8px}.news-aside{grid-template-columns:1fr}.photo-gallery{grid-template-columns:1fr 1fr;grid-template-rows:180px 130px}.photo-tile:first-child{grid-column:span 2;grid-row:auto}.video-grid{grid-template-columns:1fr 1fr}.video-poster{height:130px}.feature-strip{gap:7px}.feature-box{min-height:118px;padding:11px}.member-banner{align-items:flex-start;flex-direction:column;padding:17px}.footer-main{width:calc(100% - 28px);grid-template-columns:1fr 1fr;gap:22px}.footer-about{grid-column:span 2}.footer-bottom-inner{width:calc(100% - 28px);padding:10px 0;flex-direction:column;align-items:flex-start}}
+@media(max-width:420px){.header-tools a:first-child{display:none}.hero-slider,.hero-slide img{min-height:340px}.hero-side{grid-template-rows:135px}.side-story{min-height:135px}.side-story-copy{right:10px;left:10px;bottom:9px}.side-story-copy b{font-size:10px}.news-grid{grid-template-columns:1fr}.news-image{height:155px}.video-grid{grid-template-columns:1fr}.video-poster{height:170px}.photo-gallery{grid-template-rows:155px 110px}.footer-main{grid-template-columns:1fr}.footer-about{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{.site-header{position:static}.hero-ctrl,.hero-dots,.gallery-controls,.backtop{display:none!important}.page{width:100%}.site-footer{background:#fff;color:#333}.footer-main,.footer-bottom-inner{color:#333}}
 </style>
 </head>
 <body>
-<header class="info-header">
- <div class="info-head-inner">
-  <a class="info-brand" href="../index.html"><span class="info-mark">۷</span><span><b>پورتال اطلاع‌رسانی معاونت</b><small>رسانه و ارتباطات سازمانی معاونت هفت</small></span></a>
-  <nav class="info-nav" aria-label="بخش‌های پورتال"><a href="#news">اخبار</a><a href="#announcements">اطلاعیه‌ها</a><a href="#dialogues">گفت‌وگو</a><a href="#notes">یادداشت‌ها</a><a href="#recognition">تقدیر و تشکر</a><a href="#public-reports">گزارش‌های عمومی</a></nav>
-  <div class="info-head-actions"><a href="#members">بخش اعضا</a><a href="../dashboard.html">صفحه اصلی معاونت</a></div>
+<div class="topline"></div>
+<header class="site-header">
+ <div class="header-main">
+  <a class="brand" href="../index.html"><span class="brand-symbol">۷</span><span><b>پورتال اطلاع‌رسانی معاونت</b><small>رسانه و ارتباطات سازمانی · معاونت هفت</small></span></a>
+  <div class="header-tools"><a class="member-link" href="#members">فضای اعضا</a><a href="../dashboard.html">درگاه معاونت</a></div>
  </div>
+ <div class="nav-wrap"><nav class="main-nav" aria-label="ناوبری اصلی"><div class="nav-links"><a class="active" href="#home">صفحه نخست</a><a href="#news">اخبار</a><a href="#announcements">اطلاعیه‌ها</a><a href="#gallery">گالری تصاویر</a><a href="#videos">ویدئوها</a><a href="#dialogues">گفت‌وگو</a><a href="#notes">یادداشت‌ها</a><a href="#public-reports">گزارش‌ها</a></div><span class="nav-date">معاونت هفت | خبر، آگاهی، همدلی</span></nav></div>
 </header>
-<main class="info-wrap">
- <section class="info-hero">
-  <div>
-   <span class="info-eyebrow">رسانه داخلی و اطلاع‌رسانی سازمانی</span>
-   <h1>روایت زندگی، تلاش و دستاوردهای معاونت هفت</h1>
-   <p>درگاه یکپارچه خبرها، اطلاعیه‌ها، دیدگاه‌ها و روایت تجربه‌های همکاران؛ برای آگاهی‌رسانی دقیق، تقویت ارتباطات سازمانی و بازتاب فعالیت‌ها و دستاوردهای قابل انتشار معاونت.</p>
-   <div class="info-hero-links"><a href="#news">مرور اخبار و رویدادها <span>←</span></a><a class="secondary" href="#public-reports">گزارش‌ها و دستاوردهای عمومی <span>←</span></a></div>
+<main class="page" id="home">
+ <div class="breaking"><span class="breaking-label">آخرین اطلاعیه‌ها</span><div class="breaking-track"><span>اطلاعیه‌ها و خبرهای رسمی معاونت پس از تأیید و تعیین سطح انتشار در این نوار نمایش داده می‌شوند · اخبار و گزارش‌های عمومی در دسترس همه مخاطبان قرار می‌گیرند · محتوای ویژه کارکنان در فضای اختصاصی اعضا منتشر خواهد شد</span></div></div>
+ <section class="hero-grid" aria-label="خبرهای برگزیده">
+  <div class="hero-slider" id="heroSlider">
+   <article class="hero-slide active"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1500&q=82" alt="همکاری گروهی در محیط کاری روشن" fetchpriority="high"><div class="hero-content"><span class="hero-kicker">روایت همدلی و همکاری</span><h1>معاونت هفت؛ کنار هم برای ساختن مسیرهای بهتر</h1><p>خبرها، دیدگاه‌ها و تجربه‌های همکاران در رسانه سازمانی معاونت؛ بستری برای دیده‌شدن تلاش‌ها و به‌اشتراک‌گذاشتن دستاوردها.</p><div class="hero-meta"><span>ویژه‌نامه سازمانی</span><span>رسانه معاونت هفت</span></div></div></article>
+   <article class="hero-slide"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1500&q=82" alt="نشست و تبادل نظر همکاران"><div class="hero-content"><span class="hero-kicker">گفت‌وگو و تجربه</span><h1>ایده‌ها زمانی اثرگذارند که به اشتراک گذاشته شوند</h1><p>گفت‌وگو با مدیران و کارشناسان، انتقال تجربه و روایت راهکارهایی که کار را اثربخش‌تر می‌کنند.</p><div class="hero-meta"><span>بخش گفت‌وگو</span><span>صدای همکاران</span></div></div></article>
+   <article class="hero-slide"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1500&q=82" alt="جلسه تخصصی و برنامه‌ریزی"><div class="hero-content"><span class="hero-kicker">دانش و دستاورد</span><h1>از تجربه‌های روزمره تا دستاوردهای ماندگار</h1><p>بازتاب فعالیت‌ها و نتایج عمومی معاونت، با اتکا به اطلاعات معتبر و محتوای تأییدشده برای انتشار.</p><div class="hero-meta"><span>گزارش‌های عمومی</span><span>دستاوردها</span></div></div></article>
+   <div class="hero-ctrl"><button class="round-btn" type="button" id="heroPrev" aria-label="اسلاید قبلی">‹</button><button class="round-btn" type="button" id="heroNext" aria-label="اسلاید بعدی">›</button></div><div class="hero-dots" id="heroDots"><button class="active" aria-label="اسلاید ۱"></button><button aria-label="اسلاید ۲"></button><button aria-label="اسلاید ۳"></button></div>
   </div>
-  <div class="info-hero-art" aria-hidden="true"><div class="info-art-card"><div class="info-art-top"><b>معاونت هفت</b><span>رسانه و ارتباطات</span></div><div class="info-art-lines"><i></i><i></i><i></i><i></i></div><div class="info-art-foot"><span>خبر · آگاهی · همدلی</span><span class="info-art-seal">۷</span></div></div></div>
- </section>
- <nav class="info-quick-grid" aria-label="دسترسی سریع">
-  <a class="info-quick" href="#news"><span class="info-quick-mark">خ</span><span><b>اخبار و رویدادها</b><small>روایت فعالیت‌ها و برنامه‌ها</small></span></a>
-  <a class="info-quick" href="#announcements"><span class="info-quick-mark">ا</span><span><b>اطلاعیه‌های معاونت</b><small>خبررسانی و پیام‌های رسمی</small></span></a>
-  <a class="info-quick" href="#dialogues"><span class="info-quick-mark">گ</span><span><b>مصاحبه و گفت‌وگو</b><small>دیدگاه مدیران و همکاران</small></span></a>
-  <a class="info-quick" href="#recognition"><span class="info-quick-mark">ت</span><span><b>تقدیر و قدردانی</b><small>بازتاب تلاش و همراهی کارکنان</small></span></a>
- </nav>
- <section class="info-section" id="news">
-  <div class="info-section-head"><div><h2>اخبار و رویدادهای معاونت</h2><p>خبرهای تأییدشده از فعالیت‌ها، برنامه‌ها، نشست‌ها و رویدادهای معاونت</p></div></div>
-  <div class="info-feature-grid">
-   <article class="info-feature primary"><div><span class="info-label">اتاق خبر</span><h3>اخبار معاونت هفت</h3><p>گزارش رویدادها، بازدیدها، نشست‌های تخصصی، برنامه‌های اجرایی و خبرهای قابل انتشار در این بخش منتشر می‌شود.</p></div><div class="info-feature-foot"><span>محتوای خبری پس از تأیید برای انتشار درج می‌شود</span><span>اخبار</span></div></article>
-   <div class="info-side-stack"><article class="info-side-item"><b>رویدادها و برنامه‌ها</b><p>تقویم رویدادها، نشست‌ها، برنامه‌های مناسبتی و فعالیت‌های جمعی.</p></article><article class="info-side-item"><b>گزارش تصویری</b><p>تصاویر منتخب برنامه‌ها و فعالیت‌هایی که مجوز انتشار عمومی دارند.</p></article></div>
-  </div>
-  <div class="info-empty">در حال حاضر خبر تأییدشده‌ای برای نمایش در این بخش ثبت نشده است.</div>
- </section>
- <section class="info-section" id="announcements">
-  <div class="info-section-head"><div><h2>اطلاعیه‌ها و پیام‌های رسمی</h2><p>اطلاع‌رسانی درباره برنامه‌ها، تغییرات، فراخوان‌ها و پیام‌های عمومی</p></div></div>
-  <div class="info-category-grid">
-   <article class="info-category"><div class="info-category-top"><b>اطلاعیه‌های عمومی</b><span>۰۱</span></div><p>پیام‌ها و اطلاعیه‌هایی که انتشار آن‌ها برای عموم مخاطبان مجاز است.</p></article>
-   <article class="info-category"><div class="info-category-top"><b>فراخوان‌ها و مشارکت</b><span>۰۲</span></div><p>دعوت به مشارکت در برنامه‌ها، رویدادها و فعالیت‌های معاونت.</p></article>
-   <article class="info-category"><div class="info-category-top"><b>مناسبت‌ها و پیام‌ها</b><span>۰۳</span></div><p>پیام‌های مناسبتی، تبریک‌ها و اطلاع‌رسانی‌های فرهنگی و سازمانی.</p></article>
-  </div>
-  <div class="info-empty">اطلاعیه‌ای برای انتشار عمومی در این بخش قرار نگرفته است.</div>
- </section>
- <section class="info-section" id="dialogues">
-  <div class="info-section-head"><div><h2>مصاحبه و گفت‌وگو</h2><p>گفت‌وگو با مدیران، کارشناسان و همکاران درباره تجربه‌ها، برنامه‌ها و موضوعات سازمانی</p></div></div>
-  <div class="info-category-grid">
-   <article class="info-category"><div class="info-category-top"><b>گفت‌وگو با مدیران</b><span>گفت‌وگو</span></div><p>نگاه مدیریتی، اولویت‌ها، برنامه‌ها و تجربه‌های راهبری.</p></article>
-   <article class="info-category"><div class="info-category-top"><b>صدای کارشناسان</b><span>تجربه</span></div><p>تجربه‌های تخصصی، پیشنهادهای اجرایی و روایت حل مسئله.</p></article>
-   <article class="info-category"><div class="info-category-top"><b>همکاران از نزدیک</b><span>همکار</span></div><p>معرفی مسیر حرفه‌ای، تجربه‌های کاری و فعالیت‌های الهام‌بخش همکاران.</p></article>
-  </div>
-  <div class="info-empty">گفت‌وگویی برای انتشار ثبت نشده است.</div>
- </section>
- <section class="info-section" id="notes">
-  <div class="info-section-head"><div><h2>یادداشت‌ها و دیدگاه‌ها</h2><p>یادداشت‌های تخصصی و فرهنگی با موضوع کار، خدمت، نوآوری و توسعه سازمانی</p></div></div>
-  <div class="info-category-grid">
-   <article class="info-category"><div class="info-category-top"><b>یادداشت مدیریتی</b><span>دیدگاه</span></div><p>تحلیل‌ها و دیدگاه‌های مرتبط با مسیر و اولویت‌های معاونت.</p></article>
-   <article class="info-category"><div class="info-category-top"><b>تجربه و یادگیری</b><span>دانش</span></div><p>درس‌آموخته‌ها، تجربه‌های میدانی و راهکارهای قابل استفاده.</p></article>
-   <article class="info-category"><div class="info-category-top"><b>فرهنگ سازمانی</b><span>فرهنگ</span></div><p>یادداشت‌هایی درباره همکاری، مسئولیت‌پذیری و کیفیت خدمت.</p></article>
-  </div>
-  <div class="info-empty">یادداشتی برای انتشار ثبت نشده است.</div>
- </section>
- <section class="info-section" id="recognition">
-  <div class="info-section-head"><div><h2>تقدیر، تشکر و افتخارآفرینی</h2><p>قدردانی از تلاش همکاران، معرفی موفقیت‌ها و بازتاب دستاوردهای گروهی</p></div></div>
-  <div class="info-feature-grid">
-   <article class="info-feature primary"><div><span class="info-label">قدردانی سازمانی</span><h3>قدردانی از سرمایه انسانی معاونت</h3><p>معرفی تلاش‌های ارزشمند، همکاری‌های مؤثر، ایده‌های موفق و خدمات شایسته همکاران در چارچوب ضوابط و با رضایت افراد.</p></div><div class="info-feature-foot"><span>انتشار با تأیید و رعایت حریم خصوصی</span><span>سپاس</span></div></article>
-   <div class="info-side-stack"><article class="info-side-item"><b>موفقیت‌های همکاران</b><p>بازتاب موفقیت‌های حرفه‌ای و دستاوردهای قابل انتشار.</p></article><article class="info-side-item"><b>افتخارات گروهی</b><p>معرفی نتایج حاصل از همکاری و تلاش تیمی اداره‌ها.</p></article></div>
-  </div>
-  <div class="info-empty">مطلبی برای تقدیر و قدردانی در این بخش ثبت نشده است.</div>
- </section>
- <section class="info-section" id="public-reports">
-  <div class="info-section-head"><div><h2>گزارش‌ها، آمار و دستاوردهای عمومی</h2><p>بازتاب خروجی‌های معاونت بر پایه داده‌های معتبر و مجوز انتشار</p></div></div>
-  <div class="info-publication-note">
-   <article class="info-note-card"><b>گزارش عملکرد عمومی</b><p>خلاصه نتایج، پیشرفت برنامه‌ها و دستاوردهای قابل انتشار؛ همراه با دوره زمانی، منبع داده و تاریخ به‌روزرسانی.</p></article>
-   <article class="info-note-card"><b>آمار و نماگرهای عمومی</b><p>آمار تجمیعی و غیرشخصی که از نظر سطح دسترسی و محرمانگی برای انتشار عمومی تأیید شده باشد.</p></article>
-   <article class="info-note-card"><b>پروژه‌ها و اقدامات شاخص</b><p>معرفی پروژه‌ها و اقداماتی که انتشار وضعیت یا نتیجه آن‌ها مجاز و قابل استناد باشد.</p></article>
-   <article class="info-note-card"><b>دانش و دستاوردهای قابل اشتراک</b><p>مستندات، تجربه‌ها و محتوای آموزشی منتخب با رعایت حقوق پدیدآورندگان و محدودیت‌های سازمانی.</p></article>
-  </div>
-  <div class="info-empty">گزارش یا آمار تأییدشده‌ای برای انتشار عمومی در این بخش ثبت نشده است.</div>
- </section>
- <section class="info-section" id="members">
-  <div class="info-members"><div><b>فضای ویژه اعضا و کارکنان معاونت</b><p>اطلاعیه‌های داخلی، پیام‌های ویژه کارکنان، خدمات رفاهی و محتوای دارای سطح دسترسی، پس از استقرار احراز هویت و تعیین گروه‌های مجاز در دسترس قرار می‌گیرد.</p></div><span class="lock">دسترسی محدود · در انتظار فعال‌سازی</span></div>
- </section>
- <section class="info-section" id="publishing-principles">
-  <div class="info-section-head"><div><h2>اصول انتشار محتوا</h2><p>تفکیک روشن اطلاع‌رسانی عمومی از ارتباطات داخلی و اطلاعات محدود</p></div></div>
-  <div class="info-publication-note">
-   <article class="info-note-card"><b>انتشار عمومی</b><p>خبرها و آمار تنها پس از بررسی صحت، تعیین مالک محتوا و تأیید مجوز انتشار عمومی منتشر می‌شوند.</p></article>
-   <article class="info-note-card"><b>اطلاعات ویژه اعضا</b><p>اطلاعات کارکنان و اطلاعیه‌های داخلی در بخش عمومی نمایش داده نمی‌شوند و فقط از مسیر احراز هویت قابل دسترسی خواهند بود.</p></article>
+  <div class="hero-side">
+   <a class="side-story" href="#dialogues"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=78" alt="همفکری و کار تیمی"><span class="side-story-copy"><small>گفت‌وگو و مصاحبه</small><b>روایت تجربه‌ها از زبان مدیران و همکاران</b></span></a>
+   <a class="side-story" href="#gallery"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=78" alt="محیط کاری و فضای سازمانی"><span class="side-story-copy"><small>گزارش تصویری</small><b>لحظه‌ها و رویدادهای معاونت در قاب تصویر</b></span></a>
   </div>
  </section>
- <footer class="info-footer"><span>معاونت هفت · پورتال اطلاع‌رسانی</span><nav><a href="../index.html">درگاه آغازین</a><a href="../dashboard.html">داشبورد معاونت</a><a href="../pages/command-center/portal.html">مرکز راهبرد و راهبری</a></nav></footer>
+ <section class="section" id="news">
+  <div class="section-head"><div class="section-title"><div><h2>تازه‌ترین خبرها</h2><p>خبرها و گزارش‌های قابل انتشار از فعالیت‌های معاونت</p></div></div><a class="more-link" href="#news">آرشیو خبرها ←</a></div>
+  <div class="tabs" role="tablist" aria-label="دسته‌بندی خبرها"><button class="tab active" data-filter="all" role="tab" aria-selected="true">همه خبرها</button><button class="tab" data-filter="events" role="tab" aria-selected="false">رویدادها</button><button class="tab" data-filter="people" role="tab" aria-selected="false">سرمایه انسانی</button><button class="tab" data-filter="reports" role="tab" aria-selected="false">گزارش عملکرد</button><button class="tab" data-filter="culture" role="tab" aria-selected="false">فرهنگ سازمانی</button></div>
+  <div class="news-layout"><div class="news-grid" id="newsGrid">
+   <article class="news-card" data-category="events"><div class="news-image"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=700&q=75" alt="نشست همکاران"><span class="tag">رویدادها</span></div><div class="news-copy"><h3>گزارش نشست‌ها و برنامه‌های تخصصی معاونت</h3><p>خلاصه رویدادها، نشست‌ها و برنامه‌هایی که انتشار عمومی آن‌ها تأیید شده است.</p><div class="news-meta"><span>گزارش رویداد</span><span>محتوای قابل انتشار</span></div></div></article>
+   <article class="news-card" data-category="people"><div class="news-image"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=75" alt="همکاری همکاران"><span class="tag">سرمایه انسانی</span></div><div class="news-copy"><h3>همکاران؛ روایت‌گر تجربه و تلاش</h3><p>معرفی تجربه‌ها، مشارکت‌ها و فعالیت‌های ارزشمند همکاران با رعایت رضایت و حریم خصوصی.</p><div class="news-meta"><span>روایت همکاران</span><span>فرهنگ سازمانی</span></div></div></article>
+   <article class="news-card" data-category="reports"><div class="news-image"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=75" alt="بررسی و تحلیل برنامه‌ها"><span class="tag">گزارش عملکرد</span></div><div class="news-copy"><h3>دستاوردها و نتایج قابل انتشار</h3><p>بازتاب خلاصه نتایج و شاخص‌های عمومی با ذکر دوره، منبع و تاریخ به‌روزرسانی.</p><div class="news-meta"><span>گزارش عمومی</span><span>داده تأییدشده</span></div></div></article>
+   <article class="news-card" data-category="culture"><div class="news-image"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=75" alt="فضای سازمانی"><span class="tag">فرهنگ سازمانی</span></div><div class="news-copy"><h3>همکاری، یادگیری و بهبود در محیط کار</h3><p>یادداشت‌ها و روایت‌هایی درباره کیفیت خدمت، مسئولیت‌پذیری و یادگیری سازمانی.</p><div class="news-meta"><span>فرهنگ و یادگیری</span><span>یادداشت</span></div></div></article>
+  </div>
+  <aside class="news-aside"><div class="aside-panel"><h3>در یک نگاه</h3><div class="brief-item"><span class="brief-no">۱</span><div><b>اطلاعیه‌های رسمی</b><small>پیام‌ها و فراخوان‌های تأییدشده</small></div></div><div class="brief-item"><span class="brief-no">۲</span><div><b>رویدادهای معاونت</b><small>نشست‌ها و برنامه‌های سازمانی</small></div></div><div class="brief-item"><span class="brief-no">۳</span><div><b>گزارش‌های عمومی</b><small>آمار و دستاوردهای مجاز برای انتشار</small></div></div></div><div class="aside-panel" id="announcements"><h3>اطلاعیه‌ها</h3><div class="empty-media"><span class="empty-symbol">✳</span><strong>تابلوی اطلاعیه‌ها</strong><small>اطلاعیه‌های جدید پس از تأیید در این قسمت قرار می‌گیرند.</small></div></div></aside>
+  </div>
+ </section>
+ <section class="section" id="gallery">
+  <div class="section-head"><div class="section-title"><div><h2>قاب تصویر معاونت</h2><p>گالری عکس رویدادها، نشست‌ها و فعالیت‌های سازمانی</p></div></div><div class="gallery-controls"><button type="button" id="galleryPrev" aria-label="تصاویر قبلی">‹</button><button type="button" id="galleryNext" aria-label="تصاویر بعدی">›</button></div></div>
+  <div class="photo-gallery" id="photoGallery"><a class="photo-tile" href="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=82" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=78" alt="همکاری تیمی"><span class="photo-caption">همکاری و همدلی</span></a><a class="photo-tile" href="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=700&q=75" alt="نشست کاری"><span class="photo-caption">نشست‌های تخصصی</span></a><a class="photo-tile" href="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=75" alt="جلسه و هم‌اندیشی"><span class="photo-caption">هم‌اندیشی و برنامه‌ریزی</span></a><a class="photo-tile" href="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=75" alt="کار گروهی"><span class="photo-caption">کار گروهی</span></a><a class="photo-tile" href="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=75" alt="فضای کاری"><span class="photo-caption">فضای کاری</span></a></div>
+ </section>
+ <section class="section" id="videos">
+  <div class="section-head"><div class="section-title"><div><h2>تماشاخانه معاونت</h2><p>فیلم رویدادها، گزارش‌های تصویری و گفت‌وگوهای ویدئویی</p></div></div><a class="more-link" href="#videos">آرشیو ویدئو ←</a></div>
+  <div class="video-grid">
+   <article class="video-card"><div class="video-poster"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=70" alt=""><span class="video-type">گزارش تصویری</span><button class="play-button" type="button" aria-label="جایگاه ویدئو">▶</button></div><div class="video-copy"><b>گزارش تصویری رویدادها و نشست‌ها</b><small>جایگاه آماده بارگذاری فیلم</small></div></article>
+   <article class="video-card"><div class="video-poster"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=70" alt=""><span class="video-type">مصاحبه</span><button class="play-button" type="button" aria-label="جایگاه ویدئو">▶</button></div><div class="video-copy"><b>گفت‌وگو با مدیران و کارشناسان</b><small>جایگاه آماده بارگذاری فیلم</small></div></article>
+   <article class="video-card"><div class="video-poster empty-media"><span class="empty-symbol">▶</span><strong>جایگاه فیلم</strong><small>ویدئو پس از بارگذاری در مخزن رسانه نمایش داده می‌شود.</small><span class="video-type">ویدئو</span></div><div class="video-copy"><b>روایت دستاوردها و تجربه‌ها</b><small>جایگاه آماده بارگذاری فیلم</small></div></article>
+  </div>
+ </section>
+ <section class="section" id="dialogues"><div class="section-head"><div class="section-title"><div><h2>گفت‌وگو و روایت</h2><p>صدای مدیران، کارشناسان و همکاران معاونت</p></div></div><a class="more-link" href="#dialogues">همه گفت‌وگوها ←</a></div><div class="feature-strip"><article class="feature-box"><span>گفت‌وگوی مدیریتی</span><b>نگاه‌ها و اولویت‌ها</b><p>دیدگاه مدیران درباره برنامه‌ها و مسیر پیش‌رو.</p></article><article class="feature-box"><span>صدای کارشناسان</span><b>تجربه‌های تخصصی</b><p>راهکارها و تجربه‌های ارزشمند در انجام کار.</p></article><article class="feature-box"><span>همکاران از نزدیک</span><b>روایت مسیر حرفه‌ای</b><p>معرفی تلاش‌ها و تجربه‌های همکاران.</p></article><article class="feature-box"><span>تقدیر و تشکر</span><b>سپاس از همراهی</b><p>قدردانی از تلاش‌ها و موفقیت‌های گروهی.</p></article></div></section>
+ <section class="section" id="notes"><div class="section-head"><div class="section-title"><div><h2>یادداشت‌ها و دیدگاه‌ها</h2><p>نگاه تخصصی به کار، خدمت، یادگیری و توسعه سازمانی</p></div></div></div><div class="feature-strip"><article class="feature-box"><span>یادداشت راهبردی</span><b>نگاه به آینده</b><p>دیدگاه‌های مرتبط با بهبود و توسعه معاونت.</p></article><article class="feature-box"><span>تجربه‌نگاری</span><b>آموخته‌های کار</b><p>تجربه‌ها و راهکارهای قابل استفاده برای همکاران.</p></article><article class="feature-box"><span>فرهنگ سازمانی</span><b>همکاری اثربخش</b><p>مسئولیت‌پذیری، اعتماد و کیفیت خدمت.</p></article><article class="feature-box"><span>تقدیر و تشکر</span><b>قدردانی از همکاران</b><p>بازتاب دستاوردها با رعایت رضایت و حریم خصوصی.</p></article></div></section>
+ <section class="section" id="public-reports"><div class="section-head"><div class="section-title"><div><h2>آمار و دستاوردهای عمومی</h2><p>گزارش‌های معتبر و تأییدشده برای انتشار عمومی</p></div></div></div><div class="feature-strip"><article class="feature-box"><span>گزارش عملکرد</span><b>نتایج قابل انتشار</b><p>خلاصه پیشرفت برنامه‌ها با ذکر دوره و منبع داده.</p></article><article class="feature-box"><span>آمار عمومی</span><b>نماگرهای تجمیعی</b><p>آمار غیرشخصی و فاقد محدودیت دسترسی.</p></article><article class="feature-box"><span>اقدامات شاخص</span><b>پروژه‌ها و فعالیت‌ها</b><p>معرفی نتایج و پروژه‌های مجاز برای انتشار.</p></article><article class="feature-box"><span>دانش سازمانی</span><b>دستاوردهای قابل اشتراک</b><p>محتوای منتخب با رعایت حقوق و ضوابط انتشار.</p></article></div></section>
+ <section class="section" id="members"><div class="member-banner"><div><b>فضای ویژه اعضا و کارکنان معاونت</b><p>اطلاعیه‌های داخلی، خدمات کارکنان و محتوای اختصاصی پس از راه‌اندازی ورود امن و سطح‌بندی دسترسی فعال می‌شود.</p></div><a href="../dashboard.html">درگاه معاونت</a></div></section>
 </main>
-<button class="info-backtop" type="button" aria-label="بازگشت به بالای صفحه" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<footer class="site-footer"><div class="footer-main"><div class="footer-about"><div class="footer-brand"><span class="brand-symbol">۷</span><span><b>پورتال اطلاع‌رسانی معاونت هفت</b><small>رسانه سازمانی و ارتباطات داخلی</small></span></div><p>رسانه‌ای برای آگاهی‌رسانی، هم‌افزایی و بازتاب تجربه‌ها و دستاوردهای قابل انتشار؛ با احترام به حریم خصوصی و ضوابط اطلاع‌رسانی معاونت.</p></div><div class="footer-col"><h4>بخش‌های پورتال</h4><div class="footer-links"><a href="#news">اخبار</a><a href="#announcements">اطلاعیه‌ها</a><a href="#gallery">گالری تصاویر</a><a href="#videos">ویدئوها</a><a href="#dialogues">مصاحبه و گفت‌وگو</a><a href="#notes">یادداشت‌ها</a></div></div><div class="footer-col"><h4>درگاه‌های معاونت</h4><div class="footer-links"><a href="../index.html">درگاه آغازین</a><a href="../dashboard.html">داشبورد معاونت</a><a href="../pages/command-center/portal.html">مرکز راهبرد و راهبری</a><a href="#members">فضای اعضا</a></div></div></div><div class="footer-bottom"><div class="footer-bottom-inner"><span>معاونت هفت · پورتال اطلاع‌رسانی</span><span>خبر دقیق · ارتباط مؤثر · سازمان همدل</span></div></div></footer>
+<button class="backtop" type="button" aria-label="بازگشت به بالا" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+(function(){
+ const slides=[...document.querySelectorAll('.hero-slide')],dots=[...document.querySelectorAll('#heroDots button')];let active=0,timer;
+ function show(n){active=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===active));dots.forEach((d,i)=>d.classList.toggle('active',i===active));}
+ function restart(){clearInterval(timer);timer=setInterval(()=>show(active+1),6500);}
+ document.getElementById('heroPrev').addEventListener('click',()=>{show(active-1);restart()});
+ document.getElementById('heroNext').addEventListener('click',()=>{show(active+1);restart()});
+ dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);restart()}));restart();
+ document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false')});tab.classList.add('active');tab.setAttribute('aria-selected','true');document.querySelectorAll('.news-card').forEach(card=>card.hidden=tab.dataset.filter!=='all'&&card.dataset.category!==tab.dataset.filter)}));
+ const gallery=document.getElementById('photoGallery');
+ document.getElementById('galleryPrev').addEventListener('click',()=>gallery.scrollBy({left:gallery.clientWidth*(document.dir==='rtl'?1:-1),behavior:'smooth'}));
+ document.getElementById('galleryNext').addEventListener('click',()=>gallery.scrollBy({left:gallery.clientWidth*(document.dir==='rtl'?-1:1),behavior:'smooth'}));
+ const navLinks=[...document.querySelectorAll('.nav-links a')];const sections=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-25% 0px -65% 0px'});sections.forEach(s=>io.observe(s))}
+})();
+</script>
 </body>
 </html>
