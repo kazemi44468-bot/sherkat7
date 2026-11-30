@@ -1,54 +1,50 @@
-/* Deputy 7 access-policy evaluator.
-   This is a client-side policy helper for gradual module integration, not a security boundary. */
+/* Canonical client-side access policy evaluator for Sherkat7.
+   Reads the same local registry as access-management.js.
+   This is a policy helper for gradual integration, NOT an authentication or server security boundary. */
 (()=>{"use strict";
-const KEY="deputy7.identity-access.v1";
-const technicalOnly=new Set(["manageUsers","manageSchema","manageBackup","manageDepartments","manageAppearance","manageEvents","manageDatabases","manageForms","manageWorkflows","manageReports","manageLayout","manageTransfer","managePersonnel","managePages"]);
-const read=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.version===1?s:null;}catch{return null;}};
-function evaluatePage(userId,pageId,action="view"){
- const s=read();if(!s)return {allowed:false,reason:"policy-store-unavailable"};
- const user=(s.users||[]).find(x=>x.id===userId);if(!user||user.status!=="active")return {allowed:false,reason:"inactive-or-missing-user"};
- const role=(s.roles||[]).find(x=>x.id===user.roleId);if(!role)return {allowed:false,reason:"role-not-found"};
- if(user.isSuperAdmin||role.superAdmin||role.id==="super-admin")return {allowed:true,reason:"super-admin"};
- const personal=s.userPageGrants?.[userId]?.[pageId],grants=Array.isArray(personal)?personal:s.pageGrants?.[role.id]?.[pageId];
- if(!Array.isArray(grants))return {allowed:false,reason:"page-not-configured"};
- return grants.includes(action)?{allowed:true,reason:"page-grant"}:{allowed:false,reason:"page-action-not-granted"};
-}
+const KEY="sherkat7.identityAccess.v1";
+const TECHNICAL=new Set(["manageUsers","manageSchema","manageBackup","manageDepartments","manageAppearance","manageEvents","manageDatabases","manageForms","manageWorkflows","manageReports","manageLayout","manageTransfer","managePersonnel","managePages"]);
+const read=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||"null");return d&&d.version===2?d:null}catch{return null}};
+const normDept=u=>[...(u?.deptIds||[]),...(u?.dept!=null?[String(u.dept)]:[])].map(String).filter((x,i,a)=>a.indexOf(x)===i);
+const activeGrant=(g,today)=>g&&g.active!==false&&(!g.expiresAt||String(g.expiresAt)>=today);
 function evaluate(userId,permission,resource={}){
- const s=read();if(!s)return {allowed:false,reason:"policy-store-unavailable"};
- const user=(s.users||[]).find(x=>x.id===userId);if(!user||user.status!=="active")return {allowed:false,reason:"inactive-or-missing-user"};
- const role=(s.roles||[]).find(x=>x.id===user.roleId);if(!role)return {allowed:false,reason:"role-not-found"};if(user.isSuperAdmin||role.superAdmin||role.id==="super-admin")return {allowed:true,reason:"super-admin"};
- const departmentId=resource.departmentId==null?null:String(resource.departmentId);
- const operational=permission==="view"||permission==="create"||permission==="edit"||permission==="delete"||permission==="approve"||permission==="assign"||permission==="export"||permission==="viewSensitive";
- let grants=new Set(role.grants||[]),scope=role.scope||"assigned-departments";
- for(const groupId of (user.groupIds||[])){
-  const group=(s.groups||[]).find(x=>x.id===groupId);if(!group)continue;
-  if(departmentId!==null&&Array.isArray(group.departments)&&group.departments.length&&!group.departments.includes(departmentId))continue;
-  const groupRole=(s.roles||[]).find(x=>x.id===group.roleId);if(groupRole)(groupRole.grants||[]).forEach(p=>grants.add(p));
- }
- if(!grants.has(permission))return {allowed:false,reason:"permission-not-granted"};
- if(scope==="technical-only"){
-  if(!technicalOnly.has(permission)||resource.kind!=="configuration")return {allowed:false,reason:"technical-scope-only"};
-  return {allowed:true,reason:"technical-administration"};
- }
- if(scope==="all")return {allowed:true,reason:"organization-wide"};
- const assigned=(user.departments||[]).map(String);
- if(!departmentId)return {allowed:false,reason:"department-scope-required"};
- if(!assigned.includes(departmentId))return {allowed:false,reason:"outside-assigned-departments"};
- if(operational&&resource.ownerUserId&&resource.ownerUserId!==user.id&&resource.scope==="own-records")return {allowed:false,reason:"not-record-owner"};
- return {allowed:true,reason:"assigned-department"};
+ const db=read();if(!db)return{allowed:false,reason:"canonical-policy-store-unavailable"};
+ const user=(db.users||[]).find(x=>x.id===userId);if(!user||user.status!=="active")return{allowed:false,reason:"inactive-or-missing-user"};
+ const baseRole=(db.roles||[]).find(x=>x.id===(user.role||user.roleId));if(!baseRole)return{allowed:false,reason:"role-not-found"};
+ const deptId=resource.departmentId==null?null:String(resource.departmentId),resourceId=String(resource.id||resource.resourceId||resource.pageId||"");
+ const today=new Date().toISOString().slice(0,10),groups=(user.groupIds||[]).map(id=>(db.groups||[]).find(g=>g.id===id)).filter(g=>g&&g.status!=="inactive");
+ const roleSet=[baseRole,...groups.map(g=>(db.roles||[]).find(r=>r.id===g.roleId)).filter(Boolean)];
+ const rolePermissions=new Set(roleSet.flatMap(r=>r.permissions||r.grants||[]));
+ if(!rolePermissions.has(permission))return{allowed:false,reason:"role-permission-not-granted"};
+ const assigned=normDept(user),baseScope=baseRole.scope||"department";
+ if(baseScope==="technical"&&(!TECHNICAL.has(permission)||resource.kind!=="configuration"))return{allowed:false,reason:"technical-scope-only"};
+ if(deptId&&baseScope!=="all"&&!assigned.includes("all")&&!assigned.includes(deptId))return{allowed:false,reason:"outside-assigned-departments"};
+ const groupScopes=groups.filter(g=>Array.isArray(g.departments)&&g.departments.length&&!g.departments.includes("all"));
+ if(deptId&&groupScopes.length&&!groupScopes.some(g=>g.departments.map(String).includes(deptId)))return{allowed:false,reason:"outside-group-department-scope"};
+ const subjects=[{type:"user",id:user.id},{type:"role",id:baseRole.id},...groups.map(g=>({type:"group",id:g.id})),...groups.map(g=>({type:"role",id:g.roleId})).filter(x=>x.id)];
+ const matching=(db.grants||[]).filter(g=>activeGrant(g,today)&&subjects.some(s=>s.type===g.subjectType&&s.id===g.subjectId)&&((g.resource==="all-data")||(resourceId&&g.resource===resourceId))&&(!deptId||g.dept==="all"||g.dept==="department"&&assigned.includes(deptId)||String(g.dept)===deptId)&&Array.isArray(g.permissions)&&g.permissions.includes(permission));
+ if(!matching.length)return{allowed:false,reason:"resource-grant-not-found",mode:db.mode||"open"};
+ if(resource.ownerUserId&&resource.scope==="own-records"&&resource.ownerUserId!==user.id&&["view","edit","delete","export"].includes(permission))return{allowed:false,reason:"not-record-owner"};
+ return{allowed:true,reason:"explicit-resource-grant",mode:db.mode||"open",matchedGrantIds:matching.map(g=>g.id),resourceId,departmentId:deptId};
 }
-window.Deputy7Access=Object.freeze({
+function evaluatePage(userId,pageId,action="view"){return evaluate(userId,action,{id:pageId,kind:"page"});}
+const api=Object.freeze({
+ can:(userId,permission,resource={})=>evaluate(userId,permission,resource).allowed,
+ explain:evaluate,
  canPage:(userId,pageId,action="view")=>evaluatePage(userId,pageId,action).allowed,
  explainPage:evaluatePage,
- currentPage:(pageId,action="view")=>{const s=read(),u=(s?.users||[]).find(x=>x.username==="alikazemi"&&x.status==="active");return u?evaluatePage(u.id,pageId,action).allowed:false;},
- can:(userId,permission,resource={})=>evaluate(userId,permission,resource).allowed,
-  currentUser:()=>{const s=read();return (s?.users||[]).find(u=>u.username==="alikazemi"&&u.status==="active")||null;},
-  canCurrent:(permission,resource={})=>{const s=read(),u=(s?.users||[]).find(x=>x.username==="alikazemi"&&x.status==="active");return u?evaluate(u.id,permission,resource).allowed:false;},
- explain:evaluate,
- user:userId=>(read()?.users||[]).find(x=>x.id===userId)||null,
+ user:id=>(read()?.users||[]).find(u=>u.id===id)||null,
  users:()=>read()?.users||[],
  roles:()=>read()?.roles||[],
- departments:()=>{try{return JSON.parse(localStorage.getItem(KEY))?.departments||[];}catch{return[];}},
- isReady:()=>!!read()
+ groups:()=>read()?.groups||[],
+ resources:()=>read()?.resources||[],
+ departments:()=>read()?.departments||[],
+ mode:()=>read()?.mode||"unavailable",
+ isReady:()=>!!read(),
+ currentUser:()=>null,
+ canCurrent:()=>false,
+ currentPage:()=>false
 });
+window.Sherkat7Policy=api;
+window.Deputy7Access=api;
 })();
