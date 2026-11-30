@@ -121,6 +121,94 @@ body.ops-page .ops-main.survey-page{max-width:1240px;padding:14px 18px 34px}
 @media(max-width:560px){.survey-hero{display:block}.survey-hero-stamp{display:none}.survey-summary{gap:7px}.survey-summary article{padding:10px}.survey-summary b{font-size:18px!important}.survey-featured-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.survey-archive{grid-template-columns:1fr}.survey-list-head{align-items:stretch}.survey-filters{width:100%}.survey-filters>*{flex:1;min-width:0}.survey-filters input{width:100%;min-width:0}.survey-form{grid-template-columns:1fr}.survey-form .result-row{grid-template-columns:minmax(0,1fr) minmax(70px,.7fr) 31px}.survey-section-head h2{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 @media print{.ops-header,.survey-local-nav,.survey-form-panel,.survey-filters,.mobile-dock{display:none!important}.survey-report-card{break-inside:avoid}}
+
+/* Survey Center — bright, friendly and aligned with the Department 1 page standard */
+body.ops-page{background:#fffaf6!important;color:#514b55!important}
+body.ops-page .ops-header{background:#fff!important;border-bottom:1px solid #f1e7e2!important}
+body.ops-page .ops-brand b{color:#554b56!important}
+body.ops-page .ops-brand small{color:#92858f!important}
+body.ops-page .ops-nav>a:hover,body.ops-page .ops-nav .nav-dropdown>summary:hover,
+body.ops-page .ops-nav>a.active{background:#fff0e9!important;color:#a76558!important}
+body.ops-page .ops-clock b{color:#a76558!important}
+body.ops-page .ops-main.survey-page{max-width:1240px!important;padding:16px 18px 36px!important}
+.survey-hero{
+ min-height:128px!important;padding:21px 24px!important;margin:0 0 12px!important;
+ border:1px solid #f0dfd8!important;border-right:4px solid #f1b6a2!important;border-radius:12px!important;
+ background:linear-gradient(112deg,#fff 0%,#fff9f4 58%,#fff0e9 100%)!important;
+ color:#514b55!important;box-shadow:0 3px 12px rgba(145,91,75,.045)!important
+}
+.survey-hero:before{content:"۷"!important;display:block!important;position:absolute!important;left:22px!important;bottom:-45px!important;
+ color:rgba(225,157,133,.10)!important;font-size:180px!important;font-weight:900!important;line-height:1!important;pointer-events:none!important}
+.survey-hero-content{position:relative!important;z-index:1!important;max-width:850px!important}
+.survey-hero .eyebrow,.survey-section-head .eyebrow{
+ color:#a66b5e!important;background:#fff0e9!important;border-color:#f5ddd3!important
+}
+.survey-hero h1{color:#51424d!important;font-size:22px!important;font-weight:800!important}
+.survey-hero p{color:#82737c!important}
+.survey-hero-stamp{position:relative!important;z-index:1!important;background:#fff!important;border-color:#f0dfd8!important}
+.survey-hero-stamp b{color:#e39a80!important}
+.survey-hero-stamp span,.survey-hero-stamp small{color:#907d83!important}
+.survey-local-nav{
+ position:sticky!important;top:8px!important;z-index:35!important;display:flex!important;align-items:center!important;
+ flex-wrap:wrap!important;gap:5px!important;width:fit-content!important;max-width:100%!important;
+ padding:5px!important;margin:0 0 15px!important;border:1px solid #f0e5df!important;border-radius:10px!important;
+ background:rgba(255,255,255,.96)!important;box-shadow:0 3px 12px rgba(145,91,75,.05)!important;backdrop-filter:blur(8px)!important
+}
+.survey-local-nav a{min-height:30px!important;padding:5px 11px!important;border:1px solid transparent!important;border-radius:7px!important;
+ background:#fff9f6!important;color:#806e76!important;font-size:10px!important}
+.survey-local-nav a:hover,.survey-local-nav a.active{background:#ffede5!important;border-color:#f4d7cb!important;color:#a65f50!important}
+.survey-summary article{border-color:#f0e7e2!important;background:#fff!important}
+.survey-summary article:nth-child(4n+1){border-top:3px solid #f2b29c!important}
+.survey-summary article:nth-child(4n+2){border-top:3px solid #b8c5f2!important}
+.survey-summary article:nth-child(4n+3){border-top:3px solid #f4d88e!important}
+.survey-summary article:nth-child(4n+4){border-top:3px solid #b7dfd0!important}
+.survey-summary b{color:#a66c61!important}
+.survey-section-head h2{color:#514650!important}
+.survey-section-head p{color:#91828a!important}
+.survey-topic{border-color:#f1e5df!important;background:#fff7f2!important;color:#a2766c!important}
+.survey-featured{border-color:#f0e4de!important;background:#fff!important}
+.survey-featured h3{color:#584b54!important}
+.survey-featured p{color:#887b82!important}
+.survey-featured-meta div{background:#fff9f5!important;border-color:#f2e8e2!important}
+.survey-featured-meta b{color:#a66c61!important}
+.survey-featured-chart{background:#fffbf8!important;border-color:#f1e7e1!important}
+.survey-donut{background:conic-gradient(#f2a58d 0 55%,#a9b8f0 55% 85%,#f3d37a 85%)!important}
+.survey-donut b{color:#a66c61!important}
+.survey-legend{color:#7d7078!important}
+.survey-filters :is(select,input),.survey-multi-trigger,.survey-form :is(input,select,textarea){
+ border-color:#ecdfda!important;background:#fff!important;color:#62545d!important;box-shadow:none!important
+}
+.survey-multi-menu{border-color:#ecdfda!important;box-shadow:0 7px 18px rgba(130,92,81,.09)!important}
+.survey-multi-option{color:#70616a!important}
+.survey-multi-option:hover{background:#fff3ed!important}
+.survey-multi-option input{accent-color:#e8a18a!important}
+.survey-report-card{border-color:#efe4de!important;background:#fff!important}
+.survey-report-card h3{color:#584b54!important}
+.survey-report-card p,.survey-report-meta{color:#8b7d84!important}
+.survey-status{background:#eff8f3!important;color:#648d7b!important}
+.survey-report-meta{border-color:#f1e9e4!important}
+.survey-report-meta b,.survey-result-label strong{color:#a66c61!important}
+.survey-bar{background:#f4eeeb!important}
+.survey-empty{border-color:#eedfd8!important;background:#fffdfb!important;color:#81747b!important}
+.survey-form-panel>.dept-panel{border-color:#efe3dd!important;background:#fff!important}
+.survey-form-actions button,.survey-form-actions button.secondary{
+ border-color:#f0d8ce!important;background:#fff0e9!important;color:#a56557!important;box-shadow:none!important
+}
+.survey-form-actions button:hover{background:#ffe8de!important}
+.survey-form-actions button.secondary{background:#f8f6f5!important;color:#776b72!important;border-color:#ebe4e0!important}
+.survey-form label{color:#71616a!important}
+.survey-form .result-remove{border-color:#f3ded8!important;background:#fff5f1!important;color:#cb8878!important}
+.survey-storage-note{border-inline-start-color:#e8b19e!important;background:#fff6f1!important}
+.ops-footer{border-color:#f0e5df!important;color:#93858b!important}
+.ops-footer a{color:#ad7568!important}
+@media(max-width:760px){
+ body.ops-page .ops-main.survey-page{padding:10px 12px 26px!important}
+ .survey-hero{align-items:flex-start!important;flex-direction:column!important;gap:10px!important;min-height:0!important;padding:16px!important}
+ .survey-hero h1{font-size:19px!important}
+ .survey-local-nav{top:4px!important;width:100%!important;overflow-x:auto!important;flex-wrap:nowrap!important;scrollbar-width:thin!important}
+ .survey-local-nav a{flex:0 0 auto!important}
+}
+
 </style>
 <link rel="stylesheet" href="../assets/css/department-portal-shell.css?v=department-shell-final-20261130-1"><link rel="stylesheet" href="../assets/css/department-1-final.css?v=department-one-final-20261130-6"></head>
 <body class="ops-page dept1-unified-shell dept-shell-page" data-dept-shell="1">
