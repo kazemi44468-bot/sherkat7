@@ -504,3 +504,111 @@ body.ops-page.dept1-unified-shell #lv-reports-section{scroll-margin-top:92px}
  body.ops-page.dept1-unified-shell .lv-filter-secondary>label:nth-child(5),
  body.ops-page.dept1-unified-shell .lv-filter-secondary>label:nth-child(6){grid-column:auto}
 }
+/* مدیریت مرخصی: منوی تک‌ردیفی زیر معرفی صفحه و فیلترهای فشرده روشن */
+body.ops-page.dept1-unified-shell .ot-workspace-tabs.lv-page-nav{
+ position:sticky;top:6px;z-index:1200;display:flex;flex-wrap:nowrap;align-items:center;
+ gap:5px;width:100%;max-width:100%;margin:0 0 11px;padding:5px 7px;
+ overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;
+ background:#fff;border:1px solid #dceaea;border-radius:9px;
+ box-shadow:0 2px 8px rgba(48,105,109,.045);direction:rtl;
+}
+body.ops-page.dept1-unified-shell .ot-workspace-tabs.lv-page-nav a{
+ flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+ min-height:29px;padding:4px 12px;border:1px solid transparent;border-radius:6px;
+ background:transparent;color:#587579;font-size:10px;font-weight:600;
+ text-decoration:none;white-space:nowrap;line-height:1.5;
+}
+body.ops-page.dept1-unified-shell .ot-workspace-tabs.lv-page-nav a:hover,
+body.ops-page.dept1-unified-shell .ot-workspace-tabs.lv-page-nav a:focus-visible{
+ background:#f0f9f9;border-color:#d8ecec;color:#367d82;outline:none;
+}
+body.ops-page.dept1-unified-shell .ot-workspace-tabs.lv-page-nav a.active{
+ background:#e8f6f5;border-color:#cfe8e6;color:#34777b;
+}
+body.ops-page.dept1-unified-shell .lv-filter-panel{
+ padding:9px 11px;margin:9px 0 11px;border:1px solid #dceeee;
+ border-radius:9px;background:#f4fbfb;box-shadow:none;
+}
+body.ops-page.dept1-unified-shell .lv-filter-panel .ot-filter-heading{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;
+}
+body.ops-page.dept1-unified-shell .lv-filter-panel .ot-filter-heading>div{display:block}
+body.ops-page.dept1-unified-shell .lv-filter-panel .ot-filter-heading b{
+ color:#52777a;font-size:10px;font-weight:700;
+}
+body.ops-page.dept1-unified-shell .lv-filter-panel .ot-filter-heading small{display:none}
+body.ops-page.dept1-unified-shell .lv-filter-panel .ot-filter-heading .dept2-btn{
+ min-height:27px;padding:4px 9px;border:1px solid #d6e9e9;border-radius:6px;
+ background:#fff;color:#5a8588;font-size:9px;box-shadow:none;
+}
+body.ops-page.dept1-unified-shell .lv-filter-primary{
+ grid-template-columns:minmax(135px,.85fr) minmax(145px,.9fr) minmax(220px,1.8fr);
+ gap:7px;align-items:end;
+}
+body.ops-page.dept1-unified-shell .lv-filter-primary .ot-filter-field{
+ display:flex;flex-direction:column;gap:3px;min-width:0;
+}
+body.ops-page.dept1-unified-shell .lv-filter-primary .ot-filter-caption{
+ color:#668487;font-size:9px;font-weight:600;
+}
+body.ops-page.dept1-unified-shell .lv-filter-primary .ot-multiselect-trigger,
+body.ops-page.dept1-unified-shell .lv-filter-primary input{
+ min-height:31px;padding:5px 8px;border:1px solid #d8e9e9;border-radius:6px;
+ background:#fff;color:#527276;font-size:9px;box-shadow:none;
+}
+body.ops-page.dept1-unified-shell .lv-filter-primary input::placeholder{color:#9aafb0}
+body.ops-page.dept1-unified-shell .lv-filter-primary .ot-multiselect-trigger:after{color:#78aeb1}
+body.ops-page.dept1-unified-shell .lv-advanced-filters{
+ margin-top:6px;border-top:1px solid #e3f0f0;
+}
+body.ops-page.dept1-unified-shell .lv-advanced-filters>summary{
+ display:flex;align-items:center;gap:8px;min-height:27px;padding:5px 1px;
+ list-style:none;cursor:pointer;color:#66888a;
+}
+body.ops-page.dept1-unified-shell .lv-advanced-filters>summary::-webkit-details-marker{display:none}
+body.ops-page.dept1-unified-shell .lv-advanced-filters>summary:after{
+ content:"＋";margin-inline-start:auto;color:#80b5b7;font-size:12px;
+}
+body.ops-page.dept1-unified-shell .lv-advanced-filters[open]>summary:after{content:"−"}
+body.ops-page.dept1-unified-shell .lv-advanced-filters>summary b{font-size:9px;font-weight:600}
+body.ops-page.dept1-unified-shell .lv-advanced-filters>summary span{font-size:8px;color:#9ab0b1}
+body.ops-page.dept1-unified-shell .lv-filter-secondary{
+ grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;padding:6px 0 1px;
+}
+body.ops-page.dept1-unified-shell .lv-filter-secondary>label{
+ color:#668487;font-size:9px;font-weight:600;
+}
+body.ops-page.dept1-unified-shell .lv-filter-secondary select{
+ min-height:30px;padding:4px 7px;border:1px solid #d8e9e9;border-radius:6px;
+ background:#fff;color:#527276;font-size:9px;
+}
+body.ops-page.dept1-unified-shell .lv-filter-secondary .ot-multiselect-trigger{
+ min-height:30px;padding:4px 7px;border:1px solid #d8e9e9;border-radius:6px;
+ background:#fff;color:#527276;font-size:9px;
+}
+body.ops-page.dept1-unified-shell .lv-filter-panel .ot-multiselect-menu{
+ border-color:#d8eaea;box-shadow:0 6px 16px rgba(50,105,109,.09);
+}
+body.ops-page.dept1-unified-shell .lv-filter-panel .ot-multiselect-option:hover{background:#f0f9f9}
+body.ops-page.dept1-unified-shell .lv-filter-panel input:focus,
+body.ops-page.dept1-unified-shell .lv-filter-panel select:focus,
+body.ops-page.dept1-unified-shell .lv-filter-panel .ot-multiselect-trigger:focus-visible{
+ outline:none;border-color:#a9d2d3;box-shadow:0 0 0 2px #e9f6f6;
+}
+body.ops-page.dept1-unified-shell #lv-filter-section,
+body.ops-page.dept1-unified-shell #lv-register-section,
+body.ops-page.dept1-unified-shell #lv-bank-section,
+body.ops-page.dept1-unified-shell #lv-reports-section{scroll-margin-top:78px}
+@media(max-width:850px){
+ body.ops-page.dept1-unified-shell .lv-filter-primary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.ops-page.dept1-unified-shell .lv-filter-primary .lv-search-field{grid-column:1/-1}
+ body.ops-page.dept1-unified-shell .lv-filter-secondary{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:520px){
+ body.ops-page.dept1-unified-shell .ot-workspace-tabs.lv-page-nav{gap:3px;padding:4px}
+ body.ops-page.dept1-unified-shell .ot-workspace-tabs.lv-page-nav a{min-height:27px;padding:4px 9px;font-size:9px}
+ body.ops-page.dept1-unified-shell .lv-filter-panel{padding:8px}
+ body.ops-page.dept1-unified-shell .lv-filter-primary,
+ body.ops-page.dept1-unified-shell .lv-filter-secondary{grid-template-columns:1fr}
+ body.ops-page.dept1-unified-shell .lv-filter-primary .lv-search-field{grid-column:auto}
+}
