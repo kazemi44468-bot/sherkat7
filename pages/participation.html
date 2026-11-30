@@ -134,6 +134,18 @@ body.ops-page .survey-form input,body.ops-page .survey-form select,body.ops-page
 @media(max-width:760px){body.ops-page .survey-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){body.ops-page .survey-hero{padding:18px}body.ops-page .survey-hero h1{font-size:21px!important}body.ops-page .survey-summary{gap:7px}body.ops-page .survey-featured-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+body.ops-page .survey-multi-select{position:relative;min-width:170px;flex:0 1 210px}
+body.ops-page .survey-multi-trigger{width:100%;min-height:36px;padding:7px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #dfe8e7;border-radius:8px;background:#edf7f7;color:#477b80;font:11px Vazirmatn,sans-serif;text-align:right;cursor:pointer}
+body.ops-page .survey-multi-trigger:after{content:"⌄";font-size:13px;color:#75a8ac}
+body.ops-page .survey-multi-menu{position:absolute;top:calc(100% + 5px);right:0;left:0;z-index:1002;max-height:250px;overflow:auto;padding:7px;border:1px solid #dce9e9;border-radius:9px;background:#fff;box-shadow:0 8px 22px rgba(43,75,78,.12)}
+body.ops-page .survey-multi-menu[hidden]{display:none}
+body.ops-page .survey-multi-options{display:grid;gap:2px}
+body.ops-page .survey-multi-option{display:flex;align-items:center;gap:8px;padding:7px 6px;border-radius:6px;color:#46585a;font-size:10px;cursor:pointer}
+body.ops-page .survey-multi-option:hover{background:#f1f8f8}
+body.ops-page .survey-multi-option input{width:14px;height:14px;margin:0;accent-color:#78aeb2}
+@media(max-width:560px){body.ops-page .survey-multi-select{flex:1;min-width:0}}
+
 </style>
 <link rel="stylesheet" href="../assets/css/department-portal-shell.css?v=department-shell-final-20261130-1"><link rel="stylesheet" href="../assets/css/department-1-final.css?v=department-one-final-20261130-1"></head>
 <body class="ops-page dept1-unified-shell dept-shell-page" data-dept-shell="1">
@@ -166,7 +178,7 @@ body.ops-page .survey-form input,body.ops-page .survey-form select,body.ops-page
  </section>
 
  <section id="survey-archive-section">
-  <div class="survey-section-head survey-list-head"><div><span class="eyebrow">آرشیو و داشبورد نتایج</span><h2>نظرسنجی‌های ثبت‌شده</h2><p>فیلتر بر اساس اداره و جست‌وجوی عنوان نظرسنجی.</p></div><div class="survey-filters"><select id="survey-filter" aria-label="فیلتر اداره"><option value="">همه ادارات</option><option value="1">اداری و پشتیبانی</option><option value="2">تحقیق و توسعه</option><option value="3">پارکبان و معبربانان</option><option value="4">تأسیسات فنی و نگهداری</option><option value="6">فاوا و خدمات فنی</option><option value="7">جمع‌آوری و بازیافت پسماند</option><option value="8">بازرسی و تحقیقات محلی</option><option value="company">ستاد / کل شرکت</option></select><input type="search" id="survey-search" placeholder="جست‌وجوی عنوان..." aria-label="جست‌وجوی نظرسنجی"></div></div>
+  <div class="survey-section-head survey-list-head"><div><span class="eyebrow">آرشیو و داشبورد نتایج</span><h2>نظرسنجی‌های ثبت‌شده</h2><p>فیلتر بر اساس اداره و جست‌وجوی عنوان نظرسنجی.</p></div><div class="survey-filters"><select id="survey-filter" aria-label="فیلتر اداره" multiple><option value="">همه ادارات</option><option value="1">اداری و پشتیبانی</option><option value="2">تحقیق و توسعه</option><option value="3">پارکبان و معبربانان</option><option value="4">تأسیسات فنی و نگهداری</option><option value="6">فاوا و خدمات فنی</option><option value="7">جمع‌آوری و بازیافت پسماند</option><option value="8">بازرسی و تحقیقات محلی</option><option value="company">ستاد / کل شرکت</option></select><input type="search" id="survey-search" placeholder="جست‌وجوی عنوان..." aria-label="جست‌وجوی نظرسنجی"></div></div>
   <div id="survey-archive" class="survey-archive"></div><div id="no-results" class="survey-empty" hidden><b>نتیجه‌ای پیدا نشد</b><span>عبارت جست‌وجو یا فیلتر اداره را تغییر دهید.</span></div>
  </section>
 
@@ -219,7 +231,7 @@ const el=document.createElement('article');el.className='survey-report-card';el.
 el.innerHTML='<header><div><span class="survey-topic">'+safe(s.topic)+'</span><h3>'+safe(s.title)+'</h3><p>'+safe(deptNames[s.dept]||'ستاد')+' · '+safe(s.date)+'</p></div><span class="survey-status">تکمیل‌شده</span></header><div class="survey-report-meta"><span>دعوت‌شدگان: <b>'+num(s.population)+'</b></span><span>پاسخ‌ها: <b>'+num(s.respondents)+'</b></span><span>مشارکت: <b>'+num(rate)+'٪</b></span></div>'+(s.description?'<p class="survey-description">'+safe(s.description)+'</p>':'')+'<div class="survey-chart-heading"><b>توزیع پاسخ‌ها</b><span>مبنای محاسبه: مجموع گزینه‌های ثبت‌شده</span></div><div class="survey-chart">'+rows+'</div>'+(s.method?'<div class="survey-result-note">روش اجرا: '+safe(s.method)+'</div>':'');
 return el}
 function stats(list){const total=list.length,votes=list.reduce((a,s)=>a+(+s.respondents||0),0),depts=new Set(list.map(s=>s.dept).filter(x=>x!=='company'));const pop=list.reduce((a,s)=>a+(+s.population||0),0);$('#survey-total').textContent=num(total);$('#survey-count').textContent=num(total);$('#survey-votes').textContent=num(votes);$('#survey-depts').textContent=num(depts.size);$('#survey-participation').textContent=num(pop?Math.round(votes/pop*100):0)+'٪'}
-function filter(){const dept=$('#survey-filter').value,q=$('#survey-search').value.trim().toLocaleLowerCase('fa');let visible=0;$$('#survey-archive .survey-report-card').forEach(c=>{const ok=(!dept||c.dataset.dept===dept)&&(!q||c.dataset.title.includes(q));c.hidden=!ok;if(ok)visible++});$('#no-results').hidden=visible>0}
+function filter(){const depts=[...$('#survey-filter').selectedOptions].map(o=>o.value).filter(Boolean),q=$('#survey-search').value.trim().toLocaleLowerCase('fa');let visible=0;$('#survey-archive .survey-report-card').forEach(c=>{const ok=(!depts.length||depts.includes(c.dataset.dept))&&(!q||c.dataset.title.includes(q));c.hidden=!ok;if(ok)visible++});$('#no-results').hidden=visible>0}
 function render(){const list=all(),grid=$('#survey-archive');grid.replaceChildren(...list.map(card));stats(list);filter()}
 function toggle(show){$('#add-form-wrap').hidden=!show;$('#toggle-add-form').hidden=show;if(show)$('#add-form-wrap').scrollIntoView({behavior:'smooth',block:'start'})}
 function addRow(){const row=document.createElement('div');row.className='result-row';row.innerHTML='<input name="label" maxlength="100" placeholder="عنوان گزینه"><input name="count" type="number" min="0" step="1" placeholder="تعداد پاسخ"><button type="button" class="result-remove" aria-label="حذف گزینه">×</button>';$('#result-rows').append(row)}
@@ -229,7 +241,16 @@ const sum=results.reduce((a,r)=>a+r.count,0);if(sum!==respondents){$('#form-feed
 const item={id:'survey-'+Date.now(),dept:fd.get('dept'),topic:fd.get('topic'),title:fd.get('title').trim(),date:fd.get('date').trim(),population,respondents,method:fd.get('method'),description:fd.get('description').trim(),results,createdAt:new Date().toISOString()};
 try{const list=load();list.unshift(item);localStorage.setItem(KEY,JSON.stringify(list))}catch{$('#form-feedback').textContent='ذخیره‌سازی در مرورگر انجام نشد؛ فضای ذخیره‌سازی را بررسی کنید.';return}
 form.reset();$('#result-rows').replaceChildren();addRow();addRow();addRow();$('#form-feedback').textContent='نظرسنجی در همین مرورگر ذخیره شد.';render();toggle(false);$('#survey-archive').scrollIntoView({behavior:'smooth',block:'start'})}
-document.addEventListener('DOMContentLoaded',()=>{render();$('#survey-filter').addEventListener('change',filter);$('#survey-search').addEventListener('input',filter);$('#toggle-add-form').addEventListener('click',()=>toggle(true));$('#cancel-add-form').addEventListener('click',()=>toggle(false));$('#add-result-row').addEventListener('click',addRow);$('#survey-form').addEventListener('submit',submit);$('#result-rows').addEventListener('click',e=>{if(e.target.matches('.result-remove')&&$$('.result-row',$('#result-rows')).length>1)e.target.closest('.result-row').remove()})});
+function initSurveyDropdown(){
+ const select=$('#survey-filter'),host=select.parentElement,wrap=document.createElement('div');select.multiple=true;select.hidden=true;wrap.className='survey-multi-select';
+ const trigger=document.createElement('button');trigger.type='button';trigger.className='survey-multi-trigger';trigger.setAttribute('aria-expanded','false');
+ const menu=document.createElement('div');menu.className='survey-multi-menu';menu.hidden=true;
+ const list=document.createElement('div');list.className='survey-multi-options';menu.append(list);wrap.append(trigger,menu);host.insertBefore(wrap,select);
+ const rows=[];Array.from(select.options).forEach(opt=>{const label=document.createElement('label'),check=document.createElement('input'),span=document.createElement('span');label.className='survey-multi-option';check.type='checkbox';check.value=opt.value;span.textContent=opt.textContent;label.append(check,span);list.append(label);rows.push({opt,check,span});check.addEventListener('change',()=>{const all=rows.find(x=>x.opt.value==='');if(opt.value===''&&check.checked){rows.forEach(x=>x.opt.selected=x===all)}else{if(all)all.opt.selected=false;opt.selected=check.checked;if(!rows.some(x=>x.opt.selected)&&all)all.opt.selected=true}select.dispatchEvent(new Event('change',{bubbles:true}))})});
+ const sync=()=>{const selected=rows.filter(x=>x.opt.selected);trigger.textContent=selected.length===1&&selected[0].opt.value===''?'همه ادارات':selected.length===1?selected[0].span.textContent:selected.length+' اداره انتخاب‌شده';rows.forEach(x=>x.check.checked=x.opt.selected)};
+ select.addEventListener('change',sync);trigger.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();menu.hidden=!menu.hidden;trigger.setAttribute('aria-expanded',String(!menu.hidden))});document.addEventListener('click',e=>{if(!wrap.contains(e.target)){menu.hidden=true;trigger.setAttribute('aria-expanded','false')}});sync();
+}
+document.addEventListener('DOMContentLoaded',()=>{initSurveyDropdown();render();$('#survey-filter').addEventListener('change',()=>{filter()});$('#survey-search').addEventListener('input',filter);$('#toggle-add-form').addEventListener('click',()=>toggle(true));$('#cancel-add-form').addEventListener('click',()=>toggle(false));$('#add-result-row').addEventListener('click',addRow);$('#survey-form').addEventListener('submit',submit);$('#result-rows').addEventListener('click',e=>{if(e.target.matches('.result-remove')&&$$('.result-row',$('#result-rows')).length>1)e.target.closest('.result-row').remove()})});
 })();
 </script>
 <script src="../assets/js/main.js?v=page-studio-20261114-6"></script>
