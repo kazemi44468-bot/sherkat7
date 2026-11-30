@@ -82,3 +82,8 @@
 .access-management-page .am-chip{background:#edf6f6;color:#5a8589}
 .access-management-page .am-status{background:#eef6f1;color:#64816c}
 .access-management-page .am-permission-list input,.access-management-page .am-matrix input,.access-management-page .am-bulkbar input{accent-color:#79aeb2}
+
+.access-management-page .am-quick-links{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.access-management-page .am-quick-links a{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid #d5eaec;border-radius:8px;background:#edf7f7;color:#477b80;text-decoration:none;font-size:10px}
+.access-management-page .am-quick-links a:hover{background:#e2f1f2;border-color:#c5e3e6}
+.access-management-page .am-sync-status{margin:4px 0 10px;color:#64888b;font-size:10px;line-height:1.9}
