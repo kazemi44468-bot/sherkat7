@@ -167,3 +167,5 @@ body.dept-unified-shell .ops-main h2{font-size:clamp(15px,1.5vw,21px)}
 /* dynamic workspaces retain their own content grid inside the shared department frame */
 .dept-shared-layout>.d1-app-layout{width:100%;min-width:0;margin:0;display:block}
 .dept-shared-layout>.dept2-layout{width:100%;min-width:0;margin:0;display:block}
+
+.dept-side-sub a.is-current{border-right-color:#8f805e;background:#f0f2eb;color:#465b49;font-weight:700}
