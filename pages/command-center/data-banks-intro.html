@@ -8,9 +8,11 @@
 <title>بانک‌های داده | مرکز راهبرد و راهبری معاونت هفت</title>
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=tarhha-shell-20261129-10">
+<link rel="preload" href="../../assets/fonts/shekasteh%20v2.001.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=tarhha-shell-20261129-11">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <style>
+@font-face{font-family:Shekasteh;src:url('../../assets/fonts/shekasteh%20v2.001.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
 .bank-intro-page{--bi-ink:#40574a;--bi-muted:#707b70;--bi-line:#e4e8df;--bi-gold:#b49a68;--bi-soft:#f7f8f4}
 .bank-intro-page .intro-copy{color:var(--bi-muted);line-height:2.15;font-size:11.5px;margin:9px 0}
 .bank-intro-page .section-lead{max-width:920px;color:#687469;font-size:11px;line-height:2.1;margin:5px 0 14px}
@@ -55,7 +57,13 @@
 @media(max-width:560px){.bank-intro-page .intro-grid,.bank-intro-page .rule-list{grid-template-columns:1fr}.bank-intro-page .benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.bank-intro-page .intro-actions,.bank-intro-page .portal-page-nav{display:none!important}.bank-intro-page .intro-card,.bank-intro-page .benefit,.bank-intro-page .flow-step{break-inside:avoid}}
 
-.bank-intro-page{font-family:inherit}.bank-intro-page h1,.bank-intro-page h2,.bank-intro-page h3{font-family:inherit;line-height:1.8}.bank-intro-page p,.bank-intro-page li{overflow-wrap:anywhere}.bank-intro-page .intro-grid,.bank-intro-page .benefit-grid,.bank-intro-page .classification-grid{align-items:stretch}.bank-intro-page .intro-card,.bank-intro-page .benefit,.bank-intro-page .classification-grid article{height:100%}
+.bank-intro-page .portal-hero h1{font-family:Shekasteh,TarhhaBody,serif;font-size:29px;font-weight:400;line-height:1.75;letter-spacing:0}
+.bank-intro-page .structure-section-head h2,.bank-intro-page .portal-section>h2{font-family:Shekasteh,TarhhaBody,serif;font-size:23px;font-weight:400;line-height:1.8;color:#40574a}
+.bank-intro-page h3{font-family:TarhhaBody,sans-serif;font-weight:600;line-height:1.9}
+.bank-intro-page p,.bank-intro-page li{overflow-wrap:anywhere}
+.bank-intro-page .intro-grid,.bank-intro-page .benefit-grid,.bank-intro-page .classification-grid{align-items:stretch}
+.bank-intro-page .intro-card,.bank-intro-page .benefit,.bank-intro-page .classification-grid article{height:100%}
+@media(max-width:560px){.bank-intro-page .portal-hero h1{font-size:25px}.bank-intro-page .structure-section-head h2,.bank-intro-page .portal-section>h2{font-size:21px}}
 </style>
 </head>
 <body class="sp-main" data-sidebar-page="data-banks-intro">
