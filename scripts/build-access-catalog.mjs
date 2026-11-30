@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const root=process.cwd(),base=root,out=path.join(root,'assets','data','access-resources.json');
-const ignored=new Set(['_page-template.html']);\nconst ignoredDirs=new Set(['.git','.github','assets','node_modules','scripts']);
+const ignored=new Set(['_page-template.html']);
+const ignoredDirs=new Set(['.git','.github','assets','node_modules','scripts']);
 const rows=[];
 function walk(dir){
   for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
