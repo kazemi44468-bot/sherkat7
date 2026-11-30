@@ -464,3 +464,16 @@ body.sp-main .portal-main{width:100%;max-width:1200px;margin:0 auto;padding:28px
 @media(max-width:850px){.portal-page-nav{gap:6px;padding:8px;margin-bottom:14px}.portal-page-nav .page-nav-group{flex:1 1 45%;border-left:0;padding:3px 4px}.portal-page-nav .page-nav-group>div{gap:3px}.portal-page-nav a{font-size:10px;min-height:28px;padding:4px 7px}}
 @media(max-width:520px){.portal-page-nav{display:grid;grid-template-columns:1fr 1fr;gap:7px}.portal-page-nav .page-nav-group{min-width:0}.portal-page-nav .page-nav-group>strong{white-space:normal}.portal-page-nav .page-nav-group>div{align-items:stretch}.portal-page-nav a{white-space:normal;min-height:30px}}
 @media print{.portal-page-nav{display:none!important}}
+
+/* Active page treatment: visible in both expanded and compact navigation */
+.sp-sidebar .sp-item.active,.sp-sidebar .sp-subitem.active{
+ background:#e8eee7!important;
+ color:#344f40!important;
+ border:1px solid #aebfac!important;
+ box-shadow:inset -3px 0 0 #718b76,0 2px 7px rgba(48,70,53,.06);
+ font-weight:700!important;
+}
+.sp-sidebar .sp-item.active .sp-icon,.sp-sidebar .sp-subitem.active .sp-icon{color:#526f59!important;font-weight:800}
+.sp-sidebar .sp-subitem.active .sp-label,.sp-sidebar .sp-item.active .sp-label{font-weight:700;color:#344f40}
+.sp-sidebar .sp-group.has-active>.sp-item-wrap .sp-item:not(.active){background:#f4f6f1;border:1px solid #e0e6dc}
+.sp-sidebar a[aria-current="page"]{outline:1px solid rgba(82,111,89,.18);outline-offset:1px}
