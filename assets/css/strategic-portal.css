@@ -4,3 +4,5 @@
 
 .strategic-portal #cc-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:transparent;border:0;margin:0 0 15px}.strategic-portal .cc-kpi{min-width:0;padding:12px 14px;border:1px solid var(--line);background:#fff}.strategic-portal .cc-kpi small,.strategic-portal .cc-kpi span{display:block;color:var(--muted);font-size:9px}.strategic-portal .cc-kpi b{display:block;margin:5px 0;color:var(--p);font-size:19px}.strategic-portal .cc-empty{padding:18px;border:1px dashed var(--line);background:#fbfcfa;color:var(--muted);text-align:center;font-size:10px}
 @media(max-width:850px){.strategic-portal #cc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.strategic-portal .sp-data-note,.strategic-portal .sp-note{margin:8px 0 14px;padding:9px 12px;border-right:3px solid var(--gold);background:#f7f8f4;color:#6f796e;font-size:10px;line-height:2}
