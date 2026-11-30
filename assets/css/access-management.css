@@ -89,3 +89,5 @@
 .access-management-page .am-sync-status{margin:4px 0 10px;color:#64888b;font-size:10px;line-height:1.9}
 .access-management-page,.access-management-page :where(*){font-family:Vazirmatn,Tahoma,sans-serif!important}
 .access-management-page h1,.access-management-page h2,.access-management-page h3{font-family:Vazirmatn,Tahoma,sans-serif!important;font-weight:700!important}
+
+body.sp-main.access-management-page h1,body.sp-main.access-management-page h2,body.sp-main.access-management-page h3{font-family:Vazirmatn,Tahoma,sans-serif!important;font-weight:700!important}
