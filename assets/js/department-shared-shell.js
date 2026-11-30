@@ -221,7 +221,7 @@ function buildLocalPageNavigation(){
  nav.querySelectorAll("a[href^='#']").forEach(a=>a.addEventListener("click",()=>{
   nav.querySelectorAll("a").forEach(x=>x.classList.toggle("active",x===a));
  }));
- function textLabel(node){return node.textContent.trim().replace(/\\s+/g," ").replace(/[▦▧⌁◷]/g,"").trim()}
+ function textLabel(node){return node.textContent.trim().replace(/\s+/g," ").replace(/[▦▧⌁◷]/g,"").trim()}
 }
 function markDepartmentOneSidebar(aside){
  const here=new URL(location.href),page=here.pathname.split("/").pop(),module=here.searchParams.get("module")||"overview";
