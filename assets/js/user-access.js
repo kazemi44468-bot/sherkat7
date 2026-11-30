@@ -55,5 +55,13 @@ $$('.ua-tabs button').forEach(b=>b.onclick=()=>activate(b.dataset.tab));
 $('#export-data').onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sherkat7-users-access-backup.json';a.click();URL.revokeObjectURL(url)};
 $('#import-data').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.users)||!Array.isArray(d.roles)||!Array.isArray(d.grants))throw Error();d.resources=Array.isArray(d.resources)?d.resources:RES.slice();if(confirm('اطلاعات فعلی با نسخه پشتیبان جایگزین شود؟')){db=d;save();render()}}catch(err){alert('فایل پشتیبان معتبر نیست.')}e.target.value=''};
 render();
+fetch('../../assets/data/access-resources.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(catalog=>{
+ if(!catalog||!Array.isArray(catalog.resources))return;
+ const manual=db.resources.filter(x=>!x.auto);
+ const auto=catalog.resources.map(x=>({...x,auto:true}));
+ const merged=new Map([...auto,...manual].map(x=>[x.id,x]));
+ db.resources=[...merged.values()];
+ save();render();
+}).catch(()=>{});
 window.Sherkat7Access={getData:()=>db,department:id=>dept(id),resource:id=>res(id)};
 })();
