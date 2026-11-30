@@ -5,7 +5,7 @@ function read(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');db={...d
 const fa=n=>Number(n||0).toLocaleString('fa-IR');
 const groupCategories={governance:'راهبری و مدیریتی',department:'اداره‌ای',specialist:'تخصصی و مأموریتی',process:'فرایندی',joint:'مشترک و بین‌اداره‌ای',external:'بیرونی مجاز',technical:'فنی و سیستمی'};
 const actionLabels={view:'مشاهده',create:'ثبت',edit:'ویرایش',delete:'حذف',assign:'ارجاع و تخصیص',approve:'تأیید',export:'دریافت خروجی',manageUsers:'مدیریت کاربران',manageSchema:'مدیریت ساختار بانک',manageBackup:'پشتیبان‌گیری',viewSensitive:'مشاهده اطلاعات حساس',manageDepartments:'مدیریت اداره‌ها',manageAppearance:'مدیریت ظاهر',manageEvents:'مدیریت رویدادها',managePersonnel:'مدیریت پرسنل',managePages:'مدیریت صفحه‌ها',manageDatabases:'مدیریت بانک‌ها',manageForms:'مدیریت فرم‌ها',manageWorkflows:'مدیریت گردش کار',manageReports:'مدیریت گزارش‌ها',manageLayout:'مدیریت چیدمان',manageTransfer:'مدیریت انتقال داده'};
-const groupStatus=g=>g.status==='inactive'?'غیرفعال':g.validUntil&&g.validUntil<new Date().toISOString().slice(0,10)?'منقضی':'فعال';
+const groupStatus=g=>g.status==='inactive'?'غیرفعال':g.validFrom&&g.validFrom>new Date().toISOString().slice(0,10)?'در انتظار شروع':g.validUntil&&g.validUntil<new Date().toISOString().slice(0,10)?'منقضی':'فعال';
 function render(){const q=($('catalog-search')?.value||'').trim().toLocaleLowerCase('fa');
 const match=x=>!q||JSON.stringify(x).toLocaleLowerCase('fa').includes(q);
 $('count-groups').textContent=fa(db.groups.length);$('count-roles').textContent=fa(db.roles.length);$('count-systems').textContent=fa(db.resources.length);
