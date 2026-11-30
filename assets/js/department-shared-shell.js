@@ -127,7 +127,7 @@ function buildPageNavigation(){
  const nav=header&&$(".ops-nav",header);
  if(!nav)return;
  const content=main.classList.contains("d1-app-layout")?$(".dept2-main",main):main;
- const candidates=[...content.querySelectorAll("section[id],article[id],.d1-dashboard > section")];
+ const candidates=[...content.querySelectorAll("section,article[id],.d1-dashboard > section")];
  const entries=[];
  candidates.forEach((node,i)=>{
   const heading=node.querySelector("h1,h2,h3");
