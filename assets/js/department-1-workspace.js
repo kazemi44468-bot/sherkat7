@@ -171,7 +171,7 @@ function missionModal(url,title){
 function missionValue(m,keys){for(const k of keys){const v=m?.[k];if(v!==undefined&&v!==null&&String(v).trim()!=="")return v}return "—"}
 function missionMoney(v){const n=Number(v||0);return fa(n)+" تومان"}
 async function renderMissionWorkspace(mode="bank"){
- main.innerHTML='<div class="dept2-page-head"><div><span class="dept2-kicker">مدیریت مأموریت‌ها · اداره ۰۱</span><h1>مدیریت یکپارچه مأموریت‌های کاری</h1><p>ردیابی مأموریت به تفکیک کارمند، اداره، مقصد، زمان اعزام، وسیله رفت‌وآمد، هزینه و پرداخت حق مأموریت</p></div><span class="dept2-demo-state">پایگاه داده مرکزی مأموریت‌های معاونت ۷</span></div><div class="dept2-tabs d1-mission-tabs"><a class="'+(mode==="bank"?"active":"")+'" href="'+href("missions","bank")+'">بانک مأموریت‌ها</a><a class="'+(mode==="new"?"active":"")+'" href="'+href("mission-new","bank")+'">ثبت مأموریت</a><a class="'+(mode==="reports"?"active":"")+'" href="'+href("mission-reports","bank")+'">گزارش و تسویه</a></div><div id="d1-mission-content"><div class="dept2-empty">در حال دریافت سوابق مأموریت از پایگاه داده…</div></div>';
+ main.innerHTML='<div class="dept2-page-head"><div><span class="dept2-kicker">مدیریت مأموریت‌ها · اداره ۰۱</span><h1>مدیریت یکپارچه مأموریت‌های کاری</h1><p>ردیابی مأموریت به تفکیک کارمند، اداره، مقصد، زمان اعزام، وسیله رفت‌وآمد، هزینه و پرداخت حق مأموریت</p></div><span class="dept2-demo-state">پایگاه داده مرکزی مأموریت‌های معاونت ۷</span></div><div id="d1-mission-content"><div class="dept2-empty">در حال دریافت سوابق مأموریت از پایگاه داده…</div></div>';
  const host=$("#d1-mission-content");
  try{
   const Store=await getMissionStore();const rows=await Store.list();const sum=(arr,keys)=>arr.reduce((n,m)=>n+Number(missionValue(m,keys)==="—"?0:missionValue(m,keys)||0),0);
