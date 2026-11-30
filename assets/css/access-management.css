@@ -1,14 +1,14 @@
-@font-face{font-family:Shekasteh;src:url('../fonts/shekasteh%20v2.001.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+
 .access-management-page{--am-ink:#34483e;--am-muted:#748075;--am-line:#e3e8df;--am-gold:#b49a68}
 .access-management-page .wrap{max-width:1320px}
-.access-management-page .portal-hero h1{font-family:Shekasteh,TarhhaBody,serif;font-size:29px;font-weight:400;line-height:1.7;letter-spacing:0}
+.access-management-page .portal-hero h1{font-family:Vazirmatn,Tahoma,sans-serif;font-size:25px;font-weight:700;line-height:1.7;letter-spacing:0}
 .access-management-page .portal-hero p{max-width:920px}
 .am-page-nav{margin-bottom:14px}
 .am-notice{padding:12px 15px;margin:12px 0 18px;border:1px solid #e8e2d3;border-right:3px solid var(--am-gold);border-radius:9px;background:#faf8f2;color:#6b695d;font-size:10.5px;line-height:2}
 .am-notice b{color:#786541}
 .am-section{padding:19px 20px;margin:13px 0;background:rgba(255,253,249,.96);border:1px solid var(--am-line);border-radius:14px;box-shadow:0 8px 24px rgba(51,48,39,.045);scroll-margin-top:18px}
 .am-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
-.am-section-head h2{margin:2px 0 4px;color:#344f43;font-family:Shekasteh,TarhhaBody,serif;font-size:22px;font-weight:400;line-height:1.8}
+.am-section-head h2{margin:2px 0 4px;color:#344f43;font-family:Vazirmatn,Tahoma,sans-serif;font-size:18px;font-weight:700;line-height:1.8}
 .am-section-head p{margin:0;color:var(--am-muted);font-size:10.5px;line-height:1.9}
 .am-kicker{color:#a08450;font-size:9px;letter-spacing:.1px}
 .am-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:35px;padding:7px 12px;border:1px solid #d9e0d6;border-radius:8px;background:#fff;color:#4d6254;font:inherit;font-size:10px;text-decoration:none;cursor:pointer;white-space:nowrap}
@@ -72,3 +72,13 @@
 @media(max-width:850px){.am-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.am-grant-layout{grid-template-columns:1fr}}
 @media(max-width:620px){.am-section{padding:13px 11px}.am-section-head{align-items:flex-start;flex-direction:column}.am-card-grid,.am-settings-grid,.am-form-grid{grid-template-columns:1fr}.am-form-grid .full{grid-column:auto}.am-permission-list{grid-template-columns:1fr 1fr}.access-management-page .portal-hero h1{font-size:25px}}
 @media print{.am-btn,.am-toolbar,.am-modal,.am-page-nav{display:none!important}.am-section{break-inside:avoid;box-shadow:none}}
+
+/* Access center operational pages: readable local font and light controls */
+.access-management-page,.access-management-page :where(*){font-family:Vazirmatn,Tahoma,sans-serif}
+.access-management-page .am-btn.primary{background:#eaf6f7;color:#477b80;border-color:#d4e9eb;box-shadow:none}
+.access-management-page .am-btn.primary:hover{background:#e0f1f2;color:#3f7379;border-color:#c7e2e4}
+.access-management-page .am-btn:not(.danger),.access-management-page .am-mini:not(.danger){box-shadow:none}
+.access-management-page .am-card,.access-management-page .am-section,.access-management-page .am-dialog{box-shadow:none}
+.access-management-page .am-chip{background:#edf6f6;color:#5a8589}
+.access-management-page .am-status{background:#eef6f1;color:#64816c}
+.access-management-page .am-permission-list input,.access-management-page .am-matrix input,.access-management-page .am-bulkbar input{accent-color:#79aeb2}
