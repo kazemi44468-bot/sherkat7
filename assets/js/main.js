@@ -169,7 +169,7 @@ const inPages=location.pathname.includes('/pages/');
   {id:'actions',label:'اقدامات',icon:'✓',links:[[urls.followups,'پیگیری دستورات ریاست'],[urls.notices,'مرکز اعلانات ریاست'],[urls.calendar,'تقویم و رویدادها'],...customMenuLinks("اقدامات")]},
   {id:'missions',label:'ماموریت‌ها',icon:'▣',links:[[urls.missions,'بانک مأموریت‌ها'],[urls.missionCreate,'ایجاد مأموریت'],[urls.missionReports,'گزارش مأموریت‌ها'],[urls.missionStorage,'مدیریت داده‌های محلی']]},
   {id:'services',label:'خدمات',icon:'◇',links:[[urls.services,'نمای کلی مرکز خدمات'],[urls.communications,'ارتباطات کارکنان'],[urls.welfare,'خدمات رفاهی'],[urls.coop,'فروشگاه و تعاونی مصرف'],[urls.economic,'برنامه‌ریزی اقتصادی'],[urls.retirees,'خدمات بازنشستگان'],...customMenuLinks("خدمات")]},
-  {id:'reports',label:'گزارش‌ها',icon:'▥',links:[[urls.reports,'گزارش تلفیقی ادارات'],[urls.catalog,'کاتالوگ گزارش‌ها'],[urls.archive,'آرشیو گزارش‌ها'],[urls.participation,'نظرسنجی'],...customMenuLinks("گزارش‌ها")]},
+  {id:'reports',label:'گزارش‌ها',icon:'▥',links:[[urls.reports,'گزارش تلفیقی ادارات'],[urls.catalog,'کاتالوگ گزارش‌ها'],[urls.archive,'آرشیو گزارش‌ها'],[urls.participation,'مرکز نظرسنجی'],...customMenuLinks("گزارش‌ها")]},
   ...(otherCustomPages.length||otherStaticPages.length?[{id:'custom-pages',label:'سایر صفحات',icon:'▣',links:otherCustomPages}]:[])
  ];
  const groupForMenu={"ادارات":"departments","مدیریت":"management","اقدامات":"actions","خدمات":"services","گزارش‌ها":"reports","ماموریت‌ها":"missions","سایر صفحات":"custom-pages"};
