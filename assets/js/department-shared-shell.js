@@ -31,7 +31,7 @@ if(header){
    (g.subjectType==="user"&&g.subjectId===u.id)||
    (g.subjectType==="role"&&g.subjectId===u.role)||
    (g.subjectType==="group"&&groupIds.includes(g.subjectId))
-  )&&(g.dept==="all"||g.dept==="department"||g.dept===String(num))&&(g.resource==="all-data"||g.resource==="page-pages-department-"+num));
+  )&&(g.dept==="all"||g.dept==="department"||g.dept===String(num))&&(g.resource==="all-data"||g.resource==="page-pages-department-"+num)&&(!g.expiresAt||g.expiresAt>=new Date().toISOString().slice(0,10)));
   const rolePermissions=accessData?.roles?.find(r=>r.id===u.role)?.permissions||[];
   return relevant.length?[...new Set(relevant.flatMap(g=>g.permissions||[]))]:rolePermissions;
  };
