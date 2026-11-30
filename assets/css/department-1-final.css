@@ -393,3 +393,40 @@ body.ops-page.dept1-unified-shell .connection-icon{
 }
 body.ops-page.dept1-unified-shell .metric-icon,
 body.ops-page.dept1-unified-shell .date-icon{color:#77aeb2!important}
+
+/* دکمه‌های عملیاتی و فیلترهای اداره اول: روشن، ساده و یکدست */
+body.ops-page.dept1-unified-shell .dept2-btn,
+body.ops-page.dept1-unified-shell .ot-filter-heading button,
+body.ops-page.dept1-unified-shell .ot-bulk-tools button:not(.danger),
+body.ops-page.dept1-unified-shell .ot-pagination button,
+body.ops-page.dept1-unified-shell .dept-item-actions button:not(.danger),
+body.ops-page.dept1-unified-shell .dept2-toolbar button:not(.danger){
+ background:#edf7f7!important;border:1px solid #d5eaec!important;color:#477b80!important;
+ box-shadow:none!important;font-weight:700!important;
+}
+body.ops-page.dept1-unified-shell .dept2-btn.primary,
+body.ops-page.dept1-unified-shell .dept2-toolbar .dept2-btn.primary{
+ background:#e4f2f3!important;border-color:#c8e3e5!important;color:#3f777d!important;
+}
+body.ops-page.dept1-unified-shell .dept2-btn:not(.danger):hover,
+body.ops-page.dept1-unified-shell .ot-filter-heading button:hover,
+body.ops-page.dept1-unified-shell .ot-bulk-tools button:not(.danger):hover,
+body.ops-page.dept1-unified-shell .ot-pagination button:hover,
+body.ops-page.dept1-unified-shell .dept-item-actions button:not(.danger):hover{
+ background:#e1f1f2!important;border-color:#c5e3e6!important;transform:none!important;
+}
+body.ops-page.dept1-unified-shell .dept2-btn.danger,
+body.ops-page.dept1-unified-shell .ot-bulk-tools button.danger,
+body.ops-page.dept1-unified-shell .dept-item-actions button.danger{
+ background:#fbf1f0!important;border:1px solid #f0dfdd!important;color:#99645f!important;box-shadow:none!important;
+}
+body.ops-page.dept1-unified-shell .dept2-toolbar .ot-filter-field{
+ display:flex;flex-direction:column;gap:5px;min-width:145px;flex:0 1 190px;
+ color:#40565a;font-size:10px;font-weight:700;
+}
+body.ops-page.dept1-unified-shell .dept2-toolbar .ot-filter-caption{
+ color:#526d70;font-size:10px;font-weight:700;
+}
+body.ops-page.dept1-unified-shell .d1-hero-mark{
+ background:#edf7f7!important;border:1px solid #d5eaec!important;color:#5a969b!important;box-shadow:none!important;
+}
