@@ -303,3 +303,20 @@ body.ops-page.dept1-unified-shell .ot-action-row #ot-single-new,
 body.ops-page.dept1-unified-shell .ot-action-row #ot-bulk-new,
 body.ops-page.dept1-unified-shell .ot-action-row #lv-new,
 body.ops-page.dept1-unified-shell .ot-action-row #lv-bulk{display:none!important}
+
+
+/* Internal section navigation follows the command-center page-nav pattern */
+body.ops-page.dept1-unified-shell .ot-workspace-tabs{position:sticky;top:8px;z-index:80;display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin:0 0 16px;padding:8px;background:#fff;border:1px solid #e4e9e3;border-radius:11px;box-shadow:0 3px 12px rgba(48,63,48,.045)}
+body.ops-page.dept1-unified-shell .ot-workspace-tabs a{display:flex;align-items:center;justify-content:center;min-height:36px;padding:7px 14px;border:1px solid #e5e9e4;border-radius:7px;background:#fafbf9;color:#526052;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap}
+body.ops-page.dept1-unified-shell .ot-workspace-tabs a:hover,body.ops-page.dept1-unified-shell .ot-workspace-tabs a.active{background:#edf3ec;border-color:#cbd9c9;color:#344d38}
+body.ops-page.dept1-unified-shell #ot-register-section,body.ops-page.dept1-unified-shell #ot-bank-section,body.ops-page.dept1-unified-shell #ot-reports-section,body.ops-page.dept1-unified-shell #lv-register-section,body.ops-page.dept1-unified-shell #lv-bank-section,body.ops-page.dept1-unified-shell #lv-reports-section{scroll-margin-top:68px}
+/* Popup editor is viewport-level and cannot collide with the sidebar */
+body.ops-page.dept1-unified-shell #ot-editor.is-open,body.ops-page.dept1-unified-shell #lv-editor.is-open{position:fixed;inset:0;z-index:2147483002;display:grid;place-items:center;overflow:auto;padding:20px;background:rgba(34,43,35,.30);margin:0}
+body.ops-page.dept1-unified-shell #ot-editor.is-open .ot-editor-card,body.ops-page.dept1-unified-shell #lv-editor.is-open .ot-editor-card{width:min(980px,calc(100vw - 40px));max-height:calc(100vh - 40px);overflow:auto;margin:0;padding:18px;border:1px solid #dfe6dc;border-radius:13px;background:#fff;box-shadow:0 18px 55px rgba(35,47,37,.18)}
+body.ops-page.dept1-unified-shell #ot-editor.is-open .dept2-section-head,body.ops-page.dept1-unified-shell #lv-editor.is-open .dept2-section-head{position:sticky;top:-18px;z-index:2;padding:4px 0 10px;background:#fff}
+body.ops-page.dept1-unified-shell .ot-pagination{flex-wrap:wrap;justify-content:center;gap:8px;background:#fbfcfa;border:1px solid #e8ece6;border-radius:9px}
+body.ops-page.dept1-unified-shell .ot-pagination label{display:flex;align-items:center;gap:5px;font-size:10px;color:#58665a}
+body.ops-page.dept1-unified-shell .ot-pagination select,body.ops-page.dept1-unified-shell .ot-pagination input{width:72px;min-height:30px;padding:4px 6px;border:1px solid #dfe6dd;border-radius:6px;background:#fff;color:#344638;font:inherit;font-size:10px}
+body.ops-page.dept1-unified-shell .d1-mission-modal{position:fixed!important;inset:0!important;z-index:2147483003!important;display:grid;place-items:center;padding:16px;background:rgba(34,43,35,.32)}
+body.ops-page.dept1-unified-shell .d1-mission-modal-card{width:min(1100px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;background:#fff;border:1px solid #dfe6dc;border-radius:13px;box-shadow:0 18px 55px rgba(35,47,37,.18)}
+@media(max-width:640px){body.ops-page.dept1-unified-shell #ot-editor.is-open,body.ops-page.dept1-unified-shell #lv-editor.is-open{padding:8px}body.ops-page.dept1-unified-shell #ot-editor.is-open .ot-editor-card,body.ops-page.dept1-unified-shell #lv-editor.is-open .ot-editor-card{width:100%;max-height:calc(100vh - 16px);padding:12px}body.ops-page.dept1-unified-shell .ot-workspace-tabs{position:relative;top:auto}body.ops-page.dept1-unified-shell .ot-workspace-tabs a{flex:1 1 30%;padding:7px 8px}body.ops-page.dept1-unified-shell .d1-mission-modal{padding:8px}body.ops-page.dept1-unified-shell .d1-mission-modal-card{width:100%;max-height:calc(100vh - 16px)}}
