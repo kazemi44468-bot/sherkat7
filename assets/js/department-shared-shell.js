@@ -51,7 +51,7 @@ if(header){
  };
  const allowed=(accessData?.users||seedUsers).filter(u=>u.status!=="inactive"&&(u.dept==="all"||u.dept===String(num)||(u.deptIds||[]).includes(String(num))||u.role==="r-lead"||u.role==="r-deputy")&&(accessData?.mode!=="restricted"||userPermissions(u).length)); 
  const allowedHtml=allowed.map(u=>'<li><b>'+String(u.name||"عضو").replace(/[&<>"]/g,"")+'</b><small>'+String(roleName(u.role)).replace(/[&<>"]/g,"")+' · '+String(u.code||"").replace(/[&<>"]/g,"")+'</small><small class="dept-profile-permissions">عملیات: '+(userPermissions(u).map(p=>permissionLabels[p]||p).join('، ')||'مطابق سیاست دوره توسعه')+'</small></li>').join("")||'<li>هنوز عضوی برای این اداره تعریف نشده است.</li>';
- panel.innerHTML='<div class="dept-profile-head"><div><small>حساب کاربری فعال · محیط توسعه</small><b class="dept-profile-name"></b></div><button type="button" class="dept-profile-close" aria-label="بستن">×</button></div><div class="dept-profile-data"><div><small>کد پرسنلی</small><b class="dept-profile-code"></b></div><div><small>سمت / نقش</small><b class="dept-profile-role"></b></div><div style="grid-column:1/-1"><small>واحد سازمانی</small><b class="dept-profile-unit"></b></div></div><div class="dept-profile-access"><b>اعضای دارای دسترسی به '+title+'</b><ul>'+allowedHtml+'</ul><p>فهرست بر اساس گروه‌ها و دامنه سازمانی ثبت‌شده در بانک کاربران این مرورگر نمایش داده می‌شود. دسترسی فعلاً در دوره توسعه آزاد است.</p></div><a class="dept-profile-admin" href="../pages/command-center/access-definition.html">مدیریت کاربران، گروه‌ها و سطح دسترسی ←</a>';
+ panel.innerHTML='<div class="dept-profile-head"><div><small>حساب کاربری فعال · محیط توسعه</small><b class="dept-profile-name"></b></div><button type="button" class="dept-profile-close" aria-label="بستن">×</button></div><div class="dept-profile-data"><div><small>کد پرسنلی</small><b class="dept-profile-code"></b></div><div><small>سمت / نقش</small><b class="dept-profile-role"></b></div><div style="grid-column:1/-1"><small>واحد سازمانی</small><b class="dept-profile-unit"></b></div></div><div class="dept-profile-access"><b>اعضای دارای دسترسی به '+title+'</b><ul>'+allowedHtml+'</ul><p>فهرست بر اساس گروه‌ها و دامنه سازمانی ثبت‌شده در بانک کاربران این مرورگر نمایش داده می‌شود. دسترسی فعلاً در دوره توسعه آزاد است.</p></div><a class="dept-profile-admin" href="command-center/access-definition.html">مدیریت کاربران، گروه‌ها و سطح دسترسی ←</a>';
  const profileName=activeUser.name||"کاربر",profileRole=roleName(activeUser.role),profileUnit=activeUser.dept==="all"?"مرکز راهبرد و راهبری معاونت هفت":deptName(activeUser.dept),profileCode=activeUser.code||"—";
  profile.title=profileName+" · "+profileRole;
  panel.querySelector(".dept-profile-name").textContent=profileName;panel.querySelector(".dept-profile-code").textContent=profileCode;panel.querySelector(".dept-profile-role").textContent=profileRole;panel.querySelector(".dept-profile-unit").textContent=profileUnit;
@@ -177,7 +177,7 @@ function buildPageNavigation(){
  nav.innerHTML=
   '<a href="../index.html">معاونت</a>'+
   '<a href="../dashboard.html">معاون</a>'+
-  '<a href="../pages/command-center/index.html">راهبردی</a>'+
+  '<a href="command-center/index.html">راهبردی</a>'+
   '<a href="department-1.html"'+(isDepartmentHome?' class="active" aria-current="page"':'')+'>اداره اداری و پشتیبانی</a>'+
   (isDepartmentHome?'':'<a href="#dept-page-top" class="active" aria-current="page">'+current+'</a>');
 }
