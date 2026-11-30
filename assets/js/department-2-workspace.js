@@ -51,6 +51,15 @@ const departments=()=>window.Deputy7Registry?window.Deputy7Registry.departments(
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const url=new URL(location.href),isModule=url.searchParams.has("module")||url.pathname.endsWith("department-2-module.html"),moduleId=url.searchParams.get("module")||"guides",view=url.searchParams.get("view")||"bank",mod=modules.find(x=>x.id===moduleId)||modules[0];
 const root=$(".ops-main");if(!root)return;
+document.querySelectorAll(".d2-top-nav [data-d2-module]").forEach(link=>{
+ const active=isModule&&moduleId===link.getAttribute("data-d2-module");
+ link.classList.toggle("active",active);
+ if(active)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
+});
+const homeLink=document.querySelector(".d2-top-nav [data-d2-home]");
+if(homeLink&&!isModule){homeLink.classList.add("active");homeLink.setAttribute("aria-current","page")}
+document.querySelectorAll(".d2-top-nav [data-d2-home]").forEach(link=>{if(isModule){link.classList.remove("active");link.removeAttribute("aria-current")}});
+
 const legacyNav=[...document.querySelectorAll(".ops-nav details")].find(x=>x.querySelector("summary")?.textContent.includes("بخش‌های این اداره"));if(legacyNav)legacyNav.remove();
 const key=id=>"deputy7.dept2.module."+id;
 function read(id){if(id==="training"){try{const data=JSON.parse(localStorage.getItem("deputy7_dept2_training_v1")||"{}");return (Array.isArray(data.courses)?data.courses:[]).map(c=>({id:c.id,title:c.title,category:c.category,owner:c.coordinator||c.organizer||"—",status:c.status,date:c.startDateFa||c.startDate||"—",due:c.endDateFa||c.endDate||"—",description:c.description||c.outcomes||""}));}catch(e){return []}}try{const v=localStorage.getItem(key(id));if(v===null){const seed=samples[id]||[];localStorage.setItem(key(id),JSON.stringify(seed));return seed.map(x=>({...x}));}const a=JSON.parse(v);return Array.isArray(a)?a:[]}catch(e){return (samples[id]||[]).map(x=>({...x}));}}
