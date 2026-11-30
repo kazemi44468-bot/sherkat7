@@ -130,11 +130,11 @@ body.ops-page .ops-main.survey-page{max-width:1240px;padding:14px 18px 34px}
   <nav class="ops-nav dept1-page-nav" aria-label="ناوبری اصلی اداره"><a href="../index.html">معاونت</a><a href="../dashboard.html">معاون</a><a href="command-center/index.html">راهبردی</a><a href="department-1.html">اداره اداری و پشتیبانی</a></nav><div class="ops-clock"><span>بخش جاری</span><b>مرکز نظرسنجی</b><small>پایش دیدگاه‌ها</small></div>
  </div>
 </header>
-<main class="ops-main survey-page">\n <nav class="survey-local-nav" aria-label="بخش‌های همین صفحه"><a class="active" href="#survey-overview">نمای کلی</a><a href="#survey-archive-section">آرشیو نظرسنجی‌ها</a><a href="#survey-analysis-section">تحلیل و شاخص‌ها</a><a href="#add-survey">ثبت نظرسنجی</a></nav>
- <section class="survey-hero" id="survey-overview">
+<main class="ops-main survey-page">\n <section class="survey-hero" id="survey-overview">
   <div class="survey-hero-content"><span class="eyebrow">پایش دیدگاه‌ها · تحلیل نتایج ثبت‌شده</span><h1>مرکز نظرسنجی</h1><p>سامانه یکپارچه ثبت و تحلیل دیدگاه‌های کارکنان، ادارات و ذی‌نفعان؛ برای سنجش تجربه همکاری، کیفیت خدمات و اثربخشی برنامه‌های سازمانی.</p><div class="survey-hero-actions"><a class="survey-action primary" href="#survey-archive">مشاهده آرشیو نتایج</a><a class="survey-action" href="#add-survey">ثبت نظرسنجی جدید</a></div></div>
   <div class="survey-hero-stamp"><span>نظرسنجی ثبت‌شده</span><b id="survey-total">۱۰</b><small>گزارش نمونه</small></div>
  </section>
+ <nav class="survey-local-nav" aria-label="بخش‌های همین صفحه"><a class="active" href="#survey-overview">نمای کلی</a><a href="#survey-archive-section">آرشیو نظرسنجی‌ها</a><a href="#survey-analysis-section">تحلیل و شاخص‌ها</a><a href="#add-survey">ثبت نظرسنجی</a></nav>
 
  <section class="survey-summary" aria-label="خلاصه آمار نظرسنجی">
   <article><small>تعداد نظرسنجی‌ها</small><b id="survey-count">۱۰</b><span>گزارش‌های موجود</span></article>
@@ -147,7 +147,7 @@ body.ops-page .ops-main.survey-page{max-width:1240px;padding:14px 18px 34px}
   <div class="survey-section-head"><div><span class="eyebrow">نگاه مدیریتی</span><h2 id="featured-title">نظرسنجی شاخص دوره</h2><p>نمونه نمایشی برای نمایش ساختار تحلیل نتایج</p></div><span class="survey-topic">دوره آبان ۱۴۰۵</span></div>
   <article class="survey-featured">
    <div><span class="survey-topic">کیفیت خدمات · ستاد مرکزی</span><h3>ارزیابی رضایت ذی‌نفعان از خدمات شرکت</h3><p>نمونه‌ای از سنجش تجربه دریافت خدمات و کیفیت پاسخ‌گویی سازمان؛ نتایج این بخش نمایشی هستند و برای گزارش رسمی باید با داده‌های تأییدشده جایگزین شوند.</p><div class="survey-featured-meta"><div><small>تاریخ اجرا</small><b>۱۴۰۵/۰۸/۱۲</b></div><div><small>جامعه آماری</small><b>۸۰۰ نفر</b></div><div><small>پاسخ‌دهندگان</small><b>۶۴۲ نفر</b></div><div><small>نرخ مشارکت</small><b>۸۰٪</b></div></div></div>
-   <div class="survey-featured-chart"><div class="survey-donut"><div><b>۵۵٪</b><small>رضایت زیاد</small></div></div><div class="survey-legend"><span><i style="background:#2d5a40"></i>رضایت زیاد · ۵۵٪ (۳۵۲ نفر)</span><span><i style="background:#c5a66b"></i>رضایت متوسط · ۳۰٪ (۱۹۳ نفر)</span><span><i style="background:#b8c2ba"></i>نارضایتی · ۱۵٪ (۹۷ نفر)</span></div></div>
+   <div class="survey-featured-chart"><div class="survey-donut"><div><b>۵۵٪</b><small>رضایت زیاد</small></div></div><div class="survey-legend"><span><i style="background:#f2a58d"></i>رضایت زیاد · ۵۵٪ (۳۵۲ نفر)</span><span><i style="background:#a9b8f0"></i>رضایت متوسط · ۳۰٪ (۱۹۳ نفر)</span><span><i style="background:#f3d37a"></i>نارضایتی · ۱۵٪ (۹۷ نفر)</span></div></div>
   </article>
  </section>
 
@@ -200,7 +200,7 @@ const num=n=>Number(n||0).toLocaleString('fa-IR');
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch{return[]}}
 function all(){return [...load(),...seeds]}
-function card(s){const total=(s.results||[]).reduce((a,r)=>a+(+r.count||0),0),rate=s.population?Math.round(s.respondents/s.population*100):0;const rows=(s.results||[]).map(r=>{const p=total?Math.round(r.count/total*100):0;return '<div class="survey-result-row"><div class="survey-result-label"><span>'+safe(r.label)+'</span><strong>'+num(p)+'٪ <small>('+num(r.count)+')</small></strong></div><div class="survey-bar"><span style="width:'+p+'%;background:'+(p>=50?'#477765':p>=25?'#c5a66b':'#aab7ad')+'"></span></div></div>'}).join('');
+function card(s){const total=(s.results||[]).reduce((a,r)=>a+(+r.count||0),0),rate=s.population?Math.round(s.respondents/s.population*100):0;const rows=(s.results||[]).map(r=>{const p=total?Math.round(r.count/total*100):0;return '<div class="survey-result-row"><div class="survey-result-label"><span>'+safe(r.label)+'</span><strong>'+num(p)+'٪ <small>('+num(r.count)+')</small></strong></div><div class="survey-bar"><span style="width:'+p+'%;background:'+(p>=50?'#f2a58d':p>=25?'#a9b8f0':'#f3d37a')+'"></span></div></div>'}).join('');
 const el=document.createElement('article');el.className='survey-report-card';el.dataset.dept=s.dept;el.dataset.title=(s.title||'').toLocaleLowerCase('fa');
 el.innerHTML='<header><div><span class="survey-topic">'+safe(s.topic)+'</span><h3>'+safe(s.title)+'</h3><p>'+safe(deptNames[s.dept]||'ستاد')+' · '+safe(s.date)+'</p></div><span class="survey-status">تکمیل‌شده</span></header><div class="survey-report-meta"><span>دعوت‌شدگان: <b>'+num(s.population)+'</b></span><span>پاسخ‌ها: <b>'+num(s.respondents)+'</b></span><span>مشارکت: <b>'+num(rate)+'٪</b></span></div>'+(s.description?'<p class="survey-description">'+safe(s.description)+'</p>':'')+'<div class="survey-chart-heading"><b>توزیع پاسخ‌ها</b><span>مبنای محاسبه: مجموع گزینه‌های ثبت‌شده</span></div><div class="survey-chart">'+rows+'</div>'+(s.method?'<div class="survey-result-note">روش اجرا: '+safe(s.method)+'</div>':'');
 return el}
