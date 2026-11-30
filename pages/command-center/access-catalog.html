@@ -37,13 +37,13 @@
 <section class="portal-hero" id="overview">
 <span class="portal-eyebrow">معاونت هفت · مرجع داده‌های حاکمیت دسترسی</span>
 <h1>فهرست مرجع گروه‌های کاربری، نقش‌ها و سامانه‌ها</h1>
-<p class="catalog-intro">این صفحه مرجع دسته‌بندی و مشاهده گروه‌ها، نقش‌ها و دارایی‌های معاونت است. اطلاعات قابل مدیریت در صفحه «تعریف دسترسی» ثبت می‌شود و همین داده‌ها مبنای تخصیص مجوز به کاربران و منابع خواهد بود.</p>
+<p class="catalog-intro">این صفحه مرجع دسته‌بندی و مشاهده گروه‌ها، نقش‌ها و دارایی‌های معاونت است. این فهرست نمای مرجع داده‌های گروه‌ها، نقش‌ها و دارایی‌های دیجیتال معاونت است و مبنای شناسه‌گذاری یکپارچه منابع و مجوزها به شمار می‌رود.</p>
 <div class="catalog-counts">
 <div><b id="count-groups">۰</b><span>گروه کاربری مرجع</span></div>
 <div><b id="count-roles">۰</b><span>نقش مرجع</span></div>
 <div><b id="count-systems">۰</b><span>سامانه و دارایی شناسایی‌شده</span></div>
 </div>
-<div class="catalog-toolbar"><a class="catalog-action-link" href="access-definition.html">رفتن به تعریف دسترسی و مدیریت کاربران ←</a><input id="catalog-search" type="search" placeholder="جست‌وجو در شناسه، عنوان، شرح و دامنه..."><button id="catalog-export" type="button">خروجی JSON فهرست مرجع</button></div>
+<div class="catalog-toolbar"><input id="catalog-search" type="search" placeholder="جست‌وجو در شناسه، عنوان، شرح و دامنه..."><button id="catalog-export" type="button">خروجی JSON فهرست مرجع</button></div>
 </section>
 <nav class="portal-page-nav" aria-label="بخش‌های فهرست مرجع">
 <div class="page-nav-group"><strong>فهرست‌های مرجع</strong><div><a href="#groups">گروه‌های کاربری</a><a href="#roles">کتابخانه نقش‌ها</a><a href="#systems">فهرست سامانه‌ها</a></div></div>
@@ -79,21 +79,21 @@
 <section class="portal-section" id="migration">
 <h2>۵. یکپارچگی مدیریت کاربران و مجوزها</h2>
 <p>مدیریت کاربران، گروه‌ها، نقش‌ها و قواعد دسترسی در یک صفحه اجرایی واحد انجام می‌شود. صفحه مرجع فقط اطلاعات همان بانک مشترک را برای مشاهده و بررسی دسته‌بندی می‌کند؛ بنابراین نیازی به ثبت دوباره گروه یا نقش در این صفحه نیست.</p>
-<div class="catalog-note">برای افزودن یا ویرایش کاربر، ساخت گروه، تعریف نقش، تخصیص مجوز به یک صفحه یا بانک و مشاهده سوابق، از صفحه «تعریف دسترسی» استفاده کنید. تغییرات در بانک مشترک محلی ثبت می‌شود و پس از بازخوانی این صفحه نمایش داده خواهد شد.</div>
-<p><a href="access-definition.html">ورود به تعریف دسترسی و مدیریت یکپارچه ←</a></p>
+<div class="catalog-note">گروه‌ها، نقش‌ها و منابع باید با شناسه یکتا نگهداری شوند. تغییرات مرجع پس از ثبت در بانک مشترک، در این فهرست بازتاب پیدا می‌کند.</div>
+
 </section>
 <section class="portal-section" id="integration">
 <h2>۶. اتصال به بانک‌ها، کاربرگ‌ها و مدیریت کاربران</h2>
 <div class="catalog-note">شناسنامه بانک داده و کاربرگ باید شناسه گروه‌های مجاز و نقش‌های قابل استفاده را از این مرجع ثبت کند. مدیریت کاربران نیز باید به‌جای ساخت نقش یا گروه تکراری، از همین شناسه‌ها استفاده کند. در مرحله یکپارچه‌سازی، این مرجع به منبع اصلی کاتالوگ هویت و مجوزها تبدیل می‌شود.</div>
 <ul>
-<li><a href="access-center.html">مرکز جامع دسترسی‌ها</a> مرجع قواعد و حاکمیت است.</li>
+<li>مرکز جامع دسترسی‌ها مرجع قواعد و حاکمیت این فهرست است.</li>
 <li><a href="data-banks.html">فهرست بانک‌های داده</a> و <a href="workbooks.html">فهرست کاربرگ‌ها و فرم‌ها</a> باید شناسه گروه و نقش را در شناسنامه خود نگهداری کنند.</li>
-<li><a href="access-definition.html">تعریف دسترسی</a> به‌عنوان مسیر قدیمی به صفحه واحد «تعریف دسترسی» هدایت می‌شود.</li>
+
 </ul>
 </section>
 <footer class="portal-footer">معاونت هفت · مرجع گروه‌های کاربری، نقش‌ها و سامانه‌ها · متصل به تعریف دسترسی</footer>
 </main>
-<script src="../../assets/js/center-tarhha-shell.js?v=20261129-13" defer></script>
+<script src="../../assets/js/center-tarhha-shell.js?v=20261130-14" defer></script>
 <script src="../../assets/js/access-reference-catalog.js?v=20261130-3" defer></script>
 </body>
 </html>
