@@ -110,7 +110,6 @@ function makeDepartmentOneSidebar(){
  let html='<button class="d2-menu-toggle" type="button" aria-label="جمع یا باز کردن منو" aria-expanded="true"><span></span><span></span><span></span></button>'+
  '<div class="d2-side-brand"><span class="d2-brand-mark">'+faNum+'</span><div class="d2-brand-text"><b>اداری و پشتیبانی</b><small>معاونت ۷ · اداره یکم</small></div></div>'+
  '<nav class="d2-side-nav" aria-label="بخش‌های اداره">'+
- '<div class="d2-nav-group"><div class="d2-nav-row"><a class="d2-nav-link" href="#" data-branch="true" aria-expanded="false" title="معاونت"><span class="d2-nav-icon">۷</span><span class="d2-nav-label">معاونت</span></a></div><div class="d2-nav-sub"><a class="d2-nav-sub-link" href="'+pageUrl("deputy-office.html")+'">دفتر معاونت</a><a class="d2-nav-sub-link" href="'+pageUrl("command-center.html")+'">مرکز راهبری</a></div></div>'+
  '<div class="d2-nav-group dept1-home-group"><div class="d2-nav-row"><a class="d2-nav-link" href="'+pageUrl("department-1.html")+'"><span class="d2-nav-icon">۰۱</span><span class="d2-nav-label">داشبورد مدیریتی اداره</span></a></div></div>';
  sideGroups.forEach(g=>{
   const active=g.children.some(x=>currentUrlMatch(x[1]));
@@ -118,7 +117,7 @@ function makeDepartmentOneSidebar(){
   g.children.forEach(x=>html+='<a class="d2-nav-sub-link '+(currentUrlMatch(x[1])?"active":"")+'" href="'+pageUrl(x[1])+'">'+x[0]+'</a>');
   html+='</div></div>';
  });
- html+='<div class="d2-nav-group"><div class="d2-nav-row"><a class="d2-nav-link" href="'+pageUrl("../dashboard.html")+'"><span class="d2-nav-icon">۷</span><span class="d2-nav-label">بازگشت به درگاه معاونت</span></a></div></div></nav>';
+ html+='</nav>';
  aside.innerHTML=html;
  const toggle=$(".d2-menu-toggle",aside);
  toggle.addEventListener("click",()=>{
