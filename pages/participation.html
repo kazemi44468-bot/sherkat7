@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1a3a2a">
+<meta name="theme-color" content="#f6f8f7">
 <meta name="description" content="مرکز نظرسنجی و تحلیل دیدگاه‌های سازمانی شرکت هفت">
 <title>مرکز نظرسنجی | شرکت هفت</title>
 <link rel="preload" href="../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -89,19 +89,64 @@ body.ops-page .survey-page div#survey-archive.survey-archive{
 @media(max-width:560px){
  body.ops-page .survey-page div#survey-archive.survey-archive{grid-template-columns:1fr}
 }
+
+
+/* مرکز نظرسنجی — رابط روشن، ساده و کم‌تراکم */
+body.ops-page{background:#f6f8f7!important;color:#354347}
+body.ops-page .survey-page{max-width:1180px;padding-top:12px}
+body.ops-page .survey-hero{padding:24px 28px;margin:4px 0 16px;border:1px solid #e2e9e8;border-radius:14px;color:#354347;background:#fff;box-shadow:0 3px 12px rgba(45,70,72,.045)}
+body.ops-page .survey-hero:after{display:none}
+body.ops-page .survey-hero .eyebrow{color:#648e91;background:#eef7f7;border:1px solid #dceced}
+body.ops-page .survey-hero h1{color:#34494c;font-size:25px}
+body.ops-page .survey-hero p{color:#6d7d7e}
+body.ops-page .survey-hero-stamp{flex-basis:112px;width:112px;height:112px;border:1px solid #dceced;background:#f3f9f9;box-shadow:none}
+body.ops-page .survey-hero-stamp b{color:#60969a;font-size:30px}
+body.ops-page .survey-hero-stamp span,body.ops-page .survey-hero-stamp small{color:#73898a}
+body.ops-page .survey-hero-actions{margin-top:14px}
+body.ops-page .survey-action,body.ops-page .survey-action.primary{min-height:34px;padding:8px 13px;border:1px solid #d6e9ea;border-radius:8px;background:#edf7f7;color:#477b80}
+body.ops-page .survey-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:20px}
+body.ops-page .survey-summary article{padding:13px 15px;border:1px solid #e5ebea;border-radius:10px;background:#fff;box-shadow:none}
+body.ops-page .survey-summary article:before{display:none}
+body.ops-page .survey-summary b{color:#456f73!important;font-size:21px!important}
+body.ops-page .survey-section-head{margin:22px 0 12px}
+body.ops-page .survey-section-head .eyebrow{color:#6a999c}
+body.ops-page .survey-section-head h2{color:#35494b;font-size:17px}
+body.ops-page .survey-featured{padding:17px;gap:14px;border:1px solid #e3eae9;border-radius:12px;background:#fff;box-shadow:none}
+body.ops-page .survey-featured:before{height:2px;background:#b9dfe1}
+body.ops-page .survey-featured h3{color:#40595b;font-size:14px}
+body.ops-page .survey-featured p{color:#718082}
+body.ops-page .survey-featured-meta{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+body.ops-page .survey-featured-meta div{background:#f7fafa;border:1px solid #e7eeee;border-radius:8px}
+body.ops-page .survey-featured-meta b{color:#527d81}
+body.ops-page .survey-featured-chart{border:1px solid #e7eeee;border-radius:10px;background:#fbfdfd}
+body.ops-page .survey-donut{background:conic-gradient(#82b8bc 0 55%,#c5dfe0 55% 85%,#e4e9e8 85%)}
+body.ops-page .survey-donut b{color:#527d81}
+body.ops-page .survey-report-card{padding:15px;border:1px solid #e5ebea;border-radius:10px;background:#fff;box-shadow:none}
+body.ops-page .survey-report-card:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(45,70,72,.07)}
+body.ops-page .survey-topic{color:#659296;background:#f0f7f7;border:1px solid #e1eeee}
+body.ops-page .survey-status{background:#edf6f3;color:#668b7d}
+body.ops-page .survey-form-actions button{background:#eaf6f7;color:#477b80;border:1px solid #d6e9ea;border-radius:8px;box-shadow:none}
+body.ops-page .survey-form-actions button.secondary{background:#f7f8f7;color:#687779;border-color:#e4e9e8}
+body.ops-page .survey-form .result-remove{background:#fbf3f2;color:#9a716d;border-color:#eedfdd}
+body.ops-page .survey-storage-note{background:#f4f8f7;border-inline-start-color:#a9cfd1}
+body.ops-page .survey-filters select,body.ops-page .survey-filters input{border-color:#dfe8e7;border-radius:8px;color:#46595a}
+body.ops-page .survey-form input,body.ops-page .survey-form select,body.ops-page .survey-form textarea{border-color:#e0e8e7;border-radius:8px}
+@media(max-width:760px){body.ops-page .survey-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){body.ops-page .survey-hero{padding:18px}body.ops-page .survey-hero h1{font-size:21px!important}body.ops-page .survey-summary{gap:7px}body.ops-page .survey-featured-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 <link rel="stylesheet" href="../assets/css/department-portal-shell.css?v=department-shell-final-20261130-1"><link rel="stylesheet" href="../assets/css/department-1-final.css?v=department-one-final-20261130-1"></head>
 <body class="ops-page dept1-unified-shell dept-shell-page" data-dept-shell="1">
 <header class="ops-header">
  <div class="ops-header-inner">
   <a class="ops-brand" href="../dashboard.html"><img class="ops-logo" src="../assets/images/iran-flag.svg" alt="پرچم ایران"><span><b>شرکت هفت</b><small>سامانه وضعیت و عملکرد سازمان</small></span></a>
-  <nav class="ops-nav dept1-page-nav" aria-label="ناوبری اصلی اداره"><a href="../index.html">معاونت</a><a href="../dashboard.html">معاون</a><a href="command-center/index.html">راهبردی</a><a href="department-1.html">اداره اداری و پشتیبانی</a><a href="#dept-page-top" class="active" aria-current="page">مشارکت سازمانی</a></nav>
+  <nav class="ops-nav dept1-page-nav" aria-label="ناوبری اصلی اداره"><a href="../index.html">معاونت</a><a href="../dashboard.html">معاون</a><a href="command-center/index.html">راهبردی</a><a href="department-1.html">اداره اداری و پشتیبانی</a><a href="#dept-page-top" class="active" aria-current="page">مرکز نظرسنجی</a></nav>
   <div class="ops-clock"><span>بخش جاری</span><b>مرکز نظرسنجی</b><small>گزارش‌ها</small></div>
  </div>
 </header>
 <main class="ops-main survey-page">
  <section class="survey-hero">
-  <div class="survey-hero-content"><span class="eyebrow">پایش دیدگاه‌ها · تحلیل نتایج ثبت‌شده</span><h1>مرکز نظرسنجی سازمان</h1><p>نمای تجمیعی نظرسنجی‌های ادارات کل؛ برای ثبت نتایج، سنجش نرخ مشارکت و بررسی توزیع پاسخ‌ها در یک الگوی مدیریتی یکپارچه.</p><div class="survey-hero-actions"><a class="survey-action primary" href="#survey-archive">مشاهده آرشیو نتایج</a><a class="survey-action" href="#add-survey">ثبت نظرسنجی جدید</a></div></div>
+  <div class="survey-hero-content"><span class="eyebrow">پایش دیدگاه‌ها · تحلیل نتایج ثبت‌شده</span><h1>مرکز نظرسنجی شرکت هفت</h1><p>سامانه یکپارچه ثبت و تحلیل دیدگاه‌های کارکنان، ادارات و ذی‌نفعان؛ برای سنجش تجربه همکاری، کیفیت خدمات و اثربخشی برنامه‌های سازمانی.</p><div class="survey-hero-actions"><a class="survey-action primary" href="#survey-archive">مشاهده آرشیو نتایج</a><a class="survey-action" href="#add-survey">ثبت نظرسنجی جدید</a></div></div>
   <div class="survey-hero-stamp"><span>نظرسنجی ثبت‌شده</span><b id="survey-total">۱۰</b><small>گزارش نمونه</small></div>
  </section>
 
@@ -115,7 +160,7 @@ body.ops-page .survey-page div#survey-archive.survey-archive{
  <section aria-labelledby="featured-title">
   <div class="survey-section-head"><div><span class="eyebrow">نگاه مدیریتی</span><h2 id="featured-title">نظرسنجی شاخص دوره</h2><p>نمونه نمایشی برای نمایش ساختار تحلیل نتایج</p></div><span class="survey-topic">دوره آبان ۱۴۰۵</span></div>
   <article class="survey-featured">
-   <div><span class="survey-topic">کیفیت خدمات · ستاد مرکزی</span><h3>ارزیابی رضایت شهروندان از خدمات شهری</h3><p>سنجش میزان رضایت از کیفیت خدمات ارائه‌شده در مناطق تحت پوشش شرکت. اعداد این بخش داده نمونه هستند و باید با گزارش واقعی جایگزین شوند.</p><div class="survey-featured-meta"><div><small>تاریخ اجرا</small><b>۱۴۰۵/۰۸/۱۲</b></div><div><small>جامعه آماری</small><b>۸۰۰ نفر</b></div><div><small>پاسخ‌دهندگان</small><b>۶۴۲ نفر</b></div><div><small>نرخ مشارکت</small><b>۸۰٪</b></div></div></div>
+   <div><span class="survey-topic">کیفیت خدمات · ستاد مرکزی</span><h3>ارزیابی رضایت ذی‌نفعان از خدمات شرکت</h3><p>نمونه‌ای از سنجش تجربه دریافت خدمات و کیفیت پاسخ‌گویی سازمان؛ نتایج این بخش نمایشی هستند و برای گزارش رسمی باید با داده‌های تأییدشده جایگزین شوند.</p><div class="survey-featured-meta"><div><small>تاریخ اجرا</small><b>۱۴۰۵/۰۸/۱۲</b></div><div><small>جامعه آماری</small><b>۸۰۰ نفر</b></div><div><small>پاسخ‌دهندگان</small><b>۶۴۲ نفر</b></div><div><small>نرخ مشارکت</small><b>۸۰٪</b></div></div></div>
    <div class="survey-featured-chart"><div class="survey-donut"><div><b>۵۵٪</b><small>رضایت زیاد</small></div></div><div class="survey-legend"><span><i style="background:#2d5a40"></i>رضایت زیاد · ۵۵٪ (۳۵۲ نفر)</span><span><i style="background:#c5a66b"></i>رضایت متوسط · ۳۰٪ (۱۹۳ نفر)</span><span><i style="background:#b8c2ba"></i>نارضایتی · ۱۵٪ (۹۷ نفر)</span></div></div>
   </article>
  </section>
