@@ -558,7 +558,7 @@ body.dept1-unified-shell .d2-menu-toggle span{
   display:block;width:100%;height:1.5px;border-radius:2px;background:#668391;
   transition:transform .2s,opacity .2s;
 }
-body.dept1-unified-shell .dept2-sidebar.menu-expanded .d2-menu-toggle{margin:0 0 7px auto}
+body.dept1-unified-shell .dept2-sidebar.menu-expanded .d2-menu-toggle{margin:0 auto 7px}
 body.dept1-unified-shell .dept2-sidebar.menu-expanded .d2-menu-toggle span:first-child{transform:translateY(5.5px) rotate(45deg)}
 body.dept1-unified-shell .dept2-sidebar.menu-expanded .d2-menu-toggle span:nth-child(2){opacity:0}
 body.dept1-unified-shell .dept2-sidebar.menu-expanded .d2-menu-toggle span:last-child{transform:translateY(-5.5px) rotate(-45deg)}
@@ -1010,4 +1010,85 @@ body.dept1-unified-shell .d2-nav-sub-link:hover{
 body.dept1-unified-shell .d2-nav-sub-link.active{
  background:#f1f3f1!important;border-right:2px solid #89958b!important;
  color:#3f4d43!important;font-weight:700!important;box-shadow:none!important;
+}
+
+
+/* اداره اول: کنترل روشن و خنثی حساب کاربری و منوی کناری */
+body.dept1-unified-shell .dept-profile-trigger{
+ background:#fff!important;
+ border:1px solid #e6e9e7!important;
+ color:#56635b!important;
+ box-shadow:none!important;
+}
+body.dept1-unified-shell .dept-profile-trigger:hover,
+body.dept1-unified-shell .dept-profile-trigger[aria-expanded="true"]{
+ background:#f8faf8!important;
+ border-color:#dce3de!important;
+ color:#46554c!important;
+}
+body.dept1-unified-shell .dept-profile-trigger svg{stroke:#748078!important}
+body.dept1-unified-shell .dept-profile-panel{
+ background:#fff!important;
+ border-color:#e4e8e5!important;
+ color:#4e5a52!important;
+}
+body.dept1-unified-shell .dept-profile-data>div,
+body.dept1-unified-shell .dept-profile-access,
+body.dept1-unified-shell .dept-profile-admin{
+ background:#fff!important;
+ border-color:#e8ece9!important;
+ color:#56635b!important;
+}
+body.dept1-unified-shell .d2-menu-toggle,
+body.dept1-unified-shell .dept2-sidebar.menu-expanded .d2-menu-toggle{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ margin:0 auto 7px!important;
+ background:#fff!important;
+ border:1px solid #e5e9e6!important;
+ box-shadow:none!important;
+}
+body.dept1-unified-shell .d2-menu-toggle span{background:#77847c!important}
+
+/* فهرست دسترسی سریع پرونده‌ها: کارت‌های روشن و بدون آبی تیره */
+body.dept1-unified-shell [data-personnel-profile] .profile-directory-panel{
+ background:#fff!important;
+ border:1px solid #e6eae7!important;
+ box-shadow:none!important;
+}
+body.dept1-unified-shell [data-personnel-profile] .profile-directory-count{
+ background:#f5f7f5!important;
+ border:1px solid #e8ece9!important;
+ color:#657168!important;
+}
+body.dept1-unified-shell [data-personnel-profile] .profile-directory-head h2{
+ color:#46534b!important;
+}
+body.dept1-unified-shell [data-personnel-profile] .profile-directory-head p{
+ color:#7c8780!important;
+}
+body.dept1-unified-shell [data-personnel-profile] .profile-person-card{
+ background:#fff!important;
+ border:1px solid #e7ebe8!important;
+ color:#4d5951!important;
+ box-shadow:none!important;
+}
+body.dept1-unified-shell [data-personnel-profile] .profile-person-card:hover{
+ background:#f8faf8!important;
+ border-color:#d8e1db!important;
+}
+body.dept1-unified-shell [data-personnel-profile] .profile-person-avatar{
+ background:#f1f4f1!important;
+ border:1px solid #e5eae6!important;
+ color:#68756c!important;
+}
+body.dept1-unified-shell [data-personnel-profile] .profile-person-card b{
+ color:#46534b!important;
+}
+body.dept1-unified-shell [data-personnel-profile] .profile-person-card small{
+ color:#818b84!important;
+}
+body.dept1-unified-shell [data-personnel-profile] .profile-person-card i{
+ color:#68766d!important;
 }
