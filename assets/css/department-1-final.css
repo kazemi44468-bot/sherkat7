@@ -342,3 +342,8 @@ body.ops-page.dept1-unified-shell .d1-module-tabs a{display:inline-flex;align-it
 body.ops-page.dept1-unified-shell .d1-module-tabs a.active{background:#edf3ec;border-color:#cbd9c9;color:#344d38}
 body.ops-page.dept1-unified-shell #d1-bank-section{scroll-margin-top:70px}body.ops-page.dept1-unified-shell #d1-register-section{scroll-margin-top:70px}
 @media(max-width:640px){body.ops-page.dept1-unified-shell #d1-editor.is-open{padding:8px}body.ops-page.dept1-unified-shell #d1-editor.is-open>.dept2-form-card,body.ops-page.dept1-unified-shell #d1-editor.is-open>.d1-record-preview{width:100%;max-height:calc(100vh - 16px);padding:12px}body.ops-page.dept1-unified-shell .d1-register-shortcut{align-items:flex-start;flex-direction:column}}
+
+body.ops-page.dept1-unified-shell .d1-module-tabs.portal-page-nav{justify-content:flex-start;align-items:stretch;gap:7px}
+body.ops-page.dept1-unified-shell .d1-module-tabs .page-nav-group{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:0 10px}
+body.ops-page.dept1-unified-shell .d1-module-tabs .page-nav-group>strong{display:block;color:#59685b;font-size:10px;font-weight:700;line-height:1.6}
+body.ops-page.dept1-unified-shell .d1-module-tabs .page-nav-group>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
