@@ -8,7 +8,7 @@
 .am-notice b{color:#786541}
 .am-section{padding:19px 20px;margin:13px 0;background:rgba(255,253,249,.96);border:1px solid var(--am-line);border-radius:14px;box-shadow:0 8px 24px rgba(51,48,39,.045);scroll-margin-top:18px}
 .am-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
-.am-section-head h2{margin:2px 0 4px;color:#344f43;font-size:17px;line-height:1.8}
+.am-section-head h2{margin:2px 0 4px;color:#344f43;font-family:Shekasteh,TarhhaBody,serif;font-size:22px;font-weight:400;line-height:1.8}
 .am-section-head p{margin:0;color:var(--am-muted);font-size:10.5px;line-height:1.9}
 .am-kicker{color:#a08450;font-size:9px;letter-spacing:.1px}
 .am-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:35px;padding:7px 12px;border:1px solid #d9e0d6;border-radius:8px;background:#fff;color:#4d6254;font:inherit;font-size:10px;text-decoration:none;cursor:pointer;white-space:nowrap}
