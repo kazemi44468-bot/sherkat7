@@ -7,7 +7,7 @@ const title=names[num]||"اداره معاونت هفت";
 const header=$(".ops-header"),main=$(".ops-main,.d1-app-layout,.dept2-layout");
 if(header){
  const brand=$(".ops-brand",header);
- if(brand){brand.href="../index.html";brand.setAttribute("aria-label","بازگشت به صفحه نخست شرکت هفت");brand.innerHTML='<img class="ops-logo" src="../assets/images/iran-flag.svg" alt="پرچم ایران"><span><b>معاونت ۷</b><small>شرکت هفت</small></span>'}
+ if(brand){brand.href="../index.html";brand.setAttribute("aria-label","بازگشت به صفحه نخست معاونت هفت");brand.innerHTML='<img class="ops-logo" src="../assets/images/iran-flag.svg" alt="پرچم ایران"><span><b>معاونت ۷</b><small>شرکت هفت</small></span>'}
  let nav=$(".ops-nav",header);
  if(!nav){nav=document.createElement("nav");nav.className="ops-nav dept-global-nav";header.querySelector(".ops-header-inner")?.append(nav)}
  nav.className="ops-nav dept-global-nav";nav.setAttribute("aria-label","ناوبری اصلی");nav.innerHTML='<a href="../index.html">صفحه نخست</a><a href="#dept-page-top">نمای اداره</a>';
@@ -15,13 +15,20 @@ if(header){
  const profile=document.createElement("button");profile.type="button";profile.className="dept-profile-trigger";profile.setAttribute("aria-label","نمایش پروفایل و سطح دسترسی");profile.setAttribute("aria-expanded","false");profile.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20c.7-3.5 3.1-5.3 7.2-5.3s6.5 1.8 7.2 5.3"></path></svg>';
  header.querySelector(".ops-header-inner")?.append(profile);
  const panel=document.createElement("section");panel.className="dept-profile-panel";panel.hidden=true;panel.setAttribute("aria-label","پروفایل و دسترسی‌های اداره");
- let profileData={name:"علی کاظمی",role:"مدیر فنی سامانه",unit:"معاونت ۷"};
- try{profileData={...profileData,...JSON.parse(localStorage.getItem("sherkat7.activeProfile")||"{}")}}catch(e){}
- panel.innerHTML='<div class="dept-profile-head"><div><small>حساب کاربری فعال</small><b class="dept-profile-name"></b></div><button type="button" class="dept-profile-close" aria-label="بستن">×</button></div><div class="dept-profile-data"><div><small>سمت / نقش</small><b class="dept-profile-role"></b></div><div><small>واحد سازمانی</small><b class="dept-profile-unit"></b></div></div><div class="dept-profile-access"><b>گروه‌های دارای دسترسی به این اداره</b><ul><li>رئیس معاونت</li><li>رئیس و مدیر اداره</li><li>مدیر فنی سامانه</li><li>کارشناسان دارای مجوز اداره</li></ul><p>اعضای هر گروه و مجوزهای جزئی باید در سامانه مدیریت دسترسی‌ها تعیین شوند.</p></div><form class="dept-profile-edit"><label>نام و نام خانوادگی<input name="name" maxlength="80"></label><label>سمت / نقش<input name="role" maxlength="80"></label><label>واحد سازمانی<input name="unit" maxlength="80"></label><button type="submit">ذخیره مشخصات این مرورگر</button></form>';
- const setProfile=()=>{panel.querySelector(".dept-profile-name").textContent=profileData.name;panel.querySelector(".dept-profile-role").textContent=profileData.role;panel.querySelector(".dept-profile-unit").textContent=profileData.unit;const f=panel.querySelector("form");f.elements.name.value=profileData.name;f.elements.role.value=profileData.role;f.elements.unit.value=profileData.unit};setProfile();
+ const ACCESS_KEY="sherkat7.identityAccess.v1";
+ let accessData=null,activeUser=null;
+ try{accessData=JSON.parse(localStorage.getItem(ACCESS_KEY)||"null")}catch(e){}
+ if(accessData&&Array.isArray(accessData.users)){let uid=localStorage.getItem("sherkat7.activeUserId")||"u-admin";activeUser=accessData.users.find(u=>u.id===uid)||accessData.users[0]}
+ if(!activeUser)activeUser={name:"علی کاظمی",code:"S7-0001",role:"r-lead",title:"مدیر راهبری و راهبردی",dept:"all"};
+ const roleName=(id)=>accessData?.roles?.find(r=>r.id===id)?.name||"مدیر راهبری و راهبردی";
+ const deptName=(id)=>({all:"کل معاونت ۷","1":"اداره اول","2":"اداره دوم","3":"اداره سوم","4":"اداره چهارم","6":"اداره ششم","7":"اداره هفتم","8":"اداره هشتم"}[id]||"معاونت ۷");
+ const allowed=(accessData?.users||[]).filter(u=>u.status!=="inactive"&&(u.dept==="all"||u.dept===String(num)||u.role==="r-lead"||u.role==="r-deputy"));
+ const allowedHtml=allowed.map(u=>'<li><b>'+String(u.name||"عضو").replace(/[&<>"]/g,"")+'</b><small>'+String(roleName(u.role)).replace(/[&<>"]/g,"")+' · '+String(u.code||"").replace(/[&<>"]/g,"")+'</small></li>').join("")||'<li>هنوز عضوی برای این اداره تعریف نشده است.</li>';
+ panel.innerHTML='<div class="dept-profile-head"><div><small>حساب کاربری فعال · محیط توسعه</small><b class="dept-profile-name"></b></div><button type="button" class="dept-profile-close" aria-label="بستن">×</button></div><div class="dept-profile-data"><div><small>کد پرسنلی</small><b class="dept-profile-code"></b></div><div><small>سمت / نقش</small><b class="dept-profile-role"></b></div><div style="grid-column:1/-1"><small>واحد سازمانی</small><b class="dept-profile-unit"></b></div></div><div class="dept-profile-access"><b>اعضای دارای دسترسی به '+title+'</b><ul>'+allowedHtml+'</ul><p>فهرست بر اساس گروه‌ها و دامنه سازمانی ثبت‌شده در بانک کاربران این مرورگر نمایش داده می‌شود. دسترسی فعلاً در دوره توسعه آزاد است.</p></div><a class="dept-profile-admin" href="../pages/command-center/user-access.html">مدیریت کاربران، گروه‌ها و سطح دسترسی ←</a>';
+ const profileName=activeUser.name||"کاربر",profileRole=roleName(activeUser.role),profileUnit=activeUser.dept==="all"?"مرکز راهبرد و راهبری معاونت هفت":deptName(activeUser.dept),profileCode=activeUser.code||"—";
+ panel.querySelector(".dept-profile-name").textContent=profileName;panel.querySelector(".dept-profile-code").textContent=profileCode;panel.querySelector(".dept-profile-role").textContent=profileRole;panel.querySelector(".dept-profile-unit").textContent=profileUnit;
  panel.querySelector(".dept-profile-close").addEventListener("click",()=>{panel.hidden=true;profile.setAttribute("aria-expanded","false")});
  profile.addEventListener("click",()=>{panel.hidden=!panel.hidden;profile.setAttribute("aria-expanded",String(!panel.hidden))});
- panel.querySelector("form").addEventListener("submit",e=>{e.preventDefault();const f=e.currentTarget;profileData={name:f.elements.name.value.trim()||"کاربر",role:f.elements.role.value.trim()||"بدون سمت ثبت‌شده",unit:f.elements.unit.value.trim()||"معاونت ۷"};try{localStorage.setItem("sherkat7.activeProfile",JSON.stringify(profileData))}catch(err){}setProfile();panel.hidden=true;profile.setAttribute("aria-expanded","false")});
  document.body.append(panel);document.addEventListener("click",e=>{if(!panel.hidden&&!panel.contains(e.target)&&!profile.contains(e.target)){panel.hidden=true;profile.setAttribute("aria-expanded","false")}});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"){panel.hidden=true;profile.setAttribute("aria-expanded","false")}});
 }
