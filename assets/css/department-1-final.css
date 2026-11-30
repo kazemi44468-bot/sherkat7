@@ -1111,3 +1111,224 @@ body.dept1-unified-shell .profile-quick-nav{top:132px!important}
  body.dept1-unified-shell :is(.portal-page-nav,.survey-local-nav,.ot-workspace-tabs,.dept2-workspace-tabs,.mission-tabs,#missionTabs){top:116px!important}
  body.dept1-unified-shell .profile-quick-nav{top:158px!important}
 }
+
+
+/* =========================================================
+   DEPARTMENT 01 — CANONICAL PAGE STANDARD
+   Reference: /pages/department-1.html?module=leave
+   ========================================================= */
+body.ops-page.dept1-unified-shell{
+  --d1-page-bg:#f7faf9;
+  --d1-surface:#ffffff;
+  --d1-surface-soft:#f3f9f8;
+  --d1-line:#e1ecea;
+  --d1-ink:#365557;
+  --d1-muted:#71898a;
+  --d1-accent:#5c9999;
+  --d1-accent-soft:#e8f4f3;
+  background:var(--d1-page-bg)!important;
+  color:var(--d1-ink)!important;
+}
+body.ops-page.dept1-unified-shell .dept1-unified-layout{
+  box-sizing:border-box!important;min-width:0!important;
+}
+body.ops-page.dept1-unified-shell.d2-menu-body-expanded .dept1-unified-layout{
+  width:min(1320px,calc(100% - 290px))!important;
+  margin:22px 270px 38px auto!important;
+}
+body.ops-page.dept1-unified-shell:not(.d2-menu-body-expanded) .dept1-unified-layout{
+  width:min(1420px,calc(100% - 110px))!important;
+  margin:22px 82px 38px auto!important;
+}
+body.ops-page.dept1-unified-shell .dept1-content,
+body.ops-page.dept1-unified-shell .dept2-main,
+body.ops-page.dept1-unified-shell .ops-main,
+body.ops-page.dept1-unified-shell .d1-main{
+  min-width:0!important;max-width:none!important;box-sizing:border-box!important;
+}
+body.ops-page.dept1-unified-shell .dept2-sidebar{
+  right:14px!important;z-index:1250!important;
+}
+body.ops-page.dept1-unified-shell .dept2-sidebar.menu-expanded{
+  width:244px!important;
+}
+
+/* One introduction treatment across all Department 1 pages */
+body.ops-page.dept1-unified-shell :is(.ops-intro,.department-intro,.survey-hero,.dept2-page-head,.lv-intro-hero){
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:20px!important;min-height:132px!important;
+  margin:0 0 12px!important;padding:19px 22px!important;
+  border:1px solid #dceae8!important;border-right:3px solid #a9d2ce!important;
+  border-radius:10px!important;
+  background:linear-gradient(112deg,#ffffff 0%,#f6fbfa 62%,#eef7f6 100%)!important;
+  box-shadow:0 2px 9px rgba(48,91,88,.035)!important;
+}
+body.ops-page.dept1-unified-shell :is(.ops-intro,.department-intro,.survey-hero,.dept2-page-head,.lv-intro-hero):after{
+  content:"";position:absolute;z-index:-1;left:8%;top:-90px;width:210px;height:210px;
+  border:1px solid rgba(111,166,160,.13);border-radius:50%;
+  box-shadow:0 0 0 22px rgba(111,166,160,.035),0 0 0 48px rgba(111,166,160,.025);
+  pointer-events:none;
+}
+body.ops-page.dept1-unified-shell :is(.ops-intro,.department-intro,.survey-hero,.dept2-page-head,.lv-intro-hero) :is(h1,.survey-hero-content h1,.lv-hero-copy h1){
+  margin:0 0 5px!important;color:#365b5c!important;
+  font-size:clamp(19px,2vw,23px)!important;font-weight:800!important;line-height:1.65!important;
+}
+body.ops-page.dept1-unified-shell :is(.ops-intro,.department-intro,.survey-hero,.dept2-page-head,.lv-intro-hero) :is(p,.survey-hero-content p,.lv-hero-copy p){
+  max-width:820px!important;margin:0!important;color:#718889!important;
+  font-size:10.5px!important;line-height:2!important;
+}
+body.ops-page.dept1-unified-shell :is(.ops-intro,.department-intro,.survey-hero,.dept2-page-head) :is(.eyebrow,.dept2-kicker,.survey-hero-content>span){
+  display:inline-flex!important;align-items:center!important;gap:6px!important;
+  margin-bottom:5px!important;color:#6b9998!important;font-size:9.5px!important;font-weight:700!important;
+}
+body.ops-page.dept1-unified-shell .intro-stamp,
+body.ops-page.dept1-unified-shell .survey-hero-stamp{
+  position:relative!important;z-index:1!important;flex:0 0 auto!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  min-width:88px!important;min-height:78px!important;padding:9px 13px!important;
+  border:1px solid #dcebe8!important;border-radius:9px!important;
+  background:rgba(255,255,255,.82)!important;color:#719594!important;
+}
+body.ops-page.dept1-unified-shell .intro-stamp b,
+body.ops-page.dept1-unified-shell .survey-hero-stamp b{color:#5d9694!important;font-size:23px!important;line-height:1.2!important}
+body.ops-page.dept1-unified-shell .intro-stamp small,
+body.ops-page.dept1-unified-shell .intro-stamp span,
+body.ops-page.dept1-unified-shell .survey-hero-stamp small{color:#829b9a!important;font-size:8.5px!important}
+body.ops-page.dept1-unified-shell .lv-intro-hero{min-height:132px!important;padding:19px 22px!important}
+body.ops-page.dept1-unified-shell .lv-hero-copy{max-width:820px!important}
+body.ops-page.dept1-unified-shell .lv-hero-eyebrow{color:#6b9998!important}
+body.ops-page.dept1-unified-shell .lv-hero-copy h1{font-size:22px!important}
+body.ops-page.dept1-unified-shell .lv-hero-tags span{
+  min-height:22px!important;border-radius:5px!important;background:#fff!important;
+  border-color:#dfebe9!important;color:#71908f!important;
+}
+body.ops-page.dept1-unified-shell .lv-hero-actions button{
+  border-radius:6px!important;background:#eaf5f4!important;border-color:#d4e9e6!important;color:#477d7b!important;
+}
+
+/* Local page menu: always immediately after the introduction */
+body.ops-page.dept1-unified-shell .dept-local-page-nav,
+body.ops-page.dept1-unified-shell :is(.portal-page-nav,.survey-local-nav,.ot-workspace-tabs,.mission-tabs){
+  position:sticky!important;top:86px!important;z-index:1100!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  flex-wrap:nowrap!important;gap:5px!important;width:100%!important;max-width:100%!important;
+  min-height:39px!important;margin:0 0 11px!important;padding:5px 7px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;
+  border:1px solid #dfebe9!important;border-radius:8px!important;
+  background:rgba(255,255,255,.97)!important;
+  box-shadow:0 2px 8px rgba(48,91,88,.04)!important;
+  scrollbar-width:thin!important;direction:rtl!important;backdrop-filter:blur(8px)!important;
+}
+body.ops-page.dept1-unified-shell :is(.portal-page-nav,.survey-local-nav,.ot-workspace-tabs,.mission-tabs) :is(a,button){
+  flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:28px!important;padding:4px 11px!important;
+  border:1px solid transparent!important;border-radius:6px!important;
+  background:transparent!important;color:#617f80!important;
+  font:inherit!important;font-size:10px!important;font-weight:650!important;
+  text-decoration:none!important;white-space:nowrap!important;box-shadow:none!important;
+}
+body.ops-page.dept1-unified-shell :is(.portal-page-nav,.survey-local-nav,.ot-workspace-tabs,.mission-tabs) :is(a,button):hover,
+body.ops-page.dept1-unified-shell :is(.portal-page-nav,.survey-local-nav,.ot-workspace-tabs,.mission-tabs) :is(a,button):focus-visible{
+  background:#f0f8f7!important;border-color:#dcecea!important;color:#397a79!important;outline:none!important;
+}
+body.ops-page.dept1-unified-shell :is(.portal-page-nav,.survey-local-nav,.ot-workspace-tabs,.mission-tabs) :is(a.active,button.active,button[aria-selected="true"]){
+  background:#e8f4f3!important;border-color:#cfe5e2!important;color:#397978!important;
+}
+body.ops-page.dept1-unified-shell .profile-quick-nav{
+  position:relative!important;top:auto!important;z-index:2!important;
+  display:flex!important;flex-wrap:wrap!important;gap:4px!important;
+  width:100%!important;margin:10px 0!important;padding:5px!important;
+  border:1px solid #e1ecea!important;border-radius:8px!important;background:#fff!important;
+}
+body.ops-page.dept1-unified-shell :is(.lv-filter-section,.finance-period-panel,.mission-bank-filters,.report-filter,.report-filter-grid,.survey-filters,.profile-search-panel,.ot-filter-panel,.lv-filter-panel){
+  scroll-margin-top:145px!important;
+}
+
+/* Light, compact panels and cards */
+body.ops-page.dept1-unified-shell main :is(.dept-panel,.dept2-panel,.finance-panel,.mission-card,.mission-report-panel,.mission-bank-panel,.local-data-card,.analytics-panel,.profile-directory-panel,.survey-form-panel,.survey-create-panel,.hr-module-card,.service-hub-card,.profile-person-card){
+  min-width:0!important;background:#fff!important;background-image:none!important;
+  border:1px solid #e2ecea!important;border-radius:9px!important;
+  box-shadow:0 2px 8px rgba(48,91,88,.035)!important;
+}
+body.ops-page.dept1-unified-shell main :is(.dept-panel,.dept2-panel,.finance-panel,.mission-report-panel,.mission-bank-panel,.local-data-card,.analytics-panel,.profile-directory-panel,.survey-form-panel,.survey-create-panel){
+  color:#496466!important;
+}
+body.ops-page.dept1-unified-shell main :is(.dept-panel-head,.dept2-section-head,.finance-section-head,.mission-report-section-head,.analytics-panel-head,.section-head){
+  color:#49696a!important;
+}
+body.ops-page.dept1-unified-shell main :is(h2,h3){color:#466768!important}
+body.ops-page.dept1-unified-shell main :is(p,small,.muted,.profile-hint){color:#7a9090}
+body.ops-page.dept1-unified-shell main :is(.dept-panel-head,.dept2-section-head,.finance-section-head,.mission-report-section-head,.analytics-panel-head){
+  margin-bottom:10px!important;
+}
+
+/* Filters and search boxes share the leave page's compact treatment */
+body.ops-page.dept1-unified-shell main :is(.ot-filter-panel,.lv-filter-panel,.survey-filters,.finance-period-panel,.mission-bank-filters,.report-filter,.report-filter-grid,.profile-search-panel){
+  min-width:0!important;padding:11px 12px!important;margin:10px 0 12px!important;
+  border:1px solid #deebe9!important;border-radius:9px!important;
+  background:#f4faf9!important;box-shadow:none!important;
+}
+body.ops-page.dept1-unified-shell main :is(.ot-filter-heading,.finance-period-panel,.mission-bank-filters,.report-filter,.report-filter-grid) label,
+body.ops-page.dept1-unified-shell main :is(.survey-filters,.profile-search-panel) label{
+  color:#587577!important;font-size:10px!important;font-weight:700!important;
+}
+body.ops-page.dept1-unified-shell main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),select,textarea){
+  min-width:0!important;max-width:100%!important;
+  border:1px solid #dce8e7!important;border-radius:6px!important;
+  background:#fff!important;color:#405f60!important;
+  font:inherit!important;font-size:10.5px!important;box-shadow:none!important;
+}
+body.ops-page.dept1-unified-shell main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),select,textarea):focus{
+  outline:none!important;border-color:#a9ceca!important;box-shadow:0 0 0 2px #eaf5f3!important;
+}
+body.ops-page.dept1-unified-shell main textarea{resize:vertical!important}
+body.ops-page.dept1-unified-shell main :is(.dept2-btn,button.survey-action,.survey-hero-actions button,.finance-actions button,.mission-actions button,.mission-card button,.section-head button,.profile-search-row button){
+  min-height:31px!important;padding:5px 10px!important;border:1px solid #d5e9e6!important;
+  border-radius:6px!important;background:#eaf5f3!important;color:#477c79!important;
+  box-shadow:none!important;font:inherit!important;font-size:10px!important;font-weight:700!important;
+  transition:background .15s,border-color .15s!important;
+}
+body.ops-page.dept1-unified-shell main :is(.dept2-btn,button.survey-action,.survey-hero-actions button,.finance-actions button,.mission-actions button,.mission-card button,.section-head button,.profile-search-row button):hover{
+  background:#e0f0ee!important;border-color:#c7e2de!important;transform:none!important;
+}
+body.ops-page.dept1-unified-shell main :is(.dept2-btn.primary,.lv-hero-primary,.survey-hero-actions .primary){
+  background:#e1f1ef!important;border-color:#c8e3df!important;color:#397572!important;
+}
+body.ops-page.dept1-unified-shell main :is(button.danger,.dept2-btn.danger){
+  background:#fbf1ef!important;border-color:#f0dedb!important;color:#a06b63!important;
+}
+
+/* Consistent spacing and collision prevention inside the content column */
+body.ops-page.dept1-unified-shell main :is(.dept-panel,.dept2-panel,.finance-panel,.mission-card,.mission-report-panel,.mission-bank-panel,.local-data-card,.analytics-panel){
+  margin-block:10px!important;
+}
+body.ops-page.dept1-unified-shell main :is(.dept-kpi-grid,.dept-chart-grid,.dept-content-grid,.hr-summary-grid,.hr-module-grid,.finance-ratio-grid,.finance-share-grid,.report-grid,.report-grid-expanded,.analytics-grid,.service-hub-grid,.local-data-grid){
+  min-width:0!important;gap:10px!important;
+}
+body.ops-page.dept1-unified-shell main :is(.table-scroll,.table-wrap,.chart-wrap){max-width:100%!important;min-width:0!important;overflow-x:auto!important}
+body.ops-page.dept1-unified-shell main table{max-width:100%!important}
+body.ops-page.dept1-unified-shell main :is(.dept-panel,.dept2-panel,.finance-panel,.mission-card,.mission-report-panel,.mission-bank-panel,.local-data-card,.analytics-panel) *{min-width:0}
+body.ops-page.dept1-unified-shell main :is(.dept-panel-head,.dept2-section-head,.finance-section-head,.mission-report-section-head,.analytics-panel-head){flex-wrap:wrap!important;gap:8px!important}
+body.ops-page.dept1-unified-shell :is(#lv-filter-section,#lv-register-section,#lv-bank-section,#lv-reports-section,#finance-period-panel,#finance-ratios,#finance-dept-chart,#finance-category-chart,#finance-documents,#finance-entry,#finance-rows,#survey-overview,#survey-archive,#survey-analysis-section,#add-survey,#bank-summary,#bank-filters,#bank-records,#bank-actions,#reportContent,#deptBars,#statusBars,#scopeBars,#scheduleBars,#continuityBars,#priorityBars,#missionComparison){scroll-margin-top:145px!important}
+
+@media(max-width:850px){
+ body.ops-page.dept1-unified-shell :is(.ops-intro,.department-intro,.survey-hero,.dept2-page-head,.lv-intro-hero){
+  flex-direction:column!important;align-items:stretch!important;gap:12px!important;padding:15px!important;
+ }
+ body.ops-page.dept1-unified-shell .intro-stamp,
+ body.ops-page.dept1-unified-shell .survey-hero-stamp{display:none!important}
+ body.ops-page.dept1-unified-shell :is(.portal-page-nav,.survey-local-nav,.ot-workspace-tabs,.mission-tabs){top:102px!important}
+ body.ops-page.dept1-unified-shell .dept-local-page-nav{top:102px!important}
+ body.ops-page.dept1-unified-shell .dept1-unified-layout,
+ body.ops-page.dept1-unified-shell.d2-menu-body-expanded .dept1-unified-layout,
+ body.ops-page.dept1-unified-shell:not(.d2-menu-body-expanded) .dept1-unified-layout{
+  width:calc(100% - 22px)!important;margin:13px auto 26px!important;
+ }
+ body.ops-page.dept1-unified-shell main :is(.hr-summary-grid,.hr-module-grid,.finance-ratio-grid,.finance-share-grid,.report-grid,.report-grid-expanded,.analytics-grid,.service-hub-grid,.local-data-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:520px){
+ body.ops-page.dept1-unified-shell :is(.portal-page-nav,.survey-local-nav,.ot-workspace-tabs,.mission-tabs){top:116px!important}
+ body.ops-page.dept1-unified-shell .dept-local-page-nav{top:116px!important}
+ body.ops-page.dept1-unified-shell main :is(.hr-summary-grid,.hr-module-grid,.finance-ratio-grid,.finance-share-grid,.report-grid,.report-grid-expanded,.analytics-grid,.service-hub-grid,.local-data-grid){grid-template-columns:1fr!important}
+}
