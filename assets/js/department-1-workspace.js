@@ -147,7 +147,7 @@ function renderOverview(){
  stat("موارد نیازمند پیگیری",open,"بر اساس وضعیت پرونده‌ها")+
  stat("وسایل نقلیه ثبت‌شده",totalVehicles,"خودرو و موتورسیکلت")+
  stat("اموال و تجهیزات",assets,"اقلام ثبت‌شده")+'</div>'+
- '<div class="dept2-section-head" id="dept1-overview-areas"><div><span class="dept2-kicker">ساختار عملیاتی</span><h2>حوزه‌های مدیریتی اداره</h2><p>برای ورود به بانک‌ها و ابزارهای هر حوزه، بخش موردنظر را انتخاب کنید.</p></div><span class="dept2-subtle">۹ حوزه تخصصی</span></div>'+
+ '<div class="dept2-section-head" id="dept1-overview-areas"><div><span class="dept2-kicker">ساختار عملیاتی</span><h2>حوزه‌های مدیریتی اداره</h2><p>برای ورود به بانک‌ها و ابزارهای هر حوزه، بخش موردنظر را انتخاب کنید.</p></div><span class="dept2-subtle">'+fa(areas.length)+' حوزه تخصصی</span></div>'+
  '<div class="dept2-module-grid">'+areaCards+'</div>'+
  '<section class="dept2-panel" id="dept1-overview-recent"><div class="dept2-section-head"><div><span class="dept2-kicker">سوابق اجرایی</span><h2>آخرین فعالیت‌ها و پرونده‌های ثبت‌شده</h2><p>آخرین موارد ثبت‌شده در بانک‌های عملیاتی اداره</p></div><a class="dept2-btn small" href="'+href("reports")+'">گزارش کامل</a></div>'+
  '<div class="dept2-recent-list">'+(recent.length?recent.map(r=>'<div class="dept2-recent-row"><div><b>'+esc(r.title||r.subject||r.orderNo||r.plate||r._module)+'</b><small>'+esc(r._module)+'</small></div><time>'+esc(r.date||r.issueDate||r.createdAt||"—")+'</time><span class="dept2-status">'+esc(r.status||"ثبت‌شده")+'</span></div>').join(""):'<div class="dept2-empty">هنوز پرونده‌ای در بانک‌های این اداره ثبت نشده است.</div>')+'</div></section>'+
