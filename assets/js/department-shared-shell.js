@@ -61,7 +61,7 @@ if(header){
  document.addEventListener("keydown",e=>{if(e.key==="Escape"){panel.hidden=true;profile.setAttribute("aria-expanded","false")}});
 }
 if(!main)return;
-const intro=$(".department-intro,.ops-intro",main);if(intro)intro.id="dept-page-top";else main.id="dept-page-top";
+const intro=$(".department-intro,.ops-intro,.survey-hero,.company-service-intro",main);if(intro)intro.id="dept-page-top";else main.id="dept-page-top";
 const footer=$(".ops-footer",main);if(footer){footer.innerHTML='<span>شرکت هفت <small>·</small> معاونت ۷</span><a href="../index.html">صفحه نخست</a>';footer.classList.add("dept-minimal-footer")}
 
 function pageUrl(file){return new URL(file,location.href).href}
@@ -180,6 +180,33 @@ function buildPageNavigation(){
   '<a href="department-1.html"'+(isDepartmentHome?' class="active" aria-current="page"':'')+'>اداره اداری و پشتیبانی</a>'+
   (isDepartmentHome?'':'<a href="#dept-page-top" class="active" aria-current="page">'+current+'</a>');
 }
+function buildLocalPageNavigation(){
+ const file=location.pathname.split("/").pop();
+ if(file==="personnel-profile.html"||file==="mission-create.html")return;
+ const hero=main.querySelector(":scope > .department-intro,:scope > .ops-intro,:scope > .survey-hero,:scope > .company-service-intro");
+ if(!hero)return;
+ let nav=main.querySelector(":scope > .portal-page-nav,:scope > .survey-local-nav");
+ if(nav){
+  if(hero.nextElementSibling!==nav)hero.after(nav);
+ }else{
+  const headings=$("h2",main).filter(h=>{
+   const text=h.textContent.trim();
+   return text&&!h.closest("[hidden]")&&!h.closest(".profile-result")&&!h.closest("#workArea")&&!h.closest(".mission-tabs")&&!h.closest(".ops-footer");
+  }).slice(0,8);
+  if(!headings.length)return;
+  nav=document.createElement("nav");nav.className="portal-page-nav generated-page-nav";
+  nav.setAttribute("aria-label","بخش‌های همین صفحه");
+  headings.forEach((h,i)=>{
+   if(!h.id)h.id="dept-section-"+(i+1);
+   const a=document.createElement("a");a.href="#"+h.id;a.textContent=h.textContent.trim().replace(/\s+/g," ").slice(0,34);
+   nav.append(a);
+  });
+  hero.after(nav);
+ }
+ nav.querySelectorAll("a[href^='#']").forEach(a=>a.addEventListener("click",()=>{
+  nav.querySelectorAll("a").forEach(x=>x.classList.toggle("active",x===a));
+ }));
+}
 function markDepartmentOneSidebar(aside){
  const here=new URL(location.href),page=here.pathname.split("/").pop(),module=here.searchParams.get("module")||"overview";
  const home=aside.querySelector(".dept1-home-group .d2-nav-link");
@@ -199,7 +226,7 @@ function setupMobileSidebar(aside){
 }
 if(num===1){
  const footer=main.querySelector(".ops-footer");
- const intro=$(".department-intro,.ops-intro",main);
+ const intro=$(".department-intro,.ops-intro,.survey-hero,.company-service-intro",main);
  if(intro)intro.id="dept-page-top";else if(!main.id)main.id="dept-page-top";
  if(footer){footer.innerHTML='<span>شرکت هفت <small>·</small> معاونت ۷</span><a href="../dashboard.html">بازگشت به معاونت</a>';footer.classList.add("dept-minimal-footer")}
  const aside=makeDepartmentOneSidebar();
@@ -215,6 +242,7 @@ if(num===1){
  document.body.append(aside);
  markDepartmentOneSidebar(aside);
  buildPageNavigation();
+ buildLocalPageNavigation();
  document.body.classList.add("d2-menu-body-expanded");
  if(window.matchMedia("(max-width:850px)").matches){
   aside.classList.remove("menu-expanded");aside.classList.add("menu-collapsed");
