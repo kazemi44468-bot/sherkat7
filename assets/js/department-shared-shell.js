@@ -199,7 +199,7 @@ function buildLocalPageNavigation(){
    if(!section||section===hero||section.contains(hero))return;
    if(!sections.some(x=>x.section===section))sections.push({section,label:textLabel(h)});
   });
-  if(sections.length<3)return;
+  if(sections.length<2)return;
   nav=document.createElement("nav");
   nav.className="portal-page-nav generated-page-nav dept-local-page-nav";
   nav.setAttribute("aria-label","بخش‌های همین صفحه");
