@@ -381,3 +381,15 @@ body.ops-page.dept1-unified-shell .ot-multiselect-option:hover{background:#f1f8f
 body.ops-page.dept1-unified-shell .ot-multiselect-option[hidden]{display:none!important}
 body.ops-page.dept1-unified-shell .ot-multiselect-option input{width:14px;height:14px;margin:0;accent-color:#78aeb2}
 @media(max-width:700px){body.ops-page.dept1-unified-shell .ot-multiselect-menu{max-height:220px}}
+
+/* آیکن‌ها و نشانک‌های عملیاتی با زمینه فیروزه‌ای بسیار ملایم */
+body.ops-page.dept1-unified-shell .d1-nav-icon,
+body.ops-page.dept1-unified-shell .d2-nav-icon,
+body.ops-page.dept1-unified-shell .panel-mark,
+body.ops-page.dept1-unified-shell .dept2-module-icon,
+body.ops-page.dept1-unified-shell .dept2-icon-box,
+body.ops-page.dept1-unified-shell .connection-icon{
+ background:#eaf6f7!important;border:1px solid #d5eaec!important;color:#5a969b!important;box-shadow:none!important;
+}
+body.ops-page.dept1-unified-shell .metric-icon,
+body.ops-page.dept1-unified-shell .date-icon{color:#77aeb2!important}
