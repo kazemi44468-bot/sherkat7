@@ -198,11 +198,12 @@ function buildLocalPageNavigation(){
   nav.setAttribute("aria-label","بخش‌های همین صفحه");
   headings.forEach((h,i)=>{
    if(!h.id)h.id="dept-section-"+(i+1);
-   const a=document.createElement("a");a.href="#"+h.id;a.textContent=h.textContent.trim().replace(/\s+/g," ").slice(0,34);
+   const a=document.createElement("a");if(i===0)a.classList.add("active");a.href="#"+h.id;a.textContent=h.textContent.trim().replace(/\s+/g," ").slice(0,34);
    nav.append(a);
   });
   hero.after(nav);
  }
+ if(!nav.querySelector("a.active"))nav.querySelector("a")?.classList.add("active");
  nav.querySelectorAll("a[href^='#']").forEach(a=>a.addEventListener("click",()=>{
   nav.querySelectorAll("a").forEach(x=>x.classList.toggle("active",x===a));
  }));
