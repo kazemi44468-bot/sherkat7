@@ -1103,3 +1103,11 @@ body.dept1-unified-shell main :is(h2,h3)[id]{scroll-margin-top:90px}
  }
  body.dept1-unified-shell :is(.portal-page-nav,.survey-local-nav,.profile-quick-nav,.ot-workspace-tabs,.dept2-workspace-tabs) a{flex:0 0 auto!important}
 }
+
+/* Sticky page navigation sits below the fixed global header */
+body.dept1-unified-shell :is(.portal-page-nav,.survey-local-nav,.profile-quick-nav,.ot-workspace-tabs,.dept2-workspace-tabs,.mission-tabs,#missionTabs){top:88px!important}
+body.dept1-unified-shell .profile-quick-nav{top:132px!important}
+@media(max-width:760px){
+ body.dept1-unified-shell :is(.portal-page-nav,.survey-local-nav,.ot-workspace-tabs,.dept2-workspace-tabs,.mission-tabs,#missionTabs){top:116px!important}
+ body.dept1-unified-shell .profile-quick-nav{top:158px!important}
+}
