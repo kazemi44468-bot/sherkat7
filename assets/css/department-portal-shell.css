@@ -176,3 +176,284 @@ body.dept-unified-shell .ops-main h2{font-size:clamp(15px,1.5vw,21px)}
 .dept-profile-access li small{display:block;color:#90998f;font-size:8.5px}
 .dept-profile-admin{display:block;margin-top:10px;padding:9px 10px;border:1px solid #dfe7dc;border-radius:8px;background:#f3f6f0;color:#4f6953;font-size:10px;text-align:center}
 .dept-profile-admin:hover{background:#eaf0e7}
+
+
+/* اداره اول و سایر محیط‌های عملیاتی: تایپوگرافی خوانا و یکپارچه */
+body.dept-unified-shell,
+body.dept-unified-shell *,
+body.d1-workspace-page,
+body.d1-workspace-page *{
+  font-family:"Vazirmatn",Tahoma,sans-serif!important;
+  font-style:normal;
+}
+body.dept-unified-shell,
+body.d1-workspace-page{
+  --dept-ink:#34433c;
+  --dept-text:#46564d;
+  --dept-muted:#748178;
+  --dept-line:#e1e7e2;
+  --dept-soft:#f5f7f4;
+  --dept-accent:#66857b;
+  background:#f5f7f5!important;
+  color:var(--dept-text)!important;
+}
+body.dept-unified-shell .ops-main,
+body.d1-workspace-page .d1-main,
+body.d1-workspace-page .dept2-layout{
+  color:var(--dept-text);
+  line-height:1.9;
+}
+body.dept-unified-shell .ops-main h1,
+body.dept-unified-shell .ops-main h2,
+body.dept-unified-shell .ops-main h3,
+body.d1-workspace-page .d1-main h1,
+body.d1-workspace-page .d1-main h2,
+body.d1-workspace-page .d1-main h3{
+  color:#35473e!important;
+  font-weight:700;
+  letter-spacing:0;
+}
+body.dept-unified-shell .ops-main p,
+body.d1-workspace-page .d1-main p{color:#66746b}
+body.dept-unified-shell .ops-intro,
+body.dept-unified-shell .department-intro,
+body.d1-workspace-page .dept2-page-head{
+  margin-bottom:18px;
+}
+body.dept-unified-shell .ops-intro h1,
+body.dept-unified-shell .department-intro h1,
+body.d1-workspace-page .dept2-page-head h1{
+  color:#34483e!important;
+  font-size:clamp(20px,2vw,27px)!important;
+  line-height:1.75;
+}
+body.dept-unified-shell .ops-intro p,
+body.dept-unified-shell .department-intro p,
+body.d1-workspace-page .dept2-page-head p{
+  max-width:900px;
+  color:#6f7c73!important;
+  font-size:11.5px;
+  line-height:2;
+}
+/* منوی کناری: گروه‌بندی روشن، زیرمنوهای باز و قابل تشخیص */
+.dept-shared-layout{
+  grid-template-columns:276px minmax(0,1fr)!important;
+  gap:20px!important;
+  align-items:start;
+}
+.dept-shared-sidebar{
+  width:276px;
+  position:sticky;
+  top:86px;
+  max-height:calc(100vh - 104px);
+  padding:12px!important;
+  overflow-y:auto;
+  border:1px solid #dfe6e1!important;
+  border-radius:13px!important;
+  background:#fff!important;
+  box-shadow:0 5px 18px rgba(44,59,49,.055)!important;
+}
+.dept-side-head{
+  min-height:53px;
+  gap:10px!important;
+  padding:4px 3px 12px!important;
+  border-bottom:1px solid #edf0ed!important;
+}
+.dept-side-mark{
+  width:38px!important;height:38px!important;
+  border-radius:9px!important;
+  background:#edf2ee!important;
+  color:#587268!important;
+  font-size:12px!important;
+}
+.dept-side-head b{font-size:11.5px!important;color:#3d5045!important}
+.dept-side-head small{font-size:9.5px!important;color:#7e8b82!important}
+.dept-side-toggle{
+  width:28px!important;height:28px!important;
+  border:1px solid #e2e8e3!important;
+  border-radius:7px!important;
+  background:#fafbf9!important;
+  color:#63766b!important;
+  font-size:15px;
+}
+.dept-side-home{
+  display:flex!important;
+  align-items:center;
+  min-height:38px;
+  margin:10px 0 9px!important;
+  padding:8px 11px!important;
+  border:1px solid #e3eae5;
+  border-radius:8px!important;
+  background:#f1f5f1!important;
+  color:#435f51!important;
+  font-size:10.5px!important;
+  font-weight:700;
+}
+.dept-side-home.is-current{
+  border-color:#cbd9d0;
+  background:#e9f0eb!important;
+  color:#345846!important;
+}
+.dept-side-group{
+  margin:5px 0!important;
+  border:1px solid #e7ece8!important;
+  border-radius:8px!important;
+  background:#fafbf9!important;
+  overflow:hidden;
+}
+.dept-side-group[open]{
+  border-color:#dce6df!important;
+  background:#fff!important;
+}
+.dept-side-group summary{
+  min-height:39px;
+  padding:8px 10px!important;
+  background:#f8faf8;
+  color:#4b5e53!important;
+  font-size:10.5px!important;
+  font-weight:700!important;
+  line-height:1.8;
+  transition:background .15s,color .15s;
+}
+.dept-side-group summary:hover,
+.dept-side-group[open] summary{
+  background:#f0f5f1;
+  color:#3e5b4b!important;
+}
+.dept-side-group summary i{
+  display:grid;
+  place-items:center;
+  width:20px;height:20px;
+  border:1px solid #e4eae5;
+  border-radius:6px;
+  background:#fff;
+  color:#718278!important;
+  transition:transform .18s ease;
+}
+.dept-side-group[open] summary i{transform:rotate(180deg);color:#557566!important}
+.dept-side-sub{
+  display:grid;
+  gap:3px;
+  padding:5px 8px 9px!important;
+  background:#fff;
+}
+.dept-side-sub a{
+  display:flex;
+  align-items:center;
+  min-height:32px;
+  padding:6px 10px!important;
+  border-right:2px solid #e2e9e4!important;
+  border-radius:0 6px 6px 0!important;
+  color:#5f7066!important;
+  font-size:10px!important;
+  line-height:1.8!important;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.dept-side-sub a:hover{
+  border-right-color:#91aa9a!important;
+  background:#f5f8f5!important;
+  color:#3f5b4b!important;
+}
+.dept-side-sub a.is-current{
+  border-right:3px solid #6f9580!important;
+  background:#edf4ef!important;
+  color:#345744!important;
+  font-weight:700;
+}
+.dept-shared-sidebar.is-compact{
+  width:68px!important;
+  min-width:68px;
+}
+.dept-shared-sidebar.is-compact .dept-side-head>div,
+.dept-shared-sidebar.is-compact .dept-side-home,
+.dept-shared-sidebar.is-compact .dept-side-group{display:none!important}
+/* بدنه عملیاتی: کارت سفید، مرزبندی آرام و متن با کنتراست کافی */
+body.dept-unified-shell .ops-main .dept2-stat,
+body.dept-unified-shell .ops-main .dept2-panel,
+body.dept-unified-shell .ops-main .dept2-module-card,
+body.dept-unified-shell .ops-main .dept2-form-card,
+body.dept-unified-shell .ops-main .dept2-record-card,
+body.d1-workspace-page .d1-main .dept2-stat,
+body.d1-workspace-page .d1-main .dept2-panel,
+body.d1-workspace-page .d1-main .dept2-module-card,
+body.d1-workspace-page .d1-main .dept2-form-card{
+  border:1px solid #e1e7e2!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  box-shadow:0 2px 9px rgba(40,56,46,.035)!important;
+}
+body.dept-unified-shell .ops-main .dept2-stat b,
+body.d1-workspace-page .d1-main .dept2-stat b{color:#456453!important}
+body.dept-unified-shell .ops-main .dept2-stat small,
+body.dept-unified-shell .ops-main .dept2-module-card p,
+body.dept-unified-shell .ops-main .dept2-section-head p,
+body.d1-workspace-page .d1-main .dept2-module-card p,
+body.d1-workspace-page .d1-main .dept2-section-head p{color:#69786e!important}
+body.dept-unified-shell .ops-main .dept2-module-card>b,
+body.dept-unified-shell .ops-main .dept2-section-head h2,
+body.d1-workspace-page .d1-main .dept2-module-card>b,
+body.d1-workspace-page .d1-main .dept2-section-head h2{color:#40564a!important}
+body.dept-unified-shell .ops-main .dept2-kicker,
+body.d1-workspace-page .d1-main .dept2-kicker{color:#718b7c!important}
+body.dept-unified-shell .ops-main .dept2-table,
+body.d1-workspace-page .d1-main .dept2-table{
+  border-color:#e1e7e2!important;
+  background:#fff!important;
+}
+body.dept-unified-shell .ops-main .dept2-table th,
+body.d1-workspace-page .d1-main .dept2-table th{
+  background:#f0f4f1!important;
+  color:#4c6254!important;
+  border-color:#e1e7e2!important;
+}
+body.dept-unified-shell .ops-main .dept2-table td,
+body.d1-workspace-page .d1-main .dept2-table td{
+  color:#4d5e53!important;
+  border-color:#e8ede9!important;
+}
+body.dept-unified-shell .ops-main input,
+body.dept-unified-shell .ops-main select,
+body.dept-unified-shell .ops-main textarea,
+body.d1-workspace-page .d1-main input,
+body.d1-workspace-page .d1-main select,
+body.d1-workspace-page .d1-main textarea{
+  border-color:#dfe6e1;
+  border-radius:7px;
+  background:#fff;
+  color:#3f5147;
+}
+body.dept-unified-shell .ops-main input:focus,
+body.dept-unified-shell .ops-main select:focus,
+body.dept-unified-shell .ops-main textarea:focus,
+body.d1-workspace-page .d1-main input:focus,
+body.d1-workspace-page .d1-main select:focus,
+body.d1-workspace-page .d1-main textarea:focus{
+  border-color:#91aa9b!important;
+  box-shadow:0 0 0 3px #edf3ef!important;
+  outline:0;
+}
+body.dept-unified-shell .ops-main .dept2-btn.primary,
+body.d1-workspace-page .d1-main .dept2-btn.primary{
+  border-color:#668675!important;
+  background:#668675!important;
+  color:#fff!important;
+}
+body.dept-unified-shell .ops-main .dept2-btn.primary:hover,
+body.d1-workspace-page .d1-main .dept2-btn.primary:hover{background:#557563!important}
+body.d1-workspace-page .d1-column-chart{background:#f6f8f6!important;border:1px solid #e6ebe7}
+body.d1-workspace-page .d1-column-track{background:#e8eeea!important}
+body.d1-workspace-page .d1-column-track i,
+body.d1-workspace-page .d1-column:nth-child(3n+2) .d1-column-track i,
+body.d1-workspace-page .d1-column:nth-child(3n+3) .d1-column-track i{background:#789889!important;box-shadow:none!important}
+body.d1-workspace-page .d1-column>b{color:#496d5b!important}
+body.d1-workspace-page .d1-column>span{color:#62766a!important}
+body.dept-unified-shell .ops-main .dept2-status,
+body.d1-workspace-page .d1-main .dept2-status{background:#edf3ee!important;color:#4f705b!important}
+@media(max-width:900px){
+ .dept-shared-layout{grid-template-columns:220px minmax(0,1fr)!important;gap:14px!important}
+ .dept-shared-sidebar{width:220px}
+}
+@media(max-width:700px){
+ .dept-shared-layout{display:block!important;width:calc(100% - 26px)!important}
+ .dept-shared-sidebar{width:min(310px,86vw)!important;max-height:none}
+}
