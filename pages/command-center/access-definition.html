@@ -7,11 +7,20 @@
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/shekasteh%20v2.001.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=tarhha-shell-20261129-11">
+<link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=20261130-1">
 <link rel="stylesheet" href="../../assets/css/access-management.css?v=20261130-3">
 <link rel="icon" href="../../favicon.ico" sizes="any">
+<style>
+.am-responsibility-boundary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 22px}
+.am-responsibility-boundary>div{padding:13px 15px;border:1px solid #e3e5dc;border-radius:10px;background:#fffdfa}
+.am-responsibility-boundary>div:first-child{border-right:3px solid #718b76}
+.am-responsibility-boundary>div:last-child{border-right:3px solid #b69a66}
+.am-responsibility-boundary b{display:block;color:#526b59;font-size:12px;margin-bottom:5px}
+.am-responsibility-boundary p{margin:0;color:#687268;font-size:10px;line-height:2}
+@media(max-width:650px){.am-responsibility-boundary{grid-template-columns:1fr}}
+</style>
 </head>
-<body class="sp-main access-management-page" data-sidebar-page="access-center">
+<body class="sp-main access-management-page" data-sidebar-page="access-definition">
 <main class="wrap am-wrap">
 <section class="portal-hero" id="overview">
 <span class="portal-eyebrow">مرکز جامع دسترسی‌ها · مدیریت اجرایی هویت و مجوز</span>
@@ -36,6 +45,10 @@
 </div></div>
 </nav>
 <div class="am-notice"><b>وضعیت فعلی:</b> اطلاعات این صفحه و نمای مرجع گروه‌ها و نقش‌ها از یک بانک محلی مشترک خوانده می‌شوند. دسترسی صفحات در دوره توسعه آزاد است؛ رمز عبور ذخیره نمی‌شود و احراز هویت امن و همگام‌سازی بین دستگاه‌ها هنوز مستقر نشده است.</div>
+<section class="am-section am-responsibility-boundary" aria-label="حدود وظایف صفحه">
+<div><b>وظیفه این صفحه: مدیریت و اعمال</b><p>ایجاد و ویرایش کاربران، گروه‌ها، نقش‌ها و منابع؛ تخصیص مجوز به کاربر یا گروه یا نقش؛ تنظیم دامنه و عملیات مجاز؛ مشاهده سوابق و پشتیبان‌گیری.</p></div>
+<div><b>مرز با صفحه مرجع</b><p>این صفحه محل ثبت و تغییر داده‌هاست. صفحه «مرجع گروه‌ها، نقش‌ها و سامانه‌ها» فقط همین اطلاعات را برای جست‌وجو، بررسی و خروجی گرفتن نمایش می‌دهد و ابزار ویرایش یا تخصیص مجوز ندارد.</p></div>
+</section>
 <section class="am-section" id="users">
 <div class="am-section-head"><div><span class="am-kicker">هویت سازمانی</span><h2>کاربران و اعضا</h2><p>تعریف حساب، کد پرسنلی، نام کاربری، سمت، اداره، نقش و عضویت گروهی</p></div><button class="am-btn primary" id="add-user">＋ افزودن کاربر</button></div>
 <div class="am-toolbar"><input id="user-search" type="search" placeholder="جست‌وجوی نام، کد پرسنلی، نام کاربری یا اداره"><select id="user-filter-dept"><option value="">همه اداره‌ها</option></select><select id="user-filter-role"><option value="">همه نقش‌ها</option></select><select id="user-filter-status"><option value="">همه وضعیت‌ها</option><option value="active">فعال</option><option value="inactive">غیرفعال</option></select></div>
