@@ -145,7 +145,7 @@ const panels=[...document.querySelectorAll('[data-catalog-panel]')],tabs=[...doc
 function showPage(n,scroll=true){const page=String(n);panels.forEach(p=>p.classList.toggle('is-active',p.dataset.catalogPanel===page));tabs.forEach(t=>{if(t.dataset.catalogPage===page)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});if(scroll)document.querySelector('.catalog-pagination')?.scrollIntoView({behavior:'smooth',block:'start'});}
 tabs.forEach(t=>t.addEventListener('click',()=>showPage(t.dataset.catalogPage)));
 document.querySelectorAll('[data-catalog-next]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.catalogNext)));
-document.querySelectorAll('[data-catalog-target]').forEach(a=>a.addEventListener('click',()=>{const n=a.dataset.catalogTarget;showPage(n,false);}));
+document.querySelectorAll('[data-catalog-target]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const n=a.dataset.catalogTarget;showPage(n,false);document.getElementById(a.getAttribute('href').slice(1))?.scrollIntoView({behavior:'smooth',block:'start'});}));
 })();
 </script>
 <script src="../../assets/js/center-tarhha-shell.js?v=20261130-14" defer></script>
