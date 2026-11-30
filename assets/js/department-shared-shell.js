@@ -16,6 +16,7 @@ if(header){
  header.querySelector(".ops-header-inner")?.append(profile);
  const panel=document.createElement("section");panel.className="dept-profile-panel";panel.hidden=true;panel.setAttribute("aria-label","پروفایل و دسترسی‌های اداره");
  const ACCESS_KEY="sherkat7.identityAccess.v1";
+ window.addEventListener("storage",e=>{if(e.key===ACCESS_KEY)location.reload()});
  let accessData=null,activeUser=null;
  try{accessData=JSON.parse(localStorage.getItem(ACCESS_KEY)||"null")}catch(e){}
  if(accessData&&Array.isArray(accessData.users)){let uid=localStorage.getItem("sherkat7.activeUserId")||"u-admin";activeUser=accessData.users.find(u=>u.id===uid)||accessData.users[0]}
