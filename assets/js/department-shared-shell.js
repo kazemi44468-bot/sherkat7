@@ -33,7 +33,7 @@ if(header){
    (g.subjectType==="group"&&groupIds.includes(g.subjectId))
   )&&(g.dept==="all"||g.dept==="department"||g.dept===String(num))&&(g.resource==="all-data"||g.resource==="page-pages-department-"+num));
   const rolePermissions=accessData?.roles?.find(r=>r.id===u.role)?.permissions||[];
-  return relevant.length?[...new Set(relevant.flatMap(g=>g.permissions||[])]:rolePermissions;
+  return relevant.length?[...new Set(relevant.flatMap(g=>g.permissions||[]))]:rolePermissions;
  };
  const allowed=(accessData?.users||seedUsers).filter(u=>u.status!=="inactive"&&(u.dept==="all"||u.dept===String(num)||(u.deptIds||[]).includes(String(num))||u.role==="r-lead"||u.role==="r-deputy")&&(accessData?.mode!=="restricted"||userPermissions(u).length)); 
  const allowedHtml=allowed.map(u=>'<li><b>'+String(u.name||"عضو").replace(/[&<>"]/g,"")+'</b><small>'+String(roleName(u.role)).replace(/[&<>"]/g,"")+' · '+String(u.code||"").replace(/[&<>"]/g,"")+'</small><small class="dept-profile-permissions">عملیات: '+(userPermissions(u).map(p=>permissionLabels[p]||p).join('، ')||'مطابق سیاست دوره توسعه')+'</small></li>').join("")||'<li>هنوز عضوی برای این اداره تعریف نشده است.</li>';
