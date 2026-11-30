@@ -11,95 +11,143 @@
 <link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=shekasteh-20261130-2">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <style>
-.access-catalog .catalog-intro{max-width:1000px;color:#687268;line-height:2}
-.access-catalog .catalog-boundary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0 4px}
-.access-catalog .catalog-boundary>div{padding:12px 14px;border:1px solid #e2e6dc;border-radius:9px;background:#fbfcf9;line-height:1.9;font-size:10px;color:#657064}
-.access-catalog .catalog-boundary b{display:block;color:#526b59;margin-bottom:4px;font-size:11px}
-.access-catalog .catalog-boundary .catalog-reference{border-right:3px solid #8b9d83}
-.access-catalog .catalog-boundary .catalog-exclusion{border-right:3px solid #c0a675}
-@media(max-width:650px){.access-catalog .catalog-boundary{grid-template-columns:1fr}}
-.access-catalog .catalog-action-link{display:inline-flex;align-items:center;padding:9px 12px;border:1px solid #d5ddd2;border-radius:8px;background:#f7f8f4;color:#49604e;font-size:10px;text-decoration:none}.access-catalog .catalog-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
-.access-catalog input{flex:1 1 260px;min-width:0;border:1px solid #dfe5dc;border-radius:8px;padding:10px;background:#fff;color:#435247;font:inherit;font-size:11px}
-.access-catalog button{border:1px solid #d5ddd2;border-radius:8px;background:#fff;color:#49604e;padding:9px 13px;font:inherit;font-size:10px;cursor:pointer}
-.access-catalog .catalog-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
-.access-catalog .catalog-counts>div{padding:12px;border:1px solid #e2e7df;border-radius:9px;background:#fbfcf9;text-align:center}
-.access-catalog .catalog-counts b{display:block;color:#405b4d;font-size:18px}
-.access-catalog .catalog-counts span{color:#788076;font-size:10px}
-.access-catalog .catalog-table-wrap{overflow:auto;border:1px solid #e1e6dd;border-radius:10px;background:#fff}
+.access-catalog .catalog-intro{max-width:1040px;margin:15px 0 18px;padding:17px 19px;border:1px solid #d8e1d7;border-right:4px solid #68836c;border-radius:11px;background:#f2f6f1;color:#293d32;font-size:13px;font-weight:500;line-height:2.25}
+.access-catalog .catalog-intro strong{color:#263e31}
+.access-catalog .catalog-boundary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.access-catalog .catalog-boundary>div{padding:13px 15px;border:1px solid #dfe5dc;border-radius:10px;background:#fff;line-height:2;font-size:11px;color:#46564b}
+.access-catalog .catalog-boundary b{display:block;color:#355b43;margin-bottom:5px;font-size:12px}
+.access-catalog .catalog-boundary .catalog-reference{border-right:3px solid #78947b}
+.access-catalog .catalog-boundary .catalog-exclusion{border-right:3px solid #b69a66}
+.access-catalog .catalog-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:15px 0}
+.access-catalog .catalog-counts>div{padding:12px;border:1px solid #dfe5dc;border-radius:9px;background:#fff;text-align:center}
+.access-catalog .catalog-counts b{display:block;color:#355b43;font-size:18px}
+.access-catalog .catalog-counts span{color:#536257;font-size:10px}
+.access-catalog .catalog-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.access-catalog input{flex:1 1 260px;min-width:0;border:1px solid #cbd6ca;border-radius:8px;padding:10px 12px;background:#fff;color:#293d32;font:inherit;font-size:11px}
+.access-catalog button{border:1px solid #cbd6ca;border-radius:8px;background:#fff;color:#355b43;padding:9px 13px;font:inherit;font-size:10px;cursor:pointer}
+.access-catalog button:hover,.access-catalog .catalog-action-link:hover{background:#edf4ed;border-color:#8da48e}
+.access-catalog .catalog-pagination{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 16px;padding:9px;border:1px solid #dfe5dc;border-radius:11px;background:#fff}
+.access-catalog .catalog-pagination button{flex:1 1 150px;min-height:43px;text-align:right;padding:8px 12px;color:#435449}
+.access-catalog .catalog-pagination button span{display:block;color:#78857a;font-size:9px;margin-top:2px}
+.access-catalog .catalog-pagination button[aria-current=page]{background:#eaf1e9;border-color:#7e9a81;color:#274b35;font-weight:700}
+.access-catalog .catalog-page{display:none;animation:catalogFade .2s ease}
+.access-catalog .catalog-page.is-active{display:block}
+@keyframes catalogFade{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
+.access-catalog .catalog-page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:10px 0 18px;padding-bottom:12px;border-bottom:1px solid #dfe5dc}
+.access-catalog .catalog-page-heading small{display:block;color:#7a887c;font-size:10px;margin-bottom:4px}
+.access-catalog .catalog-page-heading h2{margin:0;color:#2e4937;font-size:19px}
+.access-catalog .catalog-page-heading p{margin:5px 0 0;color:#536257;font-size:11px;line-height:2}
+.access-catalog .catalog-page-step{color:#789078;font-size:10px;white-space:nowrap}
+.access-catalog .catalog-table-wrap{overflow:auto;border:1px solid #dfe5dc;border-radius:10px;background:#fff}
 .access-catalog table{width:100%;min-width:760px;border-collapse:collapse;font-size:10px}
-.access-catalog th,.access-catalog td{padding:9px 10px;border-bottom:1px solid #edf0ea;text-align:right;vertical-align:top;line-height:1.9}
-.access-catalog th{background:#f5f7f2;color:#536457;white-space:nowrap}
-.access-catalog td{color:#626e63}
-.access-catalog td:first-child{font-weight:700;color:#806c48;direction:ltr;white-space:nowrap}
-.access-catalog code{font-size:9px;direction:ltr;display:inline-block;white-space:nowrap;color:#687568}
-.access-catalog .catalog-note{padding:11px 13px;border-right:3px solid #b69a66;border-radius:7px;background:#f8f6ef;color:#6c6b5c;font-size:10px;line-height:2}
-.access-catalog .portal-section h2{margin-bottom:10px}
-@media(max-width:650px){.access-catalog .catalog-counts{grid-template-columns:1fr}.access-catalog .catalog-toolbar{align-items:stretch}.access-catalog .catalog-toolbar input{flex-basis:100%}}
-@media print{.access-catalog .catalog-toolbar,.access-catalog .portal-page-nav{display:none!important}.access-catalog .catalog-table-wrap{overflow:visible}.access-catalog table{min-width:0;font-size:8px}}
+.access-catalog th,.access-catalog td{padding:10px;border-bottom:1px solid #edf0ea;text-align:right;vertical-align:top;line-height:1.9}
+.access-catalog th{background:#edf2ec;color:#344d3b;white-space:nowrap}
+.access-catalog td{color:#46564b}
+.access-catalog td:first-child{font-weight:700;color:#78633e;direction:ltr;white-space:nowrap}
+.access-catalog code{font-size:9px;direction:ltr;display:inline-block;white-space:nowrap;color:#526354}
+.access-catalog .catalog-note{padding:13px 15px;border-right:3px solid #a58a58;border-radius:8px;background:#f6f3e9;color:#4d5146;font-size:11px;line-height:2.1}
+.access-catalog .portal-section h2{margin-bottom:10px;color:#304b39}
+.access-catalog .portal-section>p,.access-catalog .portal-section li{color:#46564b;font-size:11px;line-height:2.1}
+.access-catalog .portal-section ul{padding-right:20px}
+.access-catalog .catalog-page-actions{display:flex;justify-content:space-between;gap:8px;margin:20px 0}
+.access-catalog .catalog-page-actions button{min-width:110px}
+.access-catalog .catalog-page-actions button:disabled{opacity:.35;cursor:not-allowed}
+.access-catalog .catalog-action-link{display:inline-flex;align-items:center;padding:9px 12px;border:1px solid #cbd6ca;border-radius:8px;background:#fff;color:#355b43;font-size:10px;text-decoration:none}
+@media(max-width:650px){.access-catalog .catalog-boundary{grid-template-columns:1fr}.access-catalog .catalog-counts{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.access-catalog .catalog-counts>div{padding:9px 4px}.access-catalog .catalog-toolbar{align-items:stretch}.access-catalog .catalog-toolbar input{flex-basis:100%}.access-catalog .catalog-page-heading{align-items:flex-start;flex-direction:column}.access-catalog .catalog-pagination button{flex-basis:100%}}
+@media print{.access-catalog .catalog-toolbar,.access-catalog .portal-page-nav,.access-catalog .catalog-pagination,.access-catalog .catalog-page-actions{display:none!important}.access-catalog .catalog-page{display:block!important;break-before:page}.access-catalog .catalog-table-wrap{overflow:visible}.access-catalog table{min-width:0;font-size:8px}.access-catalog .catalog-intro{background:#fff!important;color:#222!important}}
 </style>
 </head>
 <body class="sp-main" data-sidebar-page="access-catalog">
 <main class="wrap access-catalog">
 <section class="portal-hero" id="overview">
-<span class="portal-eyebrow">معاونت هفت · مرجع داده‌های حاکمیت دسترسی</span>
-<h1>فهرست مرجع گروه‌های کاربری، نقش‌ها و سامانه‌ها</h1>
-<p class="catalog-intro">این صفحه فرهنگ‌نامه و فهرست مرجعِ فقط‌خواندنیِ گروه‌های کاربری، نقش‌های سازمانی و منابع دیجیتال معاونت است. شناسه‌ها و مشخصات ثبت‌شده در مدیریت اجرایی دسترسی را یکجا نمایش می‌دهد تا سایر بخش‌ها از تعاریف واحد استفاده کنند.</p>
-<div class="catalog-boundary"><div class="catalog-reference"><b>کار این صفحه</b>مشاهده، جست‌وجو، شمارش و دریافت خروجی از فهرست‌های مرجع؛ بررسی شناسه، شرح، دامنه و وضعیت گروه‌ها، نقش‌ها و منابع.</div><div class="catalog-exclusion"><b>خارج از وظیفه این صفحه</b>ایجاد یا ویرایش کاربر، ساخت گروه و نقش، تعریف منبع، انتساب مجوز و تغییر سطح دسترسی انجام نمی‌شود؛ این عملیات فقط در صفحه «تعریف دسترسی» است.</div></div>
-<div class="catalog-counts">
-<div><b id="count-groups">۰</b><span>گروه کاربری مرجع</span></div>
-<div><b id="count-roles">۰</b><span>نقش مرجع</span></div>
-<div><b id="count-systems">۰</b><span>سامانه و دارایی شناسایی‌شده</span></div>
+<span class="portal-eyebrow">معاونت هفت · مرجع ساختار هویت و دسترسی</span>
+<h1>فرهنگ‌نامه گروه‌ها، نقش‌ها و منابع دیجیتال</h1>
+<p class="catalog-intro">در این صفحه می‌توانید تعاریف رسمی گروه‌های کاربری، نقش‌های سازمانی و منابع دیجیتال معاونت هفت را یکجا ببینید. این فهرست کمک می‌کند همه اداره‌ها و سامانه‌ها از نام‌ها و شناسه‌های یکسان استفاده کنند و برای هر مفهوم، تعریف جداگانه و تکراری نسازند.</p>
+<div class="catalog-boundary">
+<div class="catalog-reference"><b>در این صفحه چه کاری انجام می‌دهید؟</b>فهرست‌ها را مشاهده و جست‌وجو می‌کنید، مشخصات هر مورد را بررسی می‌کنید و در صورت نیاز از اطلاعات مرجع خروجی می‌گیرید.</div>
+<div class="catalog-exclusion"><b>چه کاری در این صفحه انجام نمی‌شود؟</b>ساخت یا ویرایش کاربر، گروه، نقش و سامانه و همچنین تعیین یا تغییر مجوزها در این صفحه ممکن نیست. این کارها فقط در بخش اجرایی «تعریف دسترسی» انجام می‌شود.</div>
 </div>
-<div class="catalog-toolbar"><input id="catalog-search" type="search" placeholder="جست‌وجو در شناسه، عنوان، شرح و دامنه..."><button id="catalog-export" type="button">خروجی JSON فهرست مرجع</button></div>
+<div class="catalog-counts">
+<div><b id="count-groups">۰</b><span>گروه کاربری ثبت‌شده</span></div>
+<div><b id="count-roles">۰</b><span>نقش سازمانی ثبت‌شده</span></div>
+<div><b id="count-systems">۰</b><span>منبع دیجیتال شناسایی‌شده</span></div>
+</div>
+<div class="catalog-toolbar"><input id="catalog-search" type="search" placeholder="جست‌وجو در همه فهرست‌ها: شناسه، عنوان، شرح یا مسیر"><button id="catalog-export" type="button">دریافت خروجی فهرست‌ها</button></div>
 </section>
-<nav class="portal-page-nav" aria-label="بخش‌های فهرست مرجع">
-<div class="page-nav-group"><strong>فهرست‌های مرجع</strong><div><a href="#groups">گروه‌های کاربری</a><a href="#roles">کتابخانه نقش‌ها</a><a href="#systems">فهرست سامانه‌ها</a></div></div>
-<div class="page-nav-group"><strong>قواعد استفاده</strong><div><a href="#rules">قواعد شناسه‌گذاری و نگهداری</a><a href="#migration">تطبیق سامانه کاربران فعلی</a><a href="#integration">اتصال به سایر بخش‌ها</a></div></div>
+<nav class="portal-page-nav" aria-label="بخش‌های همین صفحه">
+<div class="page-nav-group"><strong>فهرست‌های مرجع</strong><div><a href="#groups" data-catalog-target="1">گروه‌های کاربری</a><a href="#roles" data-catalog-target="2">نقش‌های سازمانی</a><a href="#systems" data-catalog-target="2">منابع دیجیتال</a></div></div>
+<div class="page-nav-group"><strong>راهنمای استفاده</strong><div><a href="#rules" data-catalog-target="3">قواعد نگهداری</a><a href="#migration" data-catalog-target="3">ارتباط با مدیریت دسترسی</a><a href="#integration" data-catalog-target="3">استفاده سایر بخش‌ها</a></div></div>
 </nav>
+<nav class="catalog-pagination" aria-label="صفحه‌بندی فهرست مرجع">
+<button type="button" data-catalog-page="1" aria-current="page">صفحه ۱ · گروه‌های کاربری<span>تعریف گروه‌ها و مبنای عضویت</span></button>
+<button type="button" data-catalog-page="2">صفحه ۲ · نقش‌ها و منابع<span>اختیارات سازمانی و دارایی‌های دیجیتال</span></button>
+<button type="button" data-catalog-page="3">صفحه ۳ · قواعد و ارتباطات<span>شناسه‌گذاری، نگهداری و نحوه استفاده</span></button>
+</nav>
+<section class="catalog-page is-active" data-catalog-panel="1" aria-label="گروه‌های کاربری">
+<div class="catalog-page-heading"><div><small>فهرست مرجع · بخش اول</small><h2>گروه‌های کاربری</h2><p>گروه مشخص می‌کند کاربران بر اساس مسئولیت یا حوزه کاری مشترک چگونه دسته‌بندی می‌شوند.</p></div><span class="catalog-page-step">۱ از ۳</span></div>
 <section class="portal-section" id="groups">
-<h2>۱. گروه‌های دسترسی</h2><p>این جدول صرفاً نمایشی است و داده‌های گروه را از بانک مشترک مدیریت دسترسی می‌خواند؛ افزودن، ویرایش یا غیرفعال‌سازی گروه در اینجا انجام نمی‌شود.</p>
-<p>عضویت گروهی باید به هویت کاربر و مبنای سازمانی یا مأموریتی او متصل شود. گروه به‌تنهایی مجوز نیست؛ نقش‌های تخصیص‌یافته و دامنه سامانه، تعیین‌کننده مجوز نهایی هستند.</p>
-<div class="catalog-table-wrap"><table><thead><tr><th>شناسه</th><th>عنوان گروه</th><th>خانواده</th><th>نقش پایه پیشنهادی</th><th>مبنای عضویت</th><th>قاعده دامنه</th><th>وضعیت</th></tr></thead><tbody id="groups-body"></tbody></table></div>
+<h2>گروه‌های دسترسی تعریف‌شده</h2>
+<p>گروه، مجموعه‌ای از کاربران با نیاز کاری مشترک است. عضویت در گروه به‌تنهایی به معنی داشتن دسترسی نیست؛ مجوزهای لازم باید در بخش اجرایی دسترسی برای آن گروه تعیین شده باشد.</p>
+<div class="catalog-table-wrap"><table><thead><tr><th>شناسه</th><th>عنوان گروه</th><th>نوع گروه</th><th>نقش پایه</th><th>مبنای عضویت</th><th>دامنه سازمانی</th><th>وضعیت</th></tr></thead><tbody id="groups-body"></tbody></table></div>
 </section>
+<div class="catalog-note">اگر گروهی در جدول دیده نمی‌شود، ابتدا باید در صفحه «تعریف دسترسی» ثبت شود. این صفحه فقط اطلاعات ثبت‌شده را نمایش می‌دهد.</div>
+<div class="catalog-page-actions"><button type="button" disabled>صفحه قبل</button><button type="button" data-catalog-next="2">رفتن به صفحه ۲ ←</button></div>
+</section>
+<section class="catalog-page" data-catalog-panel="2" aria-label="نقش‌ها و منابع دیجیتال">
+<div class="catalog-page-heading"><div><small>فهرست مرجع · بخش دوم</small><h2>نقش‌های سازمانی و منابع دیجیتال</h2><p>نقش‌ها نوع اختیار را مشخص می‌کنند و منابع دیجیتال محل اعمال آن اختیار را نشان می‌دهند.</p></div><span class="catalog-page-step">۲ از ۳</span></div>
 <section class="portal-section" id="roles">
-<h2>۲. نقش‌های سازمانی</h2>
-<p>نقش‌ها بسته‌های استاندارد اختیار هستند. ترکیب نقش‌ها برای هر کاربر یا گروه باید متناسب با شرح وظیفه و با رعایت تفکیک وظایف انجام شود.</p>
-<div class="catalog-table-wrap"><table><thead><tr><th>شناسه</th><th>عنوان نقش</th><th>خانواده</th><th>هدف و اختیار</th><th>مجوزهای اتمی</th><th>محدودیت</th><th>وضعیت</th></tr></thead><tbody id="roles-body"></tbody></table></div>
+<h2>نقش‌های سازمانی</h2>
+<p>نقش، مجموعه‌ای از اختیارات پایه متناسب با مسئولیت سازمانی است. ممکن است یک کاربر بیش از یک نقش داشته باشد؛ اما هر نقش باید با شرح وظیفه و اصل تفکیک مسئولیت‌ها سازگار باشد.</p>
+<div class="catalog-table-wrap"><table><thead><tr><th>شناسه</th><th>عنوان نقش</th><th>نوع نقش</th><th>هدف و مسئولیت</th><th>اختیارات ثبت‌شده</th><th>محدوده اختیار</th><th>وضعیت</th></tr></thead><tbody id="roles-body"></tbody></table></div>
 </section>
 <section class="portal-section" id="systems">
-<h2>۳. صفحات، بانک‌ها و سامانه‌ها</h2>
-<p>هر منبع دیجیتال باید یک شناسه یکتا، مالک کسب‌وکاری، متولی فنی و مسیر قابل ردیابی داشته باشد. زیرسامانه‌ها، صفحات و بانک‌ها در نسخه‌های بعدی به‌عنوان اجزای فرزند همین دارایی ثبت می‌شوند.</p>
-<div class="catalog-table-wrap"><table><thead><tr><th>شناسه</th><th>نام دارایی</th><th>طبقه</th><th>مسیر</th><th>شرح و دامنه</th><th>وضعیت</th></tr></thead><tbody id="systems-body"></tbody></table></div>
+<h2>صفحه‌ها، سامانه‌ها و بانک‌های اطلاعاتی</h2>
+<p>«منبع دیجیتال» هر صفحه، ماژول، سامانه یا بانک اطلاعاتی است که باید دسترسی به آن کنترل شود. برای هر منبع، شناسه و مسیر مشخص نگهداری می‌شود تا تخصیص مجوز دقیق و قابل پیگیری باشد.</p>
+<div class="catalog-table-wrap"><table><thead><tr><th>شناسه</th><th>نام منبع</th><th>نوع منبع</th><th>مسیر یا نشانی</th><th>شرح</th><th>وضعیت ثبت</th></tr></thead><tbody id="systems-body"></tbody></table></div>
 </section>
+<div class="catalog-page-actions"><button type="button" data-catalog-next="1">→ صفحه قبل</button><button type="button" data-catalog-next="3">رفتن به صفحه ۳ ←</button></div>
+</section>
+<section class="catalog-page" data-catalog-panel="3" aria-label="قواعد و ارتباطات">
+<div class="catalog-page-heading"><div><small>فهرست مرجع · بخش سوم</small><h2>قواعد نگهداری و نحوه استفاده</h2><p>این قواعد کمک می‌کنند فهرست مرجع در طول زمان منسجم، قابل استناد و بدون موارد تکراری باقی بماند.</p></div><span class="catalog-page-step">۳ از ۳</span></div>
 <section class="portal-section" id="rules">
-<h2>۴. قواعد شناسه‌گذاری و نگهداری</h2>
+<h2>قواعد شناسه‌گذاری و نگهداری</h2>
 <ul>
-<li>شناسه هر گروه با پیشوند <code>GRP-</code>، هر نقش با <code>ROLE-</code> و هر سامانه با <code>SYS-</code> آغاز می‌شود.</li>
-<li>شناسه پس از ایجاد تغییر نمی‌کند؛ تغییر عنوان یا شرح، شناسه را عوض نمی‌کند.</li>
-<li>گروه‌های اداره‌ای بر اساس کد اداره ساخته می‌شوند؛ عضویت افراد باید از فهرست معتبر کارکنان یا ابلاغ سازمانی دریافت شود.</li>
-<li>نقش‌ها با مجوزهای اتمی تعریف می‌شوند؛ «مدیر» بودن به معنی دسترسی نامحدود نیست.</li>
-<li>سامانه‌ها باید مالک کسب‌وکاری و متولی فنی جداگانه داشته باشند؛ مالک محتوا لزوماً مدیر فنی نیست.</li>
-<li>گروه، نقش یا سامانه حذف فیزیکی نمی‌شود؛ در صورت عدم استفاده، وضعیت آن به غیرفعال یا بازنشسته تغییر می‌کند و سوابق انتساب حفظ می‌شود.</li>
-<li>تغییرات مرجع باید نسخه، تاریخ، دلیل تغییر، پیشنهاددهنده و مرجع تصویب داشته باشند.</li>
+<li>هر گروه، نقش و منبع دیجیتال باید شناسه یکتا داشته باشد؛ شناسه گروه با <code>GRP-</code>، نقش با <code>ROLE-</code> و منبع با <code>SYS-</code> آغاز می‌شود.</li>
+<li>شناسه پس از ثبت ثابت می‌ماند. اگر نام یا شرح یک مورد تغییر کند، شناسه آن نباید تغییر کند.</li>
+<li>گروه‌های اداره‌ای باید بر اساس ساختار مصوب و کد اداره تعریف شوند؛ عضویت افراد نیز باید به اطلاعات معتبر سازمانی متکی باشد.</li>
+<li>عنوان نقش به‌تنهایی مجوز نامحدود ایجاد نمی‌کند. اختیارات هر نقش باید روشن و متناسب با مسئولیت آن باشد.</li>
+<li>برای هر منبع دیجیتال، مالک کسب‌وکاری و متولی فنی مشخص می‌شود؛ این دو مسئولیت لزوماً بر عهده یک شخص نیست.</li>
+<li>مواردی که دیگر استفاده نمی‌شوند، غیرفعال یا بازنشسته می‌شوند؛ سوابق آن‌ها برای پیگیری تغییرات حفظ خواهد شد.</li>
+<li>تغییرات مهم باید همراه با تاریخ، دلیل، پیشنهاددهنده و مرجع تصویب ثبت شوند.</li>
 </ul>
 </section>
 <section class="portal-section" id="migration">
-<h2>۵. یکپارچگی مدیریت کاربران و مجوزها</h2>
-<p>تمام عملیات نگهداری داده‌های هویت و مجوز در صفحه اجرایی تعریف دسترسی انجام می‌شود. این صفحه هیچ نسخه مستقلی از گروه‌ها و نقش‌ها ایجاد نمی‌کند و فقط داده‌های همان بانک مشترک را نمایش می‌دهد.</p>
-<div class="catalog-note">گروه‌ها، نقش‌ها و منابع باید با شناسه یکتا نگهداری شوند. تغییرات مرجع پس از ثبت در بانک مشترک، در این فهرست بازتاب پیدا می‌کند.</div>
-
+<h2>ارتباط با مدیریت اجرایی دسترسی</h2>
+<p>صفحه «تعریف دسترسی» محل ثبت و اصلاح اطلاعات است. گروه‌ها، نقش‌ها و منابع دیجیتال در همان بانک مشترک نگهداری می‌شوند و این فهرست نسخه جداگانه‌ای از آن‌ها ایجاد نمی‌کند.</p>
+<div class="catalog-note">برای افزودن یا اصلاح یک مورد، به صفحه «تعریف دسترسی» بروید. پس از ثبت تغییر، اطلاعات جدید در این فهرست نیز نمایش داده می‌شود؛ بنابراین لازم نیست یک گروه یا نقش را در دو محل جداگانه ثبت کنید.</div>
+<p><a class="catalog-action-link" href="access-definition.html">رفتن به صفحه اجرایی تعریف دسترسی</a></p>
 </section>
 <section class="portal-section" id="integration">
-<h2>۶. اتصال به بانک‌ها، کاربرگ‌ها و مدیریت کاربران</h2>
-<div class="catalog-note">شناسنامه بانک داده و کاربرگ باید شناسه گروه‌های مجاز و نقش‌های قابل استفاده را از این مرجع ثبت کند. مدیریت کاربران نیز باید به‌جای ساخت نقش یا گروه تکراری، از همین شناسه‌ها استفاده کند. در مرحله یکپارچه‌سازی، این مرجع به منبع اصلی کاتالوگ هویت و مجوزها تبدیل می‌شود.</div>
+<h2>چگونه سایر بخش‌های معاونت از این فهرست استفاده کنند؟</h2>
 <ul>
-<li>مرکز جامع دسترسی‌ها مرجع قواعد و حاکمیت این فهرست است.</li>
-<li>فهرست بانک‌های داده و کاربرگ‌ها و فرم‌ها باید شناسه گروه و نقش را در شناسنامه خود نگهداری کنند.</li>
-
+<li>مدیران سامانه‌ها هنگام تعیین کاربران مجاز، از شناسه‌های همین گروه‌ها و نقش‌ها استفاده کنند.</li>
+<li>شناسنامه بانک‌های اطلاعاتی، فرم‌ها و کاربرگ‌ها، گروه‌های مجاز و نقش‌های قابل استفاده را با همین شناسه‌ها مشخص کند.</li>
+<li>در صورت نیاز به گروه یا نقش جدید، درخواست ایجاد آن از مسیر مدیریت اجرایی دسترسی پیگیری شود؛ از تعریف موارد مشابه در سامانه‌های دیگر خودداری شود.</li>
 </ul>
 </section>
-<footer class="portal-footer">معاونت هفت · مرجع گروه‌های کاربری، نقش‌ها و سامانه‌ها · متصل به تعریف دسترسی</footer>
+<div class="catalog-page-actions"><button type="button" data-catalog-next="2">→ صفحه قبل</button><button type="button" disabled>پایان فهرست</button></div>
+</section>
+<footer class="portal-footer">معاونت هفت · فرهنگ‌نامه گروه‌ها، نقش‌ها و منابع دیجیتال</footer>
 </main>
+<script>
+(()=>{'use strict';
+const panels=[...document.querySelectorAll('[data-catalog-panel]')],tabs=[...document.querySelectorAll('[data-catalog-page]')];
+function showPage(n,scroll=true){const page=String(n);panels.forEach(p=>p.classList.toggle('is-active',p.dataset.catalogPanel===page));tabs.forEach(t=>{if(t.dataset.catalogPage===page)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});if(scroll)document.querySelector('.catalog-pagination')?.scrollIntoView({behavior:'smooth',block:'start'});}
+tabs.forEach(t=>t.addEventListener('click',()=>showPage(t.dataset.catalogPage)));
+document.querySelectorAll('[data-catalog-next]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.catalogNext)));
+document.querySelectorAll('[data-catalog-target]').forEach(a=>a.addEventListener('click',()=>{const n=a.dataset.catalogTarget;showPage(n,false);}));
+})();
+</script>
 <script src="../../assets/js/center-tarhha-shell.js?v=20261130-14" defer></script>
 <script src="../../assets/js/access-reference-catalog.js?v=20261130-3" defer></script>
 </body>
