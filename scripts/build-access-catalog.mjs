@@ -1,12 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
-const root=process.cwd(),base=path.join(root,'pages'),out=path.join(root,'assets','data','access-resources.json');
-const ignored=new Set(['_page-template.html']);
+const root=process.cwd(),base=root,out=path.join(root,'assets','data','access-resources.json');
+const ignored=new Set(['_page-template.html']);\nconst ignoredDirs=new Set(['.git','.github','assets','node_modules','scripts']);
 const rows=[];
 function walk(dir){
   for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
     const full=path.join(dir,ent.name);
-    if(ent.isDirectory()) walk(full);
+    if(ent.isDirectory()&&!ignoredDirs.has(ent.name)) walk(full);
     else if(ent.isFile()&&ent.name.endsWith('.html')&&!ignored.has(ent.name)){
       const rel=path.relative(root,full).split(path.sep).join('/');
       const html=fs.readFileSync(full,'utf8');
