@@ -6,9 +6,9 @@
 <title>تعریف دسترسی | مرکز جامع دسترسی‌ها</title>
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../assets/fonts/shekasteh%20v2.001.woff" as="font" type="font/woff" crossorigin>
+
 <link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=shekasteh-20261130-2">
-<link rel="stylesheet" href="../../assets/css/access-management.css?v=20261130-3">
+<link rel="stylesheet" href="../../assets/css/access-management.css?v=20261130-4">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <style>
 .am-responsibility-boundary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 22px}
@@ -25,7 +25,7 @@
 <section class="portal-hero" id="overview">
 <span class="portal-eyebrow">مرکز جامع دسترسی‌ها · مدیریت اجرایی هویت و مجوز</span>
 <h1>تعریف دسترسی</h1>
-<p>مرجع واحد مدیریت اعضا، گروه‌های دسترسی، نقش‌های سازمانی و مجوزهای عملیاتی. از همین صفحه تعیین کنید هر شخص یا گروه به کدام صفحه، سامانه، ماژول یا بانک اطلاعاتی دسترسی داشته باشد و چه عملیاتی انجام دهد.</p>
+<p>مرجع واحد مدیریت اعضا، گروه‌های دسترسی، نقش‌های سازمانی و مجوزهای عملیاتی. از همین صفحه تعیین کنید هر شخص یا گروه به کدام صفحه، سامانه، ماژول یا بانک اطلاعاتی دسترسی داشته باشد و چه عملیاتی انجام دهد.</p><div class="am-quick-links"><a href="access-catalog.html">مشاهده مرجع گروه‌ها، نقش‌ها و سامانه‌ها</a><a href="access-center.html">مطالعه چارچوب و نقشه راه دسترسی‌ها</a></div>
 <div class="portal-hero-stats">
 <div class="portal-stat"><b id="metric-users">۰</b><span>کاربر تعریف‌شده</span></div>
 <div class="portal-stat"><b id="metric-groups">۰</b><span>گروه دسترسی</span></div>
@@ -68,7 +68,7 @@
 </section>
 <section class="am-section" id="resources">
 <div class="am-section-head"><div><span class="am-kicker">دفتر دارایی‌های دیجیتال</span><h2>فهرست صفحه‌ها، سامانه‌ها و بانک‌ها</h2><p>صفحات HTML مخزن در هر انتشار به‌صورت خودکار شناسایی می‌شوند؛ منابع سفارشی نیز قابل تعریف‌اند.</p></div><button class="am-btn primary" id="add-resource">＋ تعریف منبع</button></div>
-<div class="am-toolbar"><input id="resource-search" type="search" placeholder="جست‌وجوی نام، شناسه یا مسیر"><select id="resource-filter"><option value="">همه انواع منابع</option><option>صفحه</option><option>بانک اطلاعاتی</option><option>سامانه</option><option>ماژول</option><option>موضوع</option></select><span class="am-inline-note" id="resource-count"></span></div>
+<div class="am-toolbar"><input id="resource-search" type="search" placeholder="جست‌وجوی نام، شناسه یا مسیر"><select id="resource-filter"><option value="">همه انواع منابع</option><option>صفحه</option><option>بانک اطلاعاتی</option><option>سامانه</option><option>ماژول</option><option>موضوع</option></select><span class="am-inline-note" id="resource-count"></span></div><p class="am-sync-status" id="resource-sync-status" role="status">در انتظار همگام‌سازی فهرست صفحات و منابع…</p>
 <div class="am-table-wrap"><table class="am-table"><thead><tr><th>عنوان</th><th>نوع</th><th>مسیر / شناسه</th><th>منشأ</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="resources-body"></tbody></table></div>
 </section>
 <section class="am-section" id="matrix">
@@ -88,6 +88,6 @@
 <footer class="portal-footer"><span>معاونت هفت · مرکز راهبرد و راهبری معاونت هفت · مرکز جامع دسترسی‌ها</span><a href="access-center.html">بازگشت به مرکز جامع دسترسی‌ها ↑</a></footer>
 </main>
 <div class="am-modal" id="editor" hidden><div class="am-dialog"><div class="am-dialog-head"><b id="editor-title">تعریف</b><button class="am-btn" type="button" id="close-editor">بستن</button></div><form id="editor-form"><div id="editor-fields" class="am-form-grid"></div><div class="am-actions"><button class="am-btn primary" type="submit">ذخیره</button><button class="am-btn" type="button" id="cancel-editor">انصراف</button></div></form></div></div>
-<script src="../../assets/js/access-management.js?v=20261130-6"></script>
+<script src="../../assets/js/access-management.js?v=20261130-7"></script>
 <script src="../../assets/js/center-tarhha-shell.js?v=20261130-14" defer></script>
 </body></html>
