@@ -163,7 +163,7 @@ function buildPageNavigation(){
   '<a href="../index.html">معاونت</a>'+
   '<a href="../dashboard.html">معاون</a>'+
   '<a href="command-center/index.html">راهبردی</a>'+
-  '<a href="department-1.html">اداره یکم</a>'+
+  '<a href="department-1.html">اداره اداری و پشتیبانی</a>'+
   '<a href="#dept-page-top" class="active" aria-current="page">'+current+'</a>';
 }
 function markDepartmentOneSidebar(aside){
