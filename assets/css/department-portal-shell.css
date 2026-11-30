@@ -76,3 +76,90 @@ body.ops-page.dept-shell-page .ops-main h2{font-size:clamp(16px,1.7vw,21px)}
  body.ops-page.dept-shell-page .ops-nav>a,
  body.ops-page.dept-shell-page .ops-nav .nav-dropdown>summary{flex:0 0 auto}
 }
+
+
+/* پوسته نهایی یکپارچه اداره‌ها: سربرگ مختصر، پروفایل، منوی عملیاتی و فوتر */
+body.dept-unified-shell{--dept-ink:#35463f;--dept-muted:#78857c;--dept-line:#e4e9e2;--dept-accent:#8b7956;background:#f6f7f4;color:var(--dept-ink)}
+body.dept-unified-shell .ops-header{position:sticky;top:0;z-index:1500;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--dept-line);box-shadow:0 3px 16px rgba(45,57,48,.045)}
+body.dept-unified-shell .ops-header-inner{width:min(1500px,calc(100% - 42px));min-height:68px;display:flex;align-items:center;gap:20px}
+body.dept-unified-shell .ops-brand{gap:10px}
+body.dept-unified-shell .ops-logo{width:39px;height:28px;border-radius:4px}
+body.dept-unified-shell .ops-brand b{font-size:14px;color:#34483d}
+body.dept-unified-shell .ops-brand small{font-size:9px;color:#879087}
+body.dept-unified-shell .dept-global-nav{display:flex;align-items:center;gap:7px;margin-inline:auto}
+body.dept-unified-shell .dept-global-nav a{padding:8px 13px;border:1px solid #e8ece6;border-radius:8px;background:#fbfcfa;color:#66736a;font-size:10.5px;white-space:nowrap}
+body.dept-unified-shell .dept-global-nav a:hover{background:#f2f4ee;border-color:#dce3d8;color:#485f4d}
+.dept-profile-trigger{width:38px;height:38px;display:grid;place-items:center;flex:0 0 38px;border:1px solid #e4e9e2;border-radius:50%;background:#fafbf9;color:#657669;cursor:pointer}
+.dept-profile-trigger:hover,.dept-profile-trigger[aria-expanded=true]{background:#eef2eb;border-color:#cbd7c8;color:#405c48}
+.dept-profile-trigger svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dept-profile-panel{position:fixed;z-index:3000;top:78px;left:max(18px,calc((100vw - 1500px)/2));width:min(360px,calc(100vw - 28px));padding:17px;border:1px solid #e0e6dd;border-radius:13px;background:#fff;box-shadow:0 18px 55px rgba(36,52,39,.16);color:#425348}
+.dept-profile-panel[hidden]{display:none}
+.dept-profile-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #edf0eb}
+.dept-profile-head small,.dept-profile-data small{display:block;color:#89958a;font-size:9px;margin-bottom:4px}
+.dept-profile-head b{font-size:14px}
+.dept-profile-close{width:28px;height:28px;border:1px solid #e7ebe5;border-radius:7px;background:#fff;color:#68756b;font-size:18px;cursor:pointer}
+.dept-profile-data{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:13px 0}
+.dept-profile-data>div{padding:9px;border-radius:8px;background:#f7f9f5}
+.dept-profile-data b{font-size:10.5px}
+.dept-profile-access{padding:12px;border:1px solid #e8ece5;border-radius:9px;background:#fbfcfa}
+.dept-profile-access>b{font-size:10.5px}
+.dept-profile-access ul{margin:8px 0;padding:0 17px 0 0;color:#59685d;font-size:10px;line-height:2}
+.dept-profile-access p{margin:5px 0 0;color:#929b91;font-size:9px;line-height:1.8}
+.dept-profile-edit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.dept-profile-edit label{display:grid;gap:4px;color:#7d897f;font-size:9px}
+.dept-profile-edit label:last-of-type{grid-column:1/-1}
+.dept-profile-edit input{min-width:0;padding:8px;border:1px solid #e3e9e0;border-radius:7px;background:#fff;color:#45554a;font:inherit;font-size:10px}
+.dept-profile-edit button{grid-column:1/-1;padding:9px;border:0;border-radius:7px;background:#536c57;color:#fff;font:inherit;font-size:10px;cursor:pointer}
+.dept-shared-layout{width:min(1500px,calc(100% - 42px));margin:24px auto 36px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start;direction:rtl}
+.dept-shared-layout>.ops-main{width:100%;min-width:0;margin:0}
+.dept-shared-sidebar{position:sticky;top:88px;max-height:calc(100vh - 108px);overflow:auto;padding:13px;border:1px solid #e3e9e1;border-radius:13px;background:#fff;box-shadow:0 5px 20px rgba(44,58,46,.045);transition:width .2s}
+.dept-side-head{display:flex;align-items:center;gap:9px;padding:4px 3px 13px;border-bottom:1px solid #edf0eb}
+.dept-side-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;background:#f0f2eb;color:#776b4e;font-size:12px;font-weight:700}
+.dept-side-head>div{min-width:0;flex:1}
+.dept-side-head b{display:block;font-size:11px;line-height:1.7;color:#435449}
+.dept-side-head small{display:block;font-size:9px;color:#929b91}
+.dept-side-toggle{width:25px;height:25px;border:1px solid #e8ece6;border-radius:6px;background:#fff;color:#758176;cursor:pointer}
+.dept-side-home{display:block;margin:11px 0 8px;padding:9px 11px;border-radius:8px;background:#f4f6f1;color:#4d654f;font-size:10.5px;font-weight:700}
+.dept-side-group{margin:5px 0;border:1px solid transparent;border-radius:8px;background:#fafbf9;overflow:hidden}
+.dept-side-group[open]{border-color:#e8ece5;background:#fff}
+.dept-side-group summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;list-style:none;color:#5a695e;font-size:10.5px;font-weight:700;cursor:pointer}
+.dept-side-group summary::-webkit-details-marker{display:none}
+.dept-side-group summary i{font-style:normal;color:#9aa398;font-size:12px}
+.dept-side-sub{display:grid;gap:2px;padding:0 8px 8px}
+.dept-side-sub a{display:block;padding:6px 9px;border-right:2px solid #e7ebe4;border-radius:0 6px 6px 0;color:#7a867c;font-size:9.5px;line-height:1.8}
+.dept-side-sub a:hover{border-right-color:#9b8a67;background:#f6f7f2;color:#4e6252}
+.dept-shared-sidebar.is-compact{width:68px;padding:9px}
+.dept-shared-sidebar.is-compact .dept-side-head>div,.dept-shared-sidebar.is-compact .dept-side-home,.dept-shared-sidebar.is-compact .dept-side-group{display:none}
+.dept-shared-sidebar.is-compact .dept-side-head{justify-content:center;border:0;padding:0}
+.dept-shared-sidebar.is-compact .dept-side-toggle{position:absolute;top:15px;left:8px}
+.dept-minimal-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 0;padding:13px 3px;border:0;border-top:1px solid #e3e8e1;border-radius:0;background:transparent;color:#8a9489;font-size:9.5px;box-shadow:none}
+.dept-minimal-footer span{color:#68766a;font-weight:700}
+.dept-minimal-footer small{color:#b1b8ae}
+.dept-minimal-footer a{padding:6px 9px;border:1px solid #e5eae2;border-radius:6px;background:#fff;color:#758176;font-size:9px}
+.dept-mobile-menu,.dept-sidebar-overlay{display:none}
+body.dept-unified-shell .ops-main h1{font-size:clamp(20px,2vw,28px)}
+body.dept-unified-shell .ops-main h2{font-size:clamp(15px,1.5vw,21px)}
+@media(max-width:900px){
+ .dept-shared-layout{width:calc(100% - 28px);grid-template-columns:220px minmax(0,1fr);gap:13px}
+ .dept-shared-sidebar{top:80px}
+}
+@media(max-width:700px){
+ body.dept-unified-shell .ops-header-inner{width:calc(100% - 26px);min-height:62px;gap:9px}
+ body.dept-unified-shell .ops-brand{margin-inline-end:auto}
+ body.dept-unified-shell .dept-global-nav{margin:0;gap:4px}
+ body.dept-unified-shell .dept-global-nav a{padding:7px 8px;font-size:9px}
+ .dept-profile-trigger{width:34px;height:34px;flex-basis:34px}
+ .dept-profile-panel{top:69px;left:12px}
+ .dept-shared-layout{display:block;width:calc(100% - 26px);margin:18px auto 28px}
+ .dept-shared-sidebar{position:fixed;z-index:2200;top:0;right:0;bottom:0;width:min(310px,86vw);max-height:none;border-radius:0 0 0 14px;transform:translateX(105%);transition:transform .22s;overflow:auto}
+ .dept-shared-sidebar.is-mobile-open{transform:translateX(0)}
+ .dept-mobile-menu{display:block;position:fixed;z-index:2100;right:13px;bottom:15px;padding:10px 15px;border:1px solid #dce5d9;border-radius:9px;background:#fff;color:#4f6652;box-shadow:0 5px 18px #263b2d20;font:inherit;font-size:10px}
+ .dept-sidebar-overlay.is-visible{display:block;position:fixed;z-index:2150;inset:0;background:#1f2b2266}
+ .dept-minimal-footer{margin-top:22px}
+}
+@media(max-width:420px){
+ body.dept-unified-shell .ops-brand b{font-size:11px}
+ body.dept-unified-shell .ops-brand small{display:none}
+ body.dept-unified-shell .dept-global-nav a{padding-inline:6px;font-size:8.5px}
+ .dept-profile-data{grid-template-columns:1fr}
+}
