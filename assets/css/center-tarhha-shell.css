@@ -477,3 +477,15 @@ body.sp-main .portal-main{width:100%;max-width:1200px;margin:0 auto;padding:28px
 .sp-sidebar .sp-subitem.active .sp-label,.sp-sidebar .sp-item.active .sp-label{font-weight:700;color:#344f40}
 .sp-sidebar .sp-group.has-active>.sp-item-wrap .sp-item:not(.active){background:#f4f6f1;border:1px solid #e0e6dc}
 .sp-sidebar a[aria-current="page"]{outline:1px solid rgba(82,111,89,.18);outline-offset:1px}
+
+/* Shekasteh is reserved for structural headings and navigation labels */
+.sp-sidebar .sp-item .sp-label,
+.sp-sidebar .sp-subitem .sp-label,
+.sp-sidebar .sp-brand-text strong,
+.sp-sidebar .sp-side-note>b{
+ font-family:ShekastehDisplay,TarhhaBody,sans-serif!important;
+ font-weight:400!important;
+ letter-spacing:0;
+}
+.sp-sidebar .sp-item .sp-label{font-size:14px;line-height:1.5}
+.sp-sidebar .sp-subitem .sp-label{font-size:13px;line-height:1.5}
