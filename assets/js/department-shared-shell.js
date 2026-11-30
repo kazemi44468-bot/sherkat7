@@ -1,6 +1,6 @@
 (()=>{"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const path=location.pathname,match=path.match(/department-(\d+)/),num=match?Number(match[1]):0;
+const path=location.pathname,match=path.match(/department-(\d+)/),queryDept=new URL(location.href).searchParams.get("dept")||"",num=match?Number(match[1]):(Number(document.body.dataset.deptShell||0)||((queryDept==="d1"||queryDept==="1")?1:0));
 if(!num)return;
 const names={1:"اداره اداری و پشتیبانی",2:"اداره تحقیق و توسعه",3:"اداره پارکبان و معبربانان",4:"اداره تأسیسات فنی و امور نگهداری",5:"اداره پنجم",6:"اداره فاوا و خدمات فنی",7:"اداره جمع‌آوری و بازیافت پسماند",8:"اداره بازرسی و تحقیقات محلی"};
 const title=names[num]||"اداره معاونت هفت";
@@ -61,11 +61,11 @@ function wrap(main,aside){const wrap=document.createElement("div");wrap.classNam
 if(num===1){
  const groups=[
  {label:"نمای کلی و راهبری",items:[{label:"داشبورد اداره",href:"department-1.html?module=overview"}]},
- {label:"مدیریت منابع انسانی",items:[["بانک پرسنل","personnel"],["حضور و غیاب","attendance"],["مرخصی‌ها","leave"],["اضافه‌کار","overtime"],["کارانه و پاداش","bonus"],["احکام","orders"],["ارزیابی عملکرد","evaluation"],["آموزش کارکنان","training"]].map(x=>({label:x[0],href:"department-1.html?module="+x[1]}))},
- {label:"امور مالی و اعتبارات",items:[["داشبورد مالی","finance"],["هزینه‌ها و اسناد","expenses"],["بودجه و اعتبارات","budget"],["پرداخت و تسویه","settlements"]].map(x=>({label:x[0],href:"department-1.html?module="+x[1]}))},
+ {label:"مدیریت منابع انسانی",items:[{label:"بانک پرسنل و پرونده فردی",href:"personnel-profile.html"},{label:"نمای کل سرمایه انسانی",href:"workforce.html"},{label:"خدمات رفاهی کارکنان",href:"welfare-center.html"},...([["حضور و غیاب","attendance"],["مرخصی‌ها","leave"],["اضافه‌کار","overtime"],["کارانه و پاداش","bonus"],["احکام","orders"],["ارزیابی عملکرد","evaluation"],["آموزش کارکنان","training"]].map(x=>({label:x[0],href:"department-1.html?module="+x[1]})))]},
+ {label:"امور مالی و اعتبارات",items:[{label:"مرکز مدیریت مالی",href:"finance-management.html"},...([["هزینه‌ها و اسناد","expenses"],["بودجه و اعتبارات","budget"],["پرداخت و تسویه","settlements"]].map(x=>({label:x[0],href:"department-1.html?module="+x[1]})))]},
  {label:"مدیریت ناوگان",items:[["نمای ناوگان","fleet-overview"],["بانک خودروها","vehicles"],["درخواست و تخصیص","vehicle-requests"],["تحویل و تحول","vehicle-handover"],["سرویس و تعمیرات","vehicle-maintenance"],["سوخت و مصرف","vehicle-fuel"],["گزارش‌های ناوگان","vehicle-reports"]].map(x=>({label:x[0],href:"department-1.html?module="+x[1]}))},
  {label:"اموال و تجهیزات",items:[["بانک اموال","assets"],["انتقال اموال","asset-transfer"],["تعمیر و نگهداری","asset-repair"]].map(x=>({label:x[0],href:"department-1.html?module="+x[1]}))},
- {label:"مأموریت‌ها و اعزام",items:[["بانک مأموریت‌ها","missions"],["ثبت مأموریت","mission-new"],["گزارش و تسویه","mission-reports"]].map(x=>({label:x[0],href:"department-1.html?module="+x[1]}))},
+ {label:"مأموریت‌ها و اعزام",items:[{label:"بانک مأموریت‌ها",href:"mission-bank.html"},{label:"ثبت و تأیید مأموریت",href:"mission-create.html"},{label:"گزارش مأموریت‌ها",href:"mission-reports.html"},{label:"مدیریت داده‌های محلی",href:"mission-sync.html"}]},
  {label:"پشتیبانی و دبیرخانه",items:[["خدمات پشتیبانی","support"],["تدارکات","procurement"],["قراردادها","contracts"],["دبیرخانه","correspondence"],["ارجاعات","referrals"]].map(x=>({label:x[0],href:"department-1.html?module="+x[1]}))},
  {label:"گزارش‌ها و نظارت",items:[{label:"گزارش‌های اداره",href:"department-1.html?module=reports"}]}
  ];const aside=makeSidebar(groups);wrap(main,aside);markCurrent(aside);
@@ -79,7 +79,7 @@ if(num===1){
  // منوی موبایل به صورت کشویی
  const mobile=document.createElement("button");mobile.type="button";mobile.className="dept-mobile-menu";mobile.textContent="منوی اداره";mobile.setAttribute("aria-expanded","false");document.body.append(mobile);const overlay=document.createElement("div");overlay.className="dept-sidebar-overlay";document.body.append(overlay);const close=()=>{aside.classList.remove("is-mobile-open");overlay.classList.remove("is-visible");mobile.setAttribute("aria-expanded","false")};mobile.addEventListener("click",()=>{aside.classList.toggle("is-mobile-open");overlay.classList.toggle("is-visible");mobile.setAttribute("aria-expanded",String(aside.classList.contains("is-mobile-open")))});overlay.addEventListener("click",close);navCloseOnLinks(aside,close);
 }
-function markCurrent(aside){const module=new URL(location.href).searchParams.get("module")||"overview";$("a",aside).forEach(a=>{const u=new URL(a.href,location.href);if(u.searchParams.get("module")===module||(location.hash&&u.hash===location.hash))a.classList.add("is-current")})}
+function markCurrent(aside){const module=new URL(location.href).searchParams.get("module")||"overview",current=location.pathname;$("a",aside).forEach(a=>{const u=new URL(a.href,location.href);if(u.pathname===current||u.searchParams.get("module")===module||(location.hash&&u.hash===location.hash))a.classList.add("is-current")})}
 function navCloseOnLinks(aside,fn){$("a",aside).forEach(a=>a.addEventListener("click",fn))}
 document.body.classList.add("dept-unified-shell","dept-no-top-overflow");
 })();
