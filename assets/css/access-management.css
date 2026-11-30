@@ -15,7 +15,7 @@
 .am-btn:hover{background:#f3f6f1;border-color:#c7d3c6}
 .am-btn.primary{background:#526d5d;color:#fff;border-color:#526d5d}
 .am-btn.primary:hover{background:#435b4c}
-.am-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.am-bulkbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0;padding:9px 11px;border:1px solid #e5e9e2;border-radius:9px;background:#fafbf8;color:#667367;font-size:9.5px}.am-bulkbar label{display:flex;align-items:center;gap:5px}.am-bulkbar input{accent-color:#587461}.am-bulkbar select{min-height:32px;padding:5px 8px;border:1px solid #dfe5dc;border-radius:7px;background:#fff;color:#435247;font:inherit;font-size:9px}.am-bulkbar span{margin-right:auto;color:#899388}.am-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
 .am-toolbar input,.am-toolbar select,.am-grant-form select,.am-grant-form input,.am-settings-grid select,.am-form-grid input,.am-form-grid select,.am-form-grid textarea{min-width:0;min-height:35px;padding:7px 10px;border:1px solid #dfe5dc;border-radius:8px;background:#fff;color:#435247;font:inherit;font-size:10px;outline:none}
 .am-toolbar input[type=search]{flex:1 1 260px}
 .am-toolbar select{min-width:150px}
