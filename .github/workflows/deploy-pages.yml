@@ -23,7 +23,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Build access resource catalog\n        run: node scripts/build-access-catalog.mjs\n      - name: Configure GitHub Pages
+      - name: Build access resource catalog
+        run: node scripts/build-access-catalog.mjs
+      - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
