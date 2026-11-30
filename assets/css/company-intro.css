@@ -109,3 +109,6 @@ button{cursor:pointer}
 
 /* درگاه معرفی: عنوان‌ها با فونت خوانای محلی */
 .intro-copy h1,.intro-gateway-heading,.intro-department-heading{font-family:Vazirmatn,Tahoma,sans-serif!important;font-weight:700!important;letter-spacing:0}
+
+/* درگاه اینترو از فونت خوانای محلی استفاده می‌کند؛ فونت نمایشی در این صفحه مجاز نیست */
+body.company-gateway,body.company-gateway :where(*){font-family:Vazirmatn,Tahoma,sans-serif!important}
