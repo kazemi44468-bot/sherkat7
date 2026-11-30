@@ -18,11 +18,12 @@ function evaluate(userId,permission,resource={}){
  if(!rolePermissions.has(permission))return{allowed:false,reason:"role-permission-not-granted"};
  const assigned=normDept(user),baseScope=baseRole.scope||"department";
  if(baseScope==="technical"&&(!TECHNICAL.has(permission)||resource.kind!=="configuration"))return{allowed:false,reason:"technical-scope-only"};
- if(deptId&&baseScope!=="all"&&!assigned.includes("all")&&!assigned.includes(deptId))return{allowed:false,reason:"outside-assigned-departments"};
+ if(baseScope!=="all"&&baseScope!=="technical"&&!deptId)return{allowed:false,reason:"department-scope-required"};if(deptId&&baseScope!=="all"&&!assigned.includes("all")&&!assigned.includes(deptId))return{allowed:false,reason:"outside-assigned-departments"};
+ const groupHasGlobalScope=groups.some(g=>!Array.isArray(g.departments)||!g.departments.length||g.departments.includes("all"));
  const groupScopes=groups.filter(g=>Array.isArray(g.departments)&&g.departments.length&&!g.departments.includes("all"));
- if(deptId&&groupScopes.length&&!groupScopes.some(g=>g.departments.map(String).includes(deptId)))return{allowed:false,reason:"outside-group-department-scope"};
+ if(deptId&&!groupHasGlobalScope&&groupScopes.length&&!groupScopes.some(g=>g.departments.map(String).includes(deptId)))return{allowed:false,reason:"outside-group-department-scope"};
  const subjects=[{type:"user",id:user.id},{type:"role",id:baseRole.id},...groups.map(g=>({type:"group",id:g.id})),...groups.map(g=>({type:"role",id:g.roleId})).filter(x=>x.id)];
- const matching=(db.grants||[]).filter(g=>activeGrant(g,today)&&subjects.some(s=>s.type===g.subjectType&&s.id===g.subjectId)&&((g.resource==="all-data")||(resourceId&&g.resource===resourceId))&&(!deptId||g.dept==="all"||g.dept==="department"&&assigned.includes(deptId)||String(g.dept)===deptId)&&Array.isArray(g.permissions)&&g.permissions.includes(permission));
+ const matching=(db.grants||[]).filter(g=>activeGrant(g,today)&&subjects.some(s=>s.type===g.subjectType&&s.id===g.subjectId)&&((g.resource==="all-data")||(resourceId&&g.resource===resourceId))&&(!deptId||g.dept==="all"||g.dept==="department"&&(assigned.includes("all")||assigned.includes(deptId))||String(g.dept)===deptId)&&Array.isArray(g.permissions)&&g.permissions.includes(permission));
  if(!matching.length)return{allowed:false,reason:"resource-grant-not-found",mode:db.mode||"open"};
  if(resource.ownerUserId&&resource.scope==="own-records"&&resource.ownerUserId!==user.id&&["view","edit","delete","export"].includes(permission))return{allowed:false,reason:"not-record-owner"};
  return{allowed:true,reason:"explicit-resource-grant",mode:db.mode||"open",matchedGrantIds:matching.map(g=>g.id),resourceId,departmentId:deptId};
