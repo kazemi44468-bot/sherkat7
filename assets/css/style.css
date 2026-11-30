@@ -5711,33 +5711,33 @@ body.ops-page main[data-org-calendar]>.calendar-overview article span{font-size:
 
 /* Persian display typography: Shekasteh for page and section titles; Vazirmatn remains for body/data */
 @font-face{font-family:ShekastehDisplay;src:url('../fonts/shekasteh%20v2.001.woff') format('woff');font-style:normal;font-weight:400;font-display:swap}
-body h1:not(.hero h1):not(.intro-copy h1),
-body .section-heading h2,
-body .closing-inner h2,
-body .dash-welcome h1,
-body .section-title-row h2,
-body .panel-heading h2,
-body .ops-intro h1,
-body .section-head h2,
-body .dept2-page-head h1,
-body .dept2-section-head h2,
-body .cc-page-head h1,
-body .cc-section-intro h2,
-body .cc-about-copy h2,
-body .cc-about-section-head h3,
-body .cc-about-operating h3,
-body .d1-dashboard-hero h1,
-body .d1-dashboard-section-head h2,
-body .d1-overview-panel-head h2,
-body .pf-form-head h2,
-body .pf-section h3{
+body.sp-main h1:not(.hero h1):not(.intro-copy h1),
+body.sp-main .section-heading h2,
+body.sp-main .closing-inner h2,
+body.sp-main .dash-welcome h1,
+body.sp-main .section-title-row h2,
+body.sp-main .panel-heading h2,
+body.sp-main .ops-intro h1,
+body.sp-main .section-head h2,
+body.sp-main .dept2-page-head h1,
+body.sp-main .dept2-section-head h2,
+body.sp-main .cc-page-head h1,
+body.sp-main .cc-section-intro h2,
+body.sp-main .cc-about-copy h2,
+body.sp-main .cc-about-section-head h3,
+body.sp-main .cc-about-operating h3,
+body.sp-main .d1-dashboard-hero h1,
+body.sp-main .d1-dashboard-section-head h2,
+body.sp-main .d1-overview-panel-head h2,
+body.sp-main .pf-form-head h2,
+body.sp-main .pf-section h3{
  font-family:ShekastehDisplay,'Vazirmatn',sans-serif!important;
  font-weight:400!important;
  letter-spacing:0;
 }
 
 /* Consistent Persian section-title treatment across remaining page layouts */
-body:not(.sp-main) h2:not(.login-panel h2):not(.intro-admin-panel h2){
+body.sp-main:not(.sp-main) h2:not(.login-panel h2):not(.intro-admin-panel h2){
  font-family:ShekastehDisplay,'Vazirmatn',sans-serif!important;
  font-weight:400!important;
  letter-spacing:0;
