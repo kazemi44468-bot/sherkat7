@@ -2,6 +2,19 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const path=location.pathname,match=path.match(/department-(\d+)/),queryDept=new URL(location.href).searchParams.get("dept")||"",num=match?Number(match[1]):(Number(document.body.dataset.deptShell||0)||((queryDept==="d1"||queryDept==="1")?1:0));
 if(!num)return;
+if(num===1){
+const dept1Head=document.head;
+if(dept1Head){
+ let icon=dept1Head.querySelector('link[rel~="icon"]');
+ if(!icon){icon=document.createElement("link");icon.rel="icon";dept1Head.append(icon)}
+ icon.href=new URL("../favicon.ico",location.href).href;
+ icon.type="image/x-icon";
+ const fontStyle=document.createElement("style");
+ fontStyle.id="dept1-formal-font";
+ fontStyle.textContent='body.dept1-unified-shell,body.dept1-unified-shell :where(*){font-family:"Vazirmatn",sans-serif!important}';
+ dept1Head.append(fontStyle);
+}
+}
 const names={1:"اداره اداری و پشتیبانی",2:"اداره تحقیق و توسعه",3:"اداره پارکبان و معبربانان",4:"اداره تأسیسات فنی و امور نگهداری",5:"اداره پنجم",6:"اداره فاوا و خدمات فنی",7:"اداره جمع‌آوری و بازیافت پسماند",8:"اداره بازرسی و تحقیقات محلی"};
 const title=names[num]||"اداره معاونت هفت";
 const header=$(".ops-header"),main=$(".ops-main,.d1-app-layout,.dept2-layout");
@@ -12,7 +25,7 @@ if(header){
  if(!nav){nav=document.createElement("nav");nav.className="ops-nav dept-global-nav";header.querySelector(".ops-header-inner")?.append(nav)}
  nav.className="ops-nav dept-global-nav dept1-page-nav";nav.setAttribute("aria-label","بخش‌های همین صفحه");nav.innerHTML="";
  const clock=$(".ops-clock",header);if(clock)clock.remove();
- const profile=document.createElement("button");profile.type="button";profile.className="dept-profile-trigger";profile.setAttribute("aria-label","نمایش پروفایل و سطح دسترسی");profile.setAttribute("aria-expanded","false");profile.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20c.7-3.5 3.1-5.3 7.2-5.3s6.5 1.8 7.2 5.3"></path></svg>';
+ const profile=document.createElement("button");profile.type="button";profile.className="dept-profile-trigger";profile.setAttribute("aria-label","نمایش پروفایل و سطح دسترسی");profile.setAttribute("aria-expanded","false");profile.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20c.7-3.5 3.1-5.3 7.2-5.3s6.5 1.8 7.2 5.3"></path></svg><span class="dept-profile-trigger-copy"><b>حساب کاربری</b><small>پروفایل و دسترسی</small></span>';
  header.querySelector(".ops-header-inner")?.append(profile);
  const panel=document.createElement("section");panel.className="dept-profile-panel";panel.hidden=true;panel.setAttribute("aria-label","پروفایل و دسترسی‌های اداره");
  const ACCESS_KEY="sherkat7.identityAccess.v1";
@@ -40,6 +53,7 @@ if(header){
  const allowedHtml=allowed.map(u=>'<li><b>'+String(u.name||"عضو").replace(/[&<>"]/g,"")+'</b><small>'+String(roleName(u.role)).replace(/[&<>"]/g,"")+' · '+String(u.code||"").replace(/[&<>"]/g,"")+'</small><small class="dept-profile-permissions">عملیات: '+(userPermissions(u).map(p=>permissionLabels[p]||p).join('، ')||'مطابق سیاست دوره توسعه')+'</small></li>').join("")||'<li>هنوز عضوی برای این اداره تعریف نشده است.</li>';
  panel.innerHTML='<div class="dept-profile-head"><div><small>حساب کاربری فعال · محیط توسعه</small><b class="dept-profile-name"></b></div><button type="button" class="dept-profile-close" aria-label="بستن">×</button></div><div class="dept-profile-data"><div><small>کد پرسنلی</small><b class="dept-profile-code"></b></div><div><small>سمت / نقش</small><b class="dept-profile-role"></b></div><div style="grid-column:1/-1"><small>واحد سازمانی</small><b class="dept-profile-unit"></b></div></div><div class="dept-profile-access"><b>اعضای دارای دسترسی به '+title+'</b><ul>'+allowedHtml+'</ul><p>فهرست بر اساس گروه‌ها و دامنه سازمانی ثبت‌شده در بانک کاربران این مرورگر نمایش داده می‌شود. دسترسی فعلاً در دوره توسعه آزاد است.</p></div><a class="dept-profile-admin" href="../pages/command-center/access-definition.html">مدیریت کاربران، گروه‌ها و سطح دسترسی ←</a>';
  const profileName=activeUser.name||"کاربر",profileRole=roleName(activeUser.role),profileUnit=activeUser.dept==="all"?"مرکز راهبرد و راهبری معاونت هفت":deptName(activeUser.dept),profileCode=activeUser.code||"—";
+ profile.title=profileName+" · "+profileRole;
  panel.querySelector(".dept-profile-name").textContent=profileName;panel.querySelector(".dept-profile-code").textContent=profileCode;panel.querySelector(".dept-profile-role").textContent=profileRole;panel.querySelector(".dept-profile-unit").textContent=profileUnit;
  panel.querySelector(".dept-profile-close").addEventListener("click",()=>{panel.hidden=true;profile.setAttribute("aria-expanded","false")});
  profile.addEventListener("click",()=>{panel.hidden=!panel.hidden;profile.setAttribute("aria-expanded",String(!panel.hidden))});
@@ -53,30 +67,30 @@ const footer=$(".ops-footer",main);if(footer){footer.innerHTML='<span>شرکت �
 function pageUrl(file){return new URL(file,location.href).href}
 function moduleUrl(id){return pageUrl("department-1.html?module="+encodeURIComponent(id))}
 const sideGroups=[
- {id:"hr",label:"مدیریت منابع انسانی",icon:"♙",children:[
+ {id:"hr",label:"مدیریت منابع انسانی",icon:"۰۱",children:[
   ["بانک پرسنل و پرونده فردی","personnel-profile.html"],["نمای کل سرمایه انسانی","workforce.html"],["خدمات رفاهی کارکنان","welfare-center.html"],["مشارکت سازمانی","participation.html?dept=1"],
   ...[["حضور و غیاب و کارکرد","attendance"],["مدیریت مرخصی‌ها","leave"],["مدیریت اضافه‌کار","overtime"],["کارانه و پاداش","bonus"],["احکام کارکنان","orders"],["ارزیابی عملکرد","evaluation"],["آموزش و توانمندسازی","training"]].map(x=>[x[0],"department-1.html?module="+x[1]])
  ]},
- {id:"finance",label:"امور مالی و اعتبارات",icon:"▤",children:[
+ {id:"finance",label:"امور مالی و اعتبارات",icon:"۰۲",children:[
   ["داشبورد مدیریت مالی","finance-management.html"],
   ...[["هزینه‌ها و اسناد مالی","expenses"],["بودجه و اعتبارات","budget"],["پرداخت‌ها و تسویه‌حساب","settlements"]].map(x=>[x[0],"department-1.html?module="+x[1]])
  ]},
- {id:"fleet",label:"مدیریت ناوگان و خودرو",icon:"▣",children:[
+ {id:"fleet",label:"مدیریت ناوگان و خودرو",icon:"۰۳",children:[
   ...[["داشبورد مدیریتی ناوگان","fleet-overview"],["بانک خودرو و موتورسیکلت","vehicles"],["درخواست و تخصیص خودرو","vehicle-requests"],["تحویل و تحول خودرو","vehicle-handover"],["مدارک، ایمنی و سررسیدها","vehicle-checklist"],["دفتر سرویس و تعمیرات","vehicle-maintenance"],["سوخت و مصرف","vehicle-fuel"],["کارکرد و پیمایش","vehicle-usage"],["حوادث و خسارات","vehicle-incidents"],["هزینه‌ها و نرخ‌های مرجع","vehicle-costs"],["استهلاک ناوگان","vehicle-depreciation"],["گزارش‌های مدیریتی ناوگان","vehicle-reports"],["تعمیرگاه‌ها و تأمین‌کنندگان","vehicle-people"],["تنظیمات ناوگان","vehicle-settings"]].map(x=>[x[0],"department-1.html?module="+x[1]])
  ]},
- {id:"assets",label:"اموال و تجهیزات",icon:"▦",children:[
+ {id:"assets",label:"اموال و تجهیزات",icon:"۰۴",children:[
   ...[["بانک اموال و دارایی‌ها","assets"],["تحویل و انتقال اموال","asset-transfer"],["تعمیرات و اموال‌گردانی","asset-repair"]].map(x=>[x[0],"department-1.html?module="+x[1]])
  ]},
- {id:"missions",label:"مأموریت‌ها و اعزام",icon:"➤",children:[
+ {id:"missions",label:"مأموریت‌ها و اعزام",icon:"۰۵",children:[
   ["بانک مأموریت‌ها","mission-bank.html"],["ثبت و مدیریت مأموریت","mission-create.html"],["گزارش و تسویه مأموریت","mission-reports.html"],["مدیریت داده‌های محلی","mission-sync.html"]
  ]},
- {id:"support",label:"خدمات و پشتیبانی اداری",icon:"◇",children:[
+ {id:"support",label:"خدمات و پشتیبانی اداری",icon:"۰۶",children:[
   ...[["درخواست‌های پشتیبانی","support"],["خرید و تدارکات","procurement"],["قراردادها و پیمانکاران","contracts"]].map(x=>[x[0],"department-1.html?module="+x[1]])
  ]},
- {id:"correspondence",label:"دبیرخانه و مکاتبات",icon:"✉",children:[
+ {id:"correspondence",label:"دبیرخانه و مکاتبات",icon:"۰۷",children:[
   ...[["بانک مکاتبات","correspondence"],["ارجاعات و پیگیری","referrals"]].map(x=>[x[0],"department-1.html?module="+x[1]])
  ]},
- {id:"reports",label:"گزارش‌ها و نظارت",icon:"▥",children:[
+ {id:"reports",label:"گزارش‌ها و نظارت",icon:"۰۸",children:[
   ["گزارش‌های تلفیقی اداره","department-reports.html?dept=1"],["گزارش‌های داخلی اداره","department-1.html?module=reports"]
  ]}
 ];
@@ -96,7 +110,7 @@ function makeDepartmentOneSidebar(){
  let html='<button class="d2-menu-toggle" type="button" aria-label="جمع یا باز کردن منو" aria-expanded="true"><span></span><span></span><span></span></button>'+
  '<div class="d2-side-brand"><span class="d2-brand-mark">'+faNum+'</span><div class="d2-brand-text"><b>اداری و پشتیبانی</b><small>معاونت ۷ · اداره یکم</small></div></div>'+
  '<nav class="d2-side-nav" aria-label="بخش‌های اداره">'+
- '<div class="d2-nav-group"><div class="d2-nav-row"><a class="d2-nav-link" href="#" data-branch="true" aria-expanded="false" title="معاونت"><span class="d2-nav-icon">⌂</span><span class="d2-nav-label">معاونت</span></a></div><div class="d2-nav-sub"><a class="d2-nav-sub-link" href="'+pageUrl("deputy-office.html")+'">دفتر معاونت</a><a class="d2-nav-sub-link" href="'+pageUrl("command-center.html")+'">مرکز راهبری</a></div></div>'+
+ '<div class="d2-nav-group"><div class="d2-nav-row"><a class="d2-nav-link" href="#" data-branch="true" aria-expanded="false" title="معاونت"><span class="d2-nav-icon">۷</span><span class="d2-nav-label">معاونت</span></a></div><div class="d2-nav-sub"><a class="d2-nav-sub-link" href="'+pageUrl("deputy-office.html")+'">دفتر معاونت</a><a class="d2-nav-sub-link" href="'+pageUrl("command-center.html")+'">مرکز راهبری</a></div></div>'+
  '<div class="d2-nav-group dept1-home-group"><div class="d2-nav-row"><a class="d2-nav-link" href="'+pageUrl("department-1.html")+'"><span class="d2-nav-icon">۰۱</span><span class="d2-nav-label">داشبورد مدیریتی اداره</span></a></div></div>';
  sideGroups.forEach(g=>{
   const active=g.children.some(x=>currentUrlMatch(x[1]));
@@ -104,7 +118,7 @@ function makeDepartmentOneSidebar(){
   g.children.forEach(x=>html+='<a class="d2-nav-sub-link '+(currentUrlMatch(x[1])?"active":"")+'" href="'+pageUrl(x[1])+'">'+x[0]+'</a>');
   html+='</div></div>';
  });
- html+='<div class="d2-nav-group"><div class="d2-nav-row"><a class="d2-nav-link" href="'+pageUrl("../dashboard.html")+'"><span class="d2-nav-icon">↩</span><span class="d2-nav-label">بازگشت به درگاه معاونت</span></a></div></div></nav>';
+ html+='<div class="d2-nav-group"><div class="d2-nav-row"><a class="d2-nav-link" href="'+pageUrl("../dashboard.html")+'"><span class="d2-nav-icon">۷</span><span class="d2-nav-label">بازگشت به درگاه معاونت</span></a></div></div></nav>';
  aside.innerHTML=html;
  const toggle=$(".d2-menu-toggle",aside);
  toggle.addEventListener("click",()=>{
@@ -145,7 +159,7 @@ function buildPageNavigation(){
   procurement:"خرید و تدارکات",contracts:"قراردادها و پیمانکاران",referrals:"ارجاعات و پیگیری"
  };
  const fileLabels={
-  "department-1.html":"نمای کلی","personnel-profile.html":"پرونده‌های پرسنلی",
+  "department-1.html":"اداره اداری و پشتیبانی","personnel-profile.html":"پرونده‌های پرسنلی",
   "workforce.html":"نمای کل سرمایه انسانی","welfare-center.html":"خدمات رفاهی",
   "participation.html":"مشارکت سازمانی","mission-bank.html":"بانک مأموریت‌ها",
   "mission-create.html":"ثبت و مدیریت مأموریت","mission-reports.html":"گزارش مأموریت",
@@ -158,13 +172,14 @@ function buildPageNavigation(){
   const heading=main.querySelector(".dept2-page-head h1,.department-intro h1,.ops-intro h1,.dept2-main h1,main h1");
   if(heading&&heading.textContent.trim()&&heading.textContent.trim()!==title)current=heading.textContent.trim();
  }
- nav.setAttribute("aria-label","ناوبری اصلی و عنوان صفحه جاری");
+ nav.setAttribute("aria-label","ناوبری اصلی اداره");
+ const isDepartmentHome=file==="department-1.html"&&(!here.searchParams.has("module")||module==="overview");
  nav.innerHTML=
   '<a href="../index.html">معاونت</a>'+
   '<a href="../dashboard.html">معاون</a>'+
-  '<a href="command-center/index.html">راهبردی</a>'+
-  '<a href="department-1.html">اداره اداری و پشتیبانی</a>'+
-  '<a href="#dept-page-top" class="active" aria-current="page">'+current+'</a>';
+  '<a href="../pages/command-center/index.html">راهبردی</a>'+
+  '<a href="department-1.html"'+(isDepartmentHome?' class="active" aria-current="page"':'')+'>اداره اداری و پشتیبانی</a>'+
+  (isDepartmentHome?'':'<a href="#dept-page-top" class="active" aria-current="page">'+current+'</a>');
 }
 function markDepartmentOneSidebar(aside){
  const here=new URL(location.href),page=here.pathname.split("/").pop(),module=here.searchParams.get("module")||"overview";
