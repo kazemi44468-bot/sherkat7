@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102c49">
-<meta name="description" content="درگاه سازمانی شرکت هفت">
-<title>شرکت هفت | درگاه سازمانی</title>
+<meta name="description" content="درگاه سازمانی معاونت هفت">
+<title>معاونت هفت | درگاه سازمانی</title>
 <link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/company-intro.css?v=intro-admin-20261128-1">
@@ -43,14 +43,15 @@
 <main class="intro">
  <section class="intro-main">
   <div class="intro-brand">
-   <div class="intro-logo-box"><img src="assets/images/logo.webp" alt="نشان شرکت هفت" class="intro-logo"></div>
+   <div class="intro-logo-box"><img src="assets/images/logo.webp" alt="نشان معاونت هفت" class="intro-logo"></div>
   </div>
  </section>
- <section class="intro-portal-box intro-department-gateway" aria-label="درگاه‌های شرکت هفت و اداره‌ها">
- <div class="intro-gateway-heading"><strong>درگاه شرکت هفت</strong><span>برای ورود، بخش موردنظر را انتخاب کنید</span></div>
+ <section class="intro-portal-box intro-department-gateway" aria-label="درگاه‌های معاونت هفت و اداره‌ها">
+ <div class="intro-gateway-heading"><strong>درگاه معاونت هفت</strong><span>برای ورود، بخش موردنظر را انتخاب کنید</span></div>
  <nav class="portal-grid intro-top-level" aria-label="دسترسی‌های مدیریتی">
   <a class="portal-card portal-enabled" href="dashboard.html"><span class="portal-index">م</span><span class="portal-title">صفحه اصلی معاونت</span><span class="portal-state">ورود <b>←</b></span></a>
   <a class="portal-card portal-enabled" href="pages/command-center.html"><span class="portal-index">ر</span><span class="portal-title">مرکز راهبرد و راهبری معاونت هفت</span><span class="portal-state">ورود <b>←</b></span></a>
+  <a class="portal-card portal-enabled" href="pages/information-portal.html"><span class="portal-index">ا</span><span class="portal-title">پورتال اطلاع‌رسانی معاونت</span><span class="portal-state">اخبار و اطلاعیه‌ها <b>←</b></span></a>
  </nav>
  <div class="intro-department-heading"><b>ورود به اداره‌ها</b><span>معاونت / اداره</span></div>
  <nav class="portal-grid intro-department-grid" aria-label="هشت اداره معاونت">
@@ -70,7 +71,7 @@
 <section class="intro-admin-panel" id="intro-admin-panel" hidden aria-modal="true" role="dialog" aria-labelledby="intro-admin-title">
 <button class="intro-admin-backdrop" type="button" data-admin-backdrop aria-label="بستن پنجره"></button>
 <div class="intro-admin-dialog">
-<header class="intro-admin-head"><div><strong id="intro-admin-title">مدیریت و ویرایش درگاه شرکت هفت</strong><small>ویرایش محتوا، مدیریت پیوندها، چاپ و پشتیبان‌گیری</small></div><button class="intro-admin-close" id="intro-admin-close" type="button" aria-label="بستن">×</button></header>
+<header class="intro-admin-head"><div><strong id="intro-admin-title">مدیریت و ویرایش درگاه معاونت هفت</strong><small>ویرایش محتوا، مدیریت پیوندها، چاپ و پشتیبان‌گیری</small></div><button class="intro-admin-close" id="intro-admin-close" type="button" aria-label="بستن">×</button></header>
 <nav class="intro-admin-tabs" aria-label="بخش‌های مدیریت">
 <button type="button" data-admin-tab="content" class="active">ویرایش محتوا</button><button type="button" data-admin-tab="blocks">افزودن بخش متنی</button><button type="button" data-admin-tab="menus">مدیریت منوها</button><button type="button" data-admin-tab="storage">ذخیره‌سازی و پشتیبان</button><button type="button" data-admin-tab="print">چاپ و PDF</button>
 </nav><div class="intro-admin-body">
@@ -90,7 +91,7 @@
 <label class="admin-storage-option"><input type="radio" name="intro-storage-mode" value="hosting"><span><b>هاست لینوکس</b><small>اتصال امن به API و پایگاه داده آنلاین</small></span></label></div>
 <div class="admin-security-note">رمز پایگاه داده در مرورگر یا فایل پشتیبان ذخیره نمی‌شود. اتصال واقعی WAMP یا هاست به API سمت سرور نیاز دارد؛ رمز فقط هنگام ارسال درخواست و از مسیر امن به API فرستاده می‌شود.</div>
 <h3 class="admin-subtitle">تعریف مقصد سرور</h3><div class="admin-field-grid">
-<label class="admin-field"><span>نام مقصد</span><input id="admin-target-name" placeholder="مثلاً هاست اصلی شرکت هفت"></label>
+<label class="admin-field"><span>نام مقصد</span><input id="admin-target-name" placeholder="مثلاً هاست اصلی معاونت هفت"></label>
 <label class="admin-field"><span>نشانی API سرور</span><input id="admin-api-endpoint" dir="ltr" placeholder="https://example.com"></label>
 <label class="admin-field"><span>نام پایگاه داده</span><input id="admin-db-name" dir="ltr" placeholder="database_name"></label>
 <label class="admin-field"><span>نام کاربری پایگاه داده</span><input id="admin-db-user" dir="ltr" autocomplete="off" placeholder="database_user"></label>
