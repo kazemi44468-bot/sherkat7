@@ -320,3 +320,13 @@ body.ops-page.dept1-unified-shell .ot-pagination select,body.ops-page.dept1-unif
 body.ops-page.dept1-unified-shell .d1-mission-modal{position:fixed!important;inset:0!important;z-index:2147483003!important;display:grid;place-items:center;padding:16px;background:rgba(34,43,35,.32)}
 body.ops-page.dept1-unified-shell .d1-mission-modal-card{width:min(1100px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;background:#fff;border:1px solid #dfe6dc;border-radius:13px;box-shadow:0 18px 55px rgba(35,47,37,.18)}
 @media(max-width:640px){body.ops-page.dept1-unified-shell #ot-editor.is-open,body.ops-page.dept1-unified-shell #lv-editor.is-open{padding:8px}body.ops-page.dept1-unified-shell #ot-editor.is-open .ot-editor-card,body.ops-page.dept1-unified-shell #lv-editor.is-open .ot-editor-card{width:100%;max-height:calc(100vh - 16px);padding:12px}body.ops-page.dept1-unified-shell .ot-workspace-tabs{position:relative;top:auto}body.ops-page.dept1-unified-shell .ot-workspace-tabs a{flex:1 1 30%;padding:7px 8px}body.ops-page.dept1-unified-shell .d1-mission-modal{padding:8px}body.ops-page.dept1-unified-shell .d1-mission-modal-card{width:100%;max-height:calc(100vh - 16px)}}
+
+/* Grouped page navigation, matching the command-center information architecture */
+body.ops-page.dept1-unified-shell .ot-workspace-tabs.portal-page-nav{justify-content:flex-start;align-items:stretch;gap:7px}
+body.ops-page.dept1-unified-shell .ot-workspace-tabs .page-nav-group{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:0 10px;border-left:1px solid #e8ece6}
+body.ops-page.dept1-unified-shell .ot-workspace-tabs .page-nav-group:last-child{border-left:0}
+body.ops-page.dept1-unified-shell .ot-workspace-tabs .page-nav-group>strong{display:block;color:#59685b;font-size:10px;font-weight:700;line-height:1.6;white-space:nowrap}
+body.ops-page.dept1-unified-shell .ot-workspace-tabs .page-nav-group>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+body.ops-page.dept1-unified-shell .ot-workspace-tabs a{min-height:30px;padding:4px 10px;border-color:transparent;background:transparent}
+@media(max-width:850px){body.ops-page.dept1-unified-shell .ot-workspace-tabs .page-nav-group{flex:1 1 45%;border-left:0;padding:3px 4px}}
+@media(max-width:520px){body.ops-page.dept1-unified-shell .ot-workspace-tabs.portal-page-nav{display:grid;grid-template-columns:1fr 1fr;gap:7px}body.ops-page.dept1-unified-shell .ot-workspace-tabs .page-nav-group>strong{white-space:normal}}
