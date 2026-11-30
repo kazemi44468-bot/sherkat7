@@ -182,8 +182,8 @@ function buildPageNavigation(){
 }
 function buildLocalPageNavigation(){
  const file=location.pathname.split("/").pop();
- if(file==="personnel-profile.html"||file==="mission-create.html")return;
- const hero=main.querySelector(":scope > .department-intro,:scope > .ops-intro,:scope > .dept2-page-head,:scope > .survey-hero,:scope > .company-service-intro");
+ if(file==="personnel-profile.html"||file==="mission-create.html"||main.querySelector(".ot-workspace-tabs,.mission-tabs"))return;
+ const hero=main.querySelector(".department-intro,.ops-intro,.dept2-page-head,.survey-hero,.company-service-intro");
  if(!hero)return;
  let nav=main.querySelector(":scope > .portal-page-nav,:scope > .survey-local-nav");
  if(nav){
@@ -226,7 +226,7 @@ function setupMobileSidebar(aside){
 }
 if(num===1){
  const footer=main.querySelector(".ops-footer");
- const intro=$(".department-intro,.ops-intro,.survey-hero,.company-service-intro",main);
+ const intro=$(".department-intro,.ops-intro,.dept2-page-head,.survey-hero,.company-service-intro",main);
  if(intro){if(!intro.id)intro.id="dept-page-top"}else if(!main.id)main.id="dept-page-top";
  if(footer){footer.innerHTML='<span>شرکت هفت <small>·</small> معاونت ۷</span><a href="../dashboard.html">بازگشت به معاونت</a>';footer.classList.add("dept-minimal-footer")}
  const aside=makeDepartmentOneSidebar();
