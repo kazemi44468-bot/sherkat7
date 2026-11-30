@@ -55,6 +55,14 @@
 .access-catalog .catalog-action-link{display:inline-flex;align-items:center;padding:9px 12px;border:1px solid #cbd6ca;border-radius:8px;background:#fff;color:#355b43;font-size:10px;text-decoration:none}
 @media(max-width:650px){.access-catalog .catalog-boundary{grid-template-columns:1fr}.access-catalog .catalog-counts{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.access-catalog .catalog-counts>div{padding:9px 4px}.access-catalog .catalog-toolbar{align-items:stretch}.access-catalog .catalog-toolbar input{flex-basis:100%}.access-catalog .catalog-page-heading{align-items:flex-start;flex-direction:column}.access-catalog .catalog-pagination button{flex-basis:100%}}
 @media print{.access-catalog .catalog-toolbar,.access-catalog .portal-page-nav,.access-catalog .catalog-pagination,.access-catalog .catalog-page-actions{display:none!important}.access-catalog .catalog-page{display:block!important;break-before:page}.access-catalog .catalog-table-wrap{overflow:visible}.access-catalog table{min-width:0;font-size:8px}.access-catalog .catalog-intro{background:#fff!important;color:#222!important}}
+
+/* تایپوگرافی و کنترل‌های روشن مختص مرکز دسترسی */
+.access-catalog,.access-catalog :where(*){font-family:Vazirmatn,Tahoma,sans-serif}
+.access-catalog .portal-hero h1,.access-catalog .portal-section h2,.access-catalog .catalog-page-heading h2{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:700}
+.access-catalog .catalog-toolbar button,.access-catalog .catalog-action-link{background:#edf7f7;border-color:#d5eaec;color:#477b80;box-shadow:none}
+.access-catalog .catalog-toolbar button:hover,.access-catalog .catalog-action-link:hover{background:#e2f1f2;border-color:#c5e3e6;color:#3f7379}
+.access-catalog .catalog-sync-status{margin:5px 0 12px;color:#64888b;font-size:10px;line-height:1.9}
+
 </style>
 </head>
 <body class="sp-main" data-sidebar-page="access-catalog">
@@ -72,7 +80,7 @@
 <div><b id="count-roles">۰</b><span>نقش سازمانی ثبت‌شده</span></div>
 <div><b id="count-systems">۰</b><span>منبع دیجیتال شناسایی‌شده</span></div>
 </div>
-<div class="catalog-toolbar"><input id="catalog-search" type="search" placeholder="جست‌وجو در همه فهرست‌ها: شناسه، عنوان، شرح یا مسیر"><button id="catalog-export" type="button">دریافت خروجی فهرست‌ها</button></div>
+<div class="catalog-toolbar"><input id="catalog-search" type="search" placeholder="جست‌وجو در همه فهرست‌ها: شناسه، عنوان، شرح یا مسیر"><button id="catalog-export" type="button">دریافت خروجی فهرست‌ها</button><a class="catalog-action-link" href="access-definition.html">ورود به تعریف و تخصیص دسترسی</a></div><p class="catalog-sync-status" id="catalog-sync-status" role="status">در انتظار دریافت فهرست خودکار منابع…</p>
 </section>
 <nav class="portal-page-nav" aria-label="بخش‌های همین صفحه">
 <div class="page-nav-group"><strong>فهرست‌های مرجع</strong><div><a href="#groups" data-catalog-target="1">گروه‌های کاربری</a><a href="#roles" data-catalog-target="2">نقش‌های سازمانی</a><a href="#systems" data-catalog-target="2">منابع دیجیتال</a></div></div>
@@ -149,6 +157,6 @@ document.querySelectorAll('[data-catalog-target]').forEach(a=>a.addEventListener
 })();
 </script>
 <script src="../../assets/js/center-tarhha-shell.js?v=20261130-14" defer></script>
-<script src="../../assets/js/access-reference-catalog.js?v=20261130-3" defer></script>
+<script src="../../assets/js/access-reference-catalog.js?v=20261130-4" defer></script>
 </body>
 </html>
