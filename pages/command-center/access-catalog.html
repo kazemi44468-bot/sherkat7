@@ -8,10 +8,16 @@
 <title>فهرست مرجع گروه‌ها، نقش‌ها و سامانه‌ها | معاونت هفت</title>
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=tarhha-shell-20261129-11">
+<link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=20261130-1">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <style>
 .access-catalog .catalog-intro{max-width:1000px;color:#687268;line-height:2}
+.access-catalog .catalog-boundary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0 4px}
+.access-catalog .catalog-boundary>div{padding:12px 14px;border:1px solid #e2e6dc;border-radius:9px;background:#fbfcf9;line-height:1.9;font-size:10px;color:#657064}
+.access-catalog .catalog-boundary b{display:block;color:#526b59;margin-bottom:4px;font-size:11px}
+.access-catalog .catalog-boundary .catalog-reference{border-right:3px solid #8b9d83}
+.access-catalog .catalog-boundary .catalog-exclusion{border-right:3px solid #c0a675}
+@media(max-width:650px){.access-catalog .catalog-boundary{grid-template-columns:1fr}}
 .access-catalog .catalog-action-link{display:inline-flex;align-items:center;padding:9px 12px;border:1px solid #d5ddd2;border-radius:8px;background:#f7f8f4;color:#49604e;font-size:10px;text-decoration:none}.access-catalog .catalog-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
 .access-catalog input{flex:1 1 260px;min-width:0;border:1px solid #dfe5dc;border-radius:8px;padding:10px;background:#fff;color:#435247;font:inherit;font-size:11px}
 .access-catalog button{border:1px solid #d5ddd2;border-radius:8px;background:#fff;color:#49604e;padding:9px 13px;font:inherit;font-size:10px;cursor:pointer}
@@ -37,7 +43,8 @@
 <section class="portal-hero" id="overview">
 <span class="portal-eyebrow">معاونت هفت · مرجع داده‌های حاکمیت دسترسی</span>
 <h1>فهرست مرجع گروه‌های کاربری، نقش‌ها و سامانه‌ها</h1>
-<p class="catalog-intro">این صفحه مرجع دسته‌بندی و مشاهده گروه‌ها، نقش‌ها و دارایی‌های معاونت است. این فهرست نمای مرجع داده‌های گروه‌ها، نقش‌ها و دارایی‌های دیجیتال معاونت است و مبنای شناسه‌گذاری یکپارچه منابع و مجوزها به شمار می‌رود.</p>
+<p class="catalog-intro">این صفحه فرهنگ‌نامه و فهرست مرجعِ فقط‌خواندنیِ گروه‌های کاربری، نقش‌های سازمانی و منابع دیجیتال معاونت است. شناسه‌ها و مشخصات ثبت‌شده در مدیریت اجرایی دسترسی را یکجا نمایش می‌دهد تا سایر بخش‌ها از تعاریف واحد استفاده کنند.</p>
+<div class="catalog-boundary"><div class="catalog-reference"><b>کار این صفحه</b>مشاهده، جست‌وجو، شمارش و دریافت خروجی از فهرست‌های مرجع؛ بررسی شناسه، شرح، دامنه و وضعیت گروه‌ها، نقش‌ها و منابع.</div><div class="catalog-exclusion"><b>خارج از وظیفه این صفحه</b>ایجاد یا ویرایش کاربر، ساخت گروه و نقش، تعریف منبع، انتساب مجوز و تغییر سطح دسترسی انجام نمی‌شود؛ این عملیات فقط در صفحه «تعریف دسترسی» است.</div></div>
 <div class="catalog-counts">
 <div><b id="count-groups">۰</b><span>گروه کاربری مرجع</span></div>
 <div><b id="count-roles">۰</b><span>نقش مرجع</span></div>
@@ -50,7 +57,7 @@
 <div class="page-nav-group"><strong>قواعد استفاده</strong><div><a href="#rules">قواعد شناسه‌گذاری و نگهداری</a><a href="#migration">تطبیق سامانه کاربران فعلی</a><a href="#integration">اتصال به سایر بخش‌ها</a></div></div>
 </nav>
 <section class="portal-section" id="groups">
-<h2>۱. گروه‌های دسترسی</h2><p>این فهرست از گروه‌ها و نقش‌هایی نمایش داده می‌شود که در صفحه «تعریف دسترسی» ثبت شده‌اند.</p>
+<h2>۱. گروه‌های دسترسی</h2><p>این جدول صرفاً نمایشی است و داده‌های گروه را از بانک مشترک مدیریت دسترسی می‌خواند؛ افزودن، ویرایش یا غیرفعال‌سازی گروه در اینجا انجام نمی‌شود.</p>
 <p>عضویت گروهی باید به هویت کاربر و مبنای سازمانی یا مأموریتی او متصل شود. گروه به‌تنهایی مجوز نیست؛ نقش‌های تخصیص‌یافته و دامنه سامانه، تعیین‌کننده مجوز نهایی هستند.</p>
 <div class="catalog-table-wrap"><table><thead><tr><th>شناسه</th><th>عنوان گروه</th><th>خانواده</th><th>نقش پایه پیشنهادی</th><th>مبنای عضویت</th><th>قاعده دامنه</th><th>وضعیت</th></tr></thead><tbody id="groups-body"></tbody></table></div>
 </section>
@@ -78,7 +85,7 @@
 </section>
 <section class="portal-section" id="migration">
 <h2>۵. یکپارچگی مدیریت کاربران و مجوزها</h2>
-<p>مدیریت کاربران، گروه‌ها، نقش‌ها و قواعد دسترسی در یک صفحه اجرایی واحد انجام می‌شود. صفحه مرجع فقط اطلاعات همان بانک مشترک را برای مشاهده و بررسی دسته‌بندی می‌کند؛ بنابراین نیازی به ثبت دوباره گروه یا نقش در این صفحه نیست.</p>
+<p>تمام عملیات نگهداری داده‌های هویت و مجوز در صفحه اجرایی تعریف دسترسی انجام می‌شود. این صفحه هیچ نسخه مستقلی از گروه‌ها و نقش‌ها ایجاد نمی‌کند و فقط داده‌های همان بانک مشترک را نمایش می‌دهد.</p>
 <div class="catalog-note">گروه‌ها، نقش‌ها و منابع باید با شناسه یکتا نگهداری شوند. تغییرات مرجع پس از ثبت در بانک مشترک، در این فهرست بازتاب پیدا می‌کند.</div>
 
 </section>
