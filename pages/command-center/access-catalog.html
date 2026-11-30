@@ -12,7 +12,7 @@
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <style>
 .access-catalog .catalog-intro{max-width:1000px;color:#687268;line-height:2}
-.access-catalog .catalog-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.access-catalog .catalog-action-link{display:inline-flex;align-items:center;padding:9px 12px;border:1px solid #d5ddd2;border-radius:8px;background:#f7f8f4;color:#49604e;font-size:10px;text-decoration:none}.access-catalog .catalog-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
 .access-catalog input{flex:1 1 260px;min-width:0;border:1px solid #dfe5dc;border-radius:8px;padding:10px;background:#fff;color:#435247;font:inherit;font-size:11px}
 .access-catalog button{border:1px solid #d5ddd2;border-radius:8px;background:#fff;color:#49604e;padding:9px 13px;font:inherit;font-size:10px;cursor:pointer}
 .access-catalog .catalog-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
@@ -37,13 +37,13 @@
 <section class="portal-hero" id="overview">
 <span class="portal-eyebrow">معاونت هفت · مرجع داده‌های حاکمیت دسترسی</span>
 <h1>فهرست مرجع گروه‌های کاربری، نقش‌ها و سامانه‌ها</h1>
-<p class="catalog-intro">این صفحه واژه‌نامه و مرجع واحد شناسه‌هاست. گروه‌ها، نقش‌ها و دارایی‌های دیجیتال باید با شناسه ثابت از این فهرست ارجاع داده شوند تا در بانک‌های داده، فرم‌ها، سامانه‌ها و مدیریت کاربران، نام‌گذاری و مفهوم یکسان داشته باشند.</p>
+<p class="catalog-intro">این صفحه مرجع دسته‌بندی و مشاهده گروه‌ها، نقش‌ها و دارایی‌های معاونت است. اطلاعات قابل مدیریت در صفحه «تعریف دسترسی» ثبت می‌شود و همین داده‌ها مبنای تخصیص مجوز به کاربران و منابع خواهد بود.</p>
 <div class="catalog-counts">
 <div><b id="count-groups">۰</b><span>گروه کاربری مرجع</span></div>
 <div><b id="count-roles">۰</b><span>نقش مرجع</span></div>
 <div><b id="count-systems">۰</b><span>سامانه و دارایی شناسایی‌شده</span></div>
 </div>
-<div class="catalog-toolbar"><input id="catalog-search" type="search" placeholder="جست‌وجو در شناسه، عنوان، شرح و دامنه..."><button id="catalog-export" type="button">خروجی JSON فهرست مرجع</button></div>
+<div class="catalog-toolbar"><a class="catalog-action-link" href="access-definition.html">رفتن به تعریف دسترسی و مدیریت کاربران ←</a><input id="catalog-search" type="search" placeholder="جست‌وجو در شناسه، عنوان، شرح و دامنه..."><button id="catalog-export" type="button">خروجی JSON فهرست مرجع</button></div>
 </section>
 <nav class="portal-page-nav" aria-label="بخش‌های فهرست مرجع">
 <div class="page-nav-group"><strong>فهرست‌های مرجع</strong><div><a href="#groups">گروه‌های کاربری</a><a href="#roles">کتابخانه نقش‌ها</a><a href="#systems">فهرست سامانه‌ها</a></div></div>
@@ -94,7 +94,7 @@
 <li><a href="../../users.html">مدیریت کاربران فعلی</a> دارای سازوکار مستقل است؛ اتصال آن به این مرجع و یکسان‌سازی داده‌ها در فاز یکپارچه‌سازی انجام می‌شود.</li>
 </ul>
 </section>
-<footer class="portal-footer">معاونت هفت · مرجع گروه‌های کاربری، نقش‌ها و سامانه‌ها</footer>
+<footer class="portal-footer">معاونت هفت · مرجع گروه‌های کاربری، نقش‌ها و سامانه‌ها · متصل به تعریف دسترسی</footer>
 </main>
 <script src="../../assets/js/center-tarhha-shell.js?v=20261129-13" defer></script>
 <script src="../../assets/js/access-reference-catalog.js?v=20261129-4" defer></script>
