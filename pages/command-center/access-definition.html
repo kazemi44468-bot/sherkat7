@@ -29,17 +29,17 @@
 <a href="#users">کاربران و اعضا</a><a href="#groups">گروه‌های دسترسی</a><a href="#roles">نقش‌ها و اختیارات</a>
 </div></div>
 <div class="page-nav-group"><strong>تخصیص مجوز</strong><div>
-<a href="#grants">قواعد و سطح دسترسی</a><a href="#resources">فهرست منابع</a><a href="#matrix">ماتریس نقش و صفحه</a>
+<a href="#role-matrix">ماتریس عمومی نقش‌ها</a><a href="#grants">قواعد و سطح دسترسی</a><a href="#resources">فهرست منابع</a><a href="#matrix">ماتریس نقش و صفحه</a>
 </div></div>
 <div class="page-nav-group"><strong>کنترل و نگهداری</strong><div>
-<a href="#audit">سوابق تغییرات</a><a href="#settings">تنظیمات و پشتیبان</a>
+<a href="#departments">مدیریت اداره‌ها</a><a href="#audit">سوابق تغییرات</a><a href="#settings">تنظیمات و پشتیبان</a>
 </div></div>
 </nav>
 <div class="am-notice"><b>وضعیت فعلی:</b> اطلاعات این صفحه و نمای مرجع گروه‌ها و نقش‌ها از یک بانک محلی مشترک خوانده می‌شوند. دسترسی صفحات در دوره توسعه آزاد است؛ رمز عبور ذخیره نمی‌شود و احراز هویت امن و همگام‌سازی بین دستگاه‌ها هنوز مستقر نشده است.</div>
 <section class="am-section" id="users">
 <div class="am-section-head"><div><span class="am-kicker">هویت سازمانی</span><h2>کاربران و اعضا</h2><p>تعریف حساب، کد پرسنلی، نام کاربری، سمت، اداره، نقش و عضویت گروهی</p></div><button class="am-btn primary" id="add-user">＋ افزودن کاربر</button></div>
 <div class="am-toolbar"><input id="user-search" type="search" placeholder="جست‌وجوی نام، کد پرسنلی، نام کاربری یا اداره"><select id="user-filter-dept"><option value="">همه اداره‌ها</option></select><select id="user-filter-role"><option value="">همه نقش‌ها</option></select><select id="user-filter-status"><option value="">همه وضعیت‌ها</option><option value="active">فعال</option><option value="inactive">غیرفعال</option></select></div>
-<div class="am-table-wrap"><table class="am-table"><thead><tr><th>کاربر</th><th>کد پرسنلی</th><th>نام کاربری</th><th>نقش</th><th>اداره</th><th>گروه‌ها</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="users-body"></tbody></table></div>
+<div class="am-bulkbar"><label><input type="checkbox" id="select-all-users"> انتخاب همه نتایج</label><select id="bulk-group"><option value="">انتساب به گروه...</option></select><button class="am-btn" id="bulk-assign" type="button">اعمال گروهی</button><span id="selected-count">۰ کاربر انتخاب شده</span></div><div class="am-table-wrap"><table class="am-table"><thead><tr><th>انتخاب</th><th>کاربر</th><th>کد پرسنلی</th><th>نام کاربری</th><th>نقش</th><th>اداره</th><th>گروه‌ها</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="users-body"></tbody></table></div>
 </section>
 <section class="am-section" id="groups">
 <div class="am-section-head"><div><span class="am-kicker">دسته‌بندی اعضا</span><h2>گروه‌های دسترسی</h2><p>گروه‌ها برای اختصاص جمعی مجوز به مجموعه‌ای از کاربران با مأموریت یا حوزه مشترک به‌کار می‌روند.</p></div><button class="am-btn primary" id="add-group">＋ تعریف گروه</button></div>
@@ -49,7 +49,7 @@
 <div class="am-section-head"><div><span class="am-kicker">الگوهای اختیار</span><h2>نقش‌ها و اختیارات سازمانی</h2><p>نقش، بسته‌ای از اختیارات پایه است؛ مجوزهای اختصاصی هر منبع در قواعد دسترسی تعیین می‌شوند.</p></div><button class="am-btn primary" id="add-role">＋ تعریف نقش</button></div>
 <div class="am-card-grid" id="roles-grid"></div>
 </section>
-<section class="am-section" id="grants">
+<section class="am-section" id="role-matrix"><div class="am-section-head"><div><span class="am-kicker">اختیارات پایه نقش‌ها</span><h2>ماتریس عمومی نقش‌ها</h2><p>اختیارات عمومی هر نقش را مستقل از مجوز اختصاصی صفحات و بانک‌ها تعیین کنید.</p></div></div><div class="am-table-wrap"><table class="am-table am-matrix"><thead><tr><th>نقش</th><th>مشاهده</th><th>ثبت</th><th>ویرایش</th><th>حذف</th><th>ارجاع</th><th>تأیید</th><th>خروجی</th><th>کاربران</th><th>ساختار</th><th>پشتیبان</th><th>حساس</th><th>اداره‌ها</th><th>ظاهر</th><th>رویداد</th><th>پرسنل</th><th>صفحات</th><th>بانک‌ها</th><th>فرم‌ها</th><th>گردش‌کار</th><th>گزارش</th><th>چیدمان</th><th>انتقال</th></tr></thead><tbody id="role-matrix-body"></tbody></table></div></section><section class="am-section" id="grants">
 <div class="am-section-head"><div><span class="am-kicker">تخصیص دقیق مجوز</span><h2>قواعد و سطح دسترسی</h2><p>برای کاربر، گروه یا نقش، دامنه اداره، منبع و عملیات مجاز را مشخص کنید.</p></div></div>
 <div class="am-grant-layout"><form id="grant-form" class="am-grant-form"><h3>تعریف قاعده دسترسی</h3><label>دارنده مجوز<select id="grant-subject" required></select></label><label>دامنه سازمانی<select id="grant-dept" required></select></label><label>منبع<select id="grant-resource" required></select></label><label>تاریخ پایان مجوز (اختیاری)<input id="grant-expires" type="date"></label><div class="am-permission-list" id="grant-actions"></div><button class="am-btn primary" type="submit">ثبت / به‌روزرسانی مجوز</button></form><div class="am-grant-list"><div class="am-toolbar"><input id="grant-search" type="search" placeholder="جست‌وجو در قواعد ثبت‌شده"></div><div class="am-table-wrap"><table class="am-table"><thead><tr><th>دارنده</th><th>دامنه</th><th>منبع</th><th>عملیات</th><th>اعتبار</th><th>وضعیت</th><th>مدیریت</th></tr></thead><tbody id="grants-body"></tbody></table></div></div></div>
 </section>
@@ -63,7 +63,7 @@
 <div class="am-toolbar"><label>نقش<select id="matrix-role"></select></label><input id="matrix-search" type="search" placeholder="جست‌وجوی منبع در ماتریس"></div>
 <div class="am-table-wrap"><table class="am-table am-matrix"><thead><tr><th>منبع</th><th>مشاهده</th><th>ثبت</th><th>ویرایش</th><th>حذف</th><th>ارجاع</th><th>تأیید</th><th>خروجی</th></tr></thead><tbody id="matrix-body"></tbody></table></div>
 </section>
-<section class="am-section" id="audit">
+<section class="am-section" id="departments"><div class="am-section-head"><div><span class="am-kicker">ساختار سازمانی</span><h2>مدیریت اداره‌ها</h2><p>تعریف و اصلاح واحدهای سازمانی مورد استفاده در انتساب کاربران و دامنه مجوزها</p></div><button class="am-btn primary" id="add-dept" type="button">＋ افزودن اداره</button></div><div class="am-card-grid" id="departments-grid"></div></section><section class="am-section" id="audit">
 <div class="am-section-head"><div><span class="am-kicker">ردپای مدیریتی</span><h2>سوابق تغییرات</h2><p>ثبت رویدادهای ایجاد، ویرایش، حذف و تغییر مجوز در این مرورگر</p></div><button class="am-btn" id="clear-audit">پاک‌سازی سوابق محلی</button></div>
 <div class="am-audit-list" id="audit-list"></div>
 </section>
