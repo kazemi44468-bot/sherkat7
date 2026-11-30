@@ -347,3 +347,37 @@ body.ops-page.dept1-unified-shell .d1-module-tabs.portal-page-nav{justify-conten
 body.ops-page.dept1-unified-shell .d1-module-tabs .page-nav-group{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:0 10px}
 body.ops-page.dept1-unified-shell .d1-module-tabs .page-nav-group>strong{display:block;color:#59685b;font-size:10px;font-weight:700;line-height:1.6}
 body.ops-page.dept1-unified-shell .d1-module-tabs .page-nav-group>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+
+/* روشن‌سازی کنترل‌ها و فیلترهای چندانتخابی کشویی اداره اول */
+body.ops-page.dept1-unified-shell .dept2-btn:not(.danger),
+body.ops-page.dept1-unified-shell .ot-action-row button,
+body.ops-page.dept1-unified-shell .ot-bulk-tools button:not(.danger),
+body.ops-page.dept1-unified-shell .ot-pagination button,
+body.ops-page.dept1-unified-shell .dept-item-actions button{
+ background:#eaf6f7!important;border:1px solid #d5eaec!important;color:#39777e!important;
+ box-shadow:none!important;font-weight:700;
+}
+body.ops-page.dept1-unified-shell .dept2-btn:not(.danger):hover,
+body.ops-page.dept1-unified-shell .ot-action-row button:hover,
+body.ops-page.dept1-unified-shell .ot-bulk-tools button:not(.danger):hover,
+body.ops-page.dept1-unified-shell .ot-pagination button:hover,
+body.ops-page.dept1-unified-shell .dept-item-actions button:hover{background:#dff0f2!important;border-color:#c5e3e6!important;transform:none!important}
+body.ops-page.dept1-unified-shell .dept2-btn.danger,
+body.ops-page.dept1-unified-shell .ot-bulk-tools button.danger{background:#fbf0ef!important;border-color:#f0dcda!important;color:#9a625c!important;box-shadow:none!important}
+body.ops-page.dept1-unified-shell .ot-filter-panel{position:relative;z-index:5;overflow:visible}
+body.ops-page.dept1-unified-shell .ot-filter-grid .ot-filter-field{display:flex;flex-direction:column;gap:5px;min-width:0;color:#405045;font-size:10px;font-weight:700}
+body.ops-page.dept1-unified-shell .ot-filter-caption{display:block;color:#405045;font-size:10px;font-weight:700}
+body.ops-page.dept1-unified-shell .ot-native-multiselect{display:none!important}
+body.ops-page.dept1-unified-shell .ot-multiselect{position:relative;z-index:4;min-width:0}
+body.ops-page.dept1-unified-shell .ot-multiselect.is-open{z-index:100}
+body.ops-page.dept1-unified-shell .ot-multiselect-trigger{width:100%;min-height:35px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border:1px solid #dfe7e7;border-radius:8px;background:#fff;color:#425b60;font:inherit;font-size:10px;text-align:right;cursor:pointer}
+body.ops-page.dept1-unified-shell .ot-multiselect-trigger:after{content:"⌄";color:#6b9da2;font-size:13px}
+body.ops-page.dept1-unified-shell .ot-multiselect-menu{position:absolute;top:calc(100% + 5px);inset-inline:0;z-index:1001;max-height:270px;overflow:auto;padding:8px;border:1px solid #dce9e9;border-radius:9px;background:#fff;box-shadow:0 8px 22px rgba(43,75,78,.12)}
+body.ops-page.dept1-unified-shell .ot-multiselect-menu[hidden]{display:none!important}
+body.ops-page.dept1-unified-shell .ot-multiselect-search{width:100%;min-height:32px;margin-bottom:7px;padding:6px 9px;border:1px solid #e1e9e9;border-radius:7px;background:#fbfdfd;color:#354c50;font:inherit;font-size:10px}
+body.ops-page.dept1-unified-shell .ot-multiselect-options{display:grid;gap:2px}
+body.ops-page.dept1-unified-shell .ot-multiselect-option{display:flex;align-items:center;gap:8px;padding:7px 6px;border-radius:6px;color:#46585a;font-size:10px;font-weight:500;cursor:pointer}
+body.ops-page.dept1-unified-shell .ot-multiselect-option:hover{background:#f1f8f8}
+body.ops-page.dept1-unified-shell .ot-multiselect-option[hidden]{display:none!important}
+body.ops-page.dept1-unified-shell .ot-multiselect-option input{width:14px;height:14px;margin:0;accent-color:#78aeb2}
+@media(max-width:700px){body.ops-page.dept1-unified-shell .ot-multiselect-menu{max-height:220px}}
