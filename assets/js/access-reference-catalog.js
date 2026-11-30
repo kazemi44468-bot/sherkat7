@@ -13,5 +13,5 @@ $('systems-body').innerHTML=db.resources.filter(match).map(r=>'<tr><td><code>'+e
 $('catalog-search')?.addEventListener('input',render);
 $('catalog-export')?.addEventListener('click',()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sherkat7-access-catalog.json';a.click();URL.revokeObjectURL(url)});
 window.addEventListener('storage',e=>{if(e.key===KEY){read();render()}});
-read();render();
+read();render();fetch('../../assets/data/access-resources.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(x=>{if(x?.resources){const manual=db.resources.filter(r=>!r.auto);const automatic=x.resources.map(r=>({...r,auto:true}));const ids=new Set(automatic.map(r=>r.id));db.resources=[...automatic,...manual.filter(r=>!ids.has(r.id))];render()}}).catch(()=>{});
 })();
