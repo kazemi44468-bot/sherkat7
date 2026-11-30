@@ -1332,3 +1332,22 @@ body.ops-page.dept1-unified-shell :is(#lv-filter-section,#lv-register-section,#l
  body.ops-page.dept1-unified-shell .dept-local-page-nav{top:116px!important}
  body.ops-page.dept1-unified-shell main :is(.hr-summary-grid,.hr-module-grid,.finance-ratio-grid,.finance-share-grid,.report-grid,.report-grid-expanded,.analytics-grid,.service-hub-grid,.local-data-grid){grid-template-columns:1fr!important}
 }
+
+/* Correct descendant targeting for the shared introduction typography */
+body.ops-page.dept1-unified-shell :is(.ops-intro,.department-intro,.survey-hero,.dept2-page-head) h1,
+body.ops-page.dept1-unified-shell .survey-hero-content h1,
+body.ops-page.dept1-unified-shell .lv-hero-copy h1{
+ margin:0 0 5px!important;color:#365b5c!important;
+ font-size:clamp(19px,2vw,23px)!important;font-weight:800!important;line-height:1.65!important;
+}
+body.ops-page.dept1-unified-shell :is(.ops-intro,.department-intro,.survey-hero,.dept2-page-head) p,
+body.ops-page.dept1-unified-shell .survey-hero-content p,
+body.ops-page.dept1-unified-shell .lv-hero-copy p{
+ max-width:820px!important;margin:0!important;color:#718889!important;font-size:10.5px!important;line-height:2!important;
+}
+body.ops-page.dept1-unified-shell :is(.ops-intro,.department-intro,.dept2-page-head) :is(.eyebrow,.dept2-kicker),
+body.ops-page.dept1-unified-shell .survey-hero-content>span,
+body.ops-page.dept1-unified-shell .lv-hero-eyebrow{
+ display:inline-flex!important;align-items:center!important;gap:6px!important;
+ margin-bottom:5px!important;color:#6b9998!important;font-size:9.5px!important;font-weight:700!important;
+}
