@@ -26,8 +26,7 @@ if(header){
  document.addEventListener("keydown",e=>{if(e.key==="Escape"){panel.hidden=true;profile.setAttribute("aria-expanded","false")}});
 }
 if(!main)return;
-main.id="dept-page-top";
-const intro=$(".department-intro,.ops-intro",main);if(intro&&!intro.id)intro.id="dept-page-top";
+const intro=$(".department-intro,.ops-intro",main);if(intro)intro.id="dept-page-top";else main.id="dept-page-top";
 const footer=$(".ops-footer",main);if(footer){footer.innerHTML='<span>شرکت هفت <small>·</small> معاونت ۷</span><a href="../index.html">صفحه نخست</a>';footer.classList.add("dept-minimal-footer")}
 function makeSidebar(groups){
  const aside=document.createElement("aside");aside.className="dept-shared-sidebar";aside.setAttribute("aria-label","منوی کاربردی اداره");
