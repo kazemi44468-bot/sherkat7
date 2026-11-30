@@ -4,7 +4,7 @@ const path=location.pathname,match=path.match(/department-(\d+)/),num=match?Numb
 if(!num)return;
 const names={1:"اداره اداری و پشتیبانی",2:"اداره تحقیق و توسعه",3:"اداره پارکبان و معبربانان",4:"اداره تأسیسات فنی و امور نگهداری",5:"اداره پنجم",6:"اداره فاوا و خدمات فنی",7:"اداره جمع‌آوری و بازیافت پسماند",8:"اداره بازرسی و تحقیقات محلی"};
 const title=names[num]||"اداره معاونت هفت";
-const header=$(".ops-header"),main=$(".ops-main");
+const header=$(".ops-header"),main=$(".ops-main,.d1-app-layout,.dept2-layout");
 if(header){
  const brand=$(".ops-brand",header);
  if(brand){brand.href="../index.html";brand.setAttribute("aria-label","بازگشت به صفحه نخست شرکت هفت");brand.innerHTML='<img class="ops-logo" src="../assets/images/iran-flag.svg" alt="پرچم ایران"><span><b>معاونت ۷</b><small>شرکت هفت</small></span>'}
