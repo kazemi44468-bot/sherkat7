@@ -210,7 +210,7 @@ function renderOvertimeWorkspace(){
   }
   localStorage.setItem(seedKey,"1");
  }
- let periodMode="month",selectedYear=String(currentYear),selectedMonth=String(currentMonth),selectedDept="all",selectedStatus="all",query="",selectedIds=new Set();
+ const uiState=window.__dept1OvertimeState||{};let periodMode=uiState.periodMode||"month",selectedYear=uiState.selectedYear||String(currentYear),selectedMonth=uiState.selectedMonth||String(currentMonth),selectedDept=uiState.selectedDept||"all",selectedStatus=uiState.selectedStatus||"all",query=uiState.query||"",selectedIds=new Set();const persistUi=()=>{window.__dept1OvertimeState={periodMode,selectedYear,selectedMonth,selectedDept,selectedStatus,query}};
  const deptOptions=depts.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.code?d.code+" · ":"")+esc(d.name)+'</option>').join("");
  const yearOptions=[currentYear-2,currentYear-1,currentYear,currentYear+1].map(y=>'<option value="'+y+'" '+(String(y)===selectedYear?"selected":"")+'>'+fa(y)+'</option>').join("");
  const statusOptions=["پیش‌نویس","در انتظار تأیید","تأییدشده","ردشده","پرداخت‌شده"];
@@ -254,7 +254,7 @@ function renderOvertimeWorkspace(){
   tableHost.querySelectorAll("[data-ot-delete]").forEach(el=>el.onclick=()=>{if(confirm("رکورد اضافه‌کاری این فرد حذف شود؟")){rows=rows.filter(x=>x.id!==el.dataset.otDelete);write("overtime",rows);selectedIds.delete(el.dataset.otDelete);renderOvertimeWorkspace()}});
   const all=$("#ot-select-all",main);if(all)all.onchange=()=>{list.forEach(x=>all.checked?selectedIds.add(x.id):selectedIds.delete(x.id));drawTable()};
  }
- function refresh(){renderOvertimeWorkspace()}
+ function refresh(){persistUi();renderOvertimeWorkspace()}
  function openSingle(record){
   const d=record?record.departmentId:(selectedDept==="all"?(currentStaff()[0]?.dept||""):selectedDept);
   const staff=allStaff.filter(p=>p.dept===d);
