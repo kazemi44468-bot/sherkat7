@@ -192,7 +192,7 @@ function buildLocalPageNavigation(){
   const headings=$("h2",main).filter(h=>{
    const text=h.textContent.trim();
    return text&&!h.closest("[hidden]")&&!h.closest(".profile-result")&&!h.closest("#workArea")&&!h.closest(".mission-tabs")&&!h.closest(".ops-footer");
-  }).slice(0,8);
+  }).slice(0,12);
   if(!headings.length)return;
   nav=document.createElement("nav");nav.className="portal-page-nav generated-page-nav";
   nav.setAttribute("aria-label","بخش‌های همین صفحه");
