@@ -297,3 +297,9 @@ body.ops-page.dept1-unified-shell .ot-pagination{display:flex;align-items:center
 body.ops-page.dept1-unified-shell .ot-pagination button:disabled{opacity:.4;cursor:not-allowed}
 body.ops-page.dept1-unified-shell .ot-entry-choice{display:flex;gap:10px;flex-wrap:wrap;padding:16px 0}
 body.ops-page.dept1-unified-shell [data-hr-view][hidden]{display:none!important}
+
+/* Keep registration actions in the dedicated top tab, not duplicated in the archive toolbar */
+body.ops-page.dept1-unified-shell .ot-action-row #ot-single-new,
+body.ops-page.dept1-unified-shell .ot-action-row #ot-bulk-new,
+body.ops-page.dept1-unified-shell .ot-action-row #lv-new,
+body.ops-page.dept1-unified-shell .ot-action-row #lv-bulk{display:none!important}
