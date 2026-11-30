@@ -18,6 +18,14 @@
 .am-responsibility-boundary b{display:block;color:#526b59;font-size:12px;margin-bottom:5px}
 .am-responsibility-boundary p{margin:0;color:#687268;font-size:10px;line-height:2}
 @media(max-width:650px){.am-responsibility-boundary{grid-template-columns:1fr}}
+.access-management-page .am-policy-check{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end}
+.access-management-page .am-policy-check label{display:grid;gap:5px;color:#667367;font-size:10px}
+.access-management-page .am-policy-check select{min-width:0;min-height:36px;padding:7px 9px;border:1px solid #dfe5dc;border-radius:8px;background:#fff;color:#435247;font:inherit;font-size:10px}
+.access-management-page .am-policy-result{margin-top:10px;padding:11px 13px;border:1px solid #dfe8e7;border-radius:8px;background:#f6faf9;color:#64787a;font-size:10px;line-height:2}
+.access-management-page .am-policy-result[data-state=allowed]{background:#eef7f2;border-color:#d8e9df;color:#50735d}
+.access-management-page .am-policy-result[data-state=denied],.access-management-page .am-policy-result[data-state=error]{background:#fbf4f2;border-color:#efdfdc;color:#956c65}
+@media(max-width:760px){.access-management-page .am-policy-check{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.access-management-page .am-policy-check{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="sp-main access-management-page" data-sidebar-page="access-definition">
@@ -38,7 +46,7 @@
 <a href="#users">کاربران و اعضا</a><a href="#groups">گروه‌های دسترسی</a><a href="#roles">نقش‌ها و اختیارات</a>
 </div></div>
 <div class="page-nav-group"><strong>تخصیص مجوز</strong><div>
-<a href="#role-matrix">ماتریس عمومی نقش‌ها</a><a href="#grants">قواعد و سطح دسترسی</a><a href="#resources">فهرست منابع</a><a href="#matrix">ماتریس نقش و صفحه</a>
+<a href="#role-matrix">ماتریس عمومی نقش‌ها</a><a href="#grants">قواعد و سطح دسترسی</a><a href="#resources">فهرست منابع</a><a href="#matrix">ماتریس نقش و صفحه</a><a href="#policy-check">آزمایش مجوز</a>
 </div></div>
 <div class="page-nav-group"><strong>کنترل و نگهداری</strong><div>
 <a href="#departments">مدیریت اداره‌ها</a><a href="#audit">سوابق تغییرات</a><a href="#settings">تنظیمات و پشتیبان</a>
@@ -76,6 +84,17 @@
 <div class="am-toolbar"><label>نقش<select id="matrix-role"></select></label><input id="matrix-search" type="search" placeholder="جست‌وجوی منبع در ماتریس"></div>
 <div class="am-table-wrap"><table class="am-table am-matrix"><thead><tr><th>منبع</th><th>مشاهده</th><th>ثبت</th><th>ویرایش</th><th>حذف</th><th>ارجاع</th><th>تأیید</th><th>خروجی</th></tr></thead><tbody id="matrix-body"></tbody></table></div>
 </section>
+<section class="am-section" id="policy-check">
+<div class="am-section-head"><div><span class="am-kicker">کنترل پیش از بهره‌برداری</span><h2>آزمایش و ارزیابی مجوز</h2><p>قواعد ثبت‌شده را برای یک کاربر، اداره، منبع و عملیات مشخص ارزیابی کنید؛ نتیجه این بخش شبیه‌سازی سیاست است و جایگزین احراز هویت یا کنترل سمت سرور نیست.</p></div></div>
+<div class="am-policy-check">
+<label>کاربر<select id="policy-user"></select></label>
+<label>اداره مورد بررسی<select id="policy-dept"></select></label>
+<label>صفحه / سامانه / بانک<select id="policy-resource"></select></label>
+<label>عملیات<select id="policy-action"></select></label>
+<button class="am-btn primary" type="button" id="policy-evaluate">ارزیابی مجوز</button>
+</div>
+<div class="am-policy-result" id="policy-result" role="status" data-state="idle">برای مشاهده نتیجه، مشخصات را انتخاب و ارزیابی را اجرا کنید.</div>
+</section>
 <section class="am-section" id="departments"><div class="am-section-head"><div><span class="am-kicker">ساختار سازمانی</span><h2>مدیریت اداره‌ها</h2><p>تعریف و اصلاح واحدهای سازمانی مورد استفاده در انتساب کاربران و دامنه مجوزها</p></div><button class="am-btn primary" id="add-dept" type="button">＋ افزودن اداره</button></div><div class="am-card-grid" id="departments-grid"></div></section><section class="am-section" id="audit">
 <div class="am-section-head"><div><span class="am-kicker">ردپای مدیریتی</span><h2>سوابق تغییرات</h2><p>ثبت رویدادهای ایجاد، ویرایش، حذف و تغییر مجوز در این مرورگر</p></div><button class="am-btn" id="clear-audit">پاک‌سازی سوابق محلی</button></div>
 <div class="am-audit-list" id="audit-list"></div>
@@ -88,6 +107,7 @@
 <footer class="portal-footer"><span>معاونت هفت · مرکز راهبرد و راهبری معاونت هفت · مرکز جامع دسترسی‌ها</span><a href="access-center.html">بازگشت به مرکز جامع دسترسی‌ها ↑</a></footer>
 </main>
 <div class="am-modal" id="editor" hidden><div class="am-dialog"><div class="am-dialog-head"><b id="editor-title">تعریف</b><button class="am-btn" type="button" id="close-editor">بستن</button></div><form id="editor-form"><div id="editor-fields" class="am-form-grid"></div><div class="am-actions"><button class="am-btn primary" type="submit">ذخیره</button><button class="am-btn" type="button" id="cancel-editor">انصراف</button></div></form></div></div>
-<script src="../../assets/js/access-management.js?v=20261130-9"></script>
+<script src="../../assets/js/access-management.js?v=20261130-10"></script>
+<script src="../../assets/js/access-control.js?v=20261130-3"></script>
 <script src="../../assets/js/center-tarhha-shell.js?v=20261130-14" defer></script>
 </body></html>
