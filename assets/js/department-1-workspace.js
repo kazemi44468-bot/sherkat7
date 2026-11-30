@@ -138,18 +138,25 @@ function renderOverview(){
  const areaCards=areas.map((g,i)=>{
   const count=g.items.reduce((sum,id)=>sum+read(id).length,0);
   const first=g.items.find(id=>modules.some(m=>m.id===id))||g.items[0];
-  return '<a class="d1-area-card" href="'+href(first)+'"><span class="d1-area-index">'+String(i+1).padStart(2,"0").replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d])+'</span><span class="d1-area-copy"><b>'+g.label+'</b><small>'+g.items.length.toLocaleString("fa-IR")+' زیرسامانه و بانک اطلاعاتی</small></span><span class="d1-area-count">'+fa(count)+'</span><span class="d1-area-arrow">←</span></a>';
+  return '<a class="dept2-module-card" href="'+href(first)+'"><div class="dept2-card-top"><span class="dept2-card-index">'+String(i+1).padStart(2,"0").replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d])+'</span><span class="dept2-card-count">'+fa(count)+' پرونده</span></div><b>'+g.label+'</b><p>'+g.items.length.toLocaleString("fa-IR")+' زیرسامانه و بانک اطلاعاتی برای ثبت، پیگیری و گزارش‌گیری</p><div class="dept2-card-bottom"><span>ورود به حوزه</span><span>مشاهده ←</span></div></a>';
  }).join("");
- main.innerHTML='<div class="d1-dashboard">'+
- '<section class="d1-dashboard-hero"><div class="d1-hero-copy"><span class="d1-hero-kicker">معاونت ۷ · پورتال تخصصی اداره یکم</span><h1>اداره اداری و پشتیبانی</h1><p>راهبری منابع انسانی، امور مالی، ناوگان، اموال و خدمات پشتیبانی در یک محیط کاری یکپارچه</p><div class="d1-hero-actions"><a href="'+href("personnel")+'">پرونده‌های کارکنان</a><a href="'+href("reports")+'">مشاهده گزارش‌ها</a></div></div><div class="d1-hero-mark"><b>۰۱</b><span>اداره یکم</span><small>شرکت هفت</small></div></section>'+
- '<section class="d1-dashboard-metrics" aria-label="خلاصه وضعیت اداره">'+
- '<article><span>کل پرونده‌های ثبت‌شده</span><b>'+fa(records.length)+'</b><small>در بانک‌های این اداره</small></article>'+
- '<article><span>موارد نیازمند پیگیری</span><b>'+fa(open)+'</b><small>براساس وضعیت پرونده‌ها</small></article>'+
- '<article><span>وسایل نقلیه ثبت‌شده</span><b>'+fa(totalVehicles)+'</b><small>خودرو و موتورسیکلت</small></article>'+
- '<article><span>اموال و تجهیزات</span><b>'+fa(assets)+'</b><small>اقلام ثبت‌شده</small></article></section>'+
- '<section class="d1-dashboard-section"><div class="d1-dashboard-section-head"><div><span>ساختار عملیاتی</span><h2>حوزه‌های مدیریتی اداره</h2><p>برای ورود به بانک‌ها و ابزارهای هر حوزه، بخش موردنظر را انتخاب کنید.</p></div><small>۹ حوزه تخصصی</small></div><div class="d1-area-grid">'+areaCards+'</div></section>'+
- '<section class="d1-dashboard-bottom"><article class="d1-overview-panel"><div class="d1-overview-panel-head"><div><span>آخرین فعالیت‌ها</span><h2>پرونده‌های اخیر</h2></div><a href="'+href("reports")+'">گزارش کامل ←</a></div><div class="d1-recent-list">'+(recent.length?recent.map(r=>'<div class="d1-recent-row"><div><b>'+esc(r.title||r.subject||r.orderNo||r.plate||r._module)+'</b><small>'+esc(r._module)+'</small></div><span class="d1-recent-status">'+esc(r.status||"ثبت‌شده")+'</span><time>'+esc(r.date||r.issueDate||r.createdAt||"—")+'</time></div>').join(""):'<div class="d1-empty-state">هنوز پرونده‌ای در بانک‌های این اداره ثبت نشده است.</div>')+'</div></article>'+
- '<aside class="d1-overview-panel d1-overview-note"><span>وضعیت داده‌ها</span><h2>محیط کاری اداره یکم</h2><p>اطلاعات این داشبورد از بانک‌های ثبت‌شده در همین مرورگر خوانده می‌شود.</p><div><b>'+fa(areas.length)+'</b><small>حوزه مدیریتی</small></div><div><b>'+fa(modules.filter(m=>m.fields||m.kind==="link"||m.kind==="missionBank").length)+'</b><small>بخش و بانک اطلاعاتی</small></div></aside></section></div>';
+ main.innerHTML='<div class="d1-dashboard dept1-overview">'+
+ '<div class="dept2-page-head" id="dept1-overview-head"><div><span class="dept2-kicker">معاونت ۷ · اداره یکم</span><h1>اداره اداری و پشتیبانی</h1><p>راهبری یکپارچه منابع انسانی، امور مالی، ناوگان، اموال، مأموریت‌ها و خدمات پشتیبانی</p></div><span class="dept2-status">فعال</span></div>'+
+ '<div class="dept2-stat-grid" id="dept1-overview-metrics">'+
+ stat("کل پرونده‌های ثبت‌شده",records.length,"در بانک‌های اداره")+
+ stat("موارد نیازمند پیگیری",open,"بر اساس وضعیت پرونده‌ها")+
+ stat("وسایل نقلیه ثبت‌شده",totalVehicles,"خودرو و موتورسیکلت")+
+ stat("اموال و تجهیزات",assets,"اقلام ثبت‌شده")+'</div>'+
+ '<div class="dept2-section-head" id="dept1-overview-areas"><div><span class="dept2-kicker">ساختار عملیاتی</span><h2>حوزه‌های مدیریتی اداره</h2><p>برای ورود به بانک‌ها و ابزارهای هر حوزه، بخش موردنظر را انتخاب کنید.</p></div><span class="dept2-subtle">۹ حوزه تخصصی</span></div>'+
+ '<div class="dept2-module-grid">'+areaCards+'</div>'+
+ '<section class="dept2-panel" id="dept1-overview-recent"><div class="dept2-section-head"><div><span class="dept2-kicker">سوابق اجرایی</span><h2>آخرین فعالیت‌ها و پرونده‌های ثبت‌شده</h2><p>آخرین موارد ثبت‌شده در بانک‌های عملیاتی اداره</p></div><a class="dept2-btn small" href="'+href("reports")+'">گزارش کامل</a></div>'+
+ '<div class="dept2-recent-list">'+(recent.length?recent.map(r=>'<div class="dept2-recent-row"><div><b>'+esc(r.title||r.subject||r.orderNo||r.plate||r._module)+'</b><small>'+esc(r._module)+'</small></div><time>'+esc(r.date||r.issueDate||r.createdAt||"—")+'</time><span class="dept2-status">'+esc(r.status||"ثبت‌شده")+'</span></div>').join(""):'<div class="dept2-empty">هنوز پرونده‌ای در بانک‌های این اداره ثبت نشده است.</div>')+'</div></section>'+
+ '<section class="dept2-panel" id="dept1-overview-data"><div class="dept2-section-head"><div><span class="dept2-kicker">پایش بانک‌های اطلاعاتی</span><h2>وضعیت ساختار داده‌ها</h2></div></div><div class="dept2-stat-grid">'+
+ stat("حوزه‌های مدیریتی",areas.length,"حوزه عملیاتی")+
+ stat("بخش‌ها و بانک‌ها",modules.filter(m=>m.fields||m.kind==="link"||m.kind==="missionBank").length,"زیرسامانه‌های تعریف‌شده")+
+ stat("پرونده‌های ناوگان",read("vehicles").length,"خودرو و موتورسیکلت")+
+ stat("پرونده‌های اموال",read("assets").length,"دارایی‌های ثبت‌شده")+
+ '</div></section></div>';
 }
 function fieldHtml(f,r){const [name,label,type]=f,v=esc(r[name]||"");if(type==="textarea")return '<label class="wide">'+label+'<textarea name="'+name+'" rows="3">'+v+'</textarea></label>';if(type.startsWith("select:"))return '<label>'+label+'<select name="'+name+'">'+type.slice(7).split("|").map(x=>'<option '+(v===x?"selected":"")+'>'+x+'</option>').join("")+'</select></label>';if(type==="status")return '<label>'+label+'<select name="'+name+'">'+["ثبت اولیه","در انتظار بررسی","در انتظار تأیید","در حال اجرا","تأییدشده","ابلاغ‌شده","پرداخت‌شده","تسویه‌شده","تکمیل‌شده","مختومه","متوقف"].map(x=>'<option '+(v===x?"selected":"")+'>'+x+'</option>').join("")+'</select></label>';return '<label>'+label+'<input name="'+name+'" type="'+(type==="number"?"number":"text")+'" value="'+v+'" '+(name==="personCode"?"inputmode=\"numeric\"":"")+'></label>'}
 let missionStorePromise=null;
