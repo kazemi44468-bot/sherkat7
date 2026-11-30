@@ -10,7 +10,7 @@ if(header){
  if(brand){brand.href="../index.html";brand.setAttribute("aria-label","بازگشت به صفحه نخست معاونت هفت");brand.innerHTML='<img class="ops-logo" src="../assets/images/iran-flag.svg" alt="پرچم ایران"><span><b>معاونت ۷</b><small>شرکت هفت</small></span>'}
  let nav=$(".ops-nav",header);
  if(!nav){nav=document.createElement("nav");nav.className="ops-nav dept-global-nav";header.querySelector(".ops-header-inner")?.append(nav)}
- nav.className="ops-nav dept-global-nav";nav.setAttribute("aria-label","ناوبری اصلی");nav.innerHTML='<a href="../index.html">صفحه نخست</a><a href="#dept-page-top">نمای اداره</a>';
+ nav.className="ops-nav dept-global-nav dept1-page-nav";nav.setAttribute("aria-label","بخش‌های همین صفحه");nav.innerHTML="";
  const clock=$(".ops-clock",header);if(clock)clock.remove();
  const profile=document.createElement("button");profile.type="button";profile.className="dept-profile-trigger";profile.setAttribute("aria-label","نمایش پروفایل و سطح دسترسی");profile.setAttribute("aria-expanded","false");profile.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20c.7-3.5 3.1-5.3 7.2-5.3s6.5 1.8 7.2 5.3"></path></svg>';
  header.querySelector(".ops-header-inner")?.append(profile);
@@ -49,37 +49,136 @@ if(header){
 if(!main)return;
 const intro=$(".department-intro,.ops-intro",main);if(intro)intro.id="dept-page-top";else main.id="dept-page-top";
 const footer=$(".ops-footer",main);if(footer){footer.innerHTML='<span>شرکت هفت <small>·</small> معاونت ۷</span><a href="../index.html">صفحه نخست</a>';footer.classList.add("dept-minimal-footer")}
-function makeSidebar(groups){
- const aside=document.createElement("aside");aside.className="dept-shared-sidebar";aside.setAttribute("aria-label","منوی کاربردی اداره");
- aside.innerHTML='<div class="dept-side-head"><span class="dept-side-mark">'+String(num).padStart(2,"0").replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d])+'</span><div><b>'+title+'</b><small>منوی عملیاتی اداره</small></div><button type="button" class="dept-side-toggle" aria-label="جمع یا بازکردن منو" aria-expanded="true">‹</button></div><a class="dept-side-home" href="#dept-page-top">نمای کلی اداره</a><nav class="dept-side-nav"></nav>';
- const nav=$(".dept-side-nav",aside);
- groups.forEach((g,i)=>{const box=document.createElement("details");box.className="dept-side-group";box.open=i===0;const summary=document.createElement("summary");summary.innerHTML='<span>'+g.label+'</span><i>⌄</i>';box.append(summary);const sub=document.createElement("div");sub.className="dept-side-sub";g.items.forEach(item=>{const a=document.createElement("a");a.href=item.href;a.textContent=item.label;sub.append(a)});box.append(sub);nav.append(box)});
- const toggle=$(".dept-side-toggle",aside);toggle.addEventListener("click",()=>{const compact=aside.classList.toggle("is-compact");toggle.setAttribute("aria-expanded",String(!compact))});
+
+function pageUrl(file){return new URL(file,location.href).href}
+function moduleUrl(id){return pageUrl("department-1.html?module="+encodeURIComponent(id))}
+const sideGroups=[
+ {id:"hr",label:"مدیریت منابع انسانی",icon:"♙",children:[
+  ["بانک پرسنل و پرونده فردی","personnel-profile.html"],["نمای کل سرمایه انسانی","workforce.html"],["خدمات رفاهی کارکنان","welfare-center.html"],["مشارکت سازمانی","participation.html?dept=1"],
+  ...[["حضور و غیاب و کارکرد","attendance"],["مدیریت مرخصی‌ها","leave"],["مدیریت اضافه‌کار","overtime"],["کارانه و پاداش","bonus"],["احکام کارکنان","orders"],["ارزیابی عملکرد","evaluation"],["آموزش و توانمندسازی","training"]].map(x=>[x[0],"department-1.html?module="+x[1]])
+ ]},
+ {id:"finance",label:"امور مالی و اعتبارات",icon:"▤",children:[
+  ["داشبورد مدیریت مالی","finance-management.html"],
+  ...[["هزینه‌ها و اسناد مالی","expenses"],["بودجه و اعتبارات","budget"],["پرداخت‌ها و تسویه‌حساب","settlements"]].map(x=>[x[0],"department-1.html?module="+x[1]])
+ ]},
+ {id:"fleet",label:"مدیریت ناوگان و خودرو",icon:"▣",children:[
+  ...[["داشبورد مدیریتی ناوگان","fleet-overview"],["بانک خودرو و موتورسیکلت","vehicles"],["درخواست و تخصیص خودرو","vehicle-requests"],["تحویل و تحول خودرو","vehicle-handover"],["مدارک، ایمنی و سررسیدها","vehicle-checklist"],["دفتر سرویس و تعمیرات","vehicle-maintenance"],["سوخت و مصرف","vehicle-fuel"],["کارکرد و پیمایش","vehicle-usage"],["حوادث و خسارات","vehicle-incidents"],["هزینه‌ها و نرخ‌های مرجع","vehicle-costs"],["استهلاک ناوگان","vehicle-depreciation"],["گزارش‌های مدیریتی ناوگان","vehicle-reports"],["تعمیرگاه‌ها و تأمین‌کنندگان","vehicle-people"],["تنظیمات ناوگان","vehicle-settings"]].map(x=>[x[0],"department-1.html?module="+x[1]])
+ ]},
+ {id:"assets",label:"اموال و تجهیزات",icon:"▦",children:[
+  ...[["بانک اموال و دارایی‌ها","assets"],["تحویل و انتقال اموال","asset-transfer"],["تعمیرات و اموال‌گردانی","asset-repair"]].map(x=>[x[0],"department-1.html?module="+x[1]])
+ ]},
+ {id:"missions",label:"مأموریت‌ها و اعزام",icon:"➤",children:[
+  ["بانک مأموریت‌ها","mission-bank.html"],["ثبت و مدیریت مأموریت","mission-create.html"],["گزارش و تسویه مأموریت","mission-reports.html"],["مدیریت داده‌های محلی","mission-sync.html"]
+ ]},
+ {id:"support",label:"خدمات و پشتیبانی اداری",icon:"◇",children:[
+  ...[["درخواست‌های پشتیبانی","support"],["خرید و تدارکات","procurement"],["قراردادها و پیمانکاران","contracts"]].map(x=>[x[0],"department-1.html?module="+x[1]])
+ ]},
+ {id:"correspondence",label:"دبیرخانه و مکاتبات",icon:"✉",children:[
+  ...[["بانک مکاتبات","correspondence"],["ارجاعات و پیگیری","referrals"]].map(x=>[x[0],"department-1.html?module="+x[1]])
+ ]},
+ {id:"reports",label:"گزارش‌ها و نظارت",icon:"▥",children:[
+  ["گزارش‌های تلفیقی اداره","department-reports.html?dept=1"],["گزارش‌های داخلی اداره","department-1.html?module=reports"]
+ ]}
+];
+function currentUrlMatch(raw){
+ const target=new URL(raw,location.href),here=new URL(location.href);
+ if(target.pathname!==here.pathname)return false;
+ const tm=target.searchParams.get("module"),hm=here.searchParams.get("module");
+ if(tm!==null||hm!==null)return tm===hm;
+ const td=target.searchParams.get("dept"),hd=here.searchParams.get("dept");
+ return td===null||td===hd;
+}
+function makeDepartmentOneSidebar(){
+ const aside=document.createElement("aside");
+ aside.className="dept2-sidebar menu-expanded dept1-sidebar";
+ aside.setAttribute("aria-label","منوی عملیاتی اداره اول");
+ const faNum="۰۱";
+ let html='<button class="d2-menu-toggle" type="button" aria-label="جمع یا باز کردن منو" aria-expanded="true"><span></span><span></span><span></span></button>'+
+ '<div class="d2-side-brand"><span class="d2-brand-mark">'+faNum+'</span><div class="d2-brand-text"><b>اداری و پشتیبانی</b><small>معاونت ۷ · اداره یکم</small></div></div>'+
+ '<nav class="d2-side-nav" aria-label="بخش‌های اداره">'+
+ '<div class="d2-nav-group"><div class="d2-nav-row"><a class="d2-nav-link" href="'+pageUrl("../dashboard.html")+'"><span class="d2-nav-icon">⌂</span><span class="d2-nav-label">معاونت ۷</span></a></div></div>'+
+ '<div class="d2-nav-group dept1-home-group"><div class="d2-nav-row"><a class="d2-nav-link" href="'+pageUrl("department-1.html")+'"><span class="d2-nav-icon">۰۱</span><span class="d2-nav-label">داشبورد مدیریتی اداره</span></a></div></div>';
+ sideGroups.forEach(g=>{
+  const active=g.children.some(x=>currentUrlMatch(x[1]));
+  html+='<div class="d2-nav-group '+(active?"is-active has-open":"")+'"><div class="d2-nav-row"><a class="d2-nav-link" href="#" data-branch="true" aria-expanded="'+active+'" title="'+g.label+'"><span class="d2-nav-icon">'+g.icon+'</span><span class="d2-nav-label">'+g.label+'</span></a></div><div class="d2-nav-sub '+(active?"is-open":"")+'">';
+  g.children.forEach(x=>html+='<a class="d2-nav-sub-link '+(currentUrlMatch(x[1])?"active":"")+'" href="'+pageUrl(x[1])+'">'+x[0]+'</a>');
+  html+='</div></div>';
+ });
+ html+='<div class="d2-nav-group"><div class="d2-nav-row"><a class="d2-nav-link" href="'+pageUrl("../dashboard.html")+'"><span class="d2-nav-icon">↩</span><span class="d2-nav-label">بازگشت به درگاه معاونت</span></a></div></div></nav>';
+ aside.innerHTML=html;
+ const toggle=$(".d2-menu-toggle",aside);
+ toggle.addEventListener("click",()=>{
+  const expanded=!aside.classList.contains("menu-expanded");
+  aside.classList.toggle("menu-expanded",expanded);
+  aside.classList.toggle("menu-collapsed",!expanded);
+  document.body.classList.toggle("d2-menu-body-expanded",expanded);
+  toggle.setAttribute("aria-expanded",String(expanded));
+ });
+ aside.querySelectorAll("[data-branch]").forEach(link=>link.addEventListener("click",e=>{
+  e.preventDefault();
+  const group=link.closest(".d2-nav-group"),sub=group.querySelector(":scope > .d2-nav-sub");
+  const open=sub.classList.toggle("is-open");
+  group.classList.toggle("has-open",open);
+  link.setAttribute("aria-expanded",String(open));
+ }));
  return aside;
 }
-function wrap(main,aside){const wrap=document.createElement("div");wrap.className="dept-shared-layout";main.parentNode.insertBefore(wrap,main);wrap.append(aside,main)}
-if(num===1){
- const groups=[
- {label:"نمای کلی و راهبری",items:[{label:"داشبورد اداره",href:"department-1.html?module=overview"}]},
- {label:"مدیریت منابع انسانی",items:[{label:"بانک پرسنل و پرونده فردی",href:"personnel-profile.html"},{label:"نمای کل سرمایه انسانی",href:"workforce.html"},{label:"خدمات رفاهی کارکنان",href:"welfare-center.html"},{label:"مشارکت سازمانی",href:"participation.html?dept=1"},...([["حضور و غیاب","attendance"],["مرخصی‌ها","leave"],["اضافه‌کار","overtime"],["کارانه و پاداش","bonus"],["احکام","orders"],["ارزیابی عملکرد","evaluation"],["آموزش کارکنان","training"]].map(x=>({label:x[0],href:"department-1.html?module="+x[1]})))]},
- {label:"امور مالی و اعتبارات",items:[{label:"مرکز مدیریت مالی",href:"finance-management.html"},...([["هزینه‌ها و اسناد","expenses"],["بودجه و اعتبارات","budget"],["پرداخت و تسویه","settlements"]].map(x=>({label:x[0],href:"department-1.html?module="+x[1]})))]},
- {label:"مدیریت ناوگان",items:[["نمای ناوگان","fleet-overview"],["بانک خودروها","vehicles"],["درخواست و تخصیص","vehicle-requests"],["تحویل و تحول","vehicle-handover"],["سرویس و تعمیرات","vehicle-maintenance"],["سوخت و مصرف","vehicle-fuel"],["گزارش‌های ناوگان","vehicle-reports"]].map(x=>({label:x[0],href:"department-1.html?module="+x[1]}))},
- {label:"اموال و تجهیزات",items:[["بانک اموال","assets"],["انتقال اموال","asset-transfer"],["تعمیر و نگهداری","asset-repair"]].map(x=>({label:x[0],href:"department-1.html?module="+x[1]}))},
- {label:"مأموریت‌ها و اعزام",items:[{label:"بانک مأموریت‌ها",href:"mission-bank.html"},{label:"ثبت و تأیید مأموریت",href:"mission-create.html"},{label:"گزارش مأموریت‌ها",href:"mission-reports.html"},{label:"مدیریت داده‌های محلی",href:"mission-sync.html"}]},
- {label:"پشتیبانی و دبیرخانه",items:[["خدمات پشتیبانی","support"],["تدارکات","procurement"],["قراردادها","contracts"],["دبیرخانه","correspondence"],["ارجاعات","referrals"]].map(x=>({label:x[0],href:"department-1.html?module="+x[1]}))},
- {label:"گزارش‌ها و نظارت",items:[{label:"گزارش‌های اداره",href:"department-1.html?module=reports"}]}
- ];const aside=makeSidebar(groups);wrap(main,aside);markCurrent(aside);
-}else if(num===2){
- // اداره دوم منوی چندسطحی مستقل خود را در فضای کاری فعلی تولید می‌کند.
-}else{
- const sections=$$("section[id]",main).filter(s=>s.id!=="");const groups=[];
- sections.forEach((section,i)=>{const heading=$("h2",section)||$("h3",section);if(!heading)return;const items=[{label:"نمایش بخش",href:"#"+section.id}];$$("h3,h4",section).forEach((h,j)=>{if(h===heading)return;if(!h.id)h.id="dept-"+num+"-"+section.id+"-"+j;items.push({label:h.textContent.trim(),href:"#"+h.id})});groups.push({label:heading.textContent.trim(),items})});
- if(!groups.length)groups.push({label:"نمای کلی",items:[{label:"نمایش صفحه",href:"#dept-page-top"}]});
- const aside=makeSidebar(groups);wrap(main,aside);markCurrent(aside);
- // منوی موبایل به صورت کشویی
- const mobile=document.createElement("button");mobile.type="button";mobile.className="dept-mobile-menu";mobile.textContent="منوی اداره";mobile.setAttribute("aria-expanded","false");document.body.append(mobile);const overlay=document.createElement("div");overlay.className="dept-sidebar-overlay";document.body.append(overlay);const close=()=>{aside.classList.remove("is-mobile-open");overlay.classList.remove("is-visible");mobile.setAttribute("aria-expanded","false")};mobile.addEventListener("click",()=>{aside.classList.toggle("is-mobile-open");overlay.classList.toggle("is-visible");mobile.setAttribute("aria-expanded",String(aside.classList.contains("is-mobile-open")))});overlay.addEventListener("click",close);navCloseOnLinks(aside,close);
+function buildPageNavigation(){
+ const nav=header&&$(".ops-nav",header);
+ if(!nav)return;
+ const content=main.classList.contains("d1-app-layout")?$(".dept2-main",main):main;
+ const candidates=[...content.querySelectorAll("section[id],article[id],.d1-dashboard > section")];
+ const entries=[];
+ candidates.forEach((node,i)=>{
+  const heading=node.querySelector("h1,h2,h3");
+  if(!heading)return;
+  if(!node.id)node.id="dept1-section-"+(i+1);
+  const label=heading.textContent.trim().replace(/\s+/g," ");
+  if(label&&entries.length<5)entries.push({id:node.id,label});
+ });
+ nav.innerHTML='<a href="#dept-page-top" class="active" aria-current="page">نمای صفحه</a>'+entries.map(x=>'<a href="#'+x.id+'">'+x.label+'</a>').join("");
 }
-function markCurrent(aside){const page=location.pathname.split("/").pop(),pageModule={"department-reports.html":"reports"}[page],module=new URL(location.href).searchParams.get("module")||pageModule||"overview",current=location.pathname;let active=false;$("a",aside).forEach(a=>{const u=new URL(a.href,location.href);if(u.pathname===current||u.searchParams.get("module")===module||(location.hash&&u.hash===location.hash)){a.classList.add("is-current");const group=a.closest(".dept-side-group");if(group){group.open=true;active=true}}});const home=$(".dept-side-home",aside);if(home&&(!active&&module==="overview"))home.classList.add("is-current")}
-function navCloseOnLinks(aside,fn){$("a",aside).forEach(a=>a.addEventListener("click",fn))}
-document.body.classList.add("dept-unified-shell","dept-no-top-overflow");
+function markDepartmentOneSidebar(aside){
+ const here=new URL(location.href),page=here.pathname.split("/").pop(),module=here.searchParams.get("module")||"overview";
+ const home=aside.querySelector(".dept1-home-group .d2-nav-link");
+ if(home&&(page==="department-1.html"||page==="department-1-portal.html")&&module==="overview")home.classList.add("active");
+ const active=aside.querySelector(".d2-nav-sub-link.active");
+ if(active){const group=active.closest(".d2-nav-group");group?.classList.add("is-active","has-open");const sub=group?.querySelector(".d2-nav-sub");sub?.classList.add("is-open");}
+}
+function setupMobileSidebar(aside){
+ const mobile=document.createElement("button");
+ mobile.className="d2-mobile-menu";mobile.type="button";mobile.setAttribute("aria-label","باز کردن منوی کناری");mobile.textContent="☰";
+ const overlay=document.createElement("div");overlay.className="d2-menu-overlay";
+ document.body.append(mobile,overlay);
+ const close=()=>{aside.classList.remove("is-open");overlay.classList.remove("is-open");mobile.setAttribute("aria-expanded","false")};
+ mobile.addEventListener("click",()=>{aside.classList.add("is-open");overlay.classList.add("is-open");mobile.setAttribute("aria-expanded","true")});
+ overlay.addEventListener("click",close);
+ aside.querySelectorAll(".d2-nav-sub-link,.dept1-home-group .d2-nav-link").forEach(a=>a.addEventListener("click",close));
+}
+if(num===1){
+ const footer=main.querySelector(".ops-footer");
+ const intro=$(".department-intro,.ops-intro",main);
+ if(intro)intro.id="dept-page-top";else if(!main.id)main.id="dept-page-top";
+ if(footer){footer.innerHTML='<span>شرکت هفت <small>·</small> معاونت ۷</span><a href="../dashboard.html">بازگشت به معاونت</a>';footer.classList.add("dept-minimal-footer")}
+ const aside=makeDepartmentOneSidebar();
+ if(main.classList.contains("d1-app-layout")){
+  main.classList.add("dept2-layout","dept1-unified-layout");
+  const content=$(".dept2-main",main);
+  if(content){content.classList.add("dept1-content");if(footer&&footer.parentNode===main)content.append(footer);}
+ }else{
+  const parent=main.parentNode,wrap=document.createElement("div");
+  wrap.className="dept2-layout dept1-unified-layout";
+  parent.insertBefore(wrap,main);wrap.append(main);main.classList.add("dept2-main","dept1-content");
+ }
+ document.body.append(aside);
+ markDepartmentOneSidebar(aside);
+ buildPageNavigation();
+ document.body.classList.add("d2-menu-body-expanded");
+ if(window.matchMedia("(max-width:850px)").matches){
+  aside.classList.remove("menu-expanded");aside.classList.add("menu-collapsed");
+  document.body.classList.remove("d2-menu-body-expanded");
+  setupMobileSidebar(aside);
+ }
+}
+document.body.classList.add("dept-unified-shell","dept-no-top-overflow","dept1-unified-shell");
 })();
