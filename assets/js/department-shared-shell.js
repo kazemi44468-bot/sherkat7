@@ -68,7 +68,7 @@ function pageUrl(file){return new URL(file,location.href).href}
 function moduleUrl(id){return pageUrl("department-1.html?module="+encodeURIComponent(id))}
 const sideGroups=[
  {id:"hr",label:"مدیریت منابع انسانی",icon:"۰۱",children:[
-  ["بانک پرسنل و پرونده فردی","personnel-profile.html"],["نمای کل سرمایه انسانی","workforce.html"],["خدمات رفاهی کارکنان","welfare-center.html"],["مشارکت سازمانی","participation.html?dept=1"],
+  ["بانک پرسنل و پرونده فردی","personnel-profile.html"],["نمای کل سرمایه انسانی","workforce.html"],["خدمات رفاهی کارکنان","welfare-center.html"],["مرکز نظرسنجی","participation.html?dept=1"],
   ...[["حضور و غیاب و کارکرد","attendance"],["مدیریت مرخصی‌ها","leave"],["مدیریت اضافه‌کار","overtime"],["کارانه و پاداش","bonus"],["احکام کارکنان","orders"],["ارزیابی عملکرد","evaluation"],["آموزش و توانمندسازی","training"]].map(x=>[x[0],"department-1.html?module="+x[1]])
  ]},
  {id:"finance",label:"امور مالی و اعتبارات",icon:"۰۲",children:[
@@ -160,7 +160,7 @@ function buildPageNavigation(){
  const fileLabels={
   "department-1.html":"اداره اداری و پشتیبانی","personnel-profile.html":"پرونده‌های پرسنلی",
   "workforce.html":"نمای کل سرمایه انسانی","welfare-center.html":"خدمات رفاهی",
-  "participation.html":"مشارکت سازمانی","mission-bank.html":"بانک مأموریت‌ها",
+  "participation.html":"مرکز نظرسنجی","mission-bank.html":"بانک مأموریت‌ها",
   "mission-create.html":"ثبت و مدیریت مأموریت","mission-reports.html":"گزارش مأموریت",
   "mission-sync.html":"مدیریت داده‌های محلی","finance-management.html":"مدیریت مالی",
   "department-reports.html":"گزارش‌های اداره","calendar.html":"تقویم اداره"
