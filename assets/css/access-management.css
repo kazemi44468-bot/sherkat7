@@ -87,3 +87,5 @@
 .access-management-page .am-quick-links a{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid #d5eaec;border-radius:8px;background:#edf7f7;color:#477b80;text-decoration:none;font-size:10px}
 .access-management-page .am-quick-links a:hover{background:#e2f1f2;border-color:#c5e3e6}
 .access-management-page .am-sync-status{margin:4px 0 10px;color:#64888b;font-size:10px;line-height:1.9}
+.access-management-page,.access-management-page :where(*){font-family:Vazirmatn,Tahoma,sans-serif!important}
+.access-management-page h1,.access-management-page h2,.access-management-page h3{font-family:Vazirmatn,Tahoma,sans-serif!important;font-weight:700!important}
