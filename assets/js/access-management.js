@@ -25,6 +25,16 @@ function load(){
  // Normalize records from the first access manager release.
  d.users=d.users.map(u=>({...u,code:u.code||u.personnelCode||'',dept:String(u.dept??(u.departments||[])[0]??'all'),role:u.role||u.roleId||'r-dept',groupIds:u.groupIds||[],status:u.status==='suspended'?'inactive':u.status||'active'}));
  d.roles=d.roles.map(r=>({...r,permissions:r.permissions||r.grants||['view']}));
+ // Merge any records created by the former users.html manager into this canonical store.
+ try{
+  const legacy=JSON.parse(localStorage.getItem(LEGACY)||'null');
+  if(legacy&&legacy.version===1){
+   (legacy.roles||[]).forEach(lr=>{const current=d.roles.find(r=>r.id===lr.id);const mapped={id:lr.id,name:lr.name,description:lr.description||'',scope:lr.scope||'department',permissions:lr.grants||lr.permissions||['view']};if(current){if(!current.permissions?.length)current.permissions=mapped.permissions;}else d.roles.push(mapped)});
+   (legacy.groups||[]).forEach(lg=>{if(!d.groups.some(g=>g.id===lg.id))d.groups.push({id:lg.id,name:lg.name,description:lg.description||'',roleId:lg.roleId||'',departments:lg.departments||[],status:'active'})});
+   (legacy.users||[]).forEach(lu=>{const mapped={id:lu.id||uid('u'),code:lu.personnelCode||lu.code||'',name:lu.name||'',username:lu.username||'',title:lu.title||'',dept:String((lu.departments||[])[0]||'all'),role:lu.roleId||'r-expert',status:lu.status==='suspended'?'inactive':lu.status||'active',groupIds:lu.groupIds||[],notes:lu.notes||'',sample:false};const idx=d.users.findIndex(u=>u.id===mapped.id||((mapped.code&&u.code===mapped.code)||(mapped.username&&u.username===mapped.username)));if(idx>=0){if(d.users[idx].sample)d.users[idx]={...d.users[idx],...mapped};else d.users[idx]={...mapped,...d.users[idx]}}else d.users.push(mapped)});
+   (legacy.audit||[]).forEach(a=>{if(!d.audit.some(x=>x.id===a.id))d.audit.push(a)});
+  }
+ }catch(e){}
  return d;
 }
 let db=load(),editing=null,kind='user';
