@@ -843,3 +843,88 @@ body.dept1-unified-shell .d2-nav-group:not(.has-open)>.d2-nav-row .d2-nav-link[d
 @media(max-width:850px){
  body.dept1-unified-shell .dept2-sidebar .d2-menu-toggle{display:none}
 }
+
+
+/* اداره اول: تایپوگرافی رسمی، ناوبری قاب‌دار و سربرگ کاربری فشرده */
+body.dept1-unified-shell,
+body.dept1-unified-shell :where(*){font-family:"Vazirmatn",sans-serif!important}
+body.dept1-unified-shell .dept1-page-nav>a{
+ display:inline-flex;align-items:center;justify-content:center;min-height:36px;
+ padding:7px 12px;border:1px solid #e5e9e2;border-radius:8px;
+ background:#fff;color:#5e6d62;font-size:10.5px;line-height:1.6;
+ box-shadow:0 1px 2px rgba(44,57,46,.025);transition:background .18s,border-color .18s,color .18s;
+}
+body.dept1-unified-shell .dept1-page-nav>a:hover{
+ background:#f7f8f4;border-color:#d8e0d4;color:#526b55;
+}
+body.dept1-unified-shell .dept1-page-nav>a.active,
+body.dept1-unified-shell .dept1-page-nav>a[aria-current="page"]{
+ background:#edf2e9;border-color:#cfd9c9;color:#405c45;font-weight:800;
+ box-shadow:inset 0 -2px 0 #9aa985;
+}
+body.dept1-unified-shell .dept-profile-trigger{
+ width:auto;min-width:132px;height:40px;flex:0 0 auto;display:flex;
+ align-items:center;justify-content:flex-start;gap:8px;padding:5px 10px;
+ border:1px solid #e1e7de;border-radius:9px;background:#fbfcfa;color:#586b5b;
+}
+body.dept1-unified-shell .dept-profile-trigger svg{width:19px;height:19px;flex:0 0 19px}
+body.dept1-unified-shell .dept-profile-trigger-copy{display:grid;gap:0;text-align:right;line-height:1.45}
+body.dept1-unified-shell .dept-profile-trigger-copy b{font-size:10px;font-weight:700}
+body.dept1-unified-shell .dept-profile-trigger-copy small{font-size:8px;color:#8a9588}
+body.dept1-unified-shell .dept-profile-panel{
+ top:76px;left:max(16px,calc((100vw - 1500px)/2));width:min(330px,calc(100vw - 28px));
+ padding:13px;border-radius:11px;
+}
+body.dept1-unified-shell .dept-profile-head{padding-bottom:9px}
+body.dept1-unified-shell .dept-profile-data{gap:7px;padding:9px 0}
+body.dept1-unified-shell .dept-profile-data>div{padding:7px 8px}
+body.dept1-unified-shell .dept-profile-access{padding:9px}
+body.dept1-unified-shell .dept-profile-access ul{max-height:160px;overflow:auto;margin:6px 0 0;line-height:1.65}
+body.dept1-unified-shell .dept-profile-access li{padding:4px 0}
+body.dept1-unified-shell .dept-profile-access li .dept-profile-permissions{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.dept1-unified-shell .dept-profile-access p{display:none}
+body.dept1-unified-shell .dept-profile-admin{display:block;margin-top:9px;padding:8px 9px;border:1px solid #e3e9e1;border-radius:7px;font-size:9px}
+body.dept1-unified-shell .d2-nav-group{
+ margin:3px 0;padding:3px;border:1px solid #e8ece5;border-radius:9px;background:#fff;
+ transition:border-color .18s,background .18s,box-shadow .18s;
+}
+body.dept1-unified-shell .d2-nav-group.has-open,
+body.dept1-unified-shell .d2-nav-group.is-active{
+ border-color:#d8e1d3;background:#fbfcf9;box-shadow:0 2px 7px rgba(48,64,49,.035);
+}
+body.dept1-unified-shell .d2-nav-link{
+ min-height:39px;border:1px solid transparent;border-radius:7px;
+}
+body.dept1-unified-shell .d2-nav-icon{
+ border:1px solid #e4e9e0;border-radius:6px;background:#f5f7f2;
+ color:#74836e;font-size:9px;font-weight:700;
+}
+body.dept1-unified-shell .d2-nav-group.has-open>.d2-nav-row .d2-nav-link,
+body.dept1-unified-shell .d2-nav-group.is-active>.d2-nav-row .d2-nav-link{
+ background:#f0f3eb;border-color:#e1e7da;color:#435c46;font-weight:800;
+}
+body.dept1-unified-shell .d2-nav-sub{
+ margin:3px 2px 1px;padding:4px!important;border:1px solid #edf0e9;
+ border-radius:7px;background:#fafbf8;
+}
+body.dept1-unified-shell .d2-nav-sub-link{
+ width:100%;margin:2px 0;padding:7px 9px;
+ border:1px solid #e9ede6;border-right:2px solid #d8dfd3;border-radius:6px;
+ background:#fff;color:#68756a;
+}
+body.dept1-unified-shell .d2-nav-sub-link:hover{
+ background:#f6f8f3;border-color:#dce4d7;border-right-color:#a6b397;color:#4e654f;
+}
+body.dept1-unified-shell .d2-nav-sub-link.active{
+ background:#eaf0e4;border-color:#cbd8c2;border-right:3px solid #839875;
+ color:#3e5b42;font-weight:800;box-shadow:inset 0 0 0 1px rgba(131,152,117,.08);
+}
+body.dept1-unified-shell .d2-nav-group.dept1-home-group .d2-nav-link.active{
+ background:#eaf0e4;border-color:#cbd8c2;color:#3e5b42;
+}
+@media(max-width:850px){
+ body.dept1-unified-shell .dept-profile-trigger{min-width:0;width:auto;padding:5px 9px}
+ body.dept1-unified-shell .dept-profile-trigger-copy small{display:none}
+ body.dept1-unified-shell .dept-profile-panel{top:68px;left:10px}
+ body.dept1-unified-shell .d2-nav-group{margin:4px 0}
+}
