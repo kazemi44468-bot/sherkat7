@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const KEY='sherkat7.identityAccess.v1', $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let db={users:[],roles:[],resources:[]};
-try{db=JSON.parse(localStorage.getItem(KEY)||'{}')||db}catch(e){}
+try{db=JSON.parse(localStorage.getItem(KEY)||'{}')||db}catch(e){}\ndb.users=Array.isArray(db.users)?db.users:[];db.roles=Array.isArray(db.roles)?db.roles:[];db.resources=Array.isArray(db.resources)?db.resources:[];
 const fa=n=>Number(n||0).toLocaleString('fa-IR');
 function render(){
  const q=($('catalog-search')?.value||'').trim().toLocaleLowerCase('fa');
