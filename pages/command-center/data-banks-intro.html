@@ -60,6 +60,17 @@
 .bank-intro-page .flow-step{min-height:116px;align-items:flex-start;text-align:right;padding:13px 14px 12px 12px;border-radius:12px;background:#fff;box-shadow:0 3px 12px rgba(55,72,58,.035);border-top:3px solid #a9b49f}
 .bank-intro-page .flow-step:nth-child(6),.bank-intro-page .flow-step:nth-child(7),.bank-intro-page .flow-step:nth-child(8){border-top-color:#b49a68}
 .bank-intro-page .flow-step:nth-child(9){border-top-color:#6f8a75;background:#f7faf6}
+.bank-intro-page .flow-step.decision-step{border:1px solid #d9c9a8;border-top:3px solid #b49a68;background:#fcfaf5}
+.bank-intro-page .flow-step.final-decision{border-color:#b9c8b7;border-top-color:#6f8a75;background:#f6f9f4}
+.bank-intro-page .flow-step.final-step{border-top-color:#6f8a75;background:#f2f7f1}
+.bank-intro-page .flow-branch{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:-2px 0 5px}
+.bank-intro-page .flow-branch>div{padding:10px 13px;border-radius:9px;border:1px solid #e4e8df;background:#fff;display:flex;flex-direction:column;gap:4px}
+.bank-intro-page .flow-branch strong{font-size:10px;color:#536a55}
+.bank-intro-page .flow-branch span{font-size:9px;line-height:1.8;color:#7b8178}
+.bank-intro-page .flow-branch .branch-no{background:#fbf8f4;border-color:#eadfd4}
+.bank-intro-page .flow-branch .branch-no strong{color:#876e59}
+@media(max-width:760px){.bank-intro-page .flow-branch{grid-template-columns:1fr}}
+
 .bank-intro-page .flow-step b{width:27px;height:27px;margin-bottom:8px;background:#f1eee5;color:#7d6944;font-size:11px}
 .bank-intro-page .flow-step strong{font-size:11px;color:#40574a}
 .bank-intro-page .flow-step small{font-size:9.5px;line-height:1.85;text-align:right}
@@ -182,19 +193,20 @@
 <div class="structure-section-head"><div><span class="structure-kicker">از نیاز تا بهره‌برداری</span><h2>یک بانک داده چگونه ایجاد می‌شود؟</h2></div><p>ایجاد بانک با شناخت نیاز آغاز می‌شود، نه با ساختن یک فرم یا فایل</p></div>
 <p class="section-lead">هر بانک علاوه بر تعیین گروه‌های کاربری مجاز، اداره‌ها، نقش‌ها و کارکنان مجاز، باید به شناسه‌های استاندارد گروه و نقش در مرکز جامع دسترسی‌ها متصل شود. شناسه گروه و نقش در شناسنامه بانک ثبت می‌شود تا با تغییر اعضا، نیاز به بازتعریف دسترسی تک‌تک بانک‌ها نباشد.</p>
 <p class="section-lead">پیش از ایجاد بانک جدید، ابتدا بررسی می‌کنیم آیا اطلاعات مورد نیاز در بانک موجود ثبت می‌شود یا خیر. اگر خلأ واقعی وجود داشته باشد، بانک با دامنه، مالکیت و قواعد روشن طراحی و پس از بررسی و تأیید، وارد چرخه بهره‌برداری می‌شود.</p>
-<div class="intro-flow" aria-label="فرایند بررسی و تصویب ایجاد بانک داده">
-<div class="flow-step"><b>۱</b><strong>ثبت پیشنهاد و نیاز</strong><small>مسئله، هدف، خروجی مورد انتظار و متقاضی مشخص می‌شود.</small><span class="flow-stage-tag">آغاز درخواست</span></div>
-<div class="flow-step"><b>۲</b><strong>بررسی بانک‌های موجود</strong><small>تکراری نبودن موضوع و امکان توسعه بانک فعلی بررسی می‌شود.</small><span class="flow-stage-tag">کنترل هم‌پوشانی</span></div>
-<div class="flow-step"><b>۳</b><strong>تکمیل شناسنامه اولیه</strong><small>دامنه، داده‌ها، مالک، متولی، بهره‌برداران و حساسیت تعیین می‌شود.</small><span class="flow-stage-tag">تعریف نیازمندی</span></div>
-<div class="flow-step"><b>۴</b><strong>طراحی ساختار و دسترسی</strong><small>فیلدها، گردش کار، گزارش‌ها، نقش‌ها و عملیات مجاز طراحی می‌شود.</small><span class="flow-stage-tag">طراحی تخصصی و فنی</span></div>
-<div class="flow-step"><b>۵</b><strong>اظهارنظر اداره مالک</strong><small>مدیر اداره ضرورت، مالکیت، منابع و آمادگی بهره‌برداری را بررسی می‌کند.</small><span class="flow-stage-tag">تأیید تخصصی اداره</span></div>
-<div class="flow-step"><b>۶</b><strong>بررسی مرکز راهبری</strong><small>هم‌راستایی با معماری معاونت، استانداردها و بانک‌های مرتبط کنترل می‌شود.</small><span class="flow-stage-tag">کنترل یکپارچگی</span></div>
-<div class="flow-step"><b>۷</b><strong>اعلام نظر معاون</strong><small>پیشنهاد، آثار سازمانی، اولویت و ضرورت ایجاد بانک برای معاون ارسال می‌شود.</small><span class="flow-stage-tag">نظر مدیریتی معاون</span></div>
-<div class="flow-step"><b>۸</b><strong>تأیید نهایی معاون</strong><small>پس از ثبت نظر، تصمیم نهایی معاون برای تصویب یا عدم تصویب ثبت می‌شود.</small><span class="flow-stage-tag">تصویب ایجاد بانک</span></div>
-<div class="flow-step"><b>۹</b><strong>راه‌اندازی و پایش</strong><small>بانک طبق شناسنامه مصوب ایجاد، آموزش و در چرخه ارزیابی قرار می‌گیرد.</small><span class="flow-stage-tag">بهره‌برداری کنترل‌شده</span></div>
+<div class="intro-flow" aria-label="فرایند ایجاد، تصویب و بهره‌برداری بانک داده">
+<div class="flow-step"><b>۱</b><strong>ثبت پیشنهاد ایجاد بانک</strong><small>متقاضی، مسئله، هدف، خروجی مورد انتظار و ضرورت اولیه را ثبت می‌کند.</small><span class="flow-stage-tag">ثبت درخواست</span></div>
+<div class="flow-step"><b>۲</b><strong>بررسی اولیه پیشنهاد</strong><small>مرکز راهبری ضرورت، هم‌پوشانی با بانک‌های موجود و کفایت اطلاعات درخواست را بررسی و پرونده را برای تصمیم معاون آماده می‌کند.</small><span class="flow-stage-tag">ارزیابی پیش از تصویب</span></div>
+<div class="flow-step decision-step"><b>۳</b><strong>تصمیم اولیه معاون</strong><small>معاون پیشنهاد را بررسی و یکی از تصمیم‌های «تأیید»، «عدم تأیید» یا «اعاده برای اصلاح» را ثبت می‌کند.</small><span class="flow-stage-tag">دروازه تصمیم اول</span></div>
+<div class="flow-branch"><div class="branch-yes"><strong>در صورت تأیید معاون</strong><span>فرایند طراحی و ایجاد ادامه می‌یابد</span></div><div class="branch-no"><strong>در صورت عدم تأیید</strong><span>درخواست متوقف و با ذکر دلیل مختومه می‌شود؛ در صورت اعاده، پس از اصلاح دوباره ارائه خواهد شد</span></div></div>
+<div class="flow-step"><b>۴</b><strong>تکمیل شناسنامه و نیازمندی‌ها</strong><small>دامنه، داده‌ها، مالک، متولی، بهره‌برداران، محرمانگی و خروجی‌های مورد انتظار تعیین می‌شود.</small><span class="flow-stage-tag">تکمیل طراحی مفهومی</span></div>
+<div class="flow-step"><b>۵</b><strong>طراحی ساختار و دسترسی</strong><small>فیلدها، طبقه‌بندی، گردش کار، گزارش‌ها، نقش‌ها و عملیات مجاز طراحی می‌شود.</small><span class="flow-stage-tag">طراحی تخصصی و فنی</span></div>
+<div class="flow-step"><b>۶</b><strong>ایجاد و پیکربندی بانک</strong><small>ساختار مصوب پیاده‌سازی و فرم‌ها، قواعد اعتبارسنجی، سطوح دسترسی و گزارش‌ها تنظیم می‌شود.</small><span class="flow-stage-tag">پیاده‌سازی</span></div>
+<div class="flow-step"><b>۷</b><strong>آزمون و تأیید تخصصی</strong><small>صحت داده، کارکرد فرم‌ها، امنیت و دسترسی، گزارش‌ها و آمادگی فنی توسط اداره مالک و مرکز راهبری ارزیابی می‌شود.</small><span class="flow-stage-tag">کنترل کیفیت و آمادگی</span></div>
+<div class="flow-step"><b>۸</b><strong>تکمیل پرونده برای تصویب نهایی</strong><small>شناسنامه نهایی، نتایج آزمون، مسئولیت‌ها، راهنمای استفاده و پیشنهاد ابلاغ برای تصمیم نهایی معاون ارائه می‌شود.</small><span class="flow-stage-tag">آماده‌سازی پرونده نهایی</span></div>
+<div class="flow-step decision-step final-decision"><b>۹</b><strong>تأیید نهایی معاون</strong><small>معاون نسخه تکمیل‌شده بانک و آمادگی بهره‌برداری را بررسی و مجوز نهایی ابلاغ و استفاده را صادر یا برای اصلاح اعاده می‌کند.</small><span class="flow-stage-tag">دروازه تصمیم دوم</span></div>
+<div class="flow-step final-step"><b>۱۰</b><strong>ابلاغ، اطلاع‌رسانی و بهره‌برداری</strong><small>فقط پس از تأیید نهایی، بانک ابلاغ و به کاربران مجاز معرفی می‌شود و استفاده عملیاتی آغاز می‌گردد.</small><span class="flow-stage-tag">شروع بهره‌برداری رسمی</span></div>
 </div>
-<div class="intro-callout"><b>نقطه کنترل مدیریتی:</b> «اعلام نظر معاون» و «تأیید نهایی معاون» دو اقدام مستقل‌اند. نظر معاون می‌تواند شامل اصلاح، تکمیل یا ارجاع باشد؛ ایجاد بانک فقط پس از ثبت تصمیم نهایی و تأیید صریح معاون مجاز است. نتیجه هر مرحله، تاریخ، مسئول و مستند تصمیم باید در پرونده پیشنهاد نگهداری شود.</div>
-<div class="intro-grid">
+<div class="intro-callout"><b>دو نقطه تصویب اجباری:</b> نخست، پس از بررسی اولیه پیشنهاد در مرحله ۲، معاون درباره اصل ایجاد بانک تصمیم می‌گیرد؛ بدون تأیید اولیه، طراحی و ایجاد بانک آغاز نمی‌شود. دوم، پس از تکمیل ساختار، آزمون و آماده‌سازی پرونده نهایی، تأیید نهایی معاون اخذ می‌شود؛ تا پیش از آن هیچ ابلاغ، اطلاع‌رسانی برای بهره‌برداری یا استفاده عملیاتی مجاز نیست. عدم تأیید در هر نقطه باید با ثبت دلیل و تعیین تکلیف درخواست همراه باشد.</div><div class="intro-grid">
 <article class="intro-card"><h3>درخواست ایجاد بانک باید چه چیزی را روشن کند؟</h3><ul><li>نیاز یا مسئله‌ای که بانک برای حل آن پیشنهاد شده است.</li><li>اطلاعاتی که باید ثبت شود و منبع تولید آن‌ها.</li><li>اداره مالک و اداره‌های استفاده‌کننده.</li><li>گزارش‌ها، فرایندها و تصمیم‌هایی که به این اطلاعات نیاز دارند.</li><li>تناوب ثبت و به‌روزرسانی و سطح محرمانگی اطلاعات.</li></ul></article>
 <article class="intro-card"><h3>پیش از راه‌اندازی چه چیزهایی کنترل می‌شود؟</h3><ul><li>تکراری یا موازی نبودن بانک با منابع موجود.</li><li>کامل‌بودن شناسنامه و روشن‌بودن مسئولیت‌ها.</li><li>قابل فهم و قابل استفاده بودن ساختار اطلاعات.</li><li>تعیین گروه‌های کاربری مجاز، نقش‌های منتسب، اداره‌ها و کارکنان استثنایی در هماهنگی با مرکز جامع دسترسی‌ها.</li><li>تعیین پشتیبان‌گیری و روش کنترل کیفیت.</li><li>آمادگی کاربران و مشخص‌بودن روش بهره‌برداری.</li></ul></article>
 </div>
