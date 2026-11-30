@@ -47,3 +47,32 @@ body.ops-page.dept-shell-page.dept2-workspace-page header.ops-header .ops-header
  body.ops-page.dept-shell-page .ops-logo{width:32px;height:23px}
  body.ops-page.dept-shell-page .ops-clock{min-width:82px}
 }
+
+/* الگوی مشترک ناوبری و فاصله‌گذاری صفحات ادارات */
+html{scroll-padding-top:104px}
+body.ops-page.dept-shell-page section[id],
+body.ops-page.dept-shell-page [id].dept-panel{scroll-margin-top:104px}
+body.ops-page.dept-shell-page .ops-intro h1{font-size:clamp(22px,2.4vw,29px);line-height:1.65}
+body.ops-page.dept-shell-page .ops-intro p{font-size:12px;line-height:1.9}
+body.ops-page.dept-shell-page .ops-nav{flex-wrap:nowrap;max-width:100%;scrollbar-width:thin}
+body.ops-page.dept-shell-page .ops-nav>a,
+body.ops-page.dept-shell-page .ops-nav .nav-dropdown>summary{font-size:10.5px;min-height:35px}
+body.ops-page.dept-shell-page .ops-nav>a[aria-current="page"],
+body.ops-page.dept-shell-page .ops-nav>a.active{background:#f2f5ef;border-color:#e1e7dc;color:#49634e;font-weight:700}
+body.ops-page.dept-shell-page .ops-nav .nav-dropdown[open]>summary{background:#f2f5ef;border-color:#e1e7dc}
+body.ops-page.dept-shell-page .ops-nav a:focus-visible,
+body.ops-page.dept-shell-page .ops-nav summary:focus-visible{outline:2px solid #9eb69b;outline-offset:2px}
+body.ops-page.dept-shell-page .ops-nav .nav-menu a{font-size:10.5px}
+body.ops-page.dept-shell-page .ops-main h1{max-width:100%;font-size:clamp(22px,2.4vw,29px)}
+body.ops-page.dept-shell-page .ops-main h2{font-size:clamp(16px,1.7vw,21px)}
+@media(max-width:1050px){
+ body.ops-page.dept-shell-page .ops-header-inner{align-items:center}
+ body.ops-page.dept-shell-page .ops-nav{justify-content:flex-start;overflow-x:auto;overflow-y:visible}
+ body.ops-page.dept-shell-page .ops-nav>a,
+ body.ops-page.dept-shell-page .ops-nav .nav-dropdown>summary{font-size:10px;padding-inline:8px}
+}
+@media(max-width:760px){
+ body.ops-page.dept-shell-page .ops-nav{grid-column:1/-1;display:flex!important;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain}
+ body.ops-page.dept-shell-page .ops-nav>a,
+ body.ops-page.dept-shell-page .ops-nav .nav-dropdown>summary{flex:0 0 auto}
+}
