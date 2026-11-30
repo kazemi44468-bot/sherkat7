@@ -126,17 +126,45 @@ function makeDepartmentOneSidebar(){
 function buildPageNavigation(){
  const nav=header&&$(".ops-nav",header);
  if(!nav)return;
- const content=main.classList.contains("d1-app-layout")?$(".dept2-main",main):main;
- const candidates=[...content.querySelectorAll("section,article[id],.d1-dashboard > section")];
- const entries=[];
- candidates.forEach((node,i)=>{
-  const heading=node.querySelector("h1,h2,h3");
-  if(!heading)return;
-  if(!node.id)node.id="dept1-section-"+(i+1);
-  const label=heading.textContent.trim().replace(/\s+/g," ");
-  if(label&&entries.length<5)entries.push({id:node.id,label});
- });
- nav.innerHTML='<a href="#dept-page-top" class="active" aria-current="page">نمای صفحه</a>'+entries.map(x=>'<a href="#'+x.id+'">'+x.label+'</a>').join("");
+ const here=new URL(location.href),module=here.searchParams.get("module")||"overview";
+ const moduleLabels={
+  overview:"نمای کلی",personnel:"منابع انسانی",finance:"مالی و اعتبارات",
+  "fleet-overview":"داشبورد ناوگان",assets:"اموال و تجهیزات",missions:"مأموریت‌ها",
+  support:"پشتیبانی",correspondence:"دبیرخانه و مکاتبات",reports:"گزارش‌ها",
+  attendance:"حضور و غیاب",leave:"مدیریت مرخصی‌ها",overtime:"مدیریت اضافه‌کار",
+  bonus:"کارانه و پاداش",orders:"احکام کارکنان",evaluation:"ارزیابی عملکرد",
+  training:"آموزش و توانمندسازی",budget:"بودجه و اعتبارات",expenses:"هزینه‌ها و اسناد مالی",
+  settlements:"پرداخت‌ها و تسویه‌حساب",vehicles:"بانک خودرو و موتورسیکلت",
+  "vehicle-requests":"درخواست و تخصیص خودرو","vehicle-handover":"تحویل و تحول خودرو",
+  "vehicle-checklist":"مدارک و ایمنی ناوگان","vehicle-maintenance":"سرویس و تعمیرات",
+  "vehicle-fuel":"سوخت و مصرف","vehicle-usage":"کارکرد و پیمایش",
+  "vehicle-incidents":"حوادث و خسارات","vehicle-costs":"هزینه‌های ناوگان",
+  "vehicle-depreciation":"استهلاک ناوگان","vehicle-reports":"گزارش‌های ناوگان",
+  "vehicle-people":"تعمیرگاه‌ها و تأمین‌کنندگان","vehicle-settings":"تنظیمات ناوگان",
+  "asset-transfer":"تحویل و انتقال اموال","asset-repair":"تعمیرات و اموال‌گردانی",
+  procurement:"خرید و تدارکات",contracts:"قراردادها و پیمانکاران",referrals:"ارجاعات و پیگیری"
+ };
+ const fileLabels={
+  "department-1.html":"نمای کلی","personnel-profile.html":"پرونده‌های پرسنلی",
+  "workforce.html":"نمای کل سرمایه انسانی","welfare-center.html":"خدمات رفاهی",
+  "participation.html":"مشارکت سازمانی","mission-bank.html":"بانک مأموریت‌ها",
+  "mission-create.html":"ثبت و مدیریت مأموریت","mission-reports.html":"گزارش مأموریت",
+  "mission-sync.html":"مدیریت داده‌های محلی","finance-management.html":"مدیریت مالی",
+  "department-reports.html":"گزارش‌های اداره","calendar.html":"تقویم اداره"
+ };
+ const file=here.pathname.split("/").pop();
+ let current=moduleLabels[module]||fileLabels[file]||"صفحه جاری";
+ if(!here.searchParams.has("module")&&!fileLabels[file]){
+  const heading=main.querySelector(".dept2-page-head h1,.department-intro h1,.ops-intro h1,.dept2-main h1,main h1");
+  if(heading&&heading.textContent.trim()&&heading.textContent.trim()!==title)current=heading.textContent.trim();
+ }
+ nav.setAttribute("aria-label","ناوبری اصلی و عنوان صفحه جاری");
+ nav.innerHTML=
+  '<a href="../index.html">معاونت</a>'+
+  '<a href="../dashboard.html">معاون</a>'+
+  '<a href="command-center/index.html">راهبردی</a>'+
+  '<a href="department-1.html">اداره یکم</a>'+
+  '<a href="#dept-page-top" class="active" aria-current="page">'+current+'</a>';
 }
 function markDepartmentOneSidebar(aside){
  const here=new URL(location.href),page=here.pathname.split("/").pop(),module=here.searchParams.get("module")||"overview";
