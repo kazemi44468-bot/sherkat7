@@ -828,3 +828,18 @@ body.ops-page.dept-shell-page.dept1-unified-shell:not(.d2-menu-body-expanded) .d
   width:calc(100% - 20px);margin:14px auto 28px;
  }
 }
+
+
+body.dept1-unified-shell .d2-nav-group.has-open>.d2-nav-row .d2-nav-link[data-branch]::after{
+ content:"";position:absolute;left:13px;top:16px;width:6px;height:6px;
+ border-left:1.5px solid #347f9b;border-bottom:1.5px solid #347f9b;
+ transform:rotate(-45deg);
+}
+body.dept1-unified-shell .d2-nav-group:not(.has-open)>.d2-nav-row .d2-nav-link[data-branch]::after{
+ content:"";position:absolute;left:13px;top:13px;width:6px;height:6px;
+ border-right:1.5px solid #8aa0aa;border-bottom:1.5px solid #8aa0aa;
+ transform:rotate(45deg);
+}
+@media(max-width:850px){
+ body.dept1-unified-shell .dept2-sidebar .d2-menu-toggle{display:none}
+}
