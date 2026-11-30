@@ -61,7 +61,7 @@ if(header){
  document.addEventListener("keydown",e=>{if(e.key==="Escape"){panel.hidden=true;profile.setAttribute("aria-expanded","false")}});
 }
 if(!main)return;
-const intro=$(".department-intro,.ops-intro,.dept2-page-head,.survey-hero,.company-service-intro",main);if(intro)intro.id="dept-page-top";else main.id="dept-page-top";
+const intro=$(".department-intro,.ops-intro,.dept2-page-head,.survey-hero,.company-service-intro",main);if(intro){if(!intro.id)intro.id="dept-page-top"}else main.id="dept-page-top";
 const footer=$(".ops-footer",main);if(footer){footer.innerHTML='<span>شرکت هفت <small>·</small> معاونت ۷</span><a href="../index.html">صفحه نخست</a>';footer.classList.add("dept-minimal-footer")}
 
 function pageUrl(file){return new URL(file,location.href).href}
@@ -178,7 +178,7 @@ function buildPageNavigation(){
   '<a href="../dashboard.html">معاون</a>'+
   '<a href="command-center/index.html">راهبردی</a>'+
   '<a href="department-1.html"'+(isDepartmentHome?' class="active" aria-current="page"':'')+'>اداره اداری و پشتیبانی</a>'+
-  (isDepartmentHome?'':'<a href="#dept-page-top" class="active" aria-current="page">'+current+'</a>');
+  (isDepartmentHome?'':'<a href="#'+(intro&&intro.id?intro.id:"dept-page-top")+'" class="active" aria-current="page">'+current+'</a>');
 }
 function buildLocalPageNavigation(){
  const file=location.pathname.split("/").pop();
@@ -227,7 +227,7 @@ function setupMobileSidebar(aside){
 if(num===1){
  const footer=main.querySelector(".ops-footer");
  const intro=$(".department-intro,.ops-intro,.survey-hero,.company-service-intro",main);
- if(intro)intro.id="dept-page-top";else if(!main.id)main.id="dept-page-top";
+ if(intro){if(!intro.id)intro.id="dept-page-top"}else if(!main.id)main.id="dept-page-top";
  if(footer){footer.innerHTML='<span>شرکت هفت <small>·</small> معاونت ۷</span><a href="../dashboard.html">بازگشت به معاونت</a>';footer.classList.add("dept-minimal-footer")}
  const aside=makeDepartmentOneSidebar();
  if(main.classList.contains("d1-app-layout")){
