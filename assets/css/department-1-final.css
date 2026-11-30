@@ -870,3 +870,67 @@ body.dept1-unified-shell #lv-filter-section .ot-multiselect-option input{
   body.dept1-unified-shell #lv-filter-section .lv-search-field{grid-column:1/-1!important}
   body.dept1-unified-shell #lv-filter-section .lv-filter-secondary>label:last-child{grid-column:1/-1!important}
 }
+
+
+/* Leave workspace introduction */
+body.dept1-unified-shell .lv-intro-hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;align-items:center;justify-content:space-between;gap:26px;
+  min-height:156px;margin:0 0 14px;padding:22px 26px;
+  border:1px solid #dcebea;border-radius:10px;
+  background:linear-gradient(112deg,#f8fcfb 0%,#f0f8f7 58%,#f7fbfa 100%);
+}
+body.dept1-unified-shell .lv-hero-copy{position:relative;z-index:1;max-width:760px}
+body.dept1-unified-shell .lv-hero-eyebrow{
+  display:inline-flex;align-items:center;gap:7px;margin-bottom:8px;
+  color:#688987;font-size:10px;font-weight:700;letter-spacing:.1px;
+}
+body.dept1-unified-shell .lv-hero-eyebrow:before{
+  content:"";width:17px;height:2px;border-radius:2px;background:#a8cbc6;
+}
+body.dept1-unified-shell .lv-hero-copy h1{
+  margin:0 0 7px;color:#294b49;font-size:22px;font-weight:800;line-height:1.55;
+}
+body.dept1-unified-shell .lv-hero-copy p{
+  margin:0;color:#627977;font-size:11px;line-height:2;max-width:700px;
+}
+body.dept1-unified-shell .lv-hero-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+body.dept1-unified-shell .lv-hero-tags span{
+  display:inline-flex;align-items:center;min-height:23px;padding:3px 9px;
+  border:1px solid #e0ecea;border-radius:4px;background:#fff;
+  color:#69817f;font-size:9px;
+}
+body.dept1-unified-shell .lv-hero-actions{
+  position:relative;z-index:1;display:flex;flex:0 0 180px;flex-direction:column;
+  align-items:stretch;gap:7px;
+}
+body.dept1-unified-shell .lv-hero-actions button{
+  min-height:34px;padding:6px 12px;border:1px solid #cfe3e0;border-radius:5px;
+  background:#eaf5f3;color:#416c68;font:inherit;font-size:10px;font-weight:700;
+  cursor:pointer;transition:background .15s,border-color .15s;
+}
+body.dept1-unified-shell .lv-hero-actions .lv-hero-secondary{
+  background:#fff;border-color:#e0eae8;color:#637c79;
+}
+body.dept1-unified-shell .lv-hero-actions button:hover{
+  background:#deefec;border-color:#b9d8d3;
+}
+body.dept1-unified-shell .lv-hero-actions small{
+  color:#849693;font-size:8px;line-height:1.7;text-align:center;
+}
+body.dept1-unified-shell .lv-hero-watermark{
+  position:absolute;z-index:0;left:34%;top:-58px;
+  color:rgba(132,177,170,.075);font-size:260px;font-weight:900;line-height:1;
+  pointer-events:none;user-select:none;
+}
+body.dept1-unified-shell .lv-page-nav{
+  position:sticky;top:8px;z-index:20;
+  background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
+}
+@media(max-width:760px){
+ body.dept1-unified-shell .lv-intro-hero{align-items:stretch;flex-direction:column;gap:14px;padding:17px}
+ body.dept1-unified-shell .lv-hero-copy h1{font-size:19px}
+ body.dept1-unified-shell .lv-hero-actions{flex:1;display:grid;grid-template-columns:1fr 1fr}
+ body.dept1-unified-shell .lv-hero-actions small{grid-column:1/-1}
+ body.dept1-unified-shell .lv-hero-watermark{left:auto;right:4px;top:-35px;font-size:190px}
+}
