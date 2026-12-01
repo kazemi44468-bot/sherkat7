@@ -323,6 +323,128 @@ a{color:inherit;text-decoration:none}
  .app-shell.sidebar-collapsed .side-foot{justify-content:flex-start;padding:15px 9px 4px}
 }
 
+
+/* Headerless workbench, profile and internal messenger */
+.app-shell .app-layout{grid-template-columns:276px minmax(0,1fr);min-height:100vh}
+.app-shell .sidebar{top:0;height:100vh;padding:18px 13px 15px}
+.app-shell .main-content{padding:30px 32px 42px}
+.app-shell .side-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px 17px}
+.app-shell .side-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.app-shell .side-brand-mark{width:37px;height:37px;display:grid;place-items:center;flex:none;border:1px solid #dfe9e2;border-radius:11px;background:#f3f7f3;color:#426c5b;font-size:17px;font-weight:800}
+.app-shell .side-brand small,.app-shell .side-brand b{display:block}
+.app-shell .side-brand small{color:#a18d67;font-size:9px}
+.app-shell .side-brand b{margin-top:4px;color:#36564d;font-size:11px}
+.app-shell .side-foot{margin-top:auto;padding:14px 5px 3px;border-top:1px solid #edf0eb}
+.app-shell .side-user{display:flex;align-items:center;gap:9px;min-width:0}
+.app-shell .side-user-avatar{width:32px;height:32px;display:grid;place-items:center;flex:none;border:1px solid #dfe9e2;border-radius:9px;background:#f0f5f0;color:#426c5b;font-weight:700}
+.app-shell .side-user b,.app-shell .side-user small{display:block;max-width:175px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-shell .side-user b{color:#4b6258;font-size:10px}
+.app-shell .side-user small{margin-top:3px;color:#89968f;font-size:8px}
+.app-shell .side-logout{width:100%;margin-top:10px;padding:8px;border:1px solid #e8ece8;border-radius:8px;background:#fff;color:#7a8981;font-size:9px;text-align:center}
+.app-shell .side-logout:hover{border-color:#d8e2d9;background:#f8faf8;color:#49695a}
+.app-shell .side-nav{min-height:120px}
+.app-shell.sidebar-collapsed .app-layout{grid-template-columns:82px minmax(0,1fr)}
+.app-shell.sidebar-collapsed .side-brand span:last-child,.app-shell.sidebar-collapsed .side-user span:last-child,.app-shell.sidebar-collapsed .side-logout{display:none}
+.app-shell.sidebar-collapsed .side-heading{justify-content:center;padding-inline:0}
+.app-shell.sidebar-collapsed .side-user{justify-content:center}
+.app-shell.sidebar-collapsed .side-foot{padding-inline:0}
+.app-shell .profile-hero{display:flex;align-items:center;gap:15px;padding:19px 21px;border:1px solid #e1e9e2;border-radius:15px;background:#fff}
+.app-shell .profile-avatar{width:60px;height:60px;display:grid;place-items:center;flex:none;border:1px solid #dce8df;border-radius:17px;background:#f1f6f1;color:#426c5b;font-size:25px;font-weight:700}
+.app-shell .profile-identity{min-width:0}
+.app-shell .profile-identity h2{margin:0;color:#304e45;font-size:17px}
+.app-shell .profile-identity p{margin:5px 0;color:#839087;font-size:10px}
+.app-shell .profile-scope{display:inline-block;margin-top:3px;padding:4px 8px;border:1px solid #e5ece5;border-radius:6px;background:#fafcf9;color:#708579;font-size:8px}
+.app-shell .profile-status{display:flex;align-items:center;gap:7px;margin-right:auto;color:#6d8978;font-size:9px}
+.app-shell .profile-status i{width:7px;height:7px;border-radius:50%;background:#63a77b;box-shadow:0 0 0 3px #eaf4ed}
+.app-shell .profile-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 17px}
+.app-shell .profile-stats>div{padding:13px 14px;border:1px solid #e5ebe5;border-radius:10px;background:#fff}
+.app-shell .profile-stats span,.app-shell .profile-stats b{display:block}
+.app-shell .profile-stats span{color:#8b9890;font-size:9px}
+.app-shell .profile-stats b{margin-top:7px;color:#456658;font-size:11px;font-weight:700}
+.app-shell .profile-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px}
+.app-shell .profile-panel{min-width:0;padding:17px;border:1px solid #e4eae4;border-radius:12px;background:#fff}
+.app-shell .profile-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:15px}
+.app-shell .profile-panel-head h3{margin:0;color:#3b5a4e;font-size:13px}
+.app-shell .profile-panel-head p{margin:4px 0 0;color:#96a098;font-size:9px}
+.app-shell .profile-lock{padding:5px 7px;border:1px solid #e8ede8;border-radius:6px;color:#849188;font-size:8px;white-space:nowrap}
+.app-shell .profile-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.app-shell .profile-form label{display:grid;gap:6px;color:#728279;font-size:9px}
+.app-shell .profile-form input{width:100%;height:37px;padding:0 10px;border:1px solid #e3eae4;border-radius:8px;background:#fff;color:#40584c;font:inherit;font-size:10px;outline:none}
+.app-shell .profile-form input:focus{border-color:#9bb8a4;box-shadow:0 0 0 3px #edf5ef}
+.app-shell .profile-form input:disabled{background:#f7f9f7;color:#9aa59d}
+.app-shell .profile-wide,.app-shell .profile-form-actions{grid-column:1/-1}
+.app-shell .profile-form-actions{display:flex;align-items:center;gap:10px;margin-top:2px}
+.app-shell .profile-save{padding:9px 16px;border:1px solid #426e5b;border-radius:8px;background:#426e5b;color:#fff;font-size:10px}
+.app-shell #profileSaveStatus{color:#64866f;font-size:9px}
+.app-shell .history-list{display:grid;gap:0;max-height:300px;overflow:auto}
+.app-shell .history-row{position:relative;display:grid;grid-template-columns:10px 1fr auto;align-items:start;gap:9px;padding:10px 0;border-bottom:1px solid #f0f3f0}
+.app-shell .history-dot{width:7px;height:7px;margin-top:4px;border-radius:50%;background:#9bb6a2}
+.app-shell .history-row b,.app-shell .history-row small{display:block}
+.app-shell .history-row b{color:#536b5d;font-size:9px}
+.app-shell .history-row small{margin-top:4px;color:#99a49c;font-size:8px;line-height:1.7}
+.app-shell .history-row time{color:#9ba59d;font-size:8px;white-space:nowrap}
+.app-shell .history-empty{padding:22px 8px;color:#9aa59d;font-size:10px;text-align:center}
+.app-shell .scope-history{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.app-shell .scope-history-row{display:grid;grid-template-columns:1fr auto;gap:3px;padding:8px;border:1px solid #edf1ed;border-radius:7px;background:#fbfcfb}
+.app-shell .scope-history-row span{color:#687c70;font-size:9px}
+.app-shell .scope-history-row b{color:#456b56;font-size:10px}
+.app-shell .scope-history-row small{grid-column:1/-1;color:#a0aaa2;font-size:8px}
+.app-shell .profile-footnote{margin-top:12px;color:#9ba59d;font-size:8px;line-height:1.8}
+.app-shell .chat-shell{display:grid;grid-template-columns:255px minmax(0,1fr);height:min(690px,calc(100vh - 125px));min-height:480px;overflow:hidden;border:1px solid #e1e9e2;border-radius:14px;background:#fff}
+.app-shell .chat-contacts{min-width:0;border-left:1px solid #e9eee9;background:#fbfcfb}
+.app-shell .chat-contacts-head{padding:16px;border-bottom:1px solid #edf1ed}
+.app-shell .chat-contacts-head h2{margin:0;color:#3d5a4c;font-size:13px}
+.app-shell .chat-contacts-head p{margin:5px 0 0;color:#9aa49c;font-size:9px}
+.app-shell .chat-contact-list{padding:7px;overflow:auto;max-height:calc(100% - 65px)}
+.app-shell .chat-contact{display:flex;align-items:center;gap:9px;width:100%;padding:10px 8px;border:1px solid transparent;border-radius:9px;background:transparent;text-align:right}
+.app-shell .chat-contact:hover{background:#f2f6f2}
+.app-shell .chat-contact.active{border-color:#dce8df;background:#edf5ee}
+.app-shell .chat-contact-avatar{position:relative;width:35px;height:35px;display:grid;place-items:center;flex:none;border:1px solid #e1e9e2;border-radius:10px;background:#fff;color:#557663;font-size:11px;font-weight:700}
+.app-shell .presence-dot{position:absolute;right:-2px;bottom:-2px;width:9px;height:9px;border:2px solid #fff;border-radius:50%;background:#b7c0b9}
+.app-shell .presence-dot.online{background:#62a477}
+.app-shell .chat-contact-meta{min-width:0;flex:1}
+.app-shell .chat-contact-meta b,.app-shell .chat-contact-meta small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-shell .chat-contact-meta b{color:#526a5b;font-size:9px}
+.app-shell .chat-contact-meta small{margin-top:4px;color:#9aa59d;font-size:8px}
+.app-shell .chat-main{display:flex;flex-direction:column;min-width:0}
+.app-shell .chat-thread-head{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid #edf1ed}
+.app-shell .chat-thread-head h3{margin:0;color:#3f5c4d;font-size:11px}
+.app-shell .chat-thread-head p{margin:4px 0 0;color:#9aa59d;font-size:8px}
+.app-shell .chat-messages{display:flex;flex:1;flex-direction:column;gap:9px;overflow:auto;padding:17px;background:#f8faf8}
+.app-shell .chat-empty{margin:auto;color:#9ba69e;font-size:10px;text-align:center}
+.app-shell .chat-bubble{max-width:min(78%,520px);padding:10px 12px;border:1px solid #e7ece7;border-radius:11px 11px 3px 11px;background:#fff;color:#52675a;font-size:10px;line-height:1.9;overflow-wrap:anywhere}
+.app-shell .chat-bubble.mine{align-self:flex-start;border-color:#dce9df;border-radius:11px 11px 11px 3px;background:#edf5ee}
+.app-shell .chat-bubble small{display:block;margin-top:5px;color:#9aa59d;font-size:8px}
+.app-shell .chat-file{display:flex;align-items:center;gap:8px;margin-top:7px;padding:8px;border:1px solid #e5ece6;border-radius:7px;background:#fff}
+.app-shell .chat-file button{border:0;background:transparent;color:#50775e;font-size:9px}
+.app-shell .chat-composer{display:flex;align-items:flex-end;gap:8px;padding:12px;border-top:1px solid #edf1ed}
+.app-shell .chat-composer textarea{flex:1;min-height:39px;max-height:100px;resize:vertical;padding:10px;border:1px solid #e3eae4;border-radius:9px;font:inherit;font-size:10px;outline:none}
+.app-shell .chat-attach,.app-shell .chat-send{height:38px;padding:0 12px;border:1px solid #e1e9e2;border-radius:8px;background:#fff;color:#66806f;font-size:9px;white-space:nowrap}
+.app-shell .chat-send{border-color:#426e5b;background:#426e5b;color:#fff}
+.app-shell .chat-attach input{display:none}
+@media(max-width:900px){.app-shell .profile-columns{grid-template-columns:1fr}.app-shell .chat-shell{grid-template-columns:210px minmax(0,1fr)}}
+@media(max-width:760px){
+ .app-shell .app-layout{display:block}
+ .app-shell .sidebar{position:fixed;top:0;right:0;bottom:0;width:min(310px,86vw);height:100vh;max-height:100vh;transform:translateX(105%);z-index:42}
+ .app-shell.sidebar-open .sidebar{transform:translateX(0)}
+ .app-shell .sidebar-backdrop{position:fixed;inset:0;background:rgba(31,53,72,.25);z-index:41}
+ .app-shell.sidebar-open .sidebar-backdrop{display:block}
+ .app-shell .main-content{padding:17px 13px 28px}
+ .app-shell.sidebar-collapsed .app-layout{grid-template-columns:1fr}
+ .app-shell.sidebar-collapsed .sidebar{width:min(310px,86vw)}
+ .app-shell.sidebar-collapsed .side-brand span:last-child,.app-shell.sidebar-collapsed .side-user span:last-child,.app-shell.sidebar-collapsed .side-logout{display:block}
+ .app-shell.sidebar-collapsed .side-foot{padding:14px 5px 3px}
+ .app-shell .profile-stats{grid-template-columns:1fr 1fr}
+ .app-shell .profile-hero{align-items:flex-start;flex-wrap:wrap}
+ .app-shell .profile-status{width:100%;margin-right:75px}
+ .app-shell .chat-shell{height:calc(100vh - 115px);min-height:500px;grid-template-columns:115px minmax(0,1fr)}
+ .app-shell .chat-contact{padding:8px 5px;gap:5px}
+ .app-shell .chat-contact-meta small{font-size:7px}
+ .app-shell .chat-contact-avatar{width:29px;height:29px}
+ .app-shell .chat-composer{flex-wrap:wrap}
+ .app-shell .chat-composer textarea{flex-basis:100%}
+}
+
 </style>
 </head>
 <body>
@@ -357,12 +479,8 @@ a{color:inherit;text-decoration:none}
  </main>
 </section>
 <section class="app-shell" id="appShell" hidden>
- <header class="topbar">
-  <div class="top-brand"><div class="brand-seal">۷</div><div><b>سامانه کارتابل اقدامات</b><small>معاونت هفت · مدیریت و پیگیری اقدامات</small></div></div>
-  <div class="top-actions"><button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="باز و بسته کردن منوی کناری" aria-expanded="true"><span></span><span></span><span></span></button><div class="user-chip"><span class="user-avatar" id="userAvatar">م</span><span class="user-meta"><b id="userName">کاربر</b><small id="userRole">نقش کاربر</small></span></div><button class="logout" id="logoutBtn">خروج از سامانه</button></div>
- </header>
  <div class="app-layout">
-  <div class="sidebar-backdrop" id="sidebarBackdrop"></div><aside class="sidebar" id="appSidebar"><div class="side-heading"><div><small>فضای کاری فعال</small><b id="sideWorkspace">نمای کلی معاونت</b></div><button class="sidebar-collapse" id="sidebarCollapse" type="button" aria-label="جمع کردن منو">‹</button></div><div class="side-label">ناوبری سامانه</div><nav class="side-nav" id="sideNav"></nav><div class="side-foot"><span class="side-foot-mark">۷</span><span>معاونت هفت<br>سامانه کارتابل اقدامات</span></div></aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div><aside class="sidebar" id="appSidebar"><div class="side-heading"><div class="side-brand"><span class="side-brand-mark">۷</span><span><small>معاونت هفت</small><b id="sideWorkspace">نمای کلی سامانه</b></span></div><button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="باز و بسته کردن منوی کناری" aria-expanded="true"><span></span><span></span><span></span></button></div><div class="side-label">ناوبری سامانه</div><nav class="side-nav" id="sideNav"></nav><div class="side-foot"><div class="side-user"><span class="side-user-avatar" id="userAvatar">م</span><span><b id="userName">کاربر</b><small id="userRole">نقش کاربر</small></span></div><button class="side-logout" id="logoutBtn" type="button">خروج از سامانه</button></div></aside>
   <main class="main-content"><div class="content-wrap" id="mainView"></div></main>
  </div>
 </section>
@@ -403,6 +521,7 @@ function navItems(){
  return [
   {id:'overview',label:'نمای کلی سامانه',icon:'۰۱',type:'link'},
   {id:'workspaces',label:'کارتابل‌ها',icon:'▤',type:'group',items:cartables},
+  {id:'messages',label:'پیام‌رسان داخلی',icon:'✉',type:'link'},
   {id:'profile',label:'حساب کاربری',icon:'ش',type:'link'}
  ];
 }
@@ -465,27 +584,68 @@ function renderWorkspace(id){
 function renderCentral(){
  mainView.innerHTML=head('سطح راهبری و تصمیم','کارتابل اقدام معاونت','مدیریت پرونده مادر، بررسی درخواست‌ها، صدور دستور، ارجاع به اداره‌ها و تصمیم‌گیری نهایی','دسترسی کامل')+'<div class="welcome-strip"><div><b>مالکیت و اختیار تصمیم‌گیری در سطح معاونت باقی می‌ماند</b><p>اداره‌ها مسئول اجرای بخش ارجاع‌شده و ارائه گزارش هستند؛ معاونت تصویر کامل همه ارجاعات و نتایج را در اختیار دارد.</p></div><span class="welcome-mark">۷</span></div>'+metrics([['پرونده‌های مادر','۴۲','اقدامات ثبت‌شده'],['ارجاعات فعال','۳۶','در اداره‌های مجری'],['گزارش‌های تکمیل‌شده','۲۱','بازگشته از اداره‌ها'],['در حال پیگیری','۱۵','ارجاعات باز اداره‌ها']])+'<div class="section-title"><div><h2>چرخه اصلی اقدام</h2><p>چرخه مادر و ارتباط آن با چرخه مستقل هر اداره</p></div></div><section class="workflow-panel"><div class="workflow">'+['دریافت و ثبت درخواست','بررسی و صدور دستور معاون','ارجاع به اداره‌های مرتبط','اجرا و ثبت گزارش اداره‌ها','بررسی و تأیید گزارش','تکمیل بانک‌ها و خاتمه'].map((x,i)=>'<div class="workflow-step"><span>مرحله '+fa(i+1)+'</span><b>'+x+'</b></div>').join('')+'</div><div class="empty-state"><b>هنوز اقدام عملیاتی ثبت نشده است</b><p>پس از تعیین جزئیات فرایند، فرم ثبت اقدام و سازوکار ارجاع به اداره‌ها به این بخش افزوده می‌شود.</p></div></section><div class="app-footer"><span>کارتابل اقدام معاونت</span><span>نسخه نمایشی و محلی</span></div>';
 }
-function renderProfile(){
- mainView.innerHTML=head('تنظیمات حساب','حساب کاربری','مشخصات نقش و محدوده دسترسی حساب واردشده','اطلاعات حساب')+'<section class="workflow-panel"><div class="workspace-banner"><span class="workspace-badge">'+(activeUser.name||'ک').slice(0,1)+'</span><div><h2>'+activeUser.name+'</h2><p>نام کاربری: '+activeUser.username+' · '+activeUser.roleLabel+'</p></div></div><div class="access-note">این نسخه برای طراحی و آزمون گردش صفحات است. اطلاعات حساب‌ها و کنترل نقش در کد سمت مرورگر قرار دارد و برای استفاده واقعی یا انتشار عمومی، احراز هویت سمت سرور لازم است.</div></section><div class="app-footer"><span>معاونت هفت</span><span>سامانه کارتابل اقدامات</span></div>';
+const PROFILE_KEY='haftActionsProfilesV1',AUDIT_KEY='haftActionsAuditV1',PRESENCE_KEY='haftActionsPresenceV1',CHAT_KEY='haftActionsMessagesV1';
+function readStore(key,fallback){try{return JSON.parse(localStorage.getItem(key)||'null')||fallback}catch(e){return fallback}}
+function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
+function profileFor(username){const all=readStore(PROFILE_KEY,{});return {...(all[username]||{}),...(users[username]||{})}}
+function auditLog(actor,scope,action,detail){const a=readStore(AUDIT_KEY,[]);a.unshift({id:'a'+Date.now()+Math.random().toString(16).slice(2,6),actor,scope,action,detail,at:new Date().toISOString()});writeStore(AUDIT_KEY,a.slice(0,500))}
+function faDate(value){if(!value)return 'ثبت نشده';const d=new Date(value);if(Number.isNaN(d.getTime()))return 'ثبت نشده';return new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium',timeStyle:'short'}).format(d)}
+function visibleAudit(){const a=readStore(AUDIT_KEY,[]);return admin()?a:a.filter(x=>x.scope===activeUser.scope)}
+function setPresence(isOnline){if(!activeUser)return;const state=readStore(PRESENCE_KEY,{});state[activeUser.username]={online:isOnline,seenAt:new Date().toISOString()};writeStore(PRESENCE_KEY,state)}
+function isOnline(username){const p=readStore(PRESENCE_KEY,{})[username];return !!(p&&p.online&&(Date.now()-new Date(p.seenAt).getTime()<90000))}
+function chatUsers(){return Object.values(users).filter(u=>u.username!==activeUser.username)}
+function chatThreadKey(a,b){return [a,b].sort().join('::')}
+function renderMessages(){
+ const contacts=chatUsers(),stored=readStore(CHAT_KEY,[]),selected=window.haftChatPeer&&contacts.some(x=>x.username===window.haftChatPeer)?window.haftChatPeer:(contacts[0]?.username||'');
+ window.haftChatPeer=selected;
+ const peer=users[selected],thread=stored.filter(m=>m.thread===chatThreadKey(activeUser.username,selected));
+ const contactHTML=contacts.map(u=>'<button type="button" class="chat-contact'+(u.username===selected?' active':'')+'" data-peer="'+u.username+'"><span class="chat-contact-avatar">'+escapeHTML((profileFor(u.username).name||u.name).slice(0,1))+'<i class="presence-dot '+(isOnline(u.username)?'online':'')+'"></i></span><span class="chat-contact-meta"><b>'+escapeHTML(profileFor(u.username).name||u.name)+'</b><small>'+(isOnline(u.username)?'آنلاین':'آفلاین / خارج از دسترس')+'</small></span></button>').join('');
+ mainView.innerHTML=head('ارتباطات سازمانی','پیام‌رسان داخلی','گفتگوی مستقیم و تبادل مکاتبات و فایل میان کاربران سامانه','ارتباطات')+
+ '<section class="chat-shell"><aside class="chat-contacts"><div class="chat-contacts-head"><h2>گفتگوها</h2><p>کاربران و وضعیت حضور</p></div><div class="chat-contact-list">'+contactHTML+'</div></aside><section class="chat-main"><div class="chat-thread-head"><span class="chat-contact-avatar">'+escapeHTML(peer?(profileFor(peer.username).name||peer.name).slice(0,1):'؟')+'<i class="presence-dot '+(peer&&isOnline(peer.username)?'online':'')+'"></i></span><div><h3>'+escapeHTML(peer?(profileFor(peer.username).name||peer.name):'گفتگو')+'</h3><p>'+(peer?(isOnline(peer.username)?'آنلاین':'آخرین حضور ثبت‌شده: '+faDate(readStore(PRESENCE_KEY,{})[selected]?.seenAt)):'مخاطبی انتخاب نشده')+'</p></div></div><div class="chat-messages" id="chatMessages">'+(thread.length?thread.map(m=>'<article class="chat-bubble '+(m.from===activeUser.username?'mine':'')+'">'+(m.text?'<div>'+escapeHTML(m.text)+'</div>':'')+(m.file?'<div class="chat-file"><span>▧</span><span>'+escapeHTML(m.file.name)+' · '+fa(Math.ceil(m.file.size/1024))+' کیلوبایت</span><button type="button" data-download="'+m.id+'">دریافت فایل</button></div>':'')+'<small>'+escapeHTML(profileFor(m.from).name||users[m.from]?.name||m.from)+' · '+faDate(m.at)+'</small></article>').join(''):'<div class="chat-empty">هنوز پیامی در این گفتگو ثبت نشده است.</div>')+'</div><form class="chat-composer" id="chatForm"><textarea id="chatText" placeholder="پیام خود را بنویسید..." rows="1"></textarea><label class="chat-attach">پیوست فایل<input type="file" id="chatFile"></label><button class="chat-send" type="submit">ارسال پیام</button></form></section></section>'+
+ '<div class="profile-footnote">پیام‌ها و پیوست‌ها در این نسخه فقط در همین مرورگر ذخیره می‌شوند. انتقال پیام بین کاربران و دستگاه‌های جداگانه، اعلان و حضور آنلاین سراسری پس از راه‌اندازی سرویس مشترک فعال خواهد شد.</div>';
+ mainView.querySelectorAll('[data-peer]').forEach(b=>b.addEventListener('click',()=>{window.haftChatPeer=b.dataset.peer;renderMessages()}));
+ document.getElementById('chatForm').addEventListener('submit',async e=>{e.preventDefault();const textValue=document.getElementById('chatText').value.trim(),file=document.getElementById('chatFile').files[0];if(!textValue&&!file)return;let fileInfo=null;if(file){const data=await file.arrayBuffer();fileInfo={name:file.name,size:file.size,type:file.type,data:Array.from(new Uint8Array(data))}}const arr=readStore(CHAT_KEY,[]);arr.push({id:'m'+Date.now()+Math.random().toString(16).slice(2,6),thread:chatThreadKey(activeUser.username,selected),from:activeUser.username,to:selected,text:textValue,file:fileInfo,at:new Date().toISOString()});if(!writeStore(CHAT_KEY,arr)){alert('فضای ذخیره مرورگر کافی نیست؛ ارسال انجام نشد.');return}auditLog(activeUser.username,activeUser.scope,'ارسال پیام','پیام به '+(profileFor(selected).name||users[selected].name));renderMessages()});
+ mainView.querySelectorAll('[data-download]').forEach(b=>b.addEventListener('click',()=>{const m=readStore(CHAT_KEY,[]).find(x=>x.id===b.dataset.download);if(!m?.file)return;const blob=new Blob([new Uint8Array(m.file.data)],{type:m.file.type||'application/octet-stream'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=m.file.name;a.click();URL.revokeObjectURL(url)}));
+ const box=document.getElementById('chatMessages');box.scrollTop=box.scrollHeight;
 }
-function renderView(){if(activeView==='overview')renderOverview();else if(activeView==='central')renderCentral();else if(activeView==='profile')renderProfile();else renderWorkspace(activeView)}
+
+function renderProfile(){
+ const p=profileFor(activeUser.username),logs=visibleAudit(),own=logs.filter(x=>x.actor===activeUser.username),latest=logs[0];
+ const allScopes=admin()?Object.keys(departments):[activeUser.scope];
+ const scoped=logs.filter(x=>allScopes.includes(x.scope));
+ const changes=scoped.slice(0,8).map(x=>'<div class="history-row"><span class="history-dot"></span><div><b>'+escapeHTML(x.action)+'</b><small>'+escapeHTML(x.detail||'')+' · '+escapeHTML(x.actor)+'</small></div><time>'+faDate(x.at)+'</time></div>').join('');
+ const scopeSummary=admin()?Object.values(departments).map(d=>{const n=logs.filter(x=>x.scope===d.id).length;return '<div class="scope-history-row"><span>'+d.title+'</span><b>'+fa(n)+'</b><small>رویداد ثبت‌شده</small></div>'}).join(''):'';
+ mainView.innerHTML=head('تنظیمات و سوابق','حساب کاربری','مشخصات فردی، اطلاعات تماس و تاریخچه فعالیت حساب','پروفایل')+
+ '<section class="profile-hero"><div class="profile-avatar">'+escapeHTML((p.name||'ک').slice(0,1))+'</div><div class="profile-identity"><h2>'+escapeHTML(p.name||activeUser.name)+'</h2><p>'+escapeHTML(p.roleLabel)+' · '+escapeHTML(activeUser.username)+'</p><span class="profile-scope">'+(admin()?'دسترسی مدیریتی سراسری':escapeHTML(departments[activeUser.scope]?.title||''))+'</span></div><div class="profile-status"><i></i>فعال در این نشست</div></section>'+
+ '<div class="profile-stats"><div><span>آخرین ورود</span><b>'+faDate(p.lastLogin)+'</b></div><div><span>آخرین ویرایش پروفایل</span><b>'+faDate(p.updatedAt)+'</b></div><div><span>آخرین تغییر ثبت‌شده</span><b>'+faDate(latest?.at)+'</b></div><div><span>تعداد فعالیت‌های ثبت‌شده</span><b>'+fa(own.length)+'</b></div></div>'+
+ '<div class="profile-columns"><section class="profile-panel"><div class="profile-panel-head"><div><h3>اطلاعات حساب</h3><p>مشخصات قابل ویرایش این حساب</p></div><span class="profile-lock">نقش و محدوده دسترسی ثابت</span></div><form id="profileForm" class="profile-form"><label>نام و نام خانوادگی<input name="name" maxlength="70" required value="'+escapeHTML(p.name||'')+'"></label><label>عنوان شغلی<input name="jobTitle" maxlength="70" value="'+escapeHTML(p.jobTitle||p.roleLabel||'')+'"></label><label>شماره تماس<input name="phone" inputmode="tel" maxlength="20" value="'+escapeHTML(p.phone||'')+'" placeholder="شماره تماس سازمانی"></label><label>پست الکترونیکی<input name="email" type="email" maxlength="100" value="'+escapeHTML(p.email||'')+'" placeholder="name@example.com"></label><label class="profile-wide">واحد سازمانی<input value="'+escapeHTML(activeUser.scope==='all'?'معاونت هفت':departments[activeUser.scope]?.title||'')+'" disabled></label><div class="profile-form-actions"><button class="profile-save" type="submit">ذخیره تغییرات</button><span id="profileSaveStatus" role="status"></span></div></form></section><section class="profile-panel"><div class="profile-panel-head"><div><h3>سوابق فعالیت</h3><p>'+(admin()?'نمای تجمیعی فعالیت‌های اداره‌ها':'سوابق ثبت‌شده در '+(departments[activeUser.scope]?.title||''))+'</p></div></div>'+(admin()?'<div class="scope-history">'+scopeSummary+'</div>':'')+'<div class="history-list">'+(changes||'<div class="history-empty">هنوز رویدادی برای نمایش ثبت نشده است.</div>')+'</div></section></div>'+
+ '<div class="profile-footnote">زمان‌ها و سوابق در این نسخه در مرورگر جاری ثبت می‌شوند؛ ثبت مرکزی و همگام‌سازی بین دستگاه‌ها به پایگاه‌داده مشترک نیاز دارد.</div>';
+ document.getElementById('profileForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget),before=profileFor(activeUser.username),name=String(f.get('name')||'').trim();if(!name)return;const next={...before,name,jobTitle:String(f.get('jobTitle')||''),phone:String(f.get('phone')||''),email:String(f.get('email')||''),updatedAt:new Date().toISOString()};const all=readStore(PROFILE_KEY,{});all[activeUser.username]=next;if(!writeStore(PROFILE_KEY,all)){document.getElementById('profileSaveStatus').textContent='ذخیره‌سازی مرورگر در دسترس نیست';return}activeUser.name=name;document.getElementById('userName').textContent=name;document.getElementById('userAvatar').textContent=name.slice(0,1);auditLog(activeUser.username,activeUser.scope,'ویرایش حساب کاربری','اطلاعات پروفایل به‌روزرسانی شد');document.getElementById('profileSaveStatus').textContent='تغییرات ذخیره شد';renderProfile()});
+}
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function renderView(){if(activeView==='overview')renderOverview();else if(activeView==='central')renderCentral();else if(activeView==='profile')renderProfile();else if(activeView==='messages')renderMessages();else renderWorkspace(activeView)}
 function enter(user){
- activeUser=user;activeView=admin()?'overview':user.scope;
+ activeUser=user;const saved=profileFor(user.username);activeUser={...user,...saved};activeView=admin()?'overview':user.scope;
  loginScreen.hidden=true;appShell.hidden=false;
- document.getElementById('userName').textContent=user.name;
- document.getElementById('userRole').textContent=user.roleLabel;
- document.getElementById('userAvatar').textContent=user.name.slice(0,1);
- renderNav();renderView();
+ document.getElementById('userName').textContent=activeUser.name;
+ document.getElementById('userRole').textContent=activeUser.roleLabel;
+ document.getElementById('userAvatar').textContent=activeUser.name.slice(0,1);
+ const profiles=readStore(PROFILE_KEY,{});profiles[user.username]={...(profiles[user.username]||{}),lastLogin:new Date().toISOString()};writeStore(PROFILE_KEY,profiles);
+ auditLog(user.username,user.scope,'ورود به سامانه','ورود به محیط کارتابل');
+ setPresence(true);renderNav();renderView();
  try{sessionStorage.setItem('haftActionsDemoUser',user.username)}catch(e){}
 }
-function logout(){activeUser=null;try{sessionStorage.removeItem('haftActionsDemoUser')}catch(e){}appShell.hidden=true;loginScreen.hidden=false;document.getElementById('password').value='';document.getElementById('loginError').textContent='';document.getElementById('username').focus()}
+function logout(){if(activeUser){auditLog(activeUser.username,activeUser.scope,'خروج از سامانه','پایان نشست کاربر')}setPresence(false);activeUser=null;try{sessionStorage.removeItem('haftActionsDemoUser')}catch(e){}appShell.hidden=true;loginScreen.hidden=false;document.getElementById('password').value='';document.getElementById('loginError').textContent='';document.getElementById('username').focus()}
 document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();const u=document.getElementById('username').value.trim().toLowerCase(),p=document.getElementById('password').value;const user=users[u];if(!user||user.password!==p){document.getElementById('loginError').textContent='نام کاربری یا رمز عبور صحیح نیست.';return}document.getElementById('loginError').textContent='';enter(user)});
 document.getElementById('logoutBtn').addEventListener('click',logout);
-const sidebarToggle=document.getElementById('sidebarToggle'),sidebarCollapse=document.getElementById('sidebarCollapse'),sidebarBackdrop=document.getElementById('sidebarBackdrop');
+const sidebarToggle=document.getElementById('sidebarToggle'),sidebarBackdrop=document.getElementById('sidebarBackdrop');
 sidebarToggle.addEventListener('click',()=>{if(window.matchMedia('(max-width:760px)').matches){appShell.classList.toggle('sidebar-open');sidebarToggle.setAttribute('aria-expanded',String(appShell.classList.contains('sidebar-open')))}else{appShell.classList.toggle('sidebar-collapsed');sidebarToggle.setAttribute('aria-expanded',String(!appShell.classList.contains('sidebar-collapsed')))}});
-sidebarCollapse.addEventListener('click',()=>{appShell.classList.toggle('sidebar-collapsed');sidebarToggle.setAttribute('aria-expanded',String(!appShell.classList.contains('sidebar-collapsed')))});
 sidebarBackdrop.addEventListener('click',closeMobileSidebar);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileSidebar()});
+setInterval(()=>{if(activeUser){setPresence(true);if(activeView==='messages')renderMessages()}},30000);
+window.addEventListener('pagehide',()=>setPresence(false));
+window.addEventListener('storage',e=>{if(e.key===PRESENCE_KEY&&activeView==='messages')renderMessages()});
 document.getElementById('togglePassword').addEventListener('click',()=>{const p=document.getElementById('password'),b=document.getElementById('togglePassword');p.type=p.type==='password'?'text':'password';b.textContent=p.type==='password'?'نمایش':'پنهان'});
 document.querySelectorAll('[data-user]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('username').value=b.dataset.user;document.getElementById('password').value=PASSWORD;document.getElementById('loginError').textContent=''}));
 try{const saved=sessionStorage.getItem('haftActionsDemoUser');if(saved&&users[saved])enter(users[saved])}catch(e){}
