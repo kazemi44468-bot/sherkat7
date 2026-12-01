@@ -1872,3 +1872,32 @@ body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filters .ot-multis
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filters .ot-multiselect-trigger{width:100%;text-align:right;font-size:11px!important}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filters .ot-multiselect-menu{z-index:160;min-width:220px}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filters .ot-multiselect-search{width:100%;box-sizing:border-box}
+
+
+/* Bonus workspace — align with the approved overtime page structure */
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-tabs{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin:12px 0 14px;padding:5px;border:1px solid #e1e9e8;border-radius:10px;background:#f7faf9;scrollbar-width:thin}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-tabs a{flex:0 0 auto;min-height:37px;padding:8px 17px;border-radius:7px;color:#627b7b;background:transparent;font-size:11px;font-weight:700;text-decoration:none}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-tabs a.active{color:#397e7b;background:#e8f4f2;box-shadow:inset 0 0 0 1px #d4e8e5}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-standard-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 19px;margin:0 0 12px;border:1px solid #e4ecea;border-radius:11px;background:#fff}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-standard-intro h1{margin:3px 0 5px;color:#365c5d;font-size:21px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-standard-intro p{margin:0;color:#778b89;font-size:11px;line-height:1.9}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-intro-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-intro-actions .dept2-btn,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-actions .dept2-btn{min-height:35px;padding:7px 13px;border:1px solid #d6e7e4;border-radius:7px;background:#f7fbfa;color:#527b78;font-size:11px;box-shadow:none}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-intro-actions .dept2-btn.primary,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-actions .dept2-btn.primary{border-color:#cfe4df;background:#eaf5f2;color:#397c75}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-mode{display:flex;gap:6px;align-items:center;margin:12px 0;padding:4px;width:max-content;max-width:100%;border:1px solid #e2ebe9;border-radius:9px;background:#f8fbfa}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-mode button{min-height:34px;padding:7px 14px;border:1px solid transparent;border-radius:6px;background:transparent;color:#718482;font:inherit;font-size:11px;cursor:pointer}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-mode button.active{border-color:#d4e8e3;background:#eaf5f2;color:#397b75}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-panel{padding:16px;border:1px solid #e1eae8;border-radius:10px;background:#fff;box-shadow:0 3px 12px rgba(49,92,87,.035)}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px 13px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form label{gap:5px;color:#627977;font-size:10px;font-weight:700}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form input,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form select,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form textarea,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filter input,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filter select,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-table input{min-height:35px;border-color:#dfe9e7;border-radius:7px;background:#fff;color:#405e5c;font-size:11px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filters{display:flex;align-items:flex-end;flex-wrap:nowrap;gap:9px;overflow-x:auto;margin:12px 0;padding:10px 11px;border:1px solid #e3ebe9;border-radius:9px;background:#fafcfb;scrollbar-width:thin;scrollbar-color:#d6e7e3 transparent}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filters .d1-bonus-filter{flex:1 0 135px;min-width:135px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filters .dept2-btn{flex:0 0 auto;min-height:34px;padding:6px 11px;border:1px solid #dce8e5;border-radius:7px;background:#fff;color:#66817e;font-size:10px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-sample-note{border-color:#eee5cb;background:#fffdf6;color:#82734f}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-table th{background:#f2f7f6;color:#617c79}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-pill.low{background:#fff0f1;color:#a86a73}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-pill.mid{background:#fff7e7;color:#9a7b3e}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-pill.high{background:#eaf6f2;color:#478477}
+@media(max-width:760px){body.ops-page.dept1-unified-shell.d1-workspace-page .d1-standard-intro{align-items:flex-start;flex-direction:column}body.ops-page.dept1-unified-shell.d1-workspace-page .d1-intro-actions{width:100%}body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form{grid-template-columns:1fr}body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form .wide{grid-column:auto}body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-mode{width:100%}body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-mode button{flex:1}}
