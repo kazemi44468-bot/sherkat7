@@ -1762,3 +1762,11 @@ body.ops-page.dept1-unified-shell .ot-active-filters .ot-filter-chip{
 @media(max-width:700px){
   body.ops-page.dept1-unified-shell .ot-filter-grid{flex-wrap:nowrap!important;overflow-x:auto!important}
 }
+
+/* Keep selected filter captions on one line; the full option text remains readable in its menu */
+body.ops-page.dept1-unified-shell .ot-multiselect-trigger{
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+body.ops-page.dept1-unified-shell .ot-filter-chip{
+  white-space:nowrap!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;
+}
