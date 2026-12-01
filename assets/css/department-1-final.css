@@ -2235,3 +2235,13 @@ body.ops-page.dept1-unified-shell.d1-workspace-page #rd-report-departments{max-h
 body.ops-page.dept1-unified-shell.d1-workspace-page .rd-report-row{grid-template-columns:minmax(85px,150px) minmax(40px,1fr) 32px}
 @media(max-width:850px){body.ops-page.dept1-unified-shell.d1-workspace-page .rd-report-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){body.ops-page.dept1-unified-shell.d1-workspace-page .rd-report-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Bonus bank and reports: compact native filters with dependable change events */
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:9px;overflow:visible}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filter-grid .d1-bonus-filter{display:flex;flex-direction:column;gap:5px;min-width:0;flex:initial}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filter-grid .d1-bonus-filter select{width:100%;min-width:0;height:35px;min-height:35px;padding:6px 9px;border:1px solid #dfe7e1;border-radius:7px;background:#fff;color:#46584c;font:inherit;font-size:11px;box-sizing:border-box}
+body.ops-page.dept1-unified-shell.d1-workspace-page #bn-editor.is-open{z-index:2147483646!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;box-sizing:border-box!important;overscroll-behavior:contain!important}
+body.ops-page.dept1-unified-shell.d1-workspace-page #bn-editor.is-open>.ot-editor-card{width:min(1040px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
+@media(max-width:850px){body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filter-grid .d1-bonus-filter select{font-size:10px}}
