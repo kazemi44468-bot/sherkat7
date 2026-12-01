@@ -69,7 +69,7 @@ function moduleUrl(id){return pageUrl("department-1.html?module="+encodeURICompo
 const sideGroups=[
  {id:"hr",label:"مدیریت منابع انسانی",icon:"۰۱",children:[
   ["بانک پرسنل و پرونده فردی","personnel-profile.html"],["نمای کل سرمایه انسانی","workforce.html"],["خدمات رفاهی کارکنان","welfare-center.html"],["مرکز نظرسنجی","participation.html?dept=1"],
-  ...[["حضور و غیاب و کارکرد","attendance"],["مدیریت مرخصی‌ها","leave"],["مدیریت اضافه‌کار","overtime"],["کارانه و پاداش","bonus"],["احکام کارکنان","orders"],["ارزیابی عملکرد","evaluation"],["آموزش و توانمندسازی","training"]].map(x=>[x[0],"department-1.html?module="+x[1]])
+  ...[["حضور و غیاب و کارکرد","attendance"],["مدیریت مرخصی‌ها","leave"],["مدیریت اضافه‌کار","overtime"],["کارانه","bonus"],["احکام کارکنان","orders"],["ارزیابی عملکرد","evaluation"],["آموزش و توانمندسازی","training"]].map(x=>[x[0],"department-1.html?module="+x[1]])
  ]},
  {id:"finance",label:"امور مالی و اعتبارات",icon:"۰۲",children:[
   ["داشبورد مدیریت مالی","finance-management.html"],
@@ -145,7 +145,7 @@ function buildPageNavigation(){
   "fleet-overview":"داشبورد ناوگان",assets:"اموال و تجهیزات",missions:"مأموریت‌ها",
   support:"پشتیبانی",correspondence:"دبیرخانه و مکاتبات",reports:"گزارش‌ها",
   attendance:"حضور و غیاب",leave:"مدیریت مرخصی‌ها",overtime:"مدیریت اضافه‌کار",
-  bonus:"کارانه و پاداش",orders:"احکام کارکنان",evaluation:"ارزیابی عملکرد",
+  bonus:"کارانه",orders:"احکام کارکنان",evaluation:"ارزیابی عملکرد",
   training:"آموزش و توانمندسازی",budget:"بودجه و اعتبارات",expenses:"هزینه‌ها و اسناد مالی",
   settlements:"پرداخت‌ها و تسویه‌حساب",vehicles:"بانک خودرو و موتورسیکلت",
   "vehicle-requests":"درخواست و تخصیص خودرو","vehicle-handover":"تحویل و تحول خودرو",
