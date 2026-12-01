@@ -2224,3 +2224,14 @@ body.ops-page.dept1-unified-shell.d1-workspace-page .rd-tabs a[aria-current="pag
 body.ops-page.dept1-unified-shell #rd-editor.is-open{z-index:2147483646!important;width:100vw!important;height:100dvh!important;min-height:100vh!important;box-sizing:border-box!important;overscroll-behavior:contain!important}
 body.ops-page.dept1-unified-shell #rd-editor.is-open .rd-editor-card{width:min(980px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
 @media(max-width:560px){body.ops-page.dept1-unified-shell #rd-editor.is-open{padding:8px}body.ops-page.dept1-unified-shell #rd-editor.is-open .rd-editor-card{width:100%;max-height:calc(100dvh - 16px)}}
+
+
+/* Department and month report filters */
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-report-filters{grid-template-columns:repeat(5,minmax(110px,1fr));align-items:end}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-report-filters select{width:100%;min-width:0;height:35px;padding:6px 9px;border:1px solid #dfe7e1;border-radius:7px;background:#fff;color:#46584c;font:inherit;font-size:11px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-report-filters button{min-height:35px;white-space:nowrap}
+body.ops-page.dept1-unified-shell.d1-workspace-page #rd-report-months,
+body.ops-page.dept1-unified-shell.d1-workspace-page #rd-report-departments{max-height:420px;overflow:auto;overscroll-behavior:contain}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-report-row{grid-template-columns:minmax(85px,150px) minmax(40px,1fr) 32px}
+@media(max-width:850px){body.ops-page.dept1-unified-shell.d1-workspace-page .rd-report-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){body.ops-page.dept1-unified-shell.d1-workspace-page .rd-report-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
