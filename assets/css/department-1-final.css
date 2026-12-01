@@ -2075,3 +2075,9 @@ body.ops-page.dept1-unified-shell #bn-editor .ot-entry-choice .dept2-btn.active{
 body.ops-page.dept1-unified-shell .ot-filter-panel.ot-filter-grid{display:grid;grid-template-columns:repeat(5,minmax(110px,1fr)) minmax(190px,1.5fr);gap:9px;align-items:end;padding:13px 14px;margin:12px 0;background:#fff;border:1px solid #e5eae5;border-radius:10px}
 body.ops-page.dept1-unified-shell .ot-filter-panel.ot-filter-grid>.ot-filter-field{min-width:0}
 @media(max-width:650px){body.ops-page.dept1-unified-shell #bn-editor.is-open{padding:10px;align-items:flex-start}body.ops-page.dept1-unified-shell #bn-editor.is-open>.ot-editor-card{width:100%;max-height:calc(100vh - 20px);padding:12px}body.ops-page.dept1-unified-shell .ot-filter-panel.ot-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Bonus controls inherit the light button palette of overtime */
+body.ops-page.dept1-unified-shell :is(#bn-editor,.d1-workspace-page) .dept2-btn:not(.danger){background:#f7faf9!important;border:1px solid #e1e9e7!important;color:#647b79!important;box-shadow:none!important;font-weight:600!important}
+body.ops-page.dept1-unified-shell :is(#bn-editor,.d1-workspace-page) .dept2-btn.primary{background:#edf6f5!important;border-color:#d7e9e7!important;color:#5e8581!important}
+body.ops-page.dept1-unified-shell :is(#bn-editor,.d1-workspace-page) .dept2-btn:not(.danger):hover{background:#eaf4f3!important;border-color:#d2e6e3!important;color:#587f7b!important;transform:none!important}
