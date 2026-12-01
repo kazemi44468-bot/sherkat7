@@ -649,7 +649,7 @@ function renderEvaluationWorkspace(){
   const rows=read("evaluation"),ix=rows.findIndex(x=>String(x.id)===String(editingId));
   const rec={...(ix>=0?rows[ix]:{}),...data,id:editingId||"rd-"+Date.now(),updatedAt:new Date().toISOString()};
   if(ix>=0)rows[ix]=rec;else rows.unshift(rec);
-  if(write("evaluation",rows)){close();location.href=href("evaluation",tab==="register"?"bank":tab)}
+  if(write("evaluation",rows)){close();location.href=href("evaluation","bank")}
  };
  $("#rd-new",main).onclick=()=>open(null);
  $("#rd-register-open",main)?.addEventListener("click",()=>open(null));
