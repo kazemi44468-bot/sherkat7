@@ -43,11 +43,11 @@ const nav=[
 {id:'management-05',label:'اداره پنجم',href:'management-05.html',icon:'۰۵'},
 {id:'management-06',label:'اداره ششم | فاوا و خدمات فنی',href:'management-06.html',icon:'۰۶'},
 {id:'management-07',label:'اداره هفتم | جمع‌آوری و بازیافت پسماند',href:'management-07.html',icon:'۰۷'},
-{id:'management-08',label:'اداره هشتم | بازرسی و تحقیقات محلی',href:'management-08.html',icon:'۰۸'},
-{id:'actions-process',label:'اقدامات معاونت',href:'../actions/index.html',icon:'۰۹'}
+{id:'management-08',label:'اداره هشتم | بازرسی و تحقیقات محلی',href:'management-08.html',icon:'۰۸'}
 ]}
 ]}
 ];
+if(page==='deputy-command'){const deputy=nav.find(x=>x.id==='deputy');const managements=deputy&&deputy.children.find(x=>x.id==='managements');if(managements)managements.children.push({id:'actions-process',label:'کارتابل اقدامات',href:'../actions/index.html',icon:'۰۹'});}
 const has=x=>x.id===page||(x.children||[]).some(has);
 const render=(items,level=0)=>items.map(x=>{
  const active=x.id===page,child=!!(x.children&&x.children.length),open=child&&(has(x)||x.id==='deputy'||x.id==='managements');
