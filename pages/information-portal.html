@@ -9,6 +9,7 @@
 <link rel="preload" href="../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="stylesheet" href="../assets/css/style.css?v=executive-dashboard-20261128-1">
 <style>
 @font-face{font-family:Vazirmatn;src:url('../assets/fonts/Vazirmatn-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Vazirmatn;src:url('../assets/fonts/Vazirmatn-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
@@ -20,7 +21,7 @@
 .brand{display:flex;align-items:center;gap:12px;min-width:230px}.brand-symbol{position:relative;width:46px;height:46px;display:grid;place-items:center;border-radius:15px 15px 15px 5px;background:linear-gradient(145deg,#f28c73,#eab45f);color:white;font-size:21px;font-weight:700;box-shadow:0 7px 16px #e99a6d40}.brand-symbol:after{content:"";position:absolute;inset:5px;border:1px solid #ffffff80;border-radius:11px 11px 11px 3px}.brand b{display:block;font-size:14px;color:#2b485d}.brand small{display:block;color:#92918b;font-size:9px}
 .header-tools{display:flex;align-items:center;gap:8px}.header-tools a{padding:8px 12px;border-radius:9px;font-size:10px;border:1px solid #e9e4da;color:#65747b;background:#fff}.header-tools .member-link{background:#fff3e8;border-color:#f4d9c4;color:#a66a50}
 .nav-wrap{border-top:1px solid #f3eee7}.main-nav{width:min(1240px,calc(100% - 40px));min-height:46px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}.nav-links{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.nav-links a{position:relative;padding:8px 12px;border-radius:8px;color:#65737d;font-size:10px;transition:.2s}.nav-links a:hover,.nav-links a.active{background:#fff1e8;color:#b86f55}.nav-links a.active:after{content:"";position:absolute;bottom:-1px;left:25%;right:25%;height:2px;border-radius:3px;background:var(--coral)}.nav-date{color:#a1a19a;font-size:9px;white-space:nowrap}
-.page{width:min(1240px,calc(100% - 40px));margin:22px auto 55px}
+.page{width:min(1240px,calc(100% - 40px));margin:22px auto 55px}.portal-content-tools{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:12px}.portal-content-tools .portal-search{width:min(360px,100%)}
 .breaking{display:flex;align-items:center;gap:12px;padding:8px 13px;border:1px solid #f1e5d7;border-radius:10px;background:#fff;margin-bottom:16px;box-shadow:var(--shadow);overflow:hidden}.breaking-label{flex:0 0 auto;padding:3px 10px;border-radius:6px;background:#fff0e9;color:#c76f56;font-size:9px;font-weight:700}.breaking-track{min-width:0;overflow:hidden;color:#65737c;font-size:10px;white-space:nowrap}.breaking-track span{display:inline-block;padding-right:28px;animation:ticker 25s linear infinite}@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(100%)}}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.75fr);gap:14px}
 .hero-slider{position:relative;min-height:420px;overflow:hidden;border-radius:19px;background:#344b5b;box-shadow:var(--shadow);isolation:isolate}.hero-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .65s ease}.hero-slide.active{opacity:1;visibility:visible}.hero-slide img{width:100%;height:100%;min-height:420px;object-fit:cover}.hero-slide:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#162c40e8 0%,#162c4060 42%,#162c4005 100%)}.hero-content{position:absolute;z-index:2;right:32px;left:32px;bottom:30px;color:white}.hero-kicker{display:inline-flex;padding:4px 10px;border-radius:6px;background:#f18b70;color:#fff;font-size:9px}.hero-content h1{max-width:680px;margin:12px 0 8px;font-size:clamp(20px,3vw,29px);line-height:1.55}.hero-content p{max-width:650px;margin:0;color:#f1f3f1d9;font-size:11px}.hero-meta{display:flex;align-items:center;gap:15px;margin-top:13px;color:#ffffffbd;font-size:9px}.hero-ctrl{position:absolute;z-index:5;top:18px;left:18px;display:flex;gap:7px}.round-btn{width:34px;height:34px;display:grid;place-items:center;border:1px solid #ffffff70;border-radius:50%;background:#ffffff20;color:#fff;backdrop-filter:blur(8px)}.hero-dots{position:absolute;z-index:5;left:32px;bottom:35px;display:flex;gap:6px}.hero-dots button{width:7px;height:7px;padding:0;border:0;border-radius:8px;background:#ffffff85;transition:.2s}.hero-dots button.active{width:23px;background:#fff}
@@ -145,16 +146,18 @@ body{background:#f5f5f2;color:#303438;font-size:13px}
 h1,h2{font-family:ShekastehDisplay,Vazirmatn,sans-serif!important;font-weight:400!important;letter-spacing:0}
 </style>
 </head>
-<body>
-<div class="utility-bar"><div class="utility-inner"><span>رسانه رسمی معاونت هفت</span><span class="utility-motto">آگاهی · شفافیت · هم‌افزایی</span><div><a href="../dashboard.html">درگاه معاونت</a><a href="#members">فضای اعضا</a></div></div></div>
-<header class="site-header">
- <div class="masthead">
-  <a class="brand" href="../index.html" aria-label="صفحه آغازین معاونت هفت"><span class="brand-symbol"><span>۷</span></span><span class="brand-copy"><b>پایگاه خبری و اطلاع‌رسانی معاونت هفت</b><small>اخبار، گزارش‌ها و روایت فعالیت‌های معاونت</small></span></a>
-  <div class="masthead-tools"><label class="portal-search"><span aria-hidden="true">⌕</span><input id="portalSearch" type="search" placeholder="جست‌وجو در خبرها و گزارش‌ها" aria-label="جست‌وجو در محتوای پورتال"><kbd>جست‌وجو</kbd></label><a class="member-link" href="#members">ورود اعضا <span>←</span></a></div>
- </div>
- <div class="nav-wrap"><nav class="main-nav" aria-label="ناوبری اصلی"><div class="nav-links"><a class="active" href="#home">صفحه نخست</a><a href="#news">اخبار</a><a href="#announcements">اطلاعیه‌ها</a><a href="#departments">ادارات</a><a href="#public-reports">عملکرد و دستاوردها</a><a href="#dialogues">گفت‌وگو و تحلیل</a><a href="#videos">چندرسانه‌ای</a><a href="#gallery">گالری تصاویر</a><a href="#members">سرمایه انسانی</a></div><span class="nav-date">پایگاه اطلاع‌رسانی سازمانی</span></nav></div>
-</header>
+<body class="ops-page">
+<header class="ops-header"><div class="ops-header-inner">
+<a class="ops-brand" href="../dashboard.html"><img class="ops-logo" src="../assets/images/iran-flag.svg" alt="پرچم ایران"><span><b>پایگاه خبری و اطلاع‌رسانی</b><small>معاونت ۷</small></span></a>
+<nav class="ops-nav" aria-label="ناوبری مدیریتی معاون">
+<a href="../index.html">معاونت</a><a href="../dashboard.html">معاون</a>
+<details class="nav-dropdown"><summary>مدیریت</summary><div class="nav-menu"><a href="information-portal.html" class="active" aria-current="page">مرکز خبری و اطلاع‌رسانی</a></div></details>
+<details class="nav-dropdown"><summary>اداره‌ها</summary><div class="nav-menu"></div></details><a href="command-center/index.html">راهبردی</a>
+</nav>
+<div class="ops-clock"><span>زمان سامانه</span><b id="clock">—</b><small id="date">—</small></div>
+</div></header>
 <main class="page" id="home">
+<div class="portal-content-tools"><label class="portal-search"><span aria-hidden="true">⌕</span><input id="portalSearch" type="search" placeholder="جست‌وجو در خبرها و گزارش‌ها" aria-label="جست‌وجو در محتوای پورتال"><kbd>جست‌وجو</kbd></label><a class="member-link" href="#members">ورود اعضا ←</a></div>
  <div class="breaking"><span class="breaking-label">خبرهای کوتاه</span><div class="breaking-track"><span>نمونه تحریریه: نشست هماهنگی برنامه‌های دوره‌ای معاونت · نمونه تحریریه: انتشار گزارش تجربه‌های بهبود فرایند · نمونه تحریریه: معرفی دستاوردهای قابل انتشار ادارات · نمونه تحریریه: فراخوان مشارکت همکاران در ثبت تجربه‌های کاری</span></div></div>
  <div class="editorial-note"><span>نمونه محتوای نمایشی</span><span>مطالب این نسخه برای نمایش ساختار رسانه درج شده‌اند و خبر یا آمار رسمی محسوب نمی‌شوند.</span></div>
  <section class="hero-grid" aria-label="خبرهای برگزیده">
@@ -262,5 +265,6 @@ h1,h2{font-family:ShekastehDisplay,Vazirmatn,sans-serif!important;font-weight:40
  if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-25% 0px -65% 0px'});sections.forEach(s=>io.observe(s))}
 })();
 </script>
+<script src="../assets/js/main.js?v=executive-nav-20261202-1"></script>
 </body>
 </html>
