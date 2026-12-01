@@ -21,7 +21,8 @@ const nav=[
 ]},
 {id:'data-banks',label:'بانک‌های داده معاونت',href:'data-banks-intro.html',icon:'۰۴',children:[
 {id:'data-banks-intro',label:'معرفی بانک‌های داده',href:'data-banks-intro.html',icon:'۰۱'},
-{id:'data-banks-list',label:'فهرست بانک‌های داده',href:'data-banks.html',icon:'۰۲'}
+{id:'data-banks-list',label:'فهرست بانک‌های داده',href:'data-banks.html',icon:'۰۲'},
+{id:'comprehensive-actions-bank',label:'بانک جامع اقدامات معاونت',href:'comprehensive-actions-bank.html',icon:'۰۳'}
 ]},
 {id:'access-center',label:'مرکز جامع دسترسی‌ها',href:'access-center.html',icon:'۰۵',children:[
 {id:'access-center-overview',label:'نمای کلی و چارچوب دسترسی‌ها',href:'access-center.html',icon:'۰۱'},
