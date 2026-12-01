@@ -1351,3 +1351,16 @@ body.ops-page.dept1-unified-shell .lv-hero-eyebrow{
  display:inline-flex!important;align-items:center!important;gap:6px!important;
  margin-bottom:5px!important;color:#6b9998!important;font-size:9.5px!important;font-weight:700!important;
 }
+
+
+/* Department 01 — compact local navigation and consistent primary intro action */
+body.ops-page.dept1-unified-shell .dept-local-page-nav,
+body.ops-page.dept1-unified-shell :is(.portal-page-nav,.survey-local-nav,.ot-workspace-tabs,.mission-tabs){min-height:31px!important;padding:2px 5px!important;margin:0 0 9px!important;gap:3px!important;border-radius:7px!important;box-shadow:none!important}
+body.ops-page.dept1-unified-shell :is(.portal-page-nav,.survey-local-nav,.ot-workspace-tabs,.mission-tabs) :is(a,button){min-height:24px!important;padding:2px 9px!important;font-size:9.5px!important;border-radius:5px!important}
+body.ops-page.dept1-unified-shell .d1-standard-intro{min-height:112px!important;padding:15px 19px!important}
+body.ops-page.dept1-unified-shell .d1-intro-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:0 0 auto!important;gap:6px!important}
+body.ops-page.dept1-unified-shell .d1-intro-actions .dept2-btn,
+body.ops-page.dept1-unified-shell .d1-intro-actions .lv-hero-primary{min-height:33px!important;padding:7px 13px!important;border:1px solid #cfe5e2!important;border-radius:6px!important;background:#e8f4f3!important;color:#397978!important;font-size:10px!important;font-weight:750!important;box-shadow:none!important;white-space:nowrap!important}
+body.ops-page.dept1-unified-shell .d1-intro-actions .dept2-btn:hover,
+body.ops-page.dept1-unified-shell .d1-intro-actions .lv-hero-primary:hover{background:#dff0ee!important;border-color:#b9dcd7!important}
+@media(max-width:620px){body.ops-page.dept1-unified-shell .d1-standard-intro{align-items:flex-start!important;flex-wrap:wrap!important;gap:10px!important;padding:13px 14px!important}body.ops-page.dept1-unified-shell .d1-intro-actions{width:100%!important;justify-content:flex-start!important}}
