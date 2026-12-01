@@ -4,77 +4,213 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fffaf5">
-<meta name="description" content="صفحه اختصاصی طراحی و برنامه‌ریزی بانک جامع اقدامات معاونت هفت">
-<title>بانک جامع اقدامات معاونت | مرکز راهبرد و راهبری</title>
+<meta name="description" content="طرح مفهومی و معماری مرکز اقدامات معاونت هفت و بانک جامع اقدامات معاونت">
+<title>مرکز اقدامات | طرح بانک جامع اقدامات معاونت</title>
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=shekasteh-20261130-2">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="shortcut icon" href="../../favicon.ico">
 <style>
-.comprehensive-actions .portal-hero{border-color:#e2e5d9}
-.comprehensive-actions .portal-hero h1{color:#405b4d}
-.comprehensive-actions .priority-note{margin:14px 0;padding:13px 15px;border:1px solid #e6dfcd;border-right:3px solid #b69a66;border-radius:9px;background:#fbf9f3;color:#625f50;font-size:11px;line-height:2}
+.comprehensive-actions{--ca-ink:#26352e;--ca-green:#496653;--ca-muted:#647168;--ca-line:#e1e7df;--ca-soft:#f5f8f4}
+.comprehensive-actions .portal-hero{border-color:#dce5dc;background:#fff}
+.comprehensive-actions .portal-hero h1{color:var(--ca-ink)!important;font-weight:800;text-shadow:none}
+.comprehensive-actions .portal-hero .portal-eyebrow{color:#5d705f}
+.comprehensive-actions .portal-hero>p{color:#536158}
+.comprehensive-actions .portal-hero-stats .portal-stat b{color:#344a3c}
+.comprehensive-actions .portal-section h2{color:#30483a}
+.comprehensive-actions .structure-kicker{color:#8a7047}
 .comprehensive-actions .planning-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
-.comprehensive-actions .planning-item{padding:12px 13px;border:1px solid #e2e7df;border-radius:9px;background:#fff;min-width:0}
-.comprehensive-actions .planning-item b{display:block;color:#405b4d;font-size:11px;margin-bottom:4px}
-.comprehensive-actions .planning-item p{margin:0;color:#6b756b;font-size:10px;line-height:1.9}
-.comprehensive-actions .planning-item small{display:block;margin-top:6px;color:#8a8e82;font-size:9px}
-.comprehensive-actions .planning-status{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid #e4e8df;border-radius:5px;background:#f7f8f4;color:#687367;font-size:9px}
-.comprehensive-actions .planning-footer{margin-top:14px;padding-top:10px;border-top:1px solid #e8ece5;color:#81897e;font-size:9px;line-height:1.9}
-@media(max-width:620px){.comprehensive-actions .planning-grid{grid-template-columns:1fr}}
+.comprehensive-actions .planning-item{padding:12px 13px;border:1px solid var(--ca-line);border-radius:9px;background:#fff;min-width:0}
+.comprehensive-actions .planning-item b{display:block;color:#344b3d;font-size:11px;margin-bottom:5px}
+.comprehensive-actions .planning-item p{margin:0;color:#58665d;font-size:10px;line-height:2}
+.comprehensive-actions .planning-item small{display:block;margin-top:7px;color:#7a857c;font-size:9px;line-height:1.8}
+.comprehensive-actions .planning-status{display:inline-flex;align-items:center;padding:4px 9px;border:1px solid #dfe7df;border-radius:6px;background:#f4f7f3;color:#526655;font-size:9px;white-space:nowrap}
+.comprehensive-actions .decision-note{margin:13px 0;padding:13px 15px;border:1px solid #e6dfcd;border-right:3px solid #b69a66;border-radius:9px;background:#fbf9f3;color:#5d5c50;font-size:10px;line-height:2}
+.comprehensive-actions .architecture-flow{display:grid;grid-template-columns:1fr 40px 1.3fr;gap:8px;align-items:stretch;margin:14px 0}
+.comprehensive-actions .flow-box{padding:13px;border:1px solid #dfe6dc;border-radius:10px;background:#fbfcfa;text-align:center}
+.comprehensive-actions .flow-box.master{background:#f4f7f1;border-color:#cfdccf}
+.comprehensive-actions .flow-box b{display:block;color:#334b3c;font-size:12px;margin-bottom:5px}
+.comprehensive-actions .flow-box span{display:block;color:#637067;font-size:9px;line-height:1.9}
+.comprehensive-actions .flow-arrow{display:flex;align-items:center;justify-content:center;color:#8b9b8c;font-size:20px}
+.comprehensive-actions .dept-orbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+.comprehensive-actions .dept-orbs span{display:block;padding:8px 4px;border:1px solid #dce5dc;border-radius:8px;background:#fff;color:#405747;font-size:10px;font-weight:700}
+.comprehensive-actions .architecture-flow .flow-foot{margin-top:7px;color:#7c867c;font-size:9px}
+.comprehensive-actions .mini-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.comprehensive-actions .mini-steps div{padding:10px 8px;border:1px solid #e2e8e0;border-radius:8px;background:#fff;text-align:center}
+.comprehensive-actions .mini-steps strong{display:block;color:#405b49;font-size:10px}
+.comprehensive-actions .mini-steps small{display:block;margin-top:4px;color:#768177;font-size:9px;line-height:1.7}
+.comprehensive-actions .data-table-wrap{overflow:auto;border:1px solid #e2e8e0;border-radius:9px;margin:12px 0}
+.comprehensive-actions .data-table{width:100%;min-width:620px;border-collapse:collapse;font-size:10px}
+.comprehensive-actions .data-table th,.comprehensive-actions .data-table td{padding:9px 10px;text-align:right;vertical-align:top;border-bottom:1px solid #edf0eb;line-height:1.9}
+.comprehensive-actions .data-table th{background:#f3f6f1;color:#405646;white-space:nowrap}
+.comprehensive-actions .data-table td{color:#5c685f}
+.comprehensive-actions .data-table tr:last-child td{border-bottom:0}
+.comprehensive-actions .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+.comprehensive-actions .tag-row span{padding:5px 9px;border:1px solid #e1e7df;border-radius:6px;background:#fafcf9;color:#526455;font-size:9px}
+.comprehensive-actions .metric-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.comprehensive-actions .metric-list div{padding:10px;border:1px solid #e2e8e0;border-radius:8px;background:#fff}
+.comprehensive-actions .metric-list b{display:block;color:#3e5947;font-size:10px}
+.comprehensive-actions .metric-list span{display:block;margin-top:4px;color:#6b776e;font-size:9px;line-height:1.8}
+.comprehensive-actions .planning-footer{margin-top:14px;padding-top:10px;border-top:1px solid #e8ece5;color:#788279;font-size:9px;line-height:2}
+@media(max-width:680px){
+ .comprehensive-actions .planning-grid{grid-template-columns:1fr}
+ .comprehensive-actions .architecture-flow{grid-template-columns:1fr}
+ .comprehensive-actions .flow-arrow{transform:rotate(90deg);height:22px}
+ .comprehensive-actions .mini-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .comprehensive-actions .metric-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body class="sp-main comprehensive-actions" data-sidebar-page="comprehensive-actions-bank">
 <main class="wrap">
 <section class="portal-hero" id="overview">
- <span class="portal-eyebrow">بانک مادر اطلاعاتی · معاونت هفت</span>
- <h1>بانک جامع اقدامات معاونت</h1>
- <p>این صفحه به‌عنوان فضای اختصاصی طراحی و برنامه‌ریزی بانک جامع اقدامات معاونت ایجاد شده است. این بانک قرار است مرجع اصلی و یکپارچه ثبت و ردیابی اقداماتی باشد که در سطح معاونت تعریف می‌شوند یا از موضوعات، برنامه‌ها و تصمیم‌های مدیریتی منشعب می‌گردند.</p>
+ <span class="portal-eyebrow">طرح مفهومی و معماری · معاونت هفت</span>
+ <h1>مرکز اقدامات معاونت</h1>
+ <p>مرکز اقدامات، بخش اختصاصی معاونت برای ثبت و شناسنامه‌دار کردن اقدامات مادر، ارجاع مأموریت اجرایی به یک یا چند اداره، دریافت گزارش‌های ساخت‌یافته و پایش یکپارچه نتایج است. بانک جامع اقدامات معاونت، هسته اطلاعاتی و مرجع مادر این مرکز خواهد بود.</p>
  <div class="portal-hero-stats">
-  <div class="portal-stat"><b>جایگاه محوری</b><span>مرجع مادر برای سامان‌دهی اقدامات معاونت</span></div>
-  <div class="portal-stat"><b>ارتباطات یکپارچه</b><span>اتصال اقدامات به موضوع، برنامه، مسئول و واحدهای مرتبط</span></div>
-  <div class="portal-stat"><b>قابلیت ردیابی</b><span>ایجاد مسیر روشن از طرح موضوع تا نتیجه و مستندات</span></div>
+  <div class="portal-stat"><b>ثبت و شناسنامه</b><span>یک مرجع مرکزی برای تعریف و شناسه‌گذاری ثابت اقدام</span></div>
+  <div class="portal-stat"><b>ارجاع و اجرا</b><span>اجرای تخصصی در بانک مستقل هر اداره با اتصال به اقدام مادر</span></div>
+  <div class="portal-stat"><b>گزارش و اشراف</b><span>تجمیع خودکار گزارش‌ها برای معاون و مدیران اداره‌ها</span></div>
  </div>
 </section>
-<nav class="portal-page-nav" aria-label="بخش‌های بانک جامع اقدامات">
- <div class="page-nav-group"><strong>طراحی و برنامه‌ریزی بانک</strong><div>
-  <a href="#overview">معرفی و جایگاه بانک</a>
-  <a href="#purpose">هدف و دامنه</a>
-  <a href="#architecture">محورهای طراحی</a>
-  <a href="#planning">برنامه تکمیل</a>
+<nav class="portal-page-nav" aria-label="بخش‌های طرح مرکز اقدامات">
+ <div class="page-nav-group"><strong>طرح جامع مرکز اقدامات</strong><div>
+  <a href="#identity">تعریف و مرزبندی</a>
+  <a href="#architecture">معماری مادر و ادارات</a>
+  <a href="#registration">ثبت و شناسنامه</a>
+  <a href="#referral">ارجاع و اجرای اداره</a>
+  <a href="#reports">گزارش و تحلیل</a>
+  <a href="#integration">اتصال و زیرساخت</a>
+  <a href="#roadmap">مراحل طراحی</a>
  </div></div>
 </nav>
-<section class="portal-section" id="purpose">
- <div class="structure-section-head"><div><span class="structure-kicker">شناسنامه مفهومی</span><h2>هدف و دامنه بانک</h2></div><span class="planning-status">مرحله فعلی: ایجاد صفحه و ثبت شناسه</span></div>
- <p>بانک جامع اقدامات، یک بانک مستقل و دارای شناسه اختصاصی در فهرست بانک‌های داده معاونت است. اهمیت آن در این است که سایر مسیرهای برنامه‌ریزی، پیگیری و گزارش‌دهی بتوانند در صورت ارتباط، به یک مرجع مشترک برای شناسایی و ردیابی اقدام متصل شوند. ساختار نهایی، حدود شمول، قواعد ثبت و نحوه ارتباط با بانک‌های موجود پس از دریافت توضیحات و نیازهای موردنظر شما طراحی خواهد شد.</p>
- <div class="priority-note"><b>اصل راهنما:</b> این بانک باید مرجع یکپارچه اقدامات معاونت باشد؛ نه صرفاً یک فهرست ساده از کارها. هر اقدام باید در معماری نهایی، هویت مشخص و ارتباط قابل ردیابی با منشأ، مسئولیت، برنامه و نتیجه خود داشته باشد. جزئیات اجرایی و قواعد قطعی هنوز در این مرحله تعریف نشده‌اند.</div>
+
+<section class="portal-section" id="identity">
+ <div class="structure-section-head"><div><span class="structure-kicker">۱ · هویت و جایگاه</span><h2>مرکز اقدامات چیست؟</h2></div><span class="planning-status">طرح در حال تکمیل</span></div>
+ <p>مرکز اقدامات یک بخش اختصاصی در ساختار معاونت است و نباید با فهرست عمومی فعالیت‌های ادارات، بانک پروژه‌ها یا تقویم کارها یکی تلقی شود. موضوع این مرکز، اقداماتی است که در سطح معاونت تعریف، تصویب یا ابلاغ می‌شوند و برای تحقق آن‌ها باید یک یا چند اداره مسئولیت اجرایی بپذیرند و نتیجه قابل سنجش ارائه کنند.</p>
+ <div class="decision-note"><b>تفکیک نام‌ها:</b> نام بخش و فضای مدیریتی «مرکز اقدامات» است. نام بانک مادر و شناسنامه‌دار آن «بانک جامع اقدامات معاونت» باقی می‌ماند. بانک مادر با شناسه بانکی ۱۲۲ در فهرست بانک‌های داده ثبت شده است؛ این شناسه با شناسه عددی هر اقدام تفاوت دارد.</div>
+ <div class="planning-grid">
+  <article class="planning-item"><b>چه چیزی در مرکز ثبت می‌شود؟</b><p>اقدام یا مأموریت اصلی معاونت که نیازمند تعریف رسمی، مسئولیت مشخص، زمان‌بندی، ارجاع، پیگیری و گزارش نتیجه است.</p></article>
+  <article class="planning-item"><b>چه چیزی در مرکز تکرار نمی‌شود؟</b><p>اطلاعات تخصصی‌ای که مرجع آن در بانک دیگری وجود دارد؛ مانند مشخصات کامل پرسنل، سوابق خودرو، فرم مصوب، متن شیوه‌نامه یا پرونده مالی. مرکز به آن‌ها ارجاع می‌دهد.</p></article>
+ </div>
 </section>
+
 <section class="portal-section" id="architecture">
- <div class="structure-section-head"><div><span class="structure-kicker">چارچوب بررسی</span><h2>محورهای طراحی و برنامه‌ریزی</h2></div><p>محورها برای گفت‌وگو و تصمیم‌گیری مرحله‌ای آماده شده‌اند</p></div>
+ <div class="structure-section-head"><div><span class="structure-kicker">۲ · معماری کلان</span><h2>یک اقدام مادر، چند مسیر اجرایی مستقل</h2></div></div>
+ <p>مدل پیشنهادی، دو سطح داده مرتبط دارد: شناسنامه مادر در مرکز اقدامات و پرونده‌های اجرایی مستقل در بانک اداره‌های ارجاع‌گیرنده. اقدام مادر یک شناسه ثابت دارد؛ هر ارجاع به اداره نیز پرونده اجرایی و کد محلی خودش را می‌گیرد.</p>
+ <div class="architecture-flow">
+  <div class="flow-box master"><b>بانک جامع اقدامات معاونت</b><span>ثبت مرکزی · شناسنامه مادر · شناسه عددی ثابت · دستور و هدف · ارجاع‌ها · نمای تجمیعی</span><div class="flow-foot">مرجع اصلی اقدام و وضعیت کلان آن</div></div>
+  <div class="flow-arrow">←</div>
+  <div class="flow-box"><b>بانک‌های اجرایی اداره‌ها</b><span>هر ارجاع در بانک اداره دریافت و با فرایندهای تخصصی همان اداره اجرا می‌شود</span>
+   <div class="dept-orbs"><span>اداره ۰۳</span><span>اداره ۰۴</span><span>اداره ۰۵</span><span>اداره ۰۶</span><span>اداره ۰۷</span><span>اداره ۰۸</span></div>
+   <div class="flow-foot">اداره‌های دیگر نیز در معماری قابل افزودن‌اند؛ فهرست و نام‌گذاری نهایی با مدل‌سازی شما انجام می‌شود.</div>
+  </div>
+ </div>
  <div class="planning-grid">
-  <article class="planning-item"><b>۱. تعریف اقدام و حدود شمول</b><p>تعیین اینکه چه موضوعات، تصمیم‌ها، فعالیت‌ها و تعهدهایی باید در بانک ثبت شوند و مرز آن با پروژه‌ها، برنامه‌ها و پیگیری‌ها کجاست.</p><small>نیازمند تعیین نظر و دامنه موردنظر</small></article>
-  <article class="planning-item"><b>۲. منشأ ایجاد و زنجیره ارتباط</b><p>طراحی ارتباط اقدام با دستور یا تصمیم، موضوع پیگیری، مسئله، هدف، برنامه و سایر منابع ایجادکننده آن.</p><small>نیازمند تعیین منابع و روابط اصلی</small></article>
-  <article class="planning-item"><b>۳. شناسه و شناسنامه هر اقدام</b><p>تعیین شناسه یکتا، اطلاعات پایه، طبقه‌بندی، اولویت، مالک، مسئول اجرا و اطلاعات لازم برای تمایز هر اقدام.</p><small>ساختار فیلدها در مرحله بعد طراحی می‌شود</small></article>
-  <article class="planning-item"><b>۴. چرخه عمر و کنترل پیشرفت</b><p>تعیین مراحل ثبت، بررسی، تصویب، ارجاع، اجرا، کنترل، خاتمه و بازگشایی؛ متناسب با تصمیم نهایی شما.</p><small>هیچ گردش‌کار اجرایی در این نسخه فعال نشده است</small></article>
-  <article class="planning-item"><b>۵. مسئولیت‌ها و سطح دسترسی</b><p>تفکیک نقش معاون، مرکز راهبری، اداره مالک، مسئول اقدام، همکاران، ناظر و سایر کاربران مجاز.</p><small>نیازمند تعیین ساختار اختیار و دسترسی</small></article>
-  <article class="planning-item"><b>۶. مستندات، شواهد و نتایج</b><p>بررسی نحوه اتصال مکاتبات، صورتجلسه‌ها، گزارش‌ها، فایل‌ها، شواهد اجرا، خروجی و نتیجه نهایی به هر اقدام.</p><small>قواعد نگهداری و پیوست‌ها بعداً مشخص می‌شود</small></article>
-  <article class="planning-item"><b>۷. گزارش‌ها و نمای مدیریتی</b><p>تعیین گزارش‌های موردنیاز معاون و مرکز، نماهای اداره‌ها، وضعیت تعهدها، تأخیرها، اولویت‌ها و نتایج.</p><small>شاخص‌ها و نماها پس از نیازسنجی تعریف می‌شوند</small></article>
-  <article class="planning-item"><b>۸. ارتباط با بانک‌ها و سامانه‌های دیگر</b><p>تعیین ارتباط با بانک برنامه‌ها و اقدامات، بانک پروژه‌ها، تقویم و پیگیری، نظام مسائل و سایر اجزای اطلاعاتی.</p><small>از ایجاد داده تکراری و جزیره‌ای جلوگیری خواهد شد</small></article>
+  <article class="planning-item"><b>سطح مادر</b><p>تعریف می‌کند «چه اقدامی باید انجام شود، چرا، با چه دستور و نتیجه‌ای، به چه اداره‌هایی و با چه مهلتی ارجاع شده است».</p></article>
+  <article class="planning-item"><b>سطح اداره</b><p>مشخص می‌کند «اداره چگونه کار را اجرا کرده، چه کسانی مشارکت داشته‌اند، چه منابعی مصرف شده، چه خروجی و مستنداتی تولید شده است».</p></article>
+  <article class="planning-item"><b>رابط اتصال</b><p>هر پرونده اجرایی اداره، شناسه اقدام مادر و شناسه ارجاع مربوط را نگهداری می‌کند. گزارش‌ها از همین پیوند تجمیع می‌شوند؛ نه با کپی‌کردن دستی گزارش‌ها.</p></article>
+  <article class="planning-item"><b>چند اداره برای یک اقدام</b><p>هر اداره سهم، مسئول، برنامه، مهلت و گزارش خودش را دارد. وضعیت کل اقدام از وضعیت ارجاع‌های آن محاسبه می‌شود و یک اداره نمی‌تواند گزارش اداره دیگر را تغییر دهد.</p></article>
  </div>
 </section>
-<section class="portal-section" id="planning">
- <div class="structure-section-head"><div><span class="structure-kicker">وضعیت استقرار</span><h2>برنامه تکمیل بانک</h2></div></div>
+
+<section class="portal-section" id="registration">
+ <div class="structure-section-head"><div><span class="structure-kicker">۳ · ثبت مرکزی</span><h2>ثبت و شناسنامه‌دار کردن اقدام مادر</h2></div></div>
+ <p>ثبت اولیه و تکمیل شناسنامه در یک قسمت مرکزی انجام می‌شود. پس از تأیید اطلاعات و تعیین اداره‌های مخاطب، ارجاع‌ها ایجاد می‌شوند. کد اقدام مادر عددی، یکتا، ثابت و غیرقابل استفاده مجدد است؛ اصلاح عنوان یا تغییر اداره مسئول نباید شناسه مادر را عوض کند.</p>
  <div class="planning-grid">
-  <article class="planning-item"><b>گام اول · ایجاد جایگاه مستقل</b><p>صفحه اختصاصی در پورتال راهبردی ایجاد و بانک در فهرست رسمی بانک‌های داده با شناسه ثابت ثبت شد.</p><small>وضعیت: انجام‌شده</small></article>
-  <article class="planning-item"><b>گام دوم · دریافت طرح موضوع و نیازها</b><p>دریافت توضیحات شما درباره ماهیت اقدامات، منابع ایجاد، شیوه مدیریت و خروجی‌های مورد انتظار.</p><small>وضعیت: در انتظار طرح موضوع</small></article>
-  <article class="planning-item"><b>گام سوم · طراحی جامع و تصویب چارچوب</b><p>تدوین معماری اطلاعات، شناسنامه اقدام، روابط، گردش‌کار، نقش‌ها و گزارش‌ها بر اساس نیازهای تأییدشده.</p><small>وضعیت: آغاز نشده</small></article>
-  <article class="planning-item"><b>گام چهارم · پیاده‌سازی و اتصال</b><p>پس از تأیید طراحی، پیاده‌سازی بانک و اتصال کنترل‌شده آن به سایر بخش‌های معاونت انجام می‌شود.</p><small>وضعیت: آغاز نشده</small></article>
+  <article class="planning-item"><b>هویت و منشأ</b><p>شناسه عددی ثابت، عنوان کوتاه و شرح کامل، نوع اقدام، تاریخ ایجاد، منشأ (دستور معاون، مصوبه جلسه، تصمیم، مسئله، پیشنهاد یا منبع دیگر)، شماره و تاریخ مستند مرجع.</p></article>
+  <article class="planning-item"><b>هدف و خروجی مورد انتظار</b><p>چرایی اقدام، مسئله یا نیاز، هدف، دامنه، نتیجه قابل تحویل، معیار پذیرش و اولویت یا فوریت.</p></article>
+  <article class="planning-item"><b>هدایت و مسئولیت</b><p>ثبت‌کننده و کد پرسنلی او، مقام دستوردهنده، مالک اقدام در سطح معاونت، هماهنگ‌کننده، اداره‌های مخاطب و مسئول پاسخ‌گو در هر اداره.</p></article>
+  <article class="planning-item"><b>زمان و قیود</b><p>تاریخ شروع، مهلت کل، نقاط کنترل، بازه‌های زمانی، محدودیت‌ها، وابستگی‌ها، ریسک‌ها و نیاز به تصمیم یا منابع.</p></article>
+  <article class="planning-item"><b>ارجاعات و پیوست‌ها</b><p>اداره‌های دریافت‌کننده، شرح سهم هر اداره، کاربرگ یا فرم لازم، فرایند و شیوه‌نامه مرجع، مستندات و پیوند به بانک‌های دیگر.</p></article>
+  <article class="planning-item"><b>تغییرات و سوابق</b><p>تاریخچه اصلاح شناسنامه، تغییر مهلت، تغییر دامنه، تعلیق، لغو، تجدید ارجاع و تأییدها؛ همراه با ثبت اینکه چه کسی و به چه علت تغییر داده است.</p></article>
  </div>
- <div class="planning-footer">این نسخه صرفاً صفحه اختصاصی و چارچوب اولیه برنامه‌ریزی است؛ فرم ثبت اقدام، گردش‌کار، داده نمونه و عملیات اجرایی عمداً ایجاد نشده‌اند تا ابتدا مدل موردنظر شما دقیق و بدون پیش‌داوری طراحی شود.</div>
+ <div class="decision-note"><b>قاعده شناسه پیشنهادی:</b> شناسه مادر یک شمارنده عددی مستقل و افزایشی است؛ تاریخ سال، کد اداره یا وضعیت در خود شناسه وارد نمی‌شود تا با تغییر سال و مسئولیت، شناسه تغییر نکند. شماره بانک ۱۲۲ صرفاً شناسه بانک در فهرست بانک‌هاست و به‌هیچ‌وجه شماره یک اقدام نیست. کد نهایی و نقطه شروع شمارنده را پیش از پیاده‌سازی تثبیت می‌کنیم.</div>
 </section>
-<footer class="portal-footer">معاونت هفت · مرکز راهبرد و راهبری · بانک جامع اقدامات معاونت</footer>
+
+<section class="portal-section" id="referral">
+ <div class="structure-section-head"><div><span class="structure-kicker">۴ · ارجاع و اجرای تخصصی</span><h2>ارجاع به اداره‌ها و بانک اجرایی مستقل</h2></div></div>
+ <p>برای هر اداره‌ای که مخاطب یک اقدام است، یک «پرونده ارجاع» ساخته می‌شود. پرونده ارجاع به اقدام مادر متصل است، اما کد و گردش‌کار اجرایی خودش را دارد. اگر یک اقدام به سه اداره ارجاع شود، سه پرونده اجرایی مرتبط خواهیم داشت و هر اداره فقط داده‌های مجاز مربوط به خودش را مدیریت می‌کند.</p>
+ <div class="data-table-wrap"><table class="data-table">
+  <thead><tr><th>موجودیت</th><th>شناسه</th><th>کارکرد</th></tr></thead>
+  <tbody>
+   <tr><td>اقدام مادر</td><td>عدد یکتای سراسری</td><td>مرجع ثابت، دستور، هدف، دامنه، مالک کلان و نتیجه مورد انتظار</td></tr>
+   <tr><td>ارجاع به اداره</td><td>شناسه مستقل ارجاع</td><td>ثبت مخاطب، سهم کار، مهلت، مسئول، تاریخ ارسال و پاسخ دریافت</td></tr>
+   <tr><td>پرونده اجرایی اداره</td><td>کدگذاری داخلی همان اداره</td><td>اجرای تخصصی، مراحل، کاربرگ‌ها، فرم‌ها، نفرات، هزینه و مستندات</td></tr>
+   <tr><td>رویداد اجرایی</td><td>شناسه رویداد</td><td>ثبت هر تغییر وضعیت، گزارش، جلسه، تصمیم، زمان، هزینه یا رخداد</td></tr>
+  </tbody>
+ </table></div>
+ <div class="mini-steps">
+  <div><strong>۱. دریافت ارجاع</strong><small>ثبت در کارتابل اداره و تعیین مسئول بررسی</small></div>
+  <div><strong>۲. بررسی و پذیرش</strong><small>پذیرش، درخواست توضیح یا اعلام مانع</small></div>
+  <div><strong>۳. برنامه‌ریزی و اجرا</strong><small>تخصیص نفرات، فرایند، فرم و منابع</small></div>
+  <div><strong>۴. گزارش و ارزیابی</strong><small>ثبت خروجی، شواهد، نتیجه و درخواست خاتمه</small></div>
+ </div>
+ <p>هر اداره می‌تواند برای پرونده خود چند فعالیت یا گام اجرایی داخلی تعریف کند. این جزئیات در بانک همان اداره نگهداری می‌شود و در سطح مادر فقط وضعیت، درصد پیشرفت محاسباتی، موانع مهم، خروجی و گزارش‌های موردنیاز تجمیع خواهد شد.</p>
+</section>
+
+<section class="portal-section" id="work-tools">
+ <div class="structure-section-head"><div><span class="structure-kicker">۵ · ابزارها و فرایندها</span><h2>استفاده از کاربرگ‌ها، فرم‌ها و دستورالعمل‌های موجود</h2></div></div>
+ <p>برای هر ارجاع، اداره مجری بر اساس نوع کار، ابزارهای معتبر و نسخه جاری را از بانک کاربرگ‌ها و فرم‌های معاونت و بانک فرایندها و شیوه‌نامه‌ها انتخاب می‌کند. قرار نیست فرم‌ها و دستورالعمل‌ها در مرکز اقدامات دوباره ساخته یا نسخه‌برداری شوند.</p>
+ <div class="tag-row"><span>بانک کاربرگ و فرم</span><span>بانک فرایندها و گردش‌کار</span><span>بانک شیوه‌نامه‌ها و دستورالعمل‌ها</span><span>بانک پرسنلی</span><span>بانک مأموریت</span><span>بانک خودرو و ناوگان</span><span>بانک مالی و هزینه</span><span>بانک جلسات و صورتجلسات</span></div>
+ <div class="planning-grid">
+  <article class="planning-item"><b>انتخاب ابزار در زمان ارجاع</b><p>برای هر اداره، فرم‌ها و فرایندهای لازم به‌صورت مرجع انتخاب می‌شوند؛ نسخه و شناسه ابزار در پرونده ارجاع ثبت می‌شود تا بعداً معلوم باشد کار با کدام نسخه انجام شده است.</p></article>
+  <article class="planning-item"><b>ثبت داده در مرجع تخصصی</b><p>خروجی فرم یا عملیات در بانک تخصصی اداره یا بانک مرجع مربوط ثبت می‌شود؛ مرکز اقدامات فقط پیوند، وضعیت و داده‌های لازم برای گزارش مادر را دریافت می‌کند.</p></article>
+ </div>
+</section>
+
+<section class="portal-section" id="reports">
+ <div class="structure-section-head"><div><span class="structure-kicker">۶ · گزارش و اشراف</span><h2>گزارش‌های خودکار و چندسطحی</h2></div></div>
+ <p>گزارش نباید یک متن جداگانه باشد که افراد هر بار اطلاعات را دوباره در آن وارد کنند. اصل پیشنهادی این است که اطلاعات در جریان اجرا و در قالب رویدادها و فرم‌های ساخت‌یافته ثبت شود و گزارش مدیریتی از همان داده‌ها به‌صورت خودکار ساخته شود. گزارش‌های روایی و توضیحی نیز در کنار داده‌های عددی ثبت می‌شوند.</p>
+ <div class="planning-grid">
+  <article class="planning-item"><b>نمای معاون</b><p>تمام اقدامات مادر، اولویت‌ها، اداره‌های درگیر، پیشرفت تجمیعی، تأخیر، هزینه، نفرساعت، موانع، تصمیم‌های معوق و نتیجه‌ها؛ با امکان ورود از نمای کل به پرونده هر اقدام و سپس ارجاع اداره.</p></article>
+  <article class="planning-item"><b>نمای مدیر فنی / مرکز اقدامات</b><p>اشراف عملیاتی بر همه شناسنامه‌ها، ارجاعات، کنترل کیفیت داده، پیگیری مهلت‌ها، تطبیق گزارش‌ها، تعارض‌ها و آماده‌سازی گزارش‌های مدیریتی.</p></article>
+  <article class="planning-item"><b>نمای مدیر اداره</b><p>همه ارجاع‌های اداره، مسئولان و مشارکت‌کنندگان، برنامه و پیشرفت، کارهای عقب‌مانده، منابع، هزینه و خروجی‌های اداره؛ بدون دسترسی به داده‌های غیرمجاز سایر اداره‌ها.</p></article>
+  <article class="planning-item"><b>نمای کارشناس و مجری</b><p>کارتابل ارجاع‌های واگذارشده، فرم‌های لازم، وظایف و مهلت‌ها، ثبت گزارش روزانه/مرحله‌ای، زمان کار، مستندات و اعلام موانع.</p></article>
+ </div>
+ <h3>اطلاعاتی که باید برای هر اقدام قابل گزارش باشد</h3>
+ <div class="metric-list">
+  <div><b>نیروی انسانی</b><span>تعداد افراد یکتا، کد پرسنلی، نقش، سهم مشارکت و بازه همکاری</span></div>
+  <div><b>نفرساعت</b><span>زمان واقعی صرف‌شده به تفکیک فرد، اداره، مرحله و بازه گزارش</span></div>
+  <div><b>هزینه و منابع</b><span>برآورد، تعهد، هزینه واقعی، اسناد و منابع مصرف‌شده</span></div>
+  <div><b>زمان و پیشرفت</b><span>شروع، پایان، مهلت، نقاط کنترل، تأخیر و درصد پیشرفت مستند</span></div>
+  <div><b>مکان و مأموریت</b><span>محل اجرا، محدوده، مأموریت مرتبط، مسیر و اطلاعات مکانی مجاز</span></div>
+  <div><b>خودرو و تجهیزات</b><span>خودروی تخصیصی، کارکرد، تجهیزات و سوابق استفاده مرتبط</span></div>
+  <div><b>جلسه و تصمیم</b><span>جلسات، دعوت‌شدگان، صورتجلسه، تصمیم، مسئول و مهلت مصوبه</span></div>
+  <div><b>تعامل و مکاتبه</b><span>مخاطبان، نامه‌ها، ارجاعات بین‌واحدی، پاسخ‌ها و تاریخچه ارتباط</span></div>
+  <div><b>نتیجه و شواهد</b><span>خروجی قابل تحویل، شاخص کیفیت، مستندات، تأیید و درس‌آموخته</span></div>
+ </div>
+ <div class="decision-note"><b>نکته محاسباتی:</b> تعداد نفرات باید بر اساس کد پرسنلی یکتا محاسبه شود؛ نفرساعت از ثبت بازه‌های واقعی کار به دست می‌آید؛ هزینه‌ها باید از اسناد یا رکوردهای مالی مرتبط جمع شوند. زمان تقویمی اقدام، زمان کار نیروی انسانی و مدت مأموریت سه مفهوم جدا هستند و نباید با هم اشتباه شوند.</div>
+</section>
+
+<section class="portal-section" id="integration">
+ <div class="structure-section-head"><div><span class="structure-kicker">۷ · اتصال و زیرساخت</span><h2>بانک‌های مرجع، دسترسی و کار آفلاین</h2></div></div>
+ <div class="planning-grid">
+  <article class="planning-item"><b>اتصال به بانک پرسنلی</b><p>در اقدام و ارجاع، کد پرسنلی انتخاب می‌شود و نام، واحد و مشخصات مرجع فراخوانی می‌شود. مشخصات افراد در بانک پرسنلی باقی می‌ماند؛ در پرونده اقدام فقط نقش و ارتباط فرد ثبت می‌شود.</p></article>
+  <article class="planning-item"><b>اتصال به بانک‌های تخصصی</b><p>پروژه، مأموریت، خودرو، مالی، اموال، جلسات، صورتجلسه، مکاتبات و دانش از طریق شناسه مرجع به اقدام متصل می‌شوند؛ داده اصلی هر موضوع در بانک مالک خودش باقی می‌ماند.</p></article>
+  <article class="planning-item"><b>اتصال درون و بیرون معاونت</b><p>ساختار باید امکان اتصال کنترل‌شده به واحدها و بانک‌های دیگر را با شناسه مرجع، سطح دسترسی، تبادل داده و ثبت منبع فراهم کند؛ نه اینکه از ابتدا به یک ساختار بسته محدود شود.</p></article>
+  <article class="planning-item"><b>سطوح دسترسی و ثبت سوابق</b><p>معاون دید جامع دارد؛ مدیر اداره در محدوده اداره خودش؛ کارشناس در ارجاع‌ها و وظایف مجاز. مشاهده، ویرایش، تأیید، ارجاع و خروجی‌گرفتن مجوزهای جداگانه‌اند و همه تغییرات مهم ردپای ممیزی دارند.</p></article>
+  <article class="planning-item"><b>کار آنلاین و آفلاین</b><p>هر دستگاه بتواند در حالت قطع اینترنت کار کند، داده‌ها را محلی نگه دارد و پس از اتصال، تغییرات را با نسخه مرکزی همگام کند. وضعیت همگام‌سازی و تغییرات ارسال‌نشده برای کاربر روشن باشد.</p></article>
+  <article class="planning-item"><b>پشتیبان‌گیری و بازیابی</b><p>پشتیبان کامل و زمان‌بندی‌شده، خروجی قابل انتقال، بازیابی کنترل‌شده، نسخه‌بندی و گزارش تعارض لازم است. بازیابی باید شناسه‌ها و ارتباط اقدام مادر با پرونده‌های اداره را حفظ کند.</p></article>
+ </div>
+ <div class="decision-note"><b>اصل فنی مهم:</b> نسخه فعلی برخی فهرست‌ها و بانک‌های مخزن از حافظه محلی مرورگر استفاده می‌کند و برخی ماژول‌ها زیرساخت ذخیره‌سازی جداگانه دارند. بنابراین همگام‌سازی امن چنددستگاهی و گزارش واقعاً لحظه‌ای را نباید صرفاً با localStorage فرض کنیم. در طراحی نهایی، لایه داده از منطق برنامه جدا می‌شود؛ ابتدا کار آفلاین و پشتیبان معتبر، سپس همگام‌سازی و سرویس مرکزی با مدیریت تعارض پیاده‌سازی خواهد شد. «لحظه‌ای» بودن گزارش در حالت آفلاین به آخرین داده همگام‌شده محدود است و پس از اتصال به‌روزرسانی می‌شود.</div>
+</section>
+
+<section class="portal-section" id="roadmap">
+ <div class="structure-section-head"><div><span class="structure-kicker">۸ · مسیر تکمیل طرح</span><h2>گام‌های پیشنهادی تا اجرای نهایی</h2></div></div>
+ <div class="planning-grid">
+  <article class="planning-item"><b>گام اول · تثبیت مفاهیم و مرزها</b><p>تأیید نام مرکز، تعریف اقدام مادر، تفاوت اقدام و ارجاع، جایگاه بانک‌های اداره و دامنه شمول.</p><small>وضعیت: در حال گفت‌وگو</small></article>
+  <article class="planning-item"><b>گام دوم · طراحی شناسنامه مادر</b><p>تعیین فیلدهای الزامی و اختیاری، کد عددی، منشأ، دستور، هدف، مالک، اداره‌های مخاطب و وضعیت‌های کلان.</p><small>پس از تثبیت مفاهیم</small></article>
+  <article class="planning-item"><b>گام سوم · طراحی ارجاع و بانک اداره</b><p>تعیین ساختار پرونده ارجاع، کد داخلی اداره، نقش‌ها، مراحل اجرا و نحوه بازگشت گزارش به مادر.</p><small>پس از مدل شناسنامه مادر</small></article>
+  <article class="planning-item"><b>گام چهارم · طراحی رویدادها و گزارش‌ها</b><p>تعیین ساختار نفرات، نفرساعت، هزینه، زمان، مکان، مأموریت، خودرو، جلسات، تصمیم‌ها، شواهد و شاخص‌های گزارش.</p><small>پس از تعیین چرخه اجرا</small></article>
+  <article class="planning-item"><b>گام پنجم · اتصال بانک‌های مرجع</b><p>تطبیق شناسه‌ها و ارتباط با پرسنلی، فرم‌ها، فرایندها، مالی، مأموریت، ناوگان و سایر بانک‌ها؛ با حذف ورود تکراری.</p><small>پس از شناسایی مرجع هر داده</small></article>
+  <article class="planning-item"><b>گام ششم · طراحی تجربه کاربری و نمونه اولیه</b><p>طراحی صفحه ثبت، کارتابل ارجاع، نمای اداره، داشبورد معاون، گزارش‌ها و پشتیبان‌گیری؛ سپس آزمون با سناریوهای واقعی.</p><small>پس از جمع‌بندی و تأیید طرح</small></article>
+ </div>
+ <div class="planning-footer">این صفحه سند زنده طرح و تصمیم‌های معماری است، نه نسخه اجرایی سامانه. در این مرحله فرم عملیاتی، گردش‌کار فعال، بانک اجرایی اداره‌ها یا داده نمونه ایجاد نمی‌شود. پس از جمع‌بندی و تأیید طرح، طراحی و پیاده‌سازی در صفحه اختصاصی «مرکز اقدامات» آغاز خواهد شد.</div>
+</section>
+<footer class="portal-footer">معاونت هفت · مرکز راهبرد و راهبری · مرکز اقدامات · بانک جامع اقدامات معاونت</footer>
 </main>
-<script src="../../assets/js/center-tarhha-shell.js?v=20261201-actions-bank-1" defer></script>
+<script src="../../assets/js/center-tarhha-shell.js?v=20261201-actions-bank-2" defer></script>
 </body>
 </html>
