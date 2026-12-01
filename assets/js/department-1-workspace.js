@@ -497,6 +497,7 @@ function renderBonusWorkspace(){
   '<div class="d1-bonus-table-wrap"><h3>خلاصه عملکرد اداره‌ها</h3><table class="d1-bonus-table"><thead><tr><th>اداره</th><th>تعداد رکورد</th><th>میانگین پیشنهاد مدیر</th><th>میانگین نهایی معاون</th><th>اختلاف میانگین</th><th>مجموع مبلغ</th><th>تغییر نسبت به دوره قبل</th></tr></thead><tbody id="br-dept-table"></tbody></table></div>';
   main.innerHTML=content;
   ["br-from","br-to","br-dept","br-person","br-status"].forEach(id=>enhanceMultiSelect($("#"+id,main)));
+  const filterValues=id=>Array.from($("#"+id,main).selectedOptions).map(o=>o.value).filter(Boolean),matches=(id,value)=>{const a=filterValues(id);return !a.length||a.includes(String(value))};
   const draw=()=>{
    const fromValues=filterValues("br-from").map(n),toValues=filterValues("br-to").map(n),from=fromValues.length?Math.min(...fromValues):0,to=toValues.length?Math.max(...toValues):9999;
    const a=rows.filter(r=>Number(r.year)>=from&&Number(r.year)<=to&&matches("br-dept",r.departmentId)&&matches("br-person",r.employeeId)&&matches("br-status",r.status)).sort((x,y)=>periodKey(x)-periodKey(y));
