@@ -662,6 +662,7 @@ a{color:inherit;text-decoration:none}
 .app-shell .sp-mobile-btn{display:none}
 .app-shell .sp-sidebar a:focus-visible,.app-shell .sp-sidebar button:focus-visible{outline:2px solid #80b4c5;outline-offset:2px}
 @media(max-width:850px){
+ .app-shell .sp-mobile-btn{display:flex;position:fixed;right:13px;bottom:15px;z-index:2147482100;width:46px;height:46px;align-items:center;justify-content:center;border:1px solid #d7e4e9;border-radius:13px;background:#fff;color:#3d788f;box-shadow:0 8px 24px rgba(31,65,82,.16);font-size:19px;cursor:pointer}
  .app-shell .sp-sidebar,.app-shell .sp-sidebar.menu-expanded{
   right:0;top:0;bottom:0;left:auto;transform:translateX(110%);
   width:min(285px,88vw);height:100vh;min-height:100vh;max-height:none;
@@ -780,7 +781,7 @@ function renderNav(){
  });
  const all=groups.flatMap(x=>x.type==='group'?x.items:[x]),current=all.find(x=>x.id===activeView);document.getElementById('sideWorkspace').textContent=current?current.label:'کارتابل اقدامات';
 }
-function closeMobileSidebar(){appShell.classList.remove('sidebar-open');const side=document.getElementById('appSidebar');side.classList.remove('is-open');document.getElementById('sidebarBackdrop').classList.remove('is-open');document.getElementById('sidebarToggle').setAttribute('aria-expanded','false')}
+function closeMobileSidebar(){appShell.classList.remove('sidebar-open');const side=document.getElementById('appSidebar');side.classList.remove('is-open');document.getElementById('sidebarBackdrop').classList.remove('is-open');const mobile=window.matchMedia('(max-width:850px)').matches;document.getElementById('sidebarToggle').setAttribute('aria-expanded',String(!mobile&&side.classList.contains('menu-expanded')));document.getElementById('mobileSidebarBtn').setAttribute('aria-expanded','false')}
 function go(view){
  if(!admin()&&view!=='profile'&&view!=='messages'&&view!==(activeUser&&activeUser.scope)){view=activeUser.scope;}
  activeView=view;renderNav();renderView();
@@ -880,7 +881,7 @@ document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefa
 document.getElementById('logoutBtn').addEventListener('click',logout);document.getElementById('topLogoutBtn').addEventListener('click',logout);const profileTrigger=document.getElementById('topProfileBtn'),profilePanel=document.getElementById('notificationPanel');profileTrigger.addEventListener('click',()=>{profilePanel.hidden=!profilePanel.hidden;profileTrigger.setAttribute('aria-expanded',String(!profilePanel.hidden));refreshNoticeBar()});document.getElementById('openProfileFromMenu').addEventListener('click',()=>{profilePanel.hidden=true;go('profile')});document.getElementById('markNotificationsRead').addEventListener('click',()=>{const a=readStore(NOTICE_KEY,[]);a.forEach(n=>{if(n.to===activeUser?.username||n.to==='all')n.read=true});writeStore(NOTICE_KEY,a);refreshNoticeBar();renderNav()});document.addEventListener('click',e=>{if(!document.getElementById('utilityDock').contains(e.target)){profilePanel.hidden=true;profileTrigger.setAttribute('aria-expanded','false')}});
 const sidebarToggle=document.getElementById('sidebarToggle'),sidebarBackdrop=document.getElementById('sidebarBackdrop'),appSidebar=document.getElementById('appSidebar');
 sidebarToggle.addEventListener('click',()=>{if(window.matchMedia('(max-width:850px)').matches){appSidebar.classList.toggle('is-open');sidebarBackdrop.classList.toggle('is-open');sidebarToggle.setAttribute('aria-expanded',String(appSidebar.classList.contains('is-open')))}else{const opening=!appSidebar.classList.contains('menu-expanded');appSidebar.classList.toggle('menu-expanded',opening);appSidebar.classList.toggle('menu-collapsed',!opening);appShell.classList.toggle('menu-body-expanded',opening);sidebarToggle.setAttribute('aria-expanded',String(opening))}});
-sidebarBackdrop.addEventListener('click',closeMobileSidebar);document.getElementById('mobileSidebarBtn').addEventListener('click',()=>{appSidebar.classList.add('is-open');sidebarBackdrop.classList.add('is-open')});
+sidebarBackdrop.addEventListener('click',closeMobileSidebar);document.getElementById('mobileSidebarBtn').addEventListener('click',()=>{appSidebar.classList.add('is-open');sidebarBackdrop.classList.add('is-open');document.getElementById('mobileSidebarBtn').setAttribute('aria-expanded','true')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileSidebar()});
 setInterval(()=>{if(activeUser){setPresence(true);refreshNoticeBar();if(activeView==='messages')renderMessages()}},15000);
 window.addEventListener('pagehide',()=>setPresence(false));
