@@ -1,89 +1,99 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f7f5">
-<title>کارتابل اقدامات | شرکت هفت</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f7f4">
+<meta name="description" content="درگاه کارتابل اقدامات معاونت هفت و کارتابل اداره‌های مجری">
+<title>کارتابل اقدامات | معاونت هفت</title>
 <link rel="icon" href="../../files/icons/favicon.ico">
 <link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=pdf-preserve-a4-20261201-1">
 <style>
-:root{--ink:#293b33;--muted:#75817b;--line:#e4e9e4;--bg:#f5f7f5;--accent:#668875;--soft:#eef4ef;--side:260px}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:TarhhaBody,Tahoma,sans-serif;font-size:13px}
-.access{min-height:100vh;display:grid;place-items:center;padding:22px}.login{width:min(440px,100%);background:#fff;border:1px solid var(--line);border-radius:15px;padding:28px;box-shadow:0 12px 40px #26382e0b}
-.mark{width:44px;height:44px;border:1px solid #dce7dc;border-radius:12px;display:grid;place-items:center;color:#5f806b;font-weight:700;font-size:20px;margin-bottom:17px}
-.login h1{font-size:23px;margin:0 0 7px}.login p{color:var(--muted);font-size:12px;line-height:2;margin:0 0 20px}
-.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:11px;color:#58675e}.field input{width:100%;height:42px;border:1px solid #dfe6df;border-radius:8px;padding:0 12px;font:inherit}
-.btn{height:39px;border-radius:8px;padding:0 14px;border:1px solid #d9e4d9;background:#edf4ee;color:#46664e;font:inherit;cursor:pointer}.primary{background:#668875;border-color:#668875;color:white}
-.row{display:flex;gap:8px;margin-top:17px}.row .btn{flex:1}.note{font-size:10px;color:#9a8b70;line-height:1.9;margin-top:14px}
-.app{display:none;min-height:100vh}.app-head{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:sticky;top:0;z-index:5}
-.app-head h1{font-size:20px;margin:0}.app-head p{font-size:11px;color:var(--muted);margin:4px 0 0}
-.layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:calc(100vh - 68px)}
-.action-side{background:#fff;border-left:1px solid var(--line);padding:19px 13px;position:sticky;top:68px;height:calc(100vh - 68px);overflow:auto}
-.side-brand{padding:5px 10px 17px;border-bottom:1px solid #edf0ed;margin-bottom:13px}.side-brand b{display:block;font-size:14px}.side-brand span{display:block;color:var(--muted);font-size:10px;margin-top:5px;line-height:1.8}
-.side-caption{font-size:10px;color:#98a29b;padding:0 10px 8px}
-.side-nav{display:grid;gap:4px}.side-nav button{width:100%;display:flex;align-items:center;gap:10px;text-align:right;border:1px solid transparent;background:transparent;color:#5e6d63;border-radius:8px;padding:10px 9px;font:inherit;font-size:11px;cursor:pointer}
-.side-nav button .num{width:24px;height:24px;display:grid;place-items:center;border:1px solid #e3eae3;border-radius:7px;color:#728477;background:#fafcfa;font-size:10px;flex:none}
-.side-nav button.active{background:#eef4ef;border-color:#d6e3d7;color:#3f6149}.side-nav button.active .num{background:#fff;border-color:#cdddcf;color:#496d52}
-.content{padding:22px;min-width:0}.content-inner{max-width:1180px;margin:0 auto}
-.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:13px}.panel h2{font-size:17px;margin:0 0 10px}.panel p{font-size:12px;color:var(--muted);line-height:2;margin:0}
-.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
-.step{border:1px solid var(--line);border-radius:9px;padding:12px 10px;background:#fbfcfb;min-height:82px}.step b{display:block;font-size:11px;color:#47624f;line-height:1.8}.step span{display:block;font-size:10px;color:var(--muted);line-height:1.8;margin-top:5px}
-.empty{border:1px dashed #dce5dc;border-radius:9px;padding:28px 14px;text-align:center;color:#849087;font-size:12px;line-height:2}
-.mobile-menu{display:none}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.action-side{position:static;height:auto;border-left:0;border-bottom:1px solid var(--line);padding:12px}.side-brand{display:none}.side-caption{padding-bottom:7px}.side-nav{display:flex;overflow:auto;padding-bottom:3px}.side-nav button{width:auto;white-space:nowrap;flex:none}.content{padding:14px}.app-head{padding:0 15px}}
-@media(max-width:600px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.app-head h1{font-size:17px}.app-head p{font-size:10px}.row{flex-direction:column}.login{padding:22px}}
-
-/* Branded entrance with the supplied repeating artwork */
-body{background:#e8eee8 url('../../assets/images/b1.png') repeat!important;background-size:auto!important}
-.access{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;padding:128px 22px 132px!important;background-image:url('../../assets/images/b1.png')!important;background-repeat:repeat!important;background-position:top left!important;background-size:auto!important;overflow:hidden}
-.access:before{content:"";position:absolute;z-index:0;top:0;right:0;left:0;height:92px;background-image:url('../../assets/images/fbac.png');background-repeat:repeat-x;background-position:top center;background-size:auto;box-shadow:0 5px 16px #324c3c12}
-.access:after{content:"";position:absolute;z-index:0;right:0;bottom:0;left:0;height:112px;background-image:url('../../assets/images/back-foo.png');background-repeat:repeat-x;background-position:bottom center;background-size:auto}
-.login{position:relative;z-index:1;width:min(490px,100%);padding:34px 38px 30px;border:1px solid #d6e2d7;border-radius:20px;background:linear-gradient(145deg,#fffefaF5,#f5f8f1F2);box-shadow:0 22px 65px #344c3a24,0 3px 12px #344c3a0d;backdrop-filter:blur(3px)}
-.mark{width:58px;height:58px;margin:0 auto 17px;border-radius:18px 18px 18px 6px;border:1px solid #d7c79e;background:linear-gradient(145deg,#f8edcf,#e0eee4);color:#557d6b;font-size:26px;box-shadow:inset 0 0 0 4px #ffffff90,0 7px 17px #647f6820}
-.login h1{text-align:center;font-size:25px;letter-spacing:-.4px;color:#365b4b;margin:0 0 7px}
-.login>p{text-align:center;color:#718276;font-size:12px;margin:0 0 23px}
-.field{gap:8px;margin:14px 0}
-.field label{color:#536c5c;font-weight:700}
-.field input{height:45px;border:1px solid #d9e4d9;border-radius:10px;background:#fffefa;padding:0 13px;outline:none;transition:border-color .2s,box-shadow .2s}
-.field input:focus{border-color:#9bb9a0;box-shadow:0 0 0 3px #dceade}
-.btn{height:42px;border-radius:10px;border-color:#d6e2d6;background:#f1f5ee;color:#526e59;transition:transform .18s,background .18s,box-shadow .18s}
-.btn:hover{background:#e7f0e6;transform:translateY(-1px)}
-.btn.primary{background:linear-gradient(120deg,#638c75,#78977b);border-color:#638c75;color:#fff;box-shadow:0 6px 15px #638c7530}
-.btn.primary:hover{background:linear-gradient(120deg,#557d67,#6e8f72);box-shadow:0 8px 18px #638c7540}
-.row{margin-top:19px}
-.note{color:#8a8b72;line-height:2;margin-top:13px}
-#message{padding:7px 10px;border-radius:8px;background:#f5f2e7;border:1px solid #eee5cf;color:#8a7952}
-@media(max-width:600px){.access{padding:112px 14px 120px!important}.access:before{height:78px}.access:after{height:95px}.login{padding:27px 21px 24px;border-radius:16px}.login h1{font-size:22px}}
-
+:root{--ink:#304238;--muted:#758178;--line:#e1e8e1;--paper:#fff;--soft:#f4f7f3;--accent:#668875;--gold:#b59a68}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#f5f7f4;color:var(--ink);font-family:TarhhaBody,Tahoma,sans-serif}
+.page{max-width:1180px;margin:0 auto;padding:24px 24px 34px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:4px 2px 18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{width:39px;height:39px;display:grid;place-items:center;border:1px solid #d9e3d8;border-radius:12px 12px 12px 4px;background:#fff;color:#5d8069;font-size:19px;font-weight:700}
+.brand b{display:block;font-size:13px;color:#40584a}
+.brand small{display:block;margin-top:3px;font-size:10px;color:var(--muted)}
+.back-link{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #e0e7df;border-radius:8px;background:#fff;color:#617468;text-decoration:none;font-size:10px}
+.intro{text-align:center;padding:27px 0 16px}
+.kicker{font-size:10px;color:#8a957f;letter-spacing:.2px}
+.intro h1{margin:7px 0 5px;font-size:23px;line-height:1.8;color:#354b3e}
+.intro p{max-width:650px;margin:0 auto;color:#7a857c;font-size:11px;line-height:2}
+.hub{display:flex;flex-direction:column;align-items:center;padding:8px 0 20px}
+.central-card{width:min(290px,86vw);min-height:206px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:23px 20px;border:1px solid #d4e0d4;border-radius:19px;background:linear-gradient(145deg,#fff 0%,#f0f5ef 100%);box-shadow:0 12px 34px #344c3a0c;text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;color:inherit;font:inherit}
+.central-card:hover,.central-card.active{transform:translateY(-2px);border-color:#a9c0aa;box-shadow:0 15px 34px #344c3a14}
+.central-symbol{width:52px;height:52px;display:grid;place-items:center;border:1px solid #d8e4d7;border-radius:15px;background:#fff;color:#64836b;font-size:21px}
+.central-card strong{font-size:16px;color:#3d5946}
+.central-card span{max-width:225px;color:#748177;font-size:10px;line-height:1.9}
+.connector{height:27px;width:1px;background:linear-gradient(#cbd8cb,#e6ebe4);position:relative}
+.connector:after{content:"";position:absolute;bottom:0;right:-4px;width:8px;height:8px;border-left:1px solid #cbd8cb;border-bottom:1px solid #cbd8cb;transform:rotate(-45deg)}
+.department-orbits{width:100%;display:flex;justify-content:center;align-items:flex-start;gap:clamp(10px,3vw,34px);flex-wrap:wrap;padding:5px 0 13px}
+.dept-button{width:116px;height:116px;flex:0 0 116px;border:1px solid #dce5dc;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;color:#4b6251;font:inherit;box-shadow:0 6px 18px #344c3a08;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.dept-button:hover,.dept-button.active{transform:translateY(-3px);border-color:#a9c0aa;background:#f1f6f0;box-shadow:0 10px 22px #344c3a12}
+.dept-button .dept-no{width:27px;height:27px;display:grid;place-items:center;border:1px solid #e2e9e1;border-radius:50%;background:#f8faf7;color:#839184;font-size:9px}
+.dept-button strong{font-size:11px;font-weight:700}
+.dept-button small{font-size:9px;color:#8a958b}
+.detail{margin:10px auto 0;max-width:860px;min-height:155px;padding:18px 20px;border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:0 8px 24px #344c3a06}
+.detail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.detail h2{margin:0;font-size:15px;color:#405a48}
+.detail-badge{padding:5px 9px;border:1px solid #e0e8df;border-radius:6px;background:#f8faf7;color:#778479;font-size:9px;white-space:nowrap}
+.detail p{margin:0;color:#778279;font-size:11px;line-height:2}
+.detail-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:13px}
+.detail-flow span{padding:9px 7px;border:1px solid #e8ede7;border-radius:8px;background:#fbfcfa;color:#637368;text-align:center;font-size:9px;line-height:1.8}
+.footer{margin-top:24px;padding-top:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;color:#929b93;font-size:9px}
+@media(max-width:700px){.page{padding:15px 13px 25px}.topline{padding-bottom:13px}.intro{padding-top:22px}.intro h1{font-size:20px}.department-orbits{gap:12px 18px}.dept-button{width:103px;height:103px;flex-basis:103px}.detail{padding:15px}.detail-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.footer{flex-direction:column}}
+@media(max-width:380px){.dept-button{width:94px;height:94px;flex-basis:94px}.dept-button strong{font-size:10px}}
 </style>
 </head>
 <body>
-<section class="access" id="access"><div class="login"><div class="mark">۷</div><h1>کارتابل اقدامات</h1><p>سامانه رسیدگی به مأموریت‌های ویژه و اصلی معاونت</p>
-<form id="loginForm"><div class="field"><label for="username">نام کاربری</label><input id="username" autocomplete="username" placeholder="نام کاربری"></div><div class="field"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور"></div><div id="message" class="note">ورود با حساب کاربری هنوز پیکربندی نشده است.</div><div class="row"><button class="btn primary" type="submit">ورود به کارتابل اقدامات</button><button class="btn" type="button" id="temporary">ورود موقت بدون رمز</button></div></form>
-<div class="note">ورود موقت برای بررسی و ادامه طراحی فعال است و احراز هویت امن یا کنترل دسترسی واقعی محسوب نمی‌شود.</div></div></section>
-<section class="app" id="app">
-<header class="app-head"><div><h1>کارتابل اقدامات</h1><p>رسیدگی یکپارچه به مأموریت‌های ویژه و اصلی معاونت</p></div><button class="btn" id="logout">خروج</button></header>
-<div class="layout">
-<aside class="action-side" aria-label="منوی اختصاصی کارتابل اقدامات"><div class="side-brand"><b>کارتابل اقدامات</b><span>منوی اختصاصی فرایند مأموریت‌های ویژه معاونت</span></div><div class="side-caption">بخش‌های کارتابل</div>
-<nav class="side-nav">
-<button class="active" data-stage="overview"><span class="num">۰۱</span>نمای کلی</button>
-<button data-stage="intake"><span class="num">۰۲</span>دریافت و ثبت</button>
-<button data-stage="review"><span class="num">۰۳</span>بررسی و دستور معاون</button>
-<button data-stage="execution"><span class="num">۰۴</span>اجرا و پایش</button>
-<button data-stage="quality"><span class="num">۰۵</span>ارزیابی و کنترل کیفیت</button>
-<button data-stage="closure"><span class="num">۰۶</span>پاسخ و خاتمه</button>
-</nav></aside>
-<main class="content"><div class="content-inner">
-<section class="panel" id="stage"><h2>چرخه کامل کارتابل اقدامات</h2><p>این کارتابل فقط برای مأموریت‌های ویژه و اصلی معاونت است که پس از بررسی معاون، در همین فرایند تعیین تکلیف و پیگیری می‌شوند. مسیر اجرا بر اساس پرونده و دستور معاون تعریف می‌شود؛ نه بر مبنای تقسیم‌بندی ثابت اداره‌ها.</p>
-<div class="flow"><div class="step"><b>۱. دریافت درخواست</b><span>ثبت منشأ، موضوع و مستندات ورودی</span></div><div class="step"><b>۲. تشکیل و تکمیل پرونده</b><span>کنترل اطلاعات و رفع نواقص</span></div><div class="step"><b>۳. بررسی و دستور معاون</b><span>تصمیم، تعیین دامنه و صدور دستور</span></div><div class="step"><b>۴. اجرای مأموریت</b><span>تعیین گام‌ها و عوامل متناسب با مأموریت</span></div><div class="step"><b>۵. پایش و ارزیابی</b><span>کنترل پیشرفت، کیفیت و شواهد</span></div><div class="step"><b>۶. پاسخ و بایگانی</b><span>تأیید نتیجه، پاسخ و خاتمه پرونده</span></div></div></section>
-<section class="panel"><h2 id="workspaceTitle">فهرست پرونده‌ها</h2><div class="empty">هنوز پرونده عملیاتی یا داده نمونه‌ای در سامانه ایجاد نشده است.</div></section>
-</div></main></div></section>
+<main class="page">
+<header class="topline">
+ <div class="brand"><div class="brand-mark">۷</div><div><b>معاونت هفت</b><small>سامانه کارتابل اقدامات</small></div></div>
+ <a class="back-link" href="../command-center/deputy-command.html">بازگشت به صفحه معاونت <span>←</span></a>
+</header>
+<section class="intro">
+ <span class="kicker">درگاه ورود به چرخه اقدامات</span>
+ <h1>کارتابل اقدامات معاونت</h1>
+ <p>یک پرونده مرکزی برای راهبری معاونت و کارتابل‌های مستقل اداره‌های مجری؛ هر اداره فقط مأموریت‌ها و اطلاعات مربوط به حوزه خود را پیگیری می‌کند.</p>
+</section>
+<section class="hub" aria-label="انتخاب کارتابل">
+ <button class="central-card active" type="button" data-target="central" aria-pressed="true">
+  <span class="central-symbol">۷</span>
+  <strong>کارتابل اقدام معاونت</strong>
+  <span>مدیریت پرونده مادر، بررسی و دستور معاون، ارجاع، پایش و تأیید نتیجه نهایی</span>
+ </button>
+ <div class="connector" aria-hidden="true"></div>
+ <div class="department-orbits">
+  <button class="dept-button" type="button" data-target="dept03" aria-pressed="false"><span class="dept-no">۰۳</span><strong>کارتابل اداره سوم</strong><small>پرونده‌های ارجاعی</small></button>
+  <button class="dept-button" type="button" data-target="dept04" aria-pressed="false"><span class="dept-no">۰۴</span><strong>کارتابل اداره چهارم</strong><small>پرونده‌های ارجاعی</small></button>
+  <button class="dept-button" type="button" data-target="dept05" aria-pressed="false"><span class="dept-no">۰۵</span><strong>کارتابل اداره پنجم</strong><small>پرونده‌های ارجاعی</small></button>
+  <button class="dept-button" type="button" data-target="dept06" aria-pressed="false"><span class="dept-no">۰۶</span><strong>کارتابل اداره ششم</strong><small>پرونده‌های ارجاعی</small></button>
+  <button class="dept-button" type="button" data-target="dept07" aria-pressed="false"><span class="dept-no">۰۷</span><strong>کارتابل اداره هفتم</strong><small>پرونده‌های ارجاعی</small></button>
+ </div>
+</section>
+<section class="detail" aria-live="polite">
+ <div class="detail-head"><h2 id="detailTitle">کارتابل اقدام معاونت</h2><span class="detail-badge" id="detailBadge">سطح راهبری و تصمیم</span></div>
+ <p id="detailText">نمای جامع همه اقدامات، بررسی درخواست‌ها، صدور و اصلاح دستور، ارجاع به یک یا چند اداره، مشاهده گزارش‌های تجمیعی و تصمیم‌گیری درباره نتیجه نهایی در این بخش انجام می‌شود.</p>
+ <div class="detail-flow" id="detailFlow"><span>دریافت و ثبت درخواست</span><span>بررسی و دستور معاون</span><span>ارجاع و پایش اداره‌ها</span><span>ارزیابی، پاسخ و خاتمه</span></div>
+</section>
+<footer class="footer"><span>شرکت هفت · معاونت هفت</span><span>کارتابل اقدامات</span></footer>
+</main>
 <script>
-(()=>{const access=document.getElementById('access'),app=document.getElementById('app');const enter=()=>{access.style.display='none';app.style.display='block';sessionStorage.setItem('actionsTemporaryAccess','1')};
-document.getElementById('temporary').addEventListener('click',enter);
-document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('message').textContent='حساب کاربری هنوز پیکربندی نشده است. در این نسخه از ورود موقت استفاده کنید.'});
-document.getElementById('logout').addEventListener('click',()=>{sessionStorage.removeItem('actionsTemporaryAccess');app.style.display='none';access.style.display='grid'});
-const stages={overview:['چرخه کامل کارتابل اقدامات','این کارتابل فقط برای مأموریت‌های ویژه و اصلی معاونت است که پس از بررسی معاون، در همین فرایند تعیین تکلیف و پیگیری می‌شوند. مسیر اجرا بر اساس پرونده و دستور معاون تعریف می‌شود؛ نه بر مبنای تقسیم‌بندی ثابت اداره‌ها.','فهرست پرونده‌ها'],intake:['دریافت و ثبت','ثبت درخواست، تشکیل پرونده، ثبت منشأ و پیوست‌ها و کنترل کامل بودن اطلاعات؛ درخواست ناقص برای تکمیل در همان پرونده بازگردانده می‌شود.','درخواست‌های ورودی'],review:['بررسی و دستور معاون','بررسی موضوع، اعلام نظر، تعیین دامنه مأموریت و ثبت دستورهای اولیه و اصلاحی با حفظ نسخه‌ها و سوابق.','پرونده‌های در انتظار تصمیم'],execution:['اجرا و پایش','تعریف گام‌های اجرایی متناسب با هر مأموریت؛ گام‌ها می‌توانند ترتیبی، موازی یا وابسته باشند و مسئول، مهلت، ورودی و خروجی مشخص دارند.','پرونده‌های در حال اجرا'],quality:['ارزیابی و کنترل کیفیت','پایش مستمر، نقاط کنترل کیفیت، ارزیابی چندمنبعی، ثبت شواهد، عدم انطباق و اقدام اصلاحی؛ پیشرفت فیزیکی از کیفیت و اثربخشی تفکیک می‌شود.','کنترل‌های کیفیت و ارزیابی'],closure:['پاسخ و خاتمه','بررسی و تأیید نتیجه توسط معاون، ارسال پاسخ از مسیر دفتر و دبیرخانه و سپس خاتمه و بایگانی پرونده.','پرونده‌های آماده خاتمه']};
-document.querySelectorAll('[data-stage]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-stage]').forEach(x=>x.classList.toggle('active',x===b));const [h,p,w]=stages[b.dataset.stage];document.querySelector('#stage h2').textContent=h;document.querySelector('#stage p').textContent=p;document.getElementById('workspaceTitle').textContent=w}));
-if(sessionStorage.getItem('actionsTemporaryAccess')==='1')enter()})();
-</script></body></html>
+(()=>{const items={
+ central:{title:'کارتابل اقدام معاونت',badge:'سطح راهبری و تصمیم',text:'نمای جامع همه اقدامات، بررسی درخواست‌ها، صدور و اصلاح دستور، ارجاع به یک یا چند اداره، مشاهده گزارش‌های تجمیعی و تصمیم‌گیری درباره نتیجه نهایی در این بخش انجام می‌شود.',flow:['دریافت و ثبت درخواست','بررسی و دستور معاون','ارجاع و پایش اداره‌ها','ارزیابی، پاسخ و خاتمه']},
+ dept03:{title:'کارتابل اداره سوم',badge:'دسترسی محدود به اداره سوم',text:'پرونده‌های ارجاع‌شده به اداره سوم، تقسیم کار داخلی، تعیین مسئول و مهلت، ثبت مراحل اجرا، مستندات، موانع و گزارش نتیجه در این کارتابل مدیریت می‌شود.',flow:['دریافت ارجاع','تعیین مسئول و برنامه','اجرا و ثبت مستندات','گزارش به معاونت']},
+ dept04:{title:'کارتابل اداره چهارم',badge:'دسترسی محدود به اداره چهارم',text:'پرونده‌های ارجاع‌شده به اداره چهارم، تقسیم کار داخلی، تعیین مسئول و مهلت، ثبت مراحل اجرا، مستندات، موانع و گزارش نتیجه در این کارتابل مدیریت می‌شود.',flow:['دریافت ارجاع','تعیین مسئول و برنامه','اجرا و ثبت مستندات','گزارش به معاونت']},
+ dept05:{title:'کارتابل اداره پنجم',badge:'دسترسی محدود به اداره پنجم',text:'پرونده‌های ارجاع‌شده به اداره پنجم، تقسیم کار داخلی، تعیین مسئول و مهلت، ثبت مراحل اجرا، مستندات، موانع و گزارش نتیجه در این کارتابل مدیریت می‌شود.',flow:['دریافت ارجاع','تعیین مسئول و برنامه','اجرا و ثبت مستندات','گزارش به معاونت']},
+ dept06:{title:'کارتابل اداره ششم',badge:'دسترسی محدود به اداره ششم',text:'پرونده‌های ارجاع‌شده به اداره ششم، تقسیم کار داخلی، تعیین مسئول و مهلت، ثبت مراحل اجرا، مستندات، موانع و گزارش نتیجه در این کارتابل مدیریت می‌شود.',flow:['دریافت ارجاع','تعیین مسئول و برنامه','اجرا و ثبت مستندات','گزارش به معاونت']},
+ dept07:{title:'کارتابل اداره هفتم',badge:'دسترسی محدود به اداره هفتم',text:'پرونده‌های ارجاع‌شده به اداره هفتم، تقسیم کار داخلی، تعیین مسئول و مهلت، ثبت مراحل اجرا، مستندات، موانع و گزارش نتیجه در این کارتابل مدیریت می‌شود.',flow:['دریافت ارجاع','تعیین مسئول و برنامه','اجرا و ثبت مستندات','گزارش به معاونت']}
+};
+const buttons=[...document.querySelectorAll('[data-target]')],title=document.getElementById('detailTitle'),badge=document.getElementById('detailBadge'),desc=document.getElementById('detailText'),flow=document.getElementById('detailFlow');
+buttons.forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.target,item=items[key];if(!item)return;buttons.forEach(x=>{const active=x===button;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active))});title.textContent=item.title;badge.textContent=item.badge;desc.textContent=item.text;flow.replaceChildren(...item.flow.map(label=>{const node=document.createElement('span');node.textContent=label;return node}))}));
+})();
+</script>
+</body>
+</html>
