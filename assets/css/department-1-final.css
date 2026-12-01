@@ -2123,3 +2123,5 @@ body.ops-page.dept1-unified-shell .ot-filter-grid{overflow:visible!important}
 body.ops-page.dept1-unified-shell .ot-filter-panel{overflow:visible!important;position:relative;z-index:12}
 body.ops-page.dept1-unified-shell .ot-filter-field:focus-within{position:relative;z-index:120}
 @media(max-width:700px){body.ops-page.dept1-unified-shell .ot-multiselect-menu{max-height:min(220px,calc(100dvh - 24px))}}
+
+body.ops-page.dept1-unified-shell .ot-multiselect-menu{inset-inline:auto!important;right:auto!important;}
