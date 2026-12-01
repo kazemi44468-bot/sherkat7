@@ -685,7 +685,7 @@ function renderNav(){
   }
  });
  const all=groups.flatMap(x=>x.type==='group'?x.items:[x]);
- const current=all.find(x=>x.id===activeView);document.getElementById('sideWorkspace').textContent=current?current.label:'کارتابل اقدامات';
+ const current=all.find(x=>x.id===activeView);
 }
 function closeMobileSidebar(){appShell.classList.remove('sidebar-open');document.getElementById('sidebarToggle').setAttribute('aria-expanded','false')}
 function go(view){
@@ -776,7 +776,7 @@ function enter(user){
 }
 function logout(){if(activeUser){auditLog(activeUser.username,activeUser.scope,'خروج از سامانه','پایان نشست کاربر')}setPresence(false);activeUser=null;try{sessionStorage.removeItem('haftActionsDemoUser')}catch(e){}appShell.hidden=true;loginScreen.hidden=false;document.getElementById('password').value='';document.getElementById('loginError').textContent='';document.getElementById('username').focus()}
 document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();const u=document.getElementById('username').value.trim().toLowerCase(),p=document.getElementById('password').value;const user=users[u];if(!user||user.password!==p){document.getElementById('loginError').textContent='نام کاربری یا رمز عبور صحیح نیست.';return}document.getElementById('loginError').textContent='';enter(user)});
-document.getElementById('logoutBtn').addEventListener('click',logout);document.getElementById('topLogoutBtn').addEventListener('click',logout);document.getElementById('topProfileBtn').addEventListener('click',()=>go('profile'));const nb=document.getElementById('notificationBtn'),np=document.getElementById('notificationPanel');nb.addEventListener('click',()=>{np.hidden=!np.hidden;nb.setAttribute('aria-expanded',String(!np.hidden));refreshNoticeBar()});document.getElementById('markNotificationsRead').addEventListener('click',()=>{const a=readStore(NOTICE_KEY,[]);a.forEach(n=>{if(n.to===activeUser?.username||n.to==='all')n.read=true});writeStore(NOTICE_KEY,a);refreshNoticeBar()});
+document.getElementById('logoutBtn').addEventListener('click',logout);document.getElementById('topLogoutBtn').addEventListener('click',logout);const nb=document.getElementById('topProfileBtn'),np=document.getElementById('notificationPanel');nb.addEventListener('click',()=>{np.hidden=!np.hidden;nb.setAttribute('aria-expanded',String(!np.hidden));refreshNoticeBar()});document.getElementById('openProfileFromMenu').addEventListener('click',()=>{np.hidden=true;nb.setAttribute('aria-expanded','false');go('profile')});document.getElementById('markNotificationsRead').addEventListener('click',()=>{const a=readStore(NOTICE_KEY,[]);a.forEach(n=>{if(n.to===activeUser?.username||n.to==='all')n.read=true});writeStore(NOTICE_KEY,a);refreshNoticeBar()});
 const sidebarToggle=document.getElementById('sidebarToggle'),sidebarBackdrop=document.getElementById('sidebarBackdrop');
 sidebarToggle.addEventListener('click',()=>{if(window.matchMedia('(max-width:760px)').matches){appShell.classList.toggle('sidebar-open');sidebarToggle.setAttribute('aria-expanded',String(appShell.classList.contains('sidebar-open')))}else{appShell.classList.toggle('sidebar-collapsed');sidebarToggle.setAttribute('aria-expanded',String(!appShell.classList.contains('sidebar-collapsed')))}});
 sidebarBackdrop.addEventListener('click',closeMobileSidebar);
