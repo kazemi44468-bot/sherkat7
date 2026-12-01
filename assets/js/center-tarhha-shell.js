@@ -33,9 +33,10 @@ const nav=[
 {id:'workbooks-list',label:'فهرست ابزارها',href:'workbooks.html',icon:'۰۲'}
 ]},
 {id:'deputy',label:'معاونت',href:'#deputy',icon:'۰۶',children:[
-{id:'deputy-office',label:'دفتر معاونت',href:'deputy-office.html',icon:'۰۱'},
-{id:'deputy-command',label:'مرکز راهبری',href:'deputy-command.html',icon:'۰۲'},
-{id:'managements',label:'مدیریت اداره‌ها',icon:'۰۳',children:[
+{id:'deputy-office-workspace',label:'دفتر معاون',href:'deputy-office-workspace.html',icon:'۰۱'},
+{id:'deputy-office',label:'معرفی دفتر معاونت',href:'deputy-office.html',icon:'۰۲'},
+{id:'deputy-command',label:'مرکز راهبری',href:'deputy-command.html',icon:'۰۳'},
+{id:'managements',label:'مدیریت اداره‌ها',icon:'۰۴',children:[
 {id:'management-01',label:'اداره اول | اداری و پشتیبانی',href:'management-01.html',icon:'۰۱'},
 {id:'management-02',label:'اداره دوم | تحقیق و توسعه',href:'management-02.html',icon:'۰۲'},
 {id:'management-03',label:'اداره سوم | پارکبان و معبربانان',href:'management-03.html',icon:'۰۳'},
