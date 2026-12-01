@@ -2125,3 +2125,15 @@ body.ops-page.dept1-unified-shell .ot-filter-field:focus-within{position:relativ
 @media(max-width:700px){body.ops-page.dept1-unified-shell .ot-multiselect-menu{max-height:min(220px,calc(100dvh - 24px))}}
 
 body.ops-page.dept1-unified-shell .ot-multiselect-menu{inset-inline:auto!important;right:auto!important;}
+
+/* Department 1 modal isolation: keep fixed navigation completely outside the dialog layer */
+body.d1-modal-open :is(.d1-sidebar,.dept2-sidebar,.dept-shared-sidebar,.dept-mobile-menu,.mobile-dock,.mobile-nav-panel){visibility:hidden!important;pointer-events:none!important}
+body.ops-page.dept1-unified-shell #or-editor.is-open,
+body.ops-page.dept1-unified-shell #bn-editor.is-open{
+ position:fixed!important;inset:0!important;z-index:2147483646!important;width:100vw!important;height:100dvh!important;min-height:100vh!important;
+ box-sizing:border-box!important;overflow:auto!important;overscroll-behavior:contain!important;isolation:isolate!important
+}
+body.ops-page.dept1-unified-shell #or-editor.is-open>.ot-editor-card,
+body.ops-page.dept1-unified-shell #bn-editor.is-open>.ot-editor-card{position:relative!important;z-index:1!important;flex:0 0 auto!important}
+body.ops-page.dept1-unified-shell .ot-multiselect-menu{box-sizing:border-box!important;max-height:min(70vh,440px)!important;overscroll-behavior:contain!important}
+body.ops-page.dept1-unified-shell .ot-multiselect-options{overflow:visible!important}
