@@ -612,9 +612,9 @@ function renderMessages(){
 function renderProfile(){
  const p=profileFor(activeUser.username),logs=visibleAudit(),own=logs.filter(x=>x.actor===activeUser.username),latest=logs[0];
  const allScopes=admin()?Object.keys(departments):[activeUser.scope];
- const scoped=logs.filter(x=>allScopes.includes(x.scope));
+ const scoped=admin()?logs:logs.filter(x=>allScopes.includes(x.scope));
  const changes=scoped.slice(0,8).map(x=>'<div class="history-row"><span class="history-dot"></span><div><b>'+escapeHTML(x.action)+'</b><small>'+escapeHTML(x.detail||'')+' · '+escapeHTML(x.actor)+'</small></div><time>'+faDate(x.at)+'</time></div>').join('');
- const scopeSummary=admin()?Object.values(departments).map(d=>{const n=logs.filter(x=>x.scope===d.id).length;return '<div class="scope-history-row"><span>'+d.title+'</span><b>'+fa(n)+'</b><small>رویداد ثبت‌شده</small></div>'}).join(''):'';
+ const scopeSummary=admin()?Object.values(departments).map(d=>{const n=logs.filter(x=>x.scope===d.id).length,dp=profileFor(d.username),last=logs.find(x=>x.scope===d.id);return '<div class="scope-history-row"><span>'+d.title+'</span><b>'+fa(n)+' رویداد</b><small>آخرین ورود: '+faDate(dp.lastLogin)+'</small><small>آخرین ویرایش حساب: '+faDate(dp.updatedAt)+'</small><small>آخرین فعالیت: '+faDate(last?.at)+'</small></div>'}).join(''):'';
  mainView.innerHTML=head('تنظیمات و سوابق','حساب کاربری','مشخصات فردی، اطلاعات تماس و تاریخچه فعالیت حساب','پروفایل')+
  '<section class="profile-hero"><div class="profile-avatar">'+escapeHTML((p.name||'ک').slice(0,1))+'</div><div class="profile-identity"><h2>'+escapeHTML(p.name||activeUser.name)+'</h2><p>'+escapeHTML(p.roleLabel)+' · '+escapeHTML(activeUser.username)+'</p><span class="profile-scope">'+(admin()?'دسترسی مدیریتی سراسری':escapeHTML(departments[activeUser.scope]?.title||''))+'</span></div><div class="profile-status"><i></i>فعال در این نشست</div></section>'+
  '<div class="profile-stats"><div><span>آخرین ورود</span><b>'+faDate(p.lastLogin)+'</b></div><div><span>آخرین ویرایش پروفایل</span><b>'+faDate(p.updatedAt)+'</b></div><div><span>آخرین تغییر ثبت‌شده</span><b>'+faDate(latest?.at)+'</b></div><div><span>تعداد فعالیت‌های ثبت‌شده</span><b>'+fa(own.length)+'</b></div></div>'+
