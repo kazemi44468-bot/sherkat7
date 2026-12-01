@@ -32,5 +32,5 @@ for page in root.rglob("*.html"):
         f'<link rel="icon" href="{href}" sizes="any">\n'
         f'<link rel="shortcut icon" href="{href}">'
     )
-    html = re.sub(r"(</head\s*>)", links + r"\n\\1", html, count=1, flags=re.IGNORECASE)
+    html = re.sub(r"</head\s*>", lambda match: links + "\n" + match.group(0), html, count=1, flags=re.IGNORECASE)
     page.write_text(html, encoding="utf-8")
