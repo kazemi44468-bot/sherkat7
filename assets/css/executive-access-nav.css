@@ -1,24 +1,71 @@
-/* معاونت: دسترسی مدیریتی یکسان در صفحات مقصد منوی مدیریت */
-body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav{
- display:flex!important;visibility:visible!important;align-items:center!important;justify-content:center!important;gap:5px!important;flex-wrap:wrap!important;min-width:0!important;margin:0 auto!important;padding:0!important;background:transparent!important
+/* ناوبری مدیریتی معاونت — مرجع واحد؛ هم‌ظاهر با داشبورد «معاون» */
+html body.deputy-structure-page header.ops-header .ops-header-inner nav.deputy-executive-nav,
+html body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav{
+ box-sizing:border-box!important;display:flex!important;visibility:visible!important;
+ align-items:center!important;justify-content:center!important;flex:1 1 680px!important;
+ width:auto!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:30px!important;
+ flex-wrap:wrap!important;gap:3px!important;padding:4px!important;margin:0 auto!important;
+ background:#f0f4ed!important;border:1px solid #dfe7dc!important;border-radius:9px!important;
+ box-shadow:inset 0 1px 3px rgba(36,60,43,.03)!important;overflow:visible!important;
+ color:#354c60!important;font-size:10px!important;white-space:normal!important
 }
-body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>a,
-body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>details>summary{
- display:flex!important;align-items:center!important;justify-content:center!important;min-height:34px!important;padding:6px 11px!important;border:1px solid #e4e9e9!important;border-radius:8px!important;background:#fff!important;color:#526b78!important;font:700 10.5px Vazirmatn,Tahoma,sans-serif!important;text-decoration:none!important;white-space:nowrap!important;cursor:pointer!important;list-style:none!important
+html body.deputy-structure-page header.ops-header .ops-header-inner nav.deputy-executive-nav>a,
+html body.deputy-structure-page header.ops-header .ops-header-inner nav.deputy-executive-nav>details>summary,
+html body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>a,
+html body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>details>summary{
+ box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 auto!important;width:auto!important;height:auto!important;min-height:30px!important;max-height:none!important;
+ padding:5px 8px!important;margin:0!important;border:1px solid transparent!important;border-radius:6px!important;
+ background:transparent!important;color:#354c60!important;font:500 10px Vazirmatn,Tahoma,sans-serif!important;
+ line-height:1.5!important;text-decoration:none!important;white-space:nowrap!important;cursor:pointer!important;list-style:none!important;
+ box-shadow:none!important
 }
-body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>details>summary::-webkit-details-marker{display:none}
-body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>a:hover,
-body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>details[open]>summary,
-body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>a.active{background:#edf4f6!important;border-color:#cfdee3!important;color:#315b70!important}
-body.ops-page nav.deputy-executive-nav .nav-menu{position:absolute;z-index:1600;top:calc(100% + 4px);right:0;display:grid;min-width:220px;max-height:min(65vh,460px);overflow:auto;gap:2px;padding:6px;border:1px solid #e1e8e9;border-radius:10px;background:#fff;box-shadow:0 12px 28px rgba(37,60,70,.13)}
-body.ops-page nav.deputy-executive-nav .nav-menu a{display:block;padding:8px 10px;border-radius:7px;color:#526a76;font-size:10px;text-decoration:none;white-space:nowrap}
-body.ops-page nav.deputy-executive-nav .nav-menu a:hover,
-body.ops-page nav.deputy-executive-nav .nav-menu a.active{background:#edf4f6;color:#315b70}
-body.ops-page nav.deputy-executive-nav details{position:relative}
+html body.deputy-structure-page header.ops-header .ops-header-inner nav.deputy-executive-nav>details>summary::-webkit-details-marker,
+html body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>details>summary::-webkit-details-marker{display:none}
+html body.deputy-structure-page header.ops-header .ops-header-inner nav.deputy-executive-nav>a:hover,
+html body.deputy-structure-page header.ops-header .ops-header-inner nav.deputy-executive-nav>a.active,
+html body.deputy-structure-page header.ops-header .ops-header-inner nav.deputy-executive-nav>details[open]>summary,
+html body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>a:hover,
+html body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>a.active,
+html body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>details[open]>summary{
+ background:#fff!important;border-color:#e4e9e2!important;color:#344f62!important;box-shadow:0 1px 5px rgba(32,58,40,.05)!important
+}
+html body.deputy-structure-page header.ops-header .ops-header-inner nav.deputy-executive-nav>details,
+html body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>details{position:relative!important;z-index:2}
+html body.deputy-structure-page nav.deputy-executive-nav .nav-menu,
+html body.ops-page nav.deputy-executive-nav .nav-menu{
+ position:absolute!important;top:calc(100% + 5px)!important;right:0!important;left:auto!important;z-index:1600!important;
+ display:grid!important;min-width:205px!important;width:max-content!important;max-width:min(300px,calc(100vw - 28px))!important;
+ max-height:min(65vh,480px)!important;overflow:auto!important;overscroll-behavior:contain!important;gap:2px!important;padding:6px!important;
+ border:1px solid #dfe7dc!important;border-radius:9px!important;background:#fff!important;
+ box-shadow:0 12px 28px rgba(37,60,70,.13)!important
+}
+html body.deputy-structure-page nav.deputy-executive-nav .nav-menu a,
+html body.ops-page nav.deputy-executive-nav .nav-menu a{
+ display:block!important;height:auto!important;min-height:0!important;padding:8px 10px!important;margin:0!important;
+ border:0!important;border-radius:6px!important;background:transparent!important;color:#526a76!important;
+ font:500 9.5px Vazirmatn,Tahoma,sans-serif!important;line-height:1.8!important;text-decoration:none!important;
+ white-space:normal!important;box-shadow:none!important
+}
+html body.deputy-structure-page nav.deputy-executive-nav .nav-menu a:hover,
+html body.deputy-structure-page nav.deputy-executive-nav .nav-menu a.active,
+html body.ops-page nav.deputy-executive-nav .nav-menu a:hover,
+html body.ops-page nav.deputy-executive-nav .nav-menu a.active{background:#edf3eb!important;color:#344f62!important}
 @media(max-width:900px){
- body.ops-page header.ops-header .ops-header-inner{flex-wrap:wrap;gap:7px;padding-block:8px}
- body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav{order:3;flex:1 0 100%;width:100%;justify-content:flex-start!important;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:visible;scrollbar-width:thin;padding:2px 0 5px!important}
- body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>a,
- body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>details>summary{flex:0 0 auto;padding:6px 9px!important}
- body.ops-page nav.deputy-executive-nav .nav-menu{position:fixed;top:76px;right:12px;left:auto;max-width:calc(100vw - 24px);max-height:calc(100vh - 100px)}
+ html body.deputy-structure-page header.ops-header .ops-header-inner,
+ html body.ops-page header.ops-header .ops-header-inner{align-items:center!important;flex-wrap:wrap!important;gap:7px 10px!important}
+ html body.deputy-structure-page header.ops-header .ops-header-inner nav.deputy-executive-nav,
+ html body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav{
+  order:3!important;flex:1 0 100%!important;width:100%!important;max-width:100%!important;
+  justify-content:flex-start!important;flex-wrap:wrap!important;gap:3px!important;margin:0!important;padding:3px!important;
+  overflow:visible!important
+ }
+ html body.deputy-structure-page header.ops-header .ops-header-inner nav.deputy-executive-nav>a,
+ html body.deputy-structure-page header.ops-header .ops-header-inner nav.deputy-executive-nav>details>summary,
+ html body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>a,
+ html body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>details>summary{
+  flex:0 0 auto!important;min-height:29px!important;padding:4px 7px!important;font-size:9px!important
+ }
+ html body.deputy-structure-page nav.deputy-executive-nav .nav-menu,
+ html body.ops-page nav.deputy-executive-nav .nav-menu{position:absolute!important;top:calc(100% + 5px)!important;right:0!important;max-height:55vh!important}
 }
