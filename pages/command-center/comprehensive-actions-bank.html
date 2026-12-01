@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fffaf5">
-<meta name="description" content="طرح مفهومی و معماری فرایند اقدامات معاونت هفت">
+<meta name="description" content="سند مرجع طراحی و پیاده‌سازی فرایند اقدامات معاونت هفت">
 <title>اقدامات معاونت | طرح فرایند کاری</title>
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -58,12 +58,56 @@ body.sp-main,body.sp-main .wrap,body.sp-main .wrap *{font-family:TarhhaBody,Taho
  .comprehensive-actions .mini-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
  .comprehensive-actions .metric-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Visual models and management charts */
+.comprehensive-actions .visual-panel{margin:16px 0;padding:16px;border:1px solid #e1e8df;border-radius:12px;background:linear-gradient(180deg,#fff 0%,#fbfcfa 100%)}
+.comprehensive-actions .visual-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.comprehensive-actions .visual-title b{font-size:12px;color:#344d3c}
+.comprehensive-actions .visual-title span{font-size:9px;color:#7a867b}
+.comprehensive-actions .workflow-visual{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;align-items:stretch}
+.comprehensive-actions .workflow-node{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:76px;padding:9px 5px;border:1px solid #dfe7df;border-radius:9px;background:#fff;text-align:center}
+.comprehensive-actions .workflow-node:not(:last-child):after{content:'←';position:absolute;left:-9px;top:50%;transform:translateY(-50%);z-index:2;color:#8da08e;font-size:13px}
+.comprehensive-actions .workflow-node em{font-style:normal;font-size:9px;color:#94a095}
+.comprehensive-actions .workflow-node b{margin-top:5px;font-size:10px;line-height:1.7;color:#3e5947}
+.comprehensive-actions .workflow-node.primary{background:#f2f6f0;border-color:#cddbcf}
+.comprehensive-actions .workflow-node.decision{background:#fbf8ef;border-color:#e8dfc7}
+.comprehensive-actions .workflow-return{margin:10px 0 0;padding:8px 11px;border:1px dashed #d9c99f;border-radius:8px;background:#fcfaf4;color:#74694d;font-size:9px;line-height:1.9;text-align:center}
+.comprehensive-actions .dept-access-visual{display:grid;grid-template-columns:1fr;gap:9px}
+.comprehensive-actions .access-lead{padding:12px;border:1px solid #cbd9cc;border-radius:10px;background:#f2f6f0;text-align:center}
+.comprehensive-actions .access-lead b{display:block;color:#38513f;font-size:12px}
+.comprehensive-actions .access-lead small{display:block;margin-top:4px;color:#6b796d;font-size:9px}
+.comprehensive-actions .access-branches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;position:relative;padding-top:14px}
+.comprehensive-actions .access-branches:before{content:'';position:absolute;top:0;right:10%;left:10%;height:1px;background:#d6e0d6}
+.comprehensive-actions .access-branch{position:relative;padding:11px 6px;border:1px solid #e0e7df;border-radius:9px;background:#fff;text-align:center}
+.comprehensive-actions .access-branch:before{content:'';position:absolute;top:-15px;right:50%;height:14px;border-right:1px solid #d6e0d6}
+.comprehensive-actions .access-branch b{display:block;color:#455d4a;font-size:10px}
+.comprehensive-actions .access-branch small{display:block;margin-top:5px;color:#7b867d;font-size:9px;line-height:1.7}
+.comprehensive-actions .weighted-chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;min-height:190px;padding:14px 8px 4px;border-bottom:1px solid #e3e9e2}
+.comprehensive-actions .weighted-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;min-width:0;height:170px}
+.comprehensive-actions .weighted-track{display:flex;align-items:flex-end;justify-content:center;width:100%;height:126px;border-radius:7px 7px 0 0;background:repeating-linear-gradient(to top,#f3f6f2 0,#f3f6f2 1px,transparent 1px,transparent 25%);border-bottom:1px solid #dfe6de}
+.comprehensive-actions .weighted-bar{width:min(42px,65%);min-height:3px;border-radius:6px 6px 0 0;background:#829b84;position:relative}
+.comprehensive-actions .weighted-bar strong{position:absolute;top:-20px;right:50%;transform:translateX(50%);font-size:9px;color:#49624e;white-space:nowrap}
+.comprehensive-actions .weighted-col label{min-height:30px;text-align:center;font-size:9px;line-height:1.7;color:#657267}
+.comprehensive-actions .chart-result{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:10px 12px;border:1px solid #dce6db;border-radius:8px;background:#f5f8f3}
+.comprehensive-actions .chart-result b{font-size:11px;color:#3d5945}
+.comprehensive-actions .chart-result strong{font-size:20px;color:#405f49;font-variant-numeric:tabular-nums}
+.comprehensive-actions .data-link-visual{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:9px;align-items:center}
+.comprehensive-actions .data-link-box{padding:13px 10px;border:1px solid #dfe7df;border-radius:10px;background:#fff;text-align:center}
+.comprehensive-actions .data-link-box.main{background:#f2f6f0;border-color:#cad9ca}
+.comprehensive-actions .data-link-box b{display:block;color:#405846;font-size:11px}
+.comprehensive-actions .data-link-box small{display:block;margin-top:6px;color:#768177;font-size:9px;line-height:1.8}
+.comprehensive-actions .data-link-arrows{display:flex;flex-direction:column;align-items:center;gap:6px;color:#7d927e;font-size:10px}
+.comprehensive-actions .data-link-arrows span{padding:4px 8px;border:1px solid #e0e8df;border-radius:6px;background:#fafcf9}
+.comprehensive-actions .visual-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;color:#788379;font-size:9px}
+.comprehensive-actions .visual-legend i{display:inline-block;width:8px;height:8px;margin-left:4px;border-radius:2px;background:#829b84}
+@media(max-width:760px){.comprehensive-actions .workflow-visual{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.comprehensive-actions .workflow-node:not(:last-child):after{display:none}.comprehensive-actions .access-branches{grid-template-columns:repeat(2,minmax(0,1fr))}.comprehensive-actions .access-branches:before,.comprehensive-actions .access-branch:before{display:none}.comprehensive-actions .weighted-chart{gap:7px}.comprehensive-actions .data-link-visual{grid-template-columns:1fr}.comprehensive-actions .data-link-arrows{flex-direction:row;justify-content:center;transform:none}.comprehensive-actions .data-link-arrows span{min-width:90px;text-align:center}}
+
 </style>
 </head>
 <body class="sp-main comprehensive-actions" data-sidebar-page="comprehensive-actions-bank">
 <main class="wrap">
 <section class="portal-hero" id="overview">
- <span class="portal-eyebrow">طرح مفهومی و معماری · معاونت هفت</span>
+ <span class="portal-eyebrow">سند مرجع طراحی و پیاده‌سازی · معاونت هفت</span>
  <h1>اقدامات معاونت</h1>
  <p>فرایند «اقدامات معاونت»، مسیر اختصاصی رسیدگی به مجموعه مشخصی از «اقدامات معاونت» است؛ اقداماتی که درخواست یا موضوع آن‌ها به معاون ارائه می‌شود، پس از بررسی با دستور روشن به یک یا چند اداره ارجاع می‌گردد و نتیجه اجرای مأموریت‌ها تا تکمیل و خاتمه پیگیری می‌شود. این فرایند، جایگزین فرایندهای جاری ادارات یا بانک‌های تخصصی نیست؛ بلکه سازوکار رسیدگی، ارجاع، پیگیری و جمع‌بندی همین اقدامات مشخص است.</p>
  <div class="portal-hero-stats">
@@ -98,6 +142,13 @@ body.sp-main,body.sp-main .wrap,body.sp-main .wrap *{font-family:TarhhaBody,Taho
 <section class="portal-section" id="process">
  <div class="structure-section-head"><div><span class="structure-kicker">۲ · چرخه رسیدگی</span><h2>فرایند اصلی اقدامات معاونت</h2></div></div>
  <p>مسیر رسیدگی از دریافت درخواست در دفتر و دبیرخانه آغاز می‌شود. درخواست پس از ثبت، تکمیل اطلاعات و بررسی اولیه، برای تصمیم‌گیری به معاون ارائه می‌شود. معاون پس از بررسی، نظر و دستور اقدام را صادر می‌کند و موضوع به اداره یا اداره‌های مسئول ارجاع می‌شود. ادارات مطابق فرایندها، کاربرگ‌ها و شیوه‌نامه‌های تخصصی خود اقدام می‌کنند؛ گزارش و مستندات برای بررسی به معاون بازمی‌گردد و پس از تأیید نتیجه، پاسخ از مسیر دفتر و دبیرخانه به درخواست‌کننده ارسال و پرونده خاتمه می‌یابد.</p>
+ <div class="visual-panel" aria-label="نمودار چرخه اقدامات معاونت">
+  <div class="visual-title"><b>نمای فشرده چرخه رسیدگی</b><span>مسیر اصلی از دریافت تا خاتمه</span></div>
+  <div class="workflow-visual">
+   <div class="workflow-node"><em>۰۱</em><b>دریافت</b></div><div class="workflow-node"><em>۰۲</em><b>ثبت و تکمیل</b></div><div class="workflow-node decision"><em>۰۳</em><b>بررسی معاون</b></div><div class="workflow-node primary"><em>۰۴</em><b>دستور و ارجاع</b></div><div class="workflow-node"><em>۰۵</em><b>اجرای اداره‌ها</b></div><div class="workflow-node"><em>۰۶</em><b>گزارش اجرا</b></div><div class="workflow-node decision"><em>۰۷</em><b>ارزیابی نتیجه</b></div><div class="workflow-node"><em>۰۸</em><b>پاسخ دبیرخانه</b></div><div class="workflow-node primary"><em>۰۹</em><b>خاتمه پرونده</b></div>
+  </div>
+  <div class="workflow-return">مسیر بازگشت در صورت نقص یا عدم تأیید: تکمیل اطلاعات ← اصلاح خروجی یا اجرای مجدد ← ارزیابی مجدد؛ همه مراحل با حفظ سابقه و نسخه دستور</div>
+ </div>
  <div class="mini-steps">
   <div><strong>۱. دریافت درخواست</strong><small>ورود از مسیرهای رسمی و غیررسمی مجاز و ثبت منشأ</small></div>
   <div><strong>۲. ثبت دبیرخانه</strong><small>تشکیل پرونده، شماره پیگیری و ثبت اطلاعات و پیوست‌ها</small></div>
@@ -140,9 +191,18 @@ body.sp-main,body.sp-main .wrap,body.sp-main .wrap *{font-family:TarhhaBody,Taho
   <div class="flow-box master"><b>پرونده اقدام در فرایند اقدامات معاونت</b><span>ثبت و پیگیری اقدام · شناسه یکتا · دستور و هدف · ارجاع‌ها · نمای تجمیعی</span><div class="flow-foot">پرونده و سوابق اقدام در جریان فرایند</div></div>
   <div class="flow-arrow">←</div>
   <div class="flow-box"><b>پرونده‌ها و ابزارهای اجرایی اداره‌ها</b><span>هر ارجاع در پرونده اجرایی اداره ثبت و با فرایندهای تخصصی همان اداره اجرا می‌شود</span>
-   <div class="dept-orbs"><span>اداره ۰۳</span><span>اداره ۰۴</span><span>اداره ۰۵</span><span>اداره ۰۶</span><span>اداره ۰۷</span><span>اداره ۰۸</span></div>
+   <div class="dept-orbs"><span>اداره ۰۳</span><span>اداره ۰۴</span><span>اداره ۰۵</span><span>اداره ۰۶</span><span>اداره ۰۷</span></div>
    <div class="flow-foot">اداره‌های دیگر نیز در معماری قابل افزودن‌اند؛ فهرست و نام‌گذاری نهایی با مدل‌سازی شما انجام می‌شود.</div>
   </div>
+ </div>
+ <div class="visual-panel" aria-label="نمودار ارتباط اقدام با پرونده‌های اداره و منابع داده">
+  <div class="visual-title"><b>نمودار ارتباط پرونده اقدام، اجرا و منابع داده</b><span>تفکیک مالکیت و پیوند اطلاعاتی</span></div>
+  <div class="data-link-visual">
+   <div class="data-link-box main"><b>پرونده مادر اقدام</b><small>شناسه یکتا · دستور معاون · هدف · مهلت · وضعیت تجمیعی</small></div>
+   <div class="data-link-arrows"><span>ارجاع و شناسه پیوند</span><span>گزارش و نتیجه</span></div>
+   <div class="data-link-box"><b>پرونده‌های اجرایی اداره‌ها</b><small>اداره ۰۳ تا ۰۷ · اجرای مستقل · مسئول و گزارش اختصاصی</small></div>
+  </div>
+  <div class="visual-return" style="margin-top:9px;padding:9px;border:1px dashed #dce5dc;border-radius:8px;background:#fbfcfa;text-align:center;color:#6e7c70;font-size:9px;line-height:1.9">منابع اطلاعاتی مرجع، مستقل باقی می‌مانند؛ تعامل حسب نیاز اقدام از مسیر دریافت، ایجاد، تکمیل، اصلاح یا ثبت اثر انجام می‌شود.</div>
  </div>
  <div class="planning-grid">
   <article class="planning-item"><b>سطح فرایند</b><p>تعریف می‌کند «چه اقدامی باید انجام شود، چرا، با چه دستور و نتیجه‌ای، به چه اداره‌هایی و با چه مهلتی ارجاع شده است».</p></article>
@@ -219,6 +279,16 @@ body.sp-main,body.sp-main .wrap,body.sp-main .wrap *{font-family:TarhhaBody,Taho
    <tr><td><b>مجموع</b></td><td><b>۱۰۰٪</b></td><td>—</td><td><b>۲۶٪ پیشرفت کل</b></td></tr>
   </tbody>
  </table></div>
+ <div class="visual-panel" aria-label="نمودار نمونه محاسبه پیشرفت وزنی">
+  <div class="visual-title"><b>نمودار سهم گام‌ها در پیشرفت کل</b><span>بر پایه مثال محاسباتی همین سند</span></div>
+  <div class="weighted-chart">
+   <div class="weighted-col"><div class="weighted-track"><div class="weighted-bar" style="height:100%"><strong>۱۰٪</strong></div></div><label>بررسی اولیه<br>سهم ۱۰٪</label></div>
+   <div class="weighted-col"><div class="weighted-track"><div class="weighted-bar" style="height:100%"><strong>۱۰٪</strong></div></div><label>گردآوری اطلاعات<br>سهم ۱۰٪</label></div>
+   <div class="weighted-col"><div class="weighted-track"><div class="weighted-bar" style="height:60%"><strong>۶٪</strong></div></div><label>مطالعه و پیشنهاد<br>سهم ۶٪</label></div>
+   <div class="weighted-col"><div class="weighted-track"><div class="weighted-bar" style="height:0%"><strong>۰٪</strong></div></div><label>اجرا و تحویل<br>سهم ۰٪</label></div>
+  </div>
+  <div class="chart-result"><b>پیشرفت وزنی کل اقدام در مثال</b><strong>۲۶٪</strong></div>
+ </div>
  <p>فرمول پایه پیشرفت وزنی: مجموع حاصل‌ضرب وزن هر گام در درصد پیشرفت فیزیکی همان گام، تقسیم بر ۱۰۰ است. پیشرفت اعلام‌شده توسط مجری، پیشرفت تأییدشده توسط مدیر یا ناظر و پیشرفت محاسباتی کل باید جداگانه نگهداری شوند. تغییر وزن یا ساختار گام‌ها فقط با نسخه جدید و ثبت دلیل انجام می‌شود و نباید گزارش‌های تاریخی را به‌صورت پسینی تغییر دهد.</p>
  <div class="decision-note"><b>قاعده کنترل:</b> ثبت درصد به‌تنهایی برای تکمیل گام کافی نیست. در گام‌هایی که خروجی یا تأیید لازم دارند، درصد پیشرفت باید با شواهد و معیار پذیرش مرتبط باشد. گزارش مدیریتی آنلاین بر اساس آخرین داده همگام‌شده نمایش داده می‌شود و وضعیت به‌روز بودن اطلاعات نیز مشخص خواهد بود.</div>
 </section>
@@ -257,6 +327,13 @@ body.sp-main,body.sp-main .wrap,body.sp-main .wrap *{font-family:TarhhaBody,Taho
  <tr><td>کارشناس اداره</td><td>فقط پرونده‌ها و وظایفی که به او واگذار شده است</td><td>ثبت فعالیت، مستندات، پیشرفت و گزارش تخصصی</td><td>عدم دسترسی به سایر پرونده‌ها مگر با مجوز صریح</td></tr>
  <tr><td>مدیر فنی سامانه</td><td>تنظیمات و وضعیت فنی سامانه</td><td>مدیریت کاربران، نقش‌ها، پشتیبان‌گیری، بازیابی و سلامت فنی</td><td>دسترسی محتوایی به پرونده‌ها به‌صورت پیش‌فرض ندارد</td></tr>
  </tbody></table></div>
+ <div class="visual-panel" aria-label="نمودار سطوح دسترسی معاون و اداره‌ها">
+  <div class="visual-title"><b>مدل دسترسی نقش‌محور</b><span>دید جامع معاون؛ محدوده مستقل هر اداره</span></div>
+  <div class="dept-access-visual"><div class="access-lead"><b>معاون</b><small>دسترسی کامل به همه اقدامات، ارجاع‌ها، گزارش‌ها و نتایج</small></div>
+   <div class="access-branches"><div class="access-branch"><b>اداره سوم</b><small>فقط ارجاع‌ها و پرونده‌های خودش</small></div><div class="access-branch"><b>اداره چهارم</b><small>فقط ارجاع‌ها و پرونده‌های خودش</small></div><div class="access-branch"><b>اداره پنجم</b><small>فقط ارجاع‌ها و پرونده‌های خودش</small></div><div class="access-branch"><b>اداره ششم</b><small>فقط ارجاع‌ها و پرونده‌های خودش</small></div><div class="access-branch"><b>اداره هفتم</b><small>فقط ارجاع‌ها و پرونده‌های خودش</small></div></div>
+  </div>
+  <div class="visual-legend"><span><i></i> دسترسی کامل در سطح معاونت</span><span><i style="background:#d6e2d5"></i> دسترسی محدود به ارجاع اداره</span></div>
+ </div>
  <div class="decision-note"><b>قواعد الزام‌آور:</b> دسترسی به فرایند با دسترسی به یک اقدام مشخص و دسترسی به پیوست‌های محرمانه یکسان نیست. مجوز مشاهده، ثبت، ویرایش، ارجاع، تأیید و خاتمه جداگانه تعریف می‌شود. دسترسی استثنایی باید محدود به پرونده، دارای مدت و دلیل مشخص و قابل ممیزی باشد. هیچ اداره‌ای از طریق شناسه مشترک اقدام نباید به اطلاعات اداره دیگر دسترسی پیدا کند.</div>
  <div class="planning-grid">
   <article class="planning-item"><b>تفکیک اختیار مدیریتی و فنی</b><p>مدیر فنی مسئول زیرساخت و سلامت سامانه است و به‌خودی‌خود اختیار تصمیم‌گیری در محتوای اقدامات را ندارد. دفتر یا دبیرخانه نیز صرفاً در حدود تفویض اختیار ثبت و پیگیری می‌کند.</p></article>
