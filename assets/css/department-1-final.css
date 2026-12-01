@@ -1366,3 +1366,38 @@ body.ops-page.dept1-unified-shell .d1-intro-actions .lv-hero-primary:hover{backg
 @media(max-width:620px){body.ops-page.dept1-unified-shell .d1-standard-intro{align-items:flex-start!important;flex-wrap:wrap!important;gap:10px!important;padding:13px 14px!important}body.ops-page.dept1-unified-shell .d1-intro-actions{width:100%!important;justify-content:flex-start!important}}
 
 body.ops-page.dept1-unified-shell .d1-intro-actions .survey-action{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:33px!important;padding:7px 13px!important;border:1px solid #cfe5e2!important;border-radius:6px!important;background:#e8f4f3!important;color:#397978!important;font-size:10px!important;font-weight:750!important;text-decoration:none!important;box-shadow:none!important}
+
+
+/* Overtime filters — compact enterprise filter bar */
+body.ops-page.dept1-unified-shell .ot-filter-panel{padding:12px 13px!important;margin:10px 0 12px!important;background:#fff!important;border:1px solid #e3ecea!important;border-radius:9px!important;box-shadow:none!important;color:#425b5c!important}
+body.ops-page.dept1-unified-shell .ot-filter-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:0 0 9px!important;color:#405b5b!important;font-size:11px!important}
+body.ops-page.dept1-unified-shell .ot-filter-heading>div{display:flex;align-items:baseline;gap:9px;min-width:0}
+body.ops-page.dept1-unified-shell .ot-filter-heading small{color:#879b9a;font-size:9px;font-weight:400}
+body.ops-page.dept1-unified-shell .ot-filter-heading button{min-height:27px!important;padding:4px 9px!important;font-size:9px!important;white-space:nowrap}
+body.ops-page.dept1-unified-shell .ot-filter-grid{display:grid!important;grid-template-columns:repeat(6,minmax(100px,1fr)) minmax(175px,1.45fr)!important;gap:8px!important;align-items:end!important}
+body.ops-page.dept1-unified-shell .ot-filter-grid>label,
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field{display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important;color:#526b6b!important;font-size:9px!important;font-weight:650!important}
+body.ops-page.dept1-unified-shell .ot-filter-grid select:not(.ot-native-multiselect),
+body.ops-page.dept1-unified-shell .ot-filter-grid input{width:100%!important;min-width:0!important;min-height:33px!important;height:33px!important;padding:5px 8px!important;border:1px solid #dfe9e7!important;border-radius:6px!important;background:#fff!important;color:#40595a!important;font:inherit!important;font-size:10px!important;box-shadow:none!important;outline:none!important}
+body.ops-page.dept1-unified-shell .ot-filter-grid input:focus,
+body.ops-page.dept1-unified-shell .ot-filter-grid select:focus{border-color:#9fc5c1!important;box-shadow:0 0 0 2px #edf6f5!important}
+body.ops-page.dept1-unified-shell .ot-filter-grid .ot-search-label{min-width:0!important}
+body.ops-page.dept1-unified-shell .ot-filter-field{gap:4px!important}
+body.ops-page.dept1-unified-shell .ot-filter-caption{color:#526b6b!important;font-size:9px!important;font-weight:650!important}
+body.ops-page.dept1-unified-shell .ot-multiselect{z-index:5!important}
+body.ops-page.dept1-unified-shell .ot-multiselect.is-open{z-index:120!important}
+body.ops-page.dept1-unified-shell .ot-multiselect-trigger{min-height:33px!important;height:33px!important;padding:5px 8px!important;border:1px solid #dfe9e7!important;border-radius:6px!important;background:#fff!important;color:#40595a!important;font-size:10px!important;font-weight:450!important;box-shadow:none!important}
+body.ops-page.dept1-unified-shell .ot-multiselect-trigger:after{font-size:11px!important;color:#7eaaa6!important}
+body.ops-page.dept1-unified-shell .ot-multiselect-menu{top:calc(100% + 4px)!important;max-height:250px!important;padding:7px!important;border:1px solid #dfe9e7!important;border-radius:7px!important;background:#fff!important;box-shadow:0 7px 18px rgba(48,77,76,.10)!important}
+body.ops-page.dept1-unified-shell .ot-multiselect-search{min-height:31px!important;height:31px!important;margin-bottom:6px!important;border:1px solid #e2ecea!important;border-radius:5px!important;background:#fff!important;font-size:10px!important}
+body.ops-page.dept1-unified-shell .ot-multiselect-option{padding:6px!important;border-radius:5px!important;color:#506565!important;font-size:10px!important}
+body.ops-page.dept1-unified-shell .ot-multiselect-option:hover{background:#f2f8f7!important}
+body.ops-page.dept1-unified-shell .ot-multiselect-option input{accent-color:#77aaa5!important}
+body.ops-page.dept1-unified-shell .ot-active-filters{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:8px;min-height:0}
+body.ops-page.dept1-unified-shell .ot-active-filters:empty{display:none}
+body.ops-page.dept1-unified-shell .ot-active-caption{color:#829594;font-size:9px;margin-inline-end:2px}
+body.ops-page.dept1-unified-shell .ot-filter-chip{display:inline-flex;align-items:center;gap:6px;min-height:23px;padding:2px 7px;border:1px solid #dcebe8;border-radius:5px;background:#f7fbfa;color:#55716f;font:inherit;font-size:9px;cursor:pointer}
+body.ops-page.dept1-unified-shell .ot-filter-chip span:last-child{color:#8aa6a2;font-size:12px}
+@media(max-width:1100px){body.ops-page.dept1-unified-shell .ot-filter-grid{grid-template-columns:repeat(4,minmax(115px,1fr))!important}}
+@media(max-width:700px){body.ops-page.dept1-unified-shell .ot-filter-panel{padding:10px!important}body.ops-page.dept1-unified-shell .ot-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}body.ops-page.dept1-unified-shell .ot-filter-heading>div{align-items:flex-start;flex-direction:column;gap:2px}body.ops-page.dept1-unified-shell .ot-filter-grid .ot-search-label{grid-column:1/-1}}
+@media(max-width:390px){body.ops-page.dept1-unified-shell .ot-filter-grid{grid-template-columns:1fr!important}}
