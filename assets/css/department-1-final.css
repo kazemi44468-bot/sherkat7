@@ -1406,3 +1406,164 @@ body.ops-page.dept1-unified-shell .ot-search-select-option{display:block;width:1
 body.ops-page.dept1-unified-shell .ot-search-select-option:hover{background:#f2f8f7}
 body.ops-page.dept1-unified-shell .ot-search-select-option[aria-selected="true"]{background:#edf6f5;color:#39736f;font-weight:700}
 body.ops-page.dept1-unified-shell .ot-search-select-option[hidden]{display:none!important}
+
+
+/* اداره اول: فیلترهای فشرده و آیکن‌دار اضافه‌کاری + کنترل‌های مالی ملایم */
+body.ops-page.dept1-unified-shell .ot-filter-panel{
+  padding:13px 14px 11px!important;margin:10px 0 13px!important;
+  border:1px solid #dcebec!important;border-radius:11px!important;
+  background:linear-gradient(180deg,#fbfefe 0%,#fff 100%)!important;
+  box-shadow:0 3px 12px rgba(62,112,116,.045)!important;
+}
+body.ops-page.dept1-unified-shell .ot-filter-heading{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:10px!important;margin:0 0 10px!important;padding-bottom:8px!important;
+  border-bottom:1px solid #edf3f3!important;
+}
+body.ops-page.dept1-unified-shell .ot-filter-heading>div{display:flex;align-items:center;gap:8px}
+body.ops-page.dept1-unified-shell .ot-filter-heading b{
+  color:#52777a!important;font-size:11px!important;font-weight:700!important;
+}
+body.ops-page.dept1-unified-shell .ot-filter-heading b:before{
+  content:"☷";display:inline-grid;place-items:center;width:22px;height:22px;margin-left:6px;
+  border:1px solid #d8ebeb;border-radius:7px;background:#edf8f8;color:#6b9fa1;font-size:12px;
+}
+body.ops-page.dept1-unified-shell .ot-filter-heading small{color:#91a5a5!important;font-size:9px!important}
+body.ops-page.dept1-unified-shell .ot-filter-heading button{
+  min-height:28px!important;padding:4px 9px!important;border-radius:7px!important;
+  background:#f4f9f9!important;border-color:#e0eded!important;color:#6c9092!important;
+  font-size:9px!important;white-space:nowrap;
+}
+body.ops-page.dept1-unified-shell .ot-filter-grid{
+  display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;
+  align-items:end!important;gap:8px!important;
+}
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field{
+  grid-column:span 1;min-width:0!important;gap:4px!important;
+}
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field:nth-child(3),
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field:nth-child(4){grid-column:span 1}
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field:nth-child(5),
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field:nth-child(6){grid-column:span 1}
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-search-label{
+  grid-column:span 2;display:flex!important;flex-direction:column;gap:4px!important;
+  min-width:0;color:#668487!important;font-size:9px!important;font-weight:600!important;
+}
+body.ops-page.dept1-unified-shell .ot-filter-grid .ot-filter-caption{
+  display:flex;align-items:center;gap:5px;color:#668487!important;
+  font-size:9px!important;font-weight:600!important;white-space:nowrap;
+}
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field:nth-child(1) .ot-filter-caption:before,
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field:nth-child(2) .ot-filter-caption:before,
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field:nth-child(3) .ot-filter-caption:before,
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field:nth-child(4) .ot-filter-caption:before,
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field:nth-child(5) .ot-filter-caption:before,
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field:nth-child(6) .ot-filter-caption:before{
+  display:inline-grid;place-items:center;flex:0 0 17px;width:17px;height:17px;
+  border-radius:5px;background:#edf7f7;color:#78a7a9;font-size:10px;font-weight:500;
+}
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field:nth-child(1) .ot-filter-caption:before{content:"◷"}
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field:nth-child(2) .ot-filter-caption:before{content:"◴"}
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field:nth-child(3) .ot-filter-caption:before{content:"▦"}
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field:nth-child(4) .ot-filter-caption:before{content:"♙"}
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field:nth-child(5) .ot-filter-caption:before{content:"✓"}
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field:nth-child(6) .ot-filter-caption:before{content:"◇"}
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-search-label:before{
+  content:"⌕  جست‌وجوی سریع";color:#668487;font-size:9px;font-weight:600;line-height:17px;
+}
+body.ops-page.dept1-unified-shell .ot-filter-grid .ot-multiselect-trigger,
+body.ops-page.dept1-unified-shell .ot-filter-grid input[type=search]{
+  min-height:33px!important;height:33px!important;padding:5px 8px!important;
+  border:1px solid #dceaea!important;border-radius:7px!important;
+  background:#fff!important;color:#526f72!important;font-size:9px!important;
+  box-shadow:none!important;
+}
+body.ops-page.dept1-unified-shell .ot-filter-grid .ot-multiselect-trigger:hover{
+  border-color:#c5e0e1!important;background:#fbfefe!important;
+}
+body.ops-page.dept1-unified-shell .ot-filter-grid .ot-multiselect-trigger:after{
+  color:#83b0b2!important;font-size:12px!important;
+}
+body.ops-page.dept1-unified-shell .ot-filter-grid input::placeholder{color:#a1b5b5!important}
+body.ops-page.dept1-unified-shell .ot-filter-grid .ot-multiselect-menu{
+  border-color:#dceaea!important;border-radius:9px!important;
+  box-shadow:0 10px 24px rgba(52,104,108,.12)!important;
+}
+body.ops-page.dept1-unified-shell .ot-filter-grid .ot-multiselect-search{
+  min-height:31px!important;border-color:#e2eeee!important;background:#fbfefe!important;
+}
+body.ops-page.dept1-unified-shell .ot-filter-grid .ot-multiselect-option{
+  padding:6px 7px!important;border-radius:6px!important;font-size:9px!important;
+}
+body.ops-page.dept1-unified-shell .ot-filter-grid .ot-multiselect-option:hover{background:#eff8f8!important}
+body.ops-page.dept1-unified-shell .ot-active-filters{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:8px}
+body.ops-page.dept1-unified-shell .ot-active-filters:empty{display:none}
+body.ops-page.dept1-unified-shell .ot-active-filters>*{
+  border:1px solid #e0eeee!important;border-radius:20px!important;
+  background:#f5fafa!important;color:#68898b!important;font-size:9px!important;
+}
+@media(max-width:1100px){
+  body.ops-page.dept1-unified-shell .ot-filter-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-search-label{grid-column:span 2}
+}
+@media(max-width:650px){
+  body.ops-page.dept1-unified-shell .ot-filter-panel{padding:10px!important}
+  body.ops-page.dept1-unified-shell .ot-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-search-label{grid-column:1/-1}
+  body.ops-page.dept1-unified-shell .ot-filter-heading{align-items:flex-start!important}
+  body.ops-page.dept1-unified-shell .ot-filter-heading small{display:none}
+}
+@media(max-width:360px){
+  body.ops-page.dept1-unified-shell .ot-filter-grid{grid-template-columns:1fr!important}
+  body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-search-label{grid-column:auto}
+}
+
+/* بازه گزارش مالی اداره اول: انتخاب‌گرهای روشن و کم‌کنتراست */
+body.finance-page.dept1-unified-shell .finance-period-panel{
+  padding:12px 14px!important;border:1px solid #e0ebeb!important;border-radius:11px!important;
+  background:#fbfefe!important;box-shadow:none!important;
+}
+body.finance-page.dept1-unified-shell .finance-period-panel h2{
+  display:flex;align-items:center;gap:7px;color:#587a7d!important;font-size:12px!important;
+}
+body.finance-page.dept1-unified-shell .finance-period-panel h2:before{
+  content:"◷";display:grid;place-items:center;width:24px;height:24px;
+  border:1px solid #dceeee;border-radius:7px;background:#edf8f8;color:#79a9ab;font-size:13px;
+}
+body.finance-page.dept1-unified-shell .finance-period-options{gap:6px!important}
+body.finance-page.dept1-unified-shell .finance-period-choice{
+  min-height:32px!important;padding:5px 11px!important;gap:6px!important;
+  border:1px solid #e1ecec!important;border-radius:8px!important;
+  background:#fff!important;color:#6a8587!important;font-size:10px!important;
+  font-weight:600!important;box-shadow:none!important;
+}
+body.finance-page.dept1-unified-shell .finance-period-choice i{
+  width:15px!important;height:15px!important;border:1px solid #d6e7e7!important;
+  border-radius:5px!important;background:#f8fbfb!important;color:transparent!important;font-size:9px!important;
+}
+body.finance-page.dept1-unified-shell .finance-period-choice.is-active{
+  border-color:#bcdedf!important;background:#eaf6f6!important;color:#477d80!important;
+  font-weight:700!important;
+}
+body.finance-page.dept1-unified-shell .finance-period-choice.is-active i{
+  border-color:#b8dada!important;background:#d8eeee!important;color:#548b8e!important;
+}
+body.finance-page.dept1-unified-shell .finance-period-choice:focus-visible{
+  outline:2px solid #c8e3e3!important;outline-offset:2px!important;
+}
+body.finance-page.dept1-unified-shell .finance-form-actions button,
+body.finance-page.dept1-unified-shell .finance-secondary-btn,
+body.finance-page.dept1-unified-shell .finance-form button:not(.finance-delete){
+  min-height:34px!important;padding:7px 12px!important;border:1px solid #d5e8e8!important;
+  border-radius:8px!important;background:#edf7f7!important;color:#557f82!important;
+  font:inherit!important;font-size:10px!important;font-weight:700!important;
+  box-shadow:none!important;cursor:pointer;
+}
+body.finance-page.dept1-unified-shell .finance-form-actions button:hover,
+body.finance-page.dept1-unified-shell .finance-secondary-btn:hover,
+body.finance-page.dept1-unified-shell .finance-form button:not(.finance-delete):hover{
+  background:#e2f1f1!important;border-color:#c6e1e1!important;
+}
+body.finance-page.dept1-unified-shell .finance-delete{
+  border-color:#f0dfdd!important;background:#fbf1f0!important;color:#99645f!important;
+}
