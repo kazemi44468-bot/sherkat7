@@ -1469,7 +1469,7 @@ body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field:nth-child(4) 
 body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field:nth-child(5) .ot-filter-caption:before{content:"✓"}
 body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-filter-field:nth-child(6) .ot-filter-caption:before{content:"◇"}
 body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-search-label:before{
-  content:"⌕  جست‌وجوی سریع";color:#668487;font-size:9px;font-weight:600;line-height:17px;
+  content:"⌕";display:inline-block;margin-left:4px;color:#83aeb0;font-size:13px;font-weight:500;line-height:17px;
 }
 body.ops-page.dept1-unified-shell .ot-filter-grid .ot-multiselect-trigger,
 body.ops-page.dept1-unified-shell .ot-filter-grid input[type=search]{
@@ -1567,3 +1567,16 @@ body.finance-page.dept1-unified-shell .finance-form button:not(.finance-delete):
 body.finance-page.dept1-unified-shell .finance-delete{
   border-color:#f0dfdd!important;background:#fbf1f0!important;color:#99645f!important;
 }
+
+/* آیکن مستقل برای هر بازه زمانی مالی */
+body.finance-page.dept1-unified-shell .finance-period-choice i{font-size:0!important}
+body.finance-page.dept1-unified-shell .finance-period-choice i:before{
+  display:block;font-size:10px;font-style:normal;line-height:1;color:#83aeb0;
+}
+body.finance-page.dept1-unified-shell .finance-period-choice:nth-child(1) i:before{content:"▦"}
+body.finance-page.dept1-unified-shell .finance-period-choice:nth-child(2) i:before{content:"◐"}
+body.finance-page.dept1-unified-shell .finance-period-choice:nth-child(3) i:before{content:"◫"}
+body.finance-page.dept1-unified-shell .finance-period-choice:nth-child(4) i:before{content:"▤"}
+body.finance-page.dept1-unified-shell .finance-period-choice:nth-child(5) i:before{content:"◷"}
+body.finance-page.dept1-unified-shell .finance-period-choice:nth-child(6) i:before{content:"∞"}
+body.finance-page.dept1-unified-shell .finance-period-choice.is-active i:before{color:#548b8e}
