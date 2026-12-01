@@ -599,11 +599,14 @@ function renderEvaluationWorkspace(){
   const date="۱۴۰۵/"+String(month).padStart(2,"0")+"/"+String(day).padStart(2,"0");
   return {id:"rd-demo-"+String(i+1).padStart(2,"0"),personName:demoNames[i%demoNames.length],personCode:"۷"+String(1000+i),requester:demoManagers[dept],actionType:action,reason:demoTopics[i%demoTopics.length],itemType:String((i*3)%10+1),date,department:demoDepartments[dept],directManagerOpinion:action==="تشویق"?"عملکرد مطلوب و قابل تقدیر است":"نیازمند اصلاح و تذکر مدیریتی",departmentOpinion:action==="تشویق"?"با پیشنهاد تشویق موافق است":"با اقدام اصلاحی موافق است",deputyOpinion:i%4===0?"بررسی تکمیلی انجام شود":action==="تشویق"?"موافقت با تشویق":"تأیید تذکر و پیگیری",outcome:i%4===0?"در انتظار تصمیم نهایی":action==="تشویق"?"ثبت تقدیر در پرونده پرسنلی":"ابلاغ تذکر و برنامه اصلاح",resultStatus:statuses[i%statuses.length],description:"پرونده نمونه برای نمایش ساختار بانک و گزارش‌ها",source:"نمونه نمایشی",isSample:true,updatedAt:"2026-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0")+"T09:00:00.000Z"};
  });
- let storedRows=read("evaluation");
- const storedIds=new Set(storedRows.map(r=>String(r.id)));
- const missingDemo=demoRows.filter(r=>!storedIds.has(r.id));
- if(missingDemo.length){write("evaluation",[...storedRows,...missingDemo]);storedRows=read("evaluation")}
- const allRows=storedRows;
+ const demoSeedKey="deputy7.dept1.evaluationDemo.v1";
+ if(!localStorage.getItem(demoSeedKey)){
+  const storedRows=read("evaluation"),storedIds=new Set(storedRows.map(r=>String(r.id)));
+  const missingDemo=demoRows.filter(r=>!storedIds.has(r.id));
+  const merged=[...storedRows,...missingDemo];
+  if(write("evaluation",merged))localStorage.setItem(demoSeedKey,"1");
+ }
+ const allRows=read("evaluation");
  const allowed=["register","bank","archive","reports"];
  let tab=params.get("view")||"register";if(!allowed.includes(tab))tab="register";
  const faNum=v=>Number(v||0).toLocaleString("fa-IR");
