@@ -88,6 +88,7 @@ const inPages=location.pathname.includes('/pages/');
  const localData=inPages?'../local-data/index.html':(inLocalData?'index.html':'local-data/index.html');
   const brand=document.querySelector('.ops-brand');
   if(brand)brand.href=home;
+ const preserveStructureNav=body.classList.contains('deputy-structure-page')||body.classList.contains('dept-shell-page');
  const liveDepartments=(()=>{try{return JSON.parse(localStorage.getItem('deputy7.platform.config.v1'))?.departments||[]}catch{return[]}})();
  const deptMenu=liveDepartments.length?liveDepartments.filter(d=>d.status!=='inactive'):null;
  const urls={
@@ -108,7 +109,6 @@ const inPages=location.pathname.includes('/pages/');
  const pageMeta=path=>{const raw=normalizePagePath(path),exact=pageCatalog.find(p=>p.kind==="static"&&normalizePagePath(p.path)===raw);if(exact)return exact;const base=raw.split("/").pop();return pageCatalog.find(p=>p.kind==="static"&&String(p.path||"").split("/").pop()===base&&(String(p.path||"").startsWith("pages/")||!inPages));};
  const registeredPageHref=p=>{const path=String(p.path||"");return inPages?(path.startsWith("pages/")?path.slice(6):"../"+path):inLocalData?"../"+path:path;};
  const nav=document.querySelector('.ops-nav');
- const preserveStructureNav=body.classList.contains('deputy-structure-page')||body.classList.contains('dept-shell-page');
  const executivePortalFiles=["calendar.html","notifications-center.html","employee-economic-center.html","staff-coop-store.html","retiree-center.html"];
  /* داخل سامانه، نشان و پیوندهای خانه باید به نمای اصلی سامانه برگردند، نه درگاه معرفی. */
  document.querySelectorAll('a[href="../index.html"],a[href="index.html"]').forEach(link=>{link.href=home;});
