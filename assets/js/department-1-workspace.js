@@ -422,11 +422,11 @@ function renderBonusWorkspace(){
   '<label>درصد نهایی مشترک معاون (%)<input id="bonus-group-applied" type="number" min="0" max="100" step=".1" placeholder="اعمال به همه و امکان اصلاح فردی"></label>'+
   '<label>توضیحات مشترک<input id="bonus-group-notes" maxlength="500" placeholder="اختیاری"></label></div>'+
   '<div class="d1-bonus-table-wrap"><table class="d1-bonus-table"><thead><tr><th><input type="checkbox" id="bonus-group-all" checked aria-label="انتخاب همه"></th><th>کارمند</th><th>مدیریت</th><th>میانگین سالانه</th><th>پیشنهاد مدیر (%)</th><th>درصد معاون (%)</th><th>مبلغ (تومان)</th><th>توضیحات اختصاصی</th></tr></thead><tbody id="bonus-group-rows"></tbody></table></div><div class="d1-bonus-actions"><button class="dept2-btn primary" id="bonus-group-save" type="button">ثبت کارانه کارکنان انتخاب‌شده</button></div></section></section></div>';
-  content=content.replace('<div class="d1-bonus-actions"><button class="dept2-btn primary" type="submit">ذخیره کارانه</button></div></form></section><section class="d1-bonus-panel" id="bonus-group" hidden>','<div class="d1-bonus-actions"><button class="dept2-btn primary" type="submit">ذخیره کارانه</button></div></form></section><section class="d1-bonus-panel" id="bonus-group" hidden>');
   main.innerHTML=content;
   const modeBtns=main.querySelectorAll("[data-bmode]"),single=$("#bonus-single",main),group=$("#bonus-group",main),editor=$("#bn-editor",main);
   $("#bonus-hero-new",main).onclick=()=>{editor.classList.add("is-open");modeBtns[0]?.click()};
   $("#bonus-editor-close",main).onclick=()=>editor.classList.remove("is-open");
+  editor.addEventListener("click",e=>{if(e.target===editor)editor.classList.remove("is-open")});
   modeBtns.forEach(b=>b.onclick=()=>{modeBtns.forEach(x=>x.classList.toggle("active",x===b));single.hidden=b.dataset.bmode!=="single";group.hidden=b.dataset.bmode!=="group"});
   const sf=$("#bonus-single-form",main),emp=sf.elements.employeeId,dept=sf.elements.departmentId;
   const updateAnnual=()=>{sf.elements.annualMean.value=emp.value?f(annualMeanFor(emp.value,n(sf.elements.year.value)))+"٪":"پس از انتخاب کارمند محاسبه می‌شود"};
