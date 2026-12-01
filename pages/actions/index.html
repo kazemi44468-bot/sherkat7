@@ -587,7 +587,7 @@ function renderCentral(){
 const PROFILE_KEY='haftActionsProfilesV1',AUDIT_KEY='haftActionsAuditV1',PRESENCE_KEY='haftActionsPresenceV1',CHAT_KEY='haftActionsMessagesV1';
 function readStore(key,fallback){try{return JSON.parse(localStorage.getItem(key)||'null')||fallback}catch(e){return fallback}}
 function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
-function profileFor(username){const all=readStore(PROFILE_KEY,{});return {...(all[username]||{}),...(users[username]||{})}}
+function profileFor(username){const all=readStore(PROFILE_KEY,{});return {...(users[username]||{}),...(all[username]||{})}}
 function auditLog(actor,scope,action,detail){const a=readStore(AUDIT_KEY,[]);a.unshift({id:'a'+Date.now()+Math.random().toString(16).slice(2,6),actor,scope,action,detail,at:new Date().toISOString()});writeStore(AUDIT_KEY,a.slice(0,500))}
 function faDate(value){if(!value)return 'ثبت نشده';const d=new Date(value);if(Number.isNaN(d.getTime()))return 'ثبت نشده';return new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium',timeStyle:'short'}).format(d)}
 function visibleAudit(){const a=readStore(AUDIT_KEY,[]);return admin()?a:a.filter(x=>x.scope===activeUser.scope)}
