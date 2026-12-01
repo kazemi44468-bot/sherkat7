@@ -613,6 +613,41 @@ a{color:inherit;text-decoration:none}
 .app-shell .sp-sidebar a:focus-visible,.app-shell .sp-sidebar button:focus-visible{outline:2px solid #80b4c5;outline-offset:2px}
 
 
+
+@media(max-width:850px){
+ .app-shell .sp-mobile-btn{display:flex;position:fixed;right:14px;top:14px;z-index:2147482100;width:42px;height:42px;align-items:center;justify-content:center;border:1px solid #dce7ed;border-radius:13px;background:rgba(255,255,255,.98);box-shadow:0 8px 22px rgba(28,37,34,.12);color:#426d80;font-size:17px;cursor:pointer}
+ .app-shell .sp-sidebar,.app-shell .sp-sidebar.menu-expanded{
+  right:0;top:0;bottom:0;left:auto;transform:translateX(110%);
+  width:min(285px,88vw);height:100vh;min-height:100vh;max-height:none;
+  overflow-x:hidden;overflow-y:hidden;border-radius:0;padding:12px 10px;align-items:stretch;
+ }
+ .app-shell .sp-sidebar.is-open{transform:translateX(0)}
+ .app-shell .sp-sidebar .sp-toggle{display:none}
+ .app-shell .sp-sidebar .sp-brand{justify-content:flex-start;padding:3px 6px 12px;border-bottom:1px solid #dce7ed;margin:0 0 10px}
+ .app-shell .sp-sidebar .sp-brand-text,.app-shell .sp-sidebar .sp-brand-purpose{display:block}
+ .app-shell .sp-sidebar .sp-nav{align-items:stretch;gap:4px;padding:0 4px 10px;overflow-y:auto;overflow-x:hidden}
+ .app-shell .sp-sidebar .sp-item,.app-shell .sp-sidebar .sp-subitem{width:auto;min-height:42px;height:auto;margin:0;justify-content:flex-start;padding:0 13px;border-radius:10px}
+ .app-shell .sp-sidebar .sp-item .sp-label,.app-shell .sp-sidebar .sp-subitem .sp-label{display:block;flex:1;text-align:right}
+ .app-shell .sp-sidebar .sp-sub{display:block;max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .3s ease,opacity .2s ease}
+ .app-shell .sp-sidebar .sp-sub.is-open{max-height:60vh;opacity:1;padding:3px 0 4px;visibility:visible}
+ .app-shell .sp-sidebar .sp-subitem{width:calc(100% - 13px);margin:2px 0 2px 13px;min-height:36px;border-right:1px solid rgba(23,107,103,.18);border-radius:10px}
+ .app-shell .sp-sidebar .sp-side-note{display:block;margin-top:auto}
+ .app-shell .main-content,.app-shell.menu-body-expanded .main-content{padding:74px 12px 28px}
+ .app-shell .utility-dock{top:10px;left:10px}
+ .app-shell .profile-notice-trigger{height:40px;padding:3px 7px;gap:6px}.app-shell .dock-user-copy small{display:none}.app-shell .dock-logout{width:38px;height:38px}
+ .app-shell .event-feed-head{align-items:stretch;flex-direction:column}.app-shell .event-feed-tools{min-width:0;width:100%}
+ .app-shell .event-details-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-shell .event-entry-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-shell .event-entry-form .event-note-field{grid-column:1/-1}
+}
+@media(max-width:480px){
+ .app-shell .dock-user-copy{display:none}.app-shell .profile-notice-trigger{width:42px;justify-content:center;padding:3px}
+ .app-shell .dock-chevron{display:none}.app-shell .profile-notice-panel{left:-45px;width:min(350px,calc(100vw - 20px))}
+ .app-shell .event-feed-tools{flex-direction:column}.app-shell .event-feed-tools input,.app-shell .event-feed-tools select{width:100%;height:38px}
+ .app-shell .event-details-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-shell .event-entry-form{grid-template-columns:1fr}.app-shell .event-entry-form .event-note-field{grid-column:1}
+ .app-shell .event-row-head{align-items:flex-start;flex-wrap:wrap}.app-shell .event-time{width:100%;padding-right:42px}
+}
 </style>
 </head>
 <body>
