@@ -2137,3 +2137,76 @@ body.ops-page.dept1-unified-shell #or-editor.is-open>.ot-editor-card,
 body.ops-page.dept1-unified-shell #bn-editor.is-open>.ot-editor-card{position:relative!important;z-index:1!important;flex:0 0 auto!important}
 body.ops-page.dept1-unified-shell .ot-multiselect-menu{box-sizing:border-box!important;max-height:min(70vh,440px)!important;overscroll-behavior:contain!important}
 body.ops-page.dept1-unified-shell .ot-multiselect-options{overflow:visible!important}
+
+
+/* Filter selection must not move the document; keep scrolling inside long option lists only. */
+body.ops-page.dept1-unified-shell .ot-filter-panel,
+body.ops-page.dept1-unified-shell .ot-filter-grid,
+body.ops-page.dept1-unified-shell .ot-filter-field,
+body.ops-page.dept1-unified-shell .ot-multiselect-menu{overflow-anchor:none}
+body.ops-page.dept1-unified-shell .ot-multiselect-option{scroll-margin:0!important}
+body.ops-page.dept1-unified-shell .ot-multiselect-option input{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;pointer-events:none!important}
+body.ops-page.dept1-unified-shell .ot-multiselect-option{position:relative;min-height:30px}
+body.ops-page.dept1-unified-shell .ot-multiselect-menu{overscroll-behavior:contain!important;touch-action:pan-y}
+
+/* Recognition and discipline workspace */
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-tabs a{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 17px;border:1px solid #e2e8e4;border-radius:8px;background:#fff;color:#68776f;text-decoration:none;font-size:11px;font-weight:700;cursor:pointer}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-tabs a.active,
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-tabs a[aria-current="page"]{background:#edf5f1;border-color:#cfe0d6;color:#557968;pointer-events:auto}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-register-start{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px;border:1px solid #e4eae5;border-radius:11px;background:#fff}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-register-start h2,
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-table-head h2,
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-report-grid h2{margin:0 0 6px;color:#42574b;font-size:14px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-register-start p{margin:0;color:#829087;font-size:11px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-filter-panel{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));align-items:end;gap:9px;padding:12px;margin:12px 0;border:1px solid #e5ebe6;border-radius:10px;background:#fff}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-filter-panel label{display:flex;flex-direction:column;gap:5px;min-width:0;color:#65756b;font-size:10px;font-weight:700}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-filter-panel input,
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-filter-panel select{width:100%;min-width:0;height:35px;padding:6px 9px;border:1px solid #dfe7e1;border-radius:7px;background:#fff;color:#46584c;font:inherit;font-size:11px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-table-panel{padding:14px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-table-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-table-head span{color:#8a968e;font-size:10px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-table{min-width:1100px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-table small{display:block;color:#87938b;font-size:9px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-row-actions{display:flex;gap:4px;white-space:nowrap}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-row-actions button{padding:5px 8px;border:1px solid #e1e8e3;border-radius:6px;background:#f8faf8;color:#63766a;font:inherit;font-size:10px;cursor:pointer}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-row-actions button[data-rd-delete]{background:#fbf6f5;color:#9a7770}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-empty{text-align:center;padding:24px;color:#89968e}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-kpis article{padding:14px;border:1px solid #e5ebe6;border-radius:9px;background:#fff}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-kpis small{display:block;color:#849087;font-size:10px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-kpis b{display:block;margin-top:5px;color:#536e5d;font-size:21px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-report-grid>.dept2-panel{padding:15px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-report-wide{grid-column:1/-1}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-report-row{display:grid;grid-template-columns:minmax(90px,150px) minmax(60px,1fr) 35px;align-items:center;gap:9px;margin:12px 0;color:#6b796f;font-size:10px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-report-row>div{height:10px;overflow:hidden;border-radius:10px;background:#f0f3f0}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-report-row i{display:block;height:100%;border-radius:10px;background:#c5d9cd}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-report-row b{color:#536b5b;text-align:left}
+body.ops-page.dept1-unified-shell #rd-editor{display:none}
+body.ops-page.dept1-unified-shell #rd-editor.is-open{position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;overflow:auto;overscroll-behavior:contain;padding:20px;box-sizing:border-box;background:rgba(38,49,42,.34);isolation:isolate}
+body.ops-page.dept1-unified-shell #rd-editor .rd-editor-card{width:min(980px,96vw);max-height:calc(100dvh - 40px);overflow:auto;padding:18px;border:1px solid #e0e8e2;border-radius:13px;background:#fff;box-shadow:0 16px 48px rgba(30,48,36,.16)}
+body.ops-page.dept1-unified-shell #rd-editor .rd-editor-head{position:sticky;top:-18px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-2px 0 12px;padding:4px 0 10px;background:#fff;border-bottom:1px solid #edf1ed}
+body.ops-page.dept1-unified-shell #rd-editor .rd-editor-head h2{margin:3px 0;color:#45594b;font-size:16px}
+body.ops-page.dept1-unified-shell #rd-editor .rd-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px 12px}
+body.ops-page.dept1-unified-shell #rd-editor .rd-form label{display:flex;flex-direction:column;gap:5px;min-width:0;color:#65746a;font-size:10px;font-weight:700}
+body.ops-page.dept1-unified-shell #rd-editor .rd-form input,
+body.ops-page.dept1-unified-shell #rd-editor .rd-form select,
+body.ops-page.dept1-unified-shell #rd-editor .rd-form textarea{width:100%;min-width:0;min-height:36px;padding:7px 9px;border:1px solid #dfe7e1;border-radius:7px;background:#fff;color:#43554a;font:inherit;font-size:11px;box-sizing:border-box}
+body.ops-page.dept1-unified-shell #rd-editor .rd-form textarea{min-height:65px;resize:vertical}
+body.ops-page.dept1-unified-shell #rd-editor .rd-form .rd-wide{grid-column:1/-1}
+body.ops-page.dept1-unified-shell #rd-editor .rd-form-actions{grid-column:1/-1;display:flex;gap:8px;padding-top:7px}
+@media(max-width:850px){
+ body.ops-page.dept1-unified-shell.d1-workspace-page .rd-filter-panel{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.ops-page.dept1-unified-shell.d1-workspace-page .rd-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.ops-page.dept1-unified-shell #rd-editor.is-open{align-items:flex-start;padding:10px}
+ body.ops-page.dept1-unified-shell #rd-editor .rd-editor-card{width:100%;max-height:calc(100dvh - 20px);padding:12px}
+ body.ops-page.dept1-unified-shell #rd-editor .rd-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ body.ops-page.dept1-unified-shell.d1-workspace-page .rd-filter-panel{grid-template-columns:1fr 1fr}
+ body.ops-page.dept1-unified-shell.d1-workspace-page .rd-report-grid{grid-template-columns:1fr}
+ body.ops-page.dept1-unified-shell #rd-editor .rd-form{grid-template-columns:1fr}
+ body.ops-page.dept1-unified-shell #rd-editor .rd-form .rd-wide{grid-column:auto}
+ body.ops-page.dept1-unified-shell .rd-register-start{align-items:flex-start;flex-direction:column}
+}
