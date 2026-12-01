@@ -588,7 +588,22 @@ function renderBonusWorkspace(){
 }
 
 function renderEvaluationWorkspace(){
- const STORE=key("evaluation"),allRows=read("evaluation");
+ const STORE=key("evaluation");
+ const demoDepartments=["اداره اداری و پشتیبانی","اداره عملیات","اداره فنی و نگهداری","اداره تحقیق و توسعه"];
+ const demoNames=["علی رضایی","محمد کریمی","رضا احمدی","مهدی حسینی","سارا محمدی","حسین جعفری","نگار موسوی","امیرحسین کاظمی"];
+ const demoManagers=["مدیر اداره اداری و پشتیبانی","مدیر اداره عملیات","مدیر اداره فنی و نگهداری","مدیر اداره تحقیق و توسعه"];
+ const demoTopics=["انجام دقیق و به‌موقع وظایف","ارائه پیشنهاد بهبود فرایند","رعایت نکردن دستورالعمل اداری","همکاری مؤثر بین واحدها","تأخیر مکرر در انجام امور","ابتکار در حل مسئله","رعایت الزامات ایمنی","کیفیت بالای عملکرد","عدم رعایت نظم سازمانی","انتقال تجربه به همکاران","پیگیری مؤثر امور محوله","قصور در انجام مسئولیت"];
+ const demoRows=Array.from({length:36},(_,i)=>{
+  const month=(i%9)+1,day=((i*7)%25)+1,dept=i%demoDepartments.length,action=i%5===0||i%5===3?"تنبیه":"تشویق";
+  const statuses=["اجرا شده","در حال اجرا","در انتظار اقدام","مختومه","لغو شده"];
+  const date="۱۴۰۵/"+String(month).padStart(2,"0")+"/"+String(day).padStart(2,"0");
+  return {id:"rd-demo-"+String(i+1).padStart(2,"0"),personName:demoNames[i%demoNames.length],personCode:"۷"+String(1000+i),requester:demoManagers[dept],actionType:action,reason:demoTopics[i%demoTopics.length],itemType:String((i*3)%10+1),date,department:demoDepartments[dept],directManagerOpinion:action==="تشویق"?"عملکرد مطلوب و قابل تقدیر است":"نیازمند اصلاح و تذکر مدیریتی",departmentOpinion:action==="تشویق"?"با پیشنهاد تشویق موافق است":"با اقدام اصلاحی موافق است",deputyOpinion:i%4===0?"بررسی تکمیلی انجام شود":action==="تشویق"?"موافقت با تشویق":"تأیید تذکر و پیگیری",outcome:i%4===0?"در انتظار تصمیم نهایی":action==="تشویق"?"ثبت تقدیر در پرونده پرسنلی":"ابلاغ تذکر و برنامه اصلاح",resultStatus:statuses[i%statuses.length],description:"پرونده نمونه برای نمایش ساختار بانک و گزارش‌ها",source:"نمونه نمایشی",isSample:true,updatedAt:"2026-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0")+"T09:00:00.000Z"};
+ });
+ let storedRows=read("evaluation");
+ const storedIds=new Set(storedRows.map(r=>String(r.id)));
+ const missingDemo=demoRows.filter(r=>!storedIds.has(r.id));
+ if(missingDemo.length){write("evaluation",[...storedRows,...missingDemo]);storedRows=read("evaluation")}
+ const allRows=storedRows;
  const allowed=["register","bank","archive","reports"];
  let tab=params.get("view")||"register";if(!allowed.includes(tab))tab="register";
  const faNum=v=>Number(v||0).toLocaleString("fa-IR");
@@ -612,14 +627,25 @@ function renderEvaluationWorkspace(){
    '<button type="button" class="dept2-btn small" id="rd-filter-reset">پاک‌کردن فیلتر</button></section>'+
    '<section class="dept2-panel rd-table-panel"><div class="rd-table-head"><h2>'+(tab==="archive"?"آرشیو تشویق و تنبیه":"بانک تشویق و تنبیه")+'</h2><span id="rd-count"></span></div><div class="dept2-table-wrap"><table class="dept2-table rd-table"><thead><tr><th>پرسنل</th><th>اقدام</th><th>موضوع</th><th>نوع (شماره)</th><th>درخواست‌کننده</th><th>نظر نهایی معاون</th><th>نتیجه</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="rd-rows"></tbody></table></div></section>';
  }else{
-  const actionCount=t=>allRows.filter(r=>r.actionType===t).length;
-  const statusList=["در انتظار اقدام","در حال اجرا","اجرا شده","مختومه","لغو شده"];
-  const total=Math.max(1,allRows.length);
-  const items=Array.from({length:10},(_,i)=>({label:"نوع "+faNum(i+1),count:allRows.filter(r=>String(r.itemType)===String(i+1)||String(r.itemType)===["۱","۲","۳","۴","۵","۶","۷","۸","۹","۱۰"][i]).length}));
-  body='<div class="rd-kpis"><article><small>کل پرونده‌ها</small><b>'+faNum(allRows.length)+'</b></article><article><small>تشویق</small><b>'+faNum(actionCount("تشویق"))+'</b></article><article><small>تنبیه</small><b>'+faNum(actionCount("تنبیه"))+'</b></article><article><small>موارد آرشیوشده</small><b>'+faNum(allRows.filter(archived).length)+'</b></article></div>'+
-   '<div class="rd-report-grid"><section class="dept2-panel"><h2>ترکیب نوع اقدام</h2>'+bar("تشویق",actionCount("تشویق"),total)+bar("تنبیه",actionCount("تنبیه"),total)+'</section>'+
-   '<section class="dept2-panel"><h2>وضعیت نتیجه</h2>'+statusList.map(s=>bar(s,allRows.filter(r=>r.resultStatus===s).length,total)).join("")+'</section>'+
-   '<section class="dept2-panel rd-report-wide"><h2>تعداد ثبت به تفکیک شماره نوع</h2>'+items.map(x=>bar(x.label,x.count,total)).join("")+'</section></div>';
+  const latin=v=>String(v??"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  const parts=r=>{const m=latin(r.date||"").match(/(\d{4})\D+(\d{1,2})/);return m?{year:m[1],month:String(Number(m[2]))}:null};
+  const years=[...new Set(allRows.map(r=>parts(r)?.year).filter(Boolean))].sort((a,b)=>b.localeCompare(a));
+  const departments=[...new Set(allRows.map(r=>String(r.department||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fa"));
+  const monthNames=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+  const yearOptions=years.map(y=>'<option value="'+e(y)+'" '+(y===(years[0]||"")?"selected":"")+'>'+faNum(y)+'</option>').join("");
+  const deptOptions=departments.map(d=>'<option value="'+e(d)+'">'+e(d)+'</option>').join("");
+  body='<section class="rd-filter-panel rd-report-filters">'+
+   '<label>سال<select id="rd-report-year"><option value="">همه سال‌ها</option>'+yearOptions+'</select></label>'+
+   '<label>ماه<select id="rd-report-month"><option value="">همه ماه‌ها</option>'+monthNames.map((m,i)=>'<option value="'+(i+1)+'">'+m+'</option>').join("")+'</select></label>'+
+   '<label>اداره<select id="rd-report-dept"><option value="">همه اداره‌ها</option>'+deptOptions+'</select></label>'+
+   '<label>نوع اقدام<select id="rd-report-action"><option value="">تشویق و تنبیه</option><option>تشویق</option><option>تنبیه</option></select></label>'+
+   '<button type="button" class="dept2-btn small" id="rd-report-reset">حذف فیلترها</button></section>'+
+   '<div id="rd-report-results"><div class="rd-kpis" id="rd-report-kpis"></div>'+
+   '<div class="rd-report-grid"><section class="dept2-panel"><h2>آمار به تفکیک اداره</h2><div id="rd-report-departments"></div></section>'+
+   '<section class="dept2-panel"><h2>آمار ماهانه</h2><div id="rd-report-months"></div></section>'+
+   '<section class="dept2-panel"><h2>ترکیب نوع اقدام</h2><div id="rd-report-actions"></div></section>'+
+   '<section class="dept2-panel"><h2>وضعیت نتیجه</h2><div id="rd-report-status"></div></section>'+
+   '<section class="dept2-panel rd-report-wide"><h2>تعداد ثبت به تفکیک شماره نوع</h2><div id="rd-report-types"></div></section></div></div>';
  }
  main.innerHTML=header+tabs+body;
  const editor=document.createElement("div");editor.id="rd-editor";editor.className="rd-editor";
@@ -665,7 +691,31 @@ function renderEvaluationWorkspace(){
   tbody.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const id=b.dataset.rdView||b.dataset.rdEdit||b.dataset.rdDelete,record=read("evaluation").find(x=>String(x.id)===String(id));if(!record)return;if(b.dataset.rdDelete){if(confirm("این پرونده حذف شود؟"))write("evaluation",read("evaluation").filter(x=>String(x.id)!==String(id)));draw()}else if(b.dataset.rdEdit)open(record);else open(record)});
   draw();
  }
- if(tab==="reports")$("#rd-new",main).onclick=()=>open(null);
+ if(tab==="reports"){
+  $("#rd-new",main).onclick=()=>open(null);
+  const year=$("#rd-report-year",main),month=$("#rd-report-month",main),dept=$("#rd-report-dept",main),action=$("#rd-report-action",main);
+  const renderReports=()=>{
+   const filtered=read("evaluation").filter(r=>{
+    const p=parts(r);
+    return (!year.value||p?.year===year.value)&&(!month.value||p?.month===month.value)&&(!dept.value||String(r.department||"")===dept.value)&&(!action.value||r.actionType===action.value);
+   });
+   const total=filtered.length,done=filtered.filter(archived).length;
+   $("#rd-report-kpis",main).innerHTML='<article><small>کل پرونده‌های فیلترشده</small><b>'+faNum(total)+'</b></article><article><small>تشویق</small><b>'+faNum(filtered.filter(r=>r.actionType==="تشویق").length)+'</b></article><article><small>تنبیه</small><b>'+faNum(filtered.filter(r=>r.actionType==="تنبیه").length)+'</b></article><article><small>مختومه / اجراشده</small><b>'+faNum(done)+'</b></article>';
+   const byDept=new Map();filtered.forEach(r=>{const k=String(r.department||"اداره نامشخص");byDept.set(k,(byDept.get(k)||0)+1)});
+   $("#rd-report-departments",main).innerHTML=byDept.size?[...byDept].sort((a,b)=>b[1]-a[1]).map(([k,v])=>bar(k,v,Math.max(1,total))).join(""):'<p class="rd-empty">داده‌ای برای این فیلتر وجود ندارد.</p>';
+   const byMonth=new Map();filtered.forEach(r=>{const p=parts(r);if(!p)return;const k=p.year+"-"+String(Number(p.month)).padStart(2,"0");byMonth.set(k,(byMonth.get(k)||0)+1)});
+   const monthRows=[...byMonth].sort((a,b)=>a[0].localeCompare(b[0])).map(([k,v])=>{const p=k.split("-");return bar(monthNames[Number(p[1])-1]+" "+faNum(p[0]),v,Math.max(1,total))}).join("");
+   $("#rd-report-months",main).innerHTML=monthRows||'<p class="rd-empty">برای این بازه، آمار ماهانه‌ای ثبت نشده است.</p>';
+   $("#rd-report-actions",main).innerHTML=bar("تشویق",filtered.filter(r=>r.actionType==="تشویق").length,Math.max(1,total))+bar("تنبیه",filtered.filter(r=>r.actionType==="تنبیه").length,Math.max(1,total));
+   const statuses=["در انتظار اقدام","در حال اجرا","اجرا شده","مختومه","لغو شده"];
+   $("#rd-report-status",main).innerHTML=statuses.map(s=>bar(s,filtered.filter(r=>String(r.resultStatus||r.status||"")===s).length,Math.max(1,total))).join("");
+   const typeCounts=Array.from({length:10},(_,i)=>{const n=String(i+1);return bar("نوع "+faNum(i+1),filtered.filter(r=>latin(r.itemType)===n).length,Math.max(1,total))}).join("");
+   $("#rd-report-types",main).innerHTML=typeCounts;
+  };
+  [year,month,dept,action].forEach(x=>x.addEventListener("change",renderReports));
+  $("#rd-report-reset",main).onclick=()=>{year.value=years[0]||"";month.value="";dept.value="";action.value="";renderReports()};
+  renderReports();
+ }
  if(tab==="register"&&params.get("open")==="1")open(null);
  main.querySelectorAll("[data-rd-tab]").forEach(a=>a.addEventListener("click",ev=>{if(a.dataset.rdTab==="register"){ev.preventDefault();if(tab==="register")open(null);else{const target=new URL(href("evaluation","register"));target.searchParams.set("open","1");location.href=target.href}}}));
 }
