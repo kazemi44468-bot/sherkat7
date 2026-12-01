@@ -166,11 +166,9 @@ function buildPageNavigation(){
   "department-reports.html":"گزارش‌های اداره","calendar.html":"تقویم اداره"
  };
  const file=here.pathname.split("/").pop();
- let current=moduleLabels[module]||fileLabels[file]||"صفحه جاری";
- if(!here.searchParams.has("module")&&!fileLabels[file]){
-  const heading=main.querySelector(".dept2-page-head h1,.department-intro h1,.ops-intro h1,.dept2-main h1,main h1");
-  if(heading&&heading.textContent.trim()&&heading.textContent.trim()!==title)current=heading.textContent.trim();
- }
+ const heading=main.querySelector(".dept2-page-head h1,.department-intro h1,.ops-intro h1,.dept2-main h1,main h1");
+ let current=moduleLabels[module]||fileLabels[file]||(heading&&heading.textContent.trim()?heading.textContent.trim():"صفحه جاری");
+ if(!moduleLabels[module]&&!fileLabels[file]&&heading&&heading.textContent.trim())current=heading.textContent.trim();
  nav.className="ops-nav dept1-page-nav";
  nav.setAttribute("aria-label","ناوبری اصلی اداره");
  const isDepartmentHome=file==="department-"+num+".html"&&(!here.searchParams.has("module")||module==="overview");
