@@ -1700,3 +1700,65 @@ body.ops-page.dept1-unified-shell .ot-filter-grid .ot-multiselect-option span{
   word-break:normal!important;
   line-height:1.65!important;
 }
+
+
+/* Department 1 overtime filters: single-line horizontal rail, pale selection states, month/year endpoints */
+body.ops-page.dept1-unified-shell .ot-filter-grid{
+  display:flex!important;flex-wrap:nowrap!important;align-items:flex-end!important;
+  gap:9px!important;max-width:100%!important;overflow-x:auto!important;overflow-y:visible!important;
+  padding:1px 1px 7px!important;scrollbar-width:thin;scrollbar-color:#d6e8e6 transparent;
+}
+body.ops-page.dept1-unified-shell .ot-filter-grid>*{
+  flex:0 0 142px!important;min-width:142px!important;white-space:nowrap!important;
+}
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-period-control{
+  flex:0 0 218px!important;min-width:218px!important;display:flex!important;flex-direction:column!important;
+  gap:4px!important;color:#668487!important;font-size:9px!important;font-weight:650!important;
+}
+body.ops-page.dept1-unified-shell .ot-period-title{
+  display:block;color:#668487!important;font-size:9px!important;font-weight:700!important;
+}
+body.ops-page.dept1-unified-shell .ot-period-pair{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:0;
+}
+body.ops-page.dept1-unified-shell .ot-period-pair label{
+  display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important;
+  color:#829b9b!important;font-size:8px!important;font-weight:600!important;
+}
+body.ops-page.dept1-unified-shell .ot-period-pair select{
+  width:100%!important;min-width:0!important;min-height:33px!important;height:33px!important;
+  padding:4px 7px!important;border:1px solid #dceaea!important;border-radius:7px!important;
+  background:#fff!important;color:#526f72!important;font:inherit!important;font-size:9px!important;
+  box-shadow:none!important;
+}
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-search-label{
+  flex:0 0 205px!important;min-width:205px!important;
+}
+body.ops-page.dept1-unified-shell .ot-filter-grid .ot-filter-caption,
+body.ops-page.dept1-unified-shell .ot-filter-grid>.ot-search-label{
+  white-space:nowrap!important;
+}
+body.ops-page.dept1-unified-shell .ot-multiselect-trigger,
+body.ops-page.dept1-unified-shell .ot-search-select-option{
+  background:#fff!important;color:#607b7c!important;border-color:#dcebea!important;
+  box-shadow:none!important;
+}
+body.ops-page.dept1-unified-shell .ot-multiselect-trigger:hover,
+body.ops-page.dept1-unified-shell .ot-search-select-option:hover{
+  background:#f6fbfa!important;border-color:#cfe4e1!important;color:#557a78!important;
+}
+body.ops-page.dept1-unified-shell .ot-search-select-option[aria-selected="true"],
+body.ops-page.dept1-unified-shell .ot-multiselect-option:has(input:checked){
+  background:#edf7f5!important;color:#638985!important;font-weight:650!important;
+}
+body.ops-page.dept1-unified-shell .ot-multiselect-option{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  white-space:normal!important;line-height:1.7!important;
+}
+body.ops-page.dept1-unified-shell .ot-multiselect-option input{flex:0 0 14px!important}
+body.ops-page.dept1-unified-shell .ot-active-filters .ot-filter-chip{
+  background:#f5faf9!important;border-color:#e0eeee!important;color:#68898b!important;
+}
+@media(max-width:700px){
+  body.ops-page.dept1-unified-shell .ot-filter-grid{flex-wrap:nowrap!important;overflow-x:auto!important}
+}
