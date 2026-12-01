@@ -33,7 +33,6 @@ const nav=[
 {id:'workbooks-list',label:'فهرست ابزارها',href:'workbooks.html',icon:'۰۲'}
 ]},
 {id:'deputy',label:'معاونت',href:'#deputy',icon:'۰۶',children:[
-{id:'deputy-office-workspace',label:'دفتر معاون',href:'deputy-office-workspace.html',icon:'۰۱'},
 {id:'deputy-office',label:'معرفی دفتر معاونت',href:'deputy-office.html',icon:'۰۲'},
 {id:'deputy-command',label:'مرکز راهبری',href:'deputy-command.html',icon:'۰۳'},
 {id:'managements',label:'مدیریت اداره‌ها',icon:'۰۴',children:[
