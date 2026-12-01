@@ -1837,7 +1837,7 @@ body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-pagination button:
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-pill.extreme-high{box-shadow:inset 0 0 0 1px #80bca8;font-weight:900}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-pill.extreme-low{box-shadow:inset 0 0 0 1px #e4aeb8;font-weight:900}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-sample-tag{display:inline-flex!important;width:max-content;margin-top:3px;padding:2px 6px;border-radius:4px;background:#fff6e3;color:#98742d!important;font-size:9px!important}
-body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-data-note,.d1-bonus-empty{padding:13px;border:1px dashed #e2e9e3;border-radius:8px;background:#fafcfb;color:#7a8a80;font-size:11px;line-height:1.9}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-data-note,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-empty{padding:13px;border:1px dashed #e2e9e3;border-radius:8px;background:#fafcfb;color:#7a8a80;font-size:11px;line-height:1.9}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-report-grid{align-items:stretch}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-report-grid .d1-bonus-panel{min-width:0;overflow:hidden}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-report-grid .d1-bonus-panel h3{min-height:34px}
@@ -1858,3 +1858,10 @@ body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-table td .d1-bonus
  body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filters .d1-bonus-filter{flex-basis:125px}
  body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-pagination{align-items:flex-start;flex-direction:column}
 }
+
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-bar:nth-child(6n+1) .d1-bonus-bar-track i{background:#83b9a7}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-bar:nth-child(6n+2) .d1-bonus-bar-track i{background:#8eb8d4}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-bar:nth-child(6n+3) .d1-bonus-bar-track i{background:#b4a5d6}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-bar:nth-child(6n+4) .d1-bonus-bar-track i{background:#e5ad9d}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-bar:nth-child(6n+5) .d1-bonus-bar-track i{background:#e5cb83}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-bar:nth-child(6n) .d1-bonus-bar-track i{background:#8fc5c8}
