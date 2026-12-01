@@ -593,14 +593,14 @@ function renderEvaluationWorkspace(){
  let tab=params.get("view")||"bank";if(!allowed.includes(tab))tab="bank";
  const faNum=v=>Number(v||0).toLocaleString("fa-IR");
  const e=v=>esc(v??"");
- const archived=r=>["اجرا شده","مختومه","لغو شده"].includes(String(r.resultStatus||""));
+ const archived=r=>["اجرا شده","مختومه","لغو شده","تکمیل‌شده","تکمیل شده","مختومه"].includes(String(r.resultStatus||r.status||""));
  const tabs='<nav class="ot-workspace-tabs portal-page-nav rd-tabs" aria-label="بخش‌های تشویق و تنبیه">'+
   '<a href="'+href("evaluation","register")+'" data-rd-tab="register" class="'+(tab==="register"?"active":"")+'">ثبت</a>'+
   '<a href="'+href("evaluation","bank")+'" data-rd-tab="bank" class="'+(tab==="bank"?"active":"")+'">بانک</a>'+
   '<a href="'+href("evaluation","archive")+'" data-rd-tab="archive" class="'+(tab==="archive"?"active":"")+'">آرشیو</a>'+
   '<a href="'+href("evaluation","reports")+'" data-rd-tab="reports" class="'+(tab==="reports"?"active":"")+'">گزارش‌ها</a></nav>';
  const header='<div class="dept2-page-head d1-standard-intro rd-heading"><div><span class="dept2-kicker">مدیریت منابع انسانی</span><h1>تشویق و تنبیه</h1><p>ثبت درخواست، بررسی دیدگاه‌ها و ثبت تصمیم نهایی</p></div><div><button type="button" class="dept2-btn primary" id="rd-new">ثبت مورد جدید</button></div></div>';
- const drawRows=(list)=>list.length?list.map(r=>'<tr><td><b>'+e(r.personName||"—")+'</b><small>'+e(r.personCode||"")+'</small></td><td>'+e(r.actionType||"—")+'</td><td>'+e(r.reason||"—")+'</td><td>'+e(r.itemType||"—")+'</td><td>'+e(r.requester||"—")+'</td><td>'+e(r.deputyOpinion||"—")+'</td><td>'+e(r.outcome||"—")+'</td><td>'+e(r.resultStatus||"—")+'</td><td><div class="rd-row-actions"><button type="button" data-rd-view="'+e(r.id)+'">نمایش</button><button type="button" data-rd-edit="'+e(r.id)+'">ویرایش</button><button type="button" data-rd-delete="'+e(r.id)+'">حذف</button></div></td></tr>').join(""):'<tr><td colspan="9" class="rd-empty">موردی برای نمایش وجود ندارد.</td></tr>';
+ const drawRows=(list)=>list.length?list.map(r=>'<tr><td><b>'+e(r.personName||r.employeeName||r.personCode||"—")+'</b><small>'+e(r.personCode||"")+'</small></td><td>'+e(r.actionType||"—")+'</td><td>'+e(r.reason||r.criterion||"—")+'</td><td>'+e(r.itemType||"—")+'</td><td>'+e(r.requester||r.evaluator||"—")+'</td><td>'+e(r.deputyOpinion||"—")+'</td><td>'+e(r.outcome||r.description||"—")+'</td><td>'+e(r.resultStatus||r.status||"—")+'</td><td><div class="rd-row-actions"><button type="button" data-rd-view="'+e(r.id)+'">نمایش</button><button type="button" data-rd-edit="'+e(r.id)+'">ویرایش</button><button type="button" data-rd-delete="'+e(r.id)+'">حذف</button></div></td></tr>').join(""):'<tr><td colspan="9" class="rd-empty">موردی برای نمایش وجود ندارد.</td></tr>';
  const bar=(label,value,total)=>'<div class="rd-report-row"><span>'+e(label)+'</span><div><i style="width:'+Math.max(0,Math.min(100,total?value/total*100:0))+'%"></i></div><b>'+faNum(value)+'</b></div>';
  let body="";
  if(tab==="register"){
