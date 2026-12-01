@@ -80,7 +80,7 @@ a{color:inherit;text-decoration:none}
 .side-link.active .side-icon{border-color:#d8e5d8;color:#527761;background:#fff}
 .side-foot{margin-top:24px;padding:12px 10px;border-top:1px solid #edf0eb;color:#9aa59f;font-size:9px;line-height:2}
 .main-content{min-width:0;padding:25px 28px 36px}
-.content-wrap{width:min(1220px,100%);margin:0 auto}
+.content-wrap{width:100%;max-width:none;margin:0}
 .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:19px}
 .page-head small{color:#a48b5e;font-size:9px;font-weight:700}
 .page-head h1{margin:5px 0 3px;color:#304b49;font-size:22px}
@@ -178,7 +178,7 @@ a{color:inherit;text-decoration:none}
 
 
 /* Dashboard redesign inspired by the supplied DeepSeek layout; login remains untouched */
-.app-shell .content-wrap.overview-canvas{width:100%;max-width:1440px}
+.app-shell .content-wrap.overview-canvas{width:100%;max-width:none}
 .org-dashboard{width:100%;min-height:calc(100vh - 132px);padding:30px 32px 24px;border:1px solid #e8edf4;border-radius:28px;background:#fff;box-shadow:0 12px 38px rgba(32,65,99,.055);color:#1e293b}
 .org-dashboard-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
 .org-eyebrow{display:block;color:#9a8051;font-size:11px;font-weight:700;letter-spacing:.1px}
@@ -450,7 +450,7 @@ a{color:inherit;text-decoration:none}
  box-shadow:0 14px 38px rgba(31,65,82,.13);
  transition:width .24s ease,padding .24s ease,transform .24s ease;
 }
-.app-shell .sp-sidebar.menu-expanded{width:244px;padding:9px}
+.app-shell .sp-sidebar.menu-expanded{width:238px;padding:9px}
 .app-shell .sp-toggle{
  position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;
  width:38px;height:36px;margin:0 auto 7px;padding:8px;
@@ -513,8 +513,8 @@ a{color:inherit;text-decoration:none}
 }
 .app-shell .sp-sidebar.menu-expanded .sp-side-note b{display:block;margin-bottom:2px;color:#426879;font-size:10px}
 .app-shell .sp-user-foot{display:none}
-.app-shell .main-content{min-width:0;margin:0;padding:78px 86px 42px 28px;transition:padding-right .24s ease}
-.app-shell.menu-body-expanded .main-content{padding-right:270px}
+.app-shell .main-content{min-width:0;margin:0;padding:78px 0 42px 28px}
+
 .app-shell .sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(30,48,57,.38);z-index:2147481900}
 .app-shell .sidebar-backdrop.is-open{display:block}
 .app-shell .sp-mobile-btn{display:none}
