@@ -213,6 +213,10 @@ function buildLocalPageNavigation(){
   });
   hero.after(nav);
  }
+ const navItems=[...nav.querySelectorAll("a,button")];
+ const navFragment=document.createDocumentFragment();
+ navItems.forEach(item=>navFragment.append(item));
+ nav.replaceChildren(navFragment);
  nav.classList.add("dept-local-page-nav");
  if(!nav.querySelector(".active,[aria-selected='true']")){
   const first=nav.querySelector("a,button");
