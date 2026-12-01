@@ -597,6 +597,61 @@ a{color:inherit;text-decoration:none}
  .app-shell .sp-sidebar,.app-shell .main-content,.app-shell .sp-toggle span{transition:none}
 }
 
+
+
+/* Final layout and department dashboard refinement */
+.app-shell .main-content{box-sizing:border-box;width:auto;min-width:0}
+.app-shell.menu-body-expanded .main-content{margin-right:280px;margin-left:0}
+.app-shell:not(.menu-body-expanded) .main-content{margin-right:86px;margin-left:0}
+.app-shell .dock-logout{width:auto;min-width:112px;height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;border:1px solid #e4e9e3;border-radius:9px;background:#fff;box-shadow:0 4px 14px rgba(31,65,82,.06);color:#6e786f;font-family:inherit;font-size:10px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.app-shell .dock-logout:hover{border-color:#d9c8bd;background:#fbf7f4;color:#986a58}
+.app-shell .org-dashboard{min-height:0;padding:clamp(16px,2.1vw,28px);border:1px solid #e8e9e2;border-radius:18px;background:#fff;box-shadow:0 7px 24px rgba(53,66,55,.045);color:#35483d}
+.app-shell .org-dashboard-head{margin-bottom:18px}
+.app-shell .org-dashboard-head h1{color:#3c5949;font-size:clamp(18px,1.8vw,23px)}
+.app-shell .org-dashboard-head p{color:#7d8b81;font-size:11px}
+.app-shell .org-access{border-color:#e4e9df;background:#f7f9f5;color:#637c68}
+.app-shell .org-parent-card{border:1px solid #dfe7df;border-radius:14px;background:#f4f7f2;box-shadow:none;color:#405b49}
+.app-shell .org-parent-main{gap:13px;padding:17px 19px}
+.app-shell .org-parent-mark{width:44px;height:44px;border:1px solid #dce6d9;border-radius:11px;background:#fff;color:#55785d;font-size:21px}
+.app-shell .org-parent-main small{color:#7c927f;font-size:10px}
+.app-shell .org-parent-main h2{color:#365844;font-size:17px}
+.app-shell .org-parent-main p{color:#78877a;font-size:10px}
+.app-shell .org-open-central{padding:9px 12px;border:1px solid #d7e3d5;border-radius:8px;background:#fff;color:#4f7258;font-size:10px}
+.app-shell .org-open-central:hover{background:#edf4eb}
+.app-shell .org-open-central b{color:#66856b}
+.app-shell .org-parent-stats{border-top:1px solid #e1e9de;background:#edf3eb}
+.app-shell .org-parent-stats>div{border-left-color:#dce6d9;padding:11px 9px}
+.app-shell .org-parent-stats span{color:#738779;font-size:10px}
+.app-shell .org-parent-stats b{color:#45664e;font-size:22px}
+.app-shell .org-connection{height:55px;color:#7b8d7e;font-size:10px}
+.app-shell .org-connection:before{background:#dce5d9}
+.app-shell .org-connection:after{border-color:#dce5d9}
+.app-shell .org-connection span{padding:6px 12px;border-color:#e4eae1;background:#fff;color:#728576}
+.app-shell .org-departments{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));align-items:stretch;gap:11px}
+.app-shell .org-dept-card{min-height:178px;display:flex;flex-direction:column;justify-content:flex-start;padding:13px 13px 11px;border:1px solid #e3e9e1;border-radius:12px;background:#fff;color:#405448;box-shadow:0 2px 8px rgba(54,75,58,.035);transition:border-color .16s,background .16s,box-shadow .16s}
+.app-shell .org-dept-card:before{display:none}
+.app-shell .org-dept-card:hover{transform:none;border-color:#b9cdb8;background:#fbfdf9;box-shadow:0 7px 17px rgba(54,75,58,.07)}
+.app-shell .org-dept-head{gap:8px;padding-bottom:9px;border-bottom:1px solid #edf1eb}
+.app-shell .org-dept-number{width:30px;height:30px;border:1px solid #e0e9dd;border-radius:8px;background:#f2f6ef;color:#55775a;font-size:11px}
+.app-shell .org-dept-name{color:#425d49;font-size:12px;white-space:normal;line-height:1.6}
+.app-shell .org-dept-arrow{color:#9aa99a;font-size:18px}
+.app-shell .org-dept-total{gap:8px;margin:12px 0 10px}
+.app-shell .org-dept-total b{color:#4d7655;font-size:26px}
+.app-shell .org-dept-total span{color:#8a978b;font-size:9px}
+.app-shell .org-dept-stats{gap:6px}
+.app-shell .org-dept-stats>span{color:#78877a;font-size:9px}
+.app-shell .org-dept-stats b{color:#536b58;font-size:11px}
+.app-shell .status-dot.done{background:#6b9a70}.app-shell .status-dot.pending{background:#c9a66a}
+.app-shell .org-progress{height:4px;margin-top:11px;background:#f0eee5}
+.app-shell .org-progress span{background:#719978}
+.app-shell .org-dept-foot{margin-top:auto;padding-top:9px;border-top:1px solid #edf1eb;color:#718b74;font-size:9px}
+.app-shell .org-board-footer{gap:12px;margin-top:15px;padding-top:11px;border-color:#e9eee7;color:#78877b;font-size:9px}
+.app-shell .org-board-footer small{color:#8b978d;font-size:9px}
+@media(max-width:1100px){.app-shell .org-departments{grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))}.app-shell .org-connection:after{display:none}}
+@media(max-width:850px){.app-shell.menu-body-expanded .main-content,.app-shell:not(.menu-body-expanded) .main-content{width:auto;margin:0}.app-shell .dock-logout{min-width:100px;height:38px;padding:0 10px;font-size:9px}.app-shell .org-dashboard{padding:16px;border-radius:14px}.app-shell .org-parent-main{flex-wrap:wrap}.app-shell .org-open-central{width:100%;justify-content:center}}
+@media(max-width:560px){.app-shell .org-departments{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.app-shell .org-dept-card{min-height:170px;padding:10px 9px}.app-shell .org-dept-name{font-size:10px}.app-shell .org-dept-total b{font-size:23px}.app-shell .org-parent-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.app-shell .org-parent-stats>div{justify-content:space-between}.app-shell .org-parent-stats>div:nth-child(2){border-left:0}}
+@media(max-width:370px){.app-shell .org-departments{grid-template-columns:1fr}.app-shell .org-dept-card{min-height:0}}
+
 </style>
 </head>
 <body>
@@ -630,7 +685,7 @@ a{color:inherit;text-decoration:none}
  </main>
 </section>
 <section class="app-shell menu-body-expanded" id="appShell" hidden>
- <div class="utility-dock" id="utilityDock"><div class="profile-notice-wrap"><button class="profile-notice-trigger" id="topProfileBtn" type="button" aria-expanded="false" aria-label="پروفایل و اعلان‌ها"><span class="dock-avatar" id="topUserAvatar">م</span><span class="dock-user-copy"><b id="topUserName">کاربر</b><small id="topUserRole">نقش کاربر</small></span><span class="dock-notice-count" id="notificationCount" hidden>۰</span><span class="dock-chevron">⌄</span></button><section class="profile-notice-panel" id="notificationPanel" hidden><div class="profile-panel-head"><div><b id="panelUserName">کاربر</b><small id="panelUserRole">نقش کاربر</small></div><button type="button" id="openProfileFromMenu">حساب کاربری</button></div><div class="notification-panel-head"><b>اعلان‌ها <span id="notificationTotal">۰</span></b><button type="button" id="markNotificationsRead">خواندن همه</button></div><div id="notificationList"></div></section></div><button class="dock-logout" id="topLogoutBtn" type="button" aria-label="خروج از سامانه" title="خروج از سامانه"><span>↪</span></button></div>
+ <div class="utility-dock" id="utilityDock"><div class="profile-notice-wrap"><button class="profile-notice-trigger" id="topProfileBtn" type="button" aria-expanded="false" aria-label="پروفایل و اعلان‌ها"><span class="dock-avatar" id="topUserAvatar">م</span><span class="dock-user-copy"><b id="topUserName">کاربر</b><small id="topUserRole">نقش کاربر</small></span><span class="dock-notice-count" id="notificationCount" hidden>۰</span><span class="dock-chevron">⌄</span></button><section class="profile-notice-panel" id="notificationPanel" hidden><div class="profile-panel-head"><div><b id="panelUserName">کاربر</b><small id="panelUserRole">نقش کاربر</small></div><button type="button" id="openProfileFromMenu">حساب کاربری</button></div><div class="notification-panel-head"><b>اعلان‌ها <span id="notificationTotal">۰</span></b><button type="button" id="markNotificationsRead">خواندن همه</button></div><div id="notificationList"></div></section></div><button class="dock-logout" id="topLogoutBtn" type="button">خروج از سامانه</button></div>
  <div class="app-layout">
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div><aside class="sp-sidebar menu-expanded" id="appSidebar" aria-label="منوی کناری معاونت هفت"><button class="sp-toggle" id="sidebarToggle" type="button" aria-label="جمع و باز کردن منوی کناری" aria-expanded="true"><span></span><span></span><span></span></button><div class="sp-brand"><img class="sp-logo" src="../../assets/images/logo.webp" alt="نشان شرکت هفت"><div class="sp-brand-text"><strong>معاونت هفت</strong><small id="sideWorkspace">کارتابل اقدامات</small><div class="sp-brand-purpose">راهبری ارجاعات، پیگیری اجرا و سنجش نتیجه اقدامات</div></div></div><nav class="sp-nav" id="sideNav" aria-label="ناوبری سامانه"></nav><div class="sp-side-note"><b>سامانه راهبری اقدامات</b><span>ارتباط معاونت با اداره‌های مجری و پایش نتیجه مأموریت‌ها</span></div><div class="sp-user-foot"><span class="side-user-avatar" id="userAvatar">م</span><span class="sp-user-copy"><b id="userName">کاربر</b><small id="userRole">نقش کاربر</small></span><button class="side-logout" id="logoutBtn" type="button" title="خروج از سامانه" aria-label="خروج از سامانه">↪</button></div></aside><button class="sp-mobile-btn" id="mobileSidebarBtn" type="button" aria-label="باز کردن منوی کناری" aria-controls="appSidebar" aria-expanded="false">☰</button>
   <main class="main-content"><div class="content-wrap" id="mainView"></div></main>
