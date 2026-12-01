@@ -115,7 +115,7 @@ const inPages=location.pathname.includes('/pages/');
  /* Enforce mobile header-menu removal in the primary navigation controller. */
  if(nav){
   const mobileNavQuery=window.matchMedia('(max-width: 900px)');
-  const keepHeaderNav=body.classList.contains("dept-shell-page")||["calendar.html","notifications-center.html","employee-economic-center.html","staff-coop-store.html","retiree-center.html"].includes(location.pathname.split("/").pop());
+  const keepHeaderNav=body.classList.contains("dept-shell-page")||body.classList.contains("deputy-structure-page")||["calendar.html","notifications-center.html","employee-economic-center.html","staff-coop-store.html","retiree-center.html"].includes(location.pathname.split("/").pop());
   const syncHeaderNav=()=>{
    if(mobileNavQuery.matches&&!keepHeaderNav){
     nav.style.setProperty('display','none','important');
