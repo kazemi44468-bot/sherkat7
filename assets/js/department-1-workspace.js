@@ -438,7 +438,7 @@ function renderBonusWorkspace(){
  const years=[...new Set([cy,cy-1,cy-2,...rows.map(r=>Number(r.year)).filter(Boolean)])].sort((a,b)=>b-a);
  const yearOptions=years.map(y=>'<option value="'+y+'">'+f(y)+'</option>').join("");
  const monthOptions=monthNames.map((m,i)=>'<option value="'+(i+1)+'" '+(i+1===cm?"selected":"")+'>'+m+'</option>').join("");
- const filterBox=(id,label,options)=>'<label class="d1-bonus-filter">'+label+'<select id="'+id+'" multiple size="3">'+options.replace('<option value="">','<option value="" selected>')+'</select></label>';
+ const filterBox=(id,label,options)=>'<label class="d1-bonus-filter">'+label+'<select id="'+id+'">'+options.replace('<option value="">','<option value="" selected>')+'</select></label>';
  const chartBars=(items,key,label,unit="٪")=>{
   if(!items.length)return '<p class="d1-bonus-empty">داده‌ای برای این نمودار وجود ندارد.</p>';
   const max=Math.max(1,...items.map(x=>Math.abs(n(x[key]))));
@@ -512,10 +512,10 @@ function renderBonusWorkspace(){
   };
  }else if(tab==="bank"){
   content='<div class="dept2-page-head d1-standard-intro"><div><span class="dept2-kicker">منابع انسانی · بانک اطلاعاتی</span><h1>بانک کارانه‌ها</h1><p>سوابق فردی و تجمیع درصدها و مبالغ در سطح مدیریت و اداره</p></div></div>'+tabs+
-  '<section class="ot-filter-panel"><div class="ot-filter-heading"><div><b>فیلترهای بانک و آرشیو</b><small>فیلترها هم‌زمان روی شاخص‌ها و سوابق اعمال می‌شوند</small></div><button class="dept2-btn small" id="bn-reset" type="button">پاک‌کردن فیلترها</button></div><div class="ot-filter-grid">'+filterBox("bn-year","سال",'<option value="">همه سال‌ها</option>'+yearOptions)+filterBox("bn-dept","اداره",'<option value="">همه ادارات</option>'+deptOptions)+filterBox("bn-person","کارمند",'<option value="">همه کارکنان</option>'+staffOptions())+filterBox("bn-status","وضعیت",'<option value="">همه وضعیت‌ها</option>'+["پیش‌نویس","در انتظار تأیید","تأییدشده","پرداخت‌شده","ردشده"].map(s=>'<option>'+s+'</option>').join(""))+'<label class="d1-bonus-filter">جست‌وجوی سریع<input id="bn-search" type="search" placeholder="نام، اداره یا توضیحات"></label></div></section>'+
+  '<section class="ot-filter-panel"><div class="ot-filter-heading"><div><b>فیلترهای بانک و آرشیو</b><small>فیلترها هم‌زمان روی شاخص‌ها و سوابق اعمال می‌شوند</small></div><button class="dept2-btn small" id="bn-reset" type="button">پاک‌کردن فیلترها</button></div><div class="ot-filter-grid d1-bonus-filter-grid">'+filterBox("bn-year","سال",'<option value="">همه سال‌ها</option>'+yearOptions)+filterBox("bn-dept","اداره",'<option value="">همه ادارات</option>'+deptOptions)+filterBox("bn-person","کارمند",'<option value="">همه کارکنان</option>'+staffOptions())+filterBox("bn-status","وضعیت",'<option value="">همه وضعیت‌ها</option>'+["پیش‌نویس","در انتظار تأیید","تأییدشده","پرداخت‌شده","ردشده"].map(s=>'<option>'+s+'</option>').join(""))+'<label class="d1-bonus-filter">جست‌وجوی سریع<input id="bn-search" type="search" placeholder="نام، اداره یا توضیحات"></label></div></section>'+
   '<div class="d1-bonus-metrics" id="bn-metrics"></div><div id="bn-groups"></div><div class="d1-bonus-table-wrap"><div class="d1-bonus-table-head"><b>سوابق ثبت‌شده</b><label>تعداد در صفحه<select id="bn-size"><option>10</option><option>20</option><option>50</option></select></label></div><table class="d1-bonus-table"><thead><tr><th>کارمند</th><th>اداره</th><th>دوره</th><th>پیشنهاد مدیر</th><th>درصد معاون</th><th>میانگین سالانه</th><th>مبلغ (تومان)</th><th>وضعیت</th><th>توضیحات / منبع</th></tr></thead><tbody id="bn-bank-rows"></tbody></table><div class="d1-bonus-pagination" id="bn-pages"></div></div>';
-  main.innerHTML=content;["bn-year","bn-dept","bn-person","bn-status"].forEach(id=>enhanceMultiSelect($("#"+id,main)));let page=1,pageSize=10;
-  const filterValues=id=>Array.from($("#"+id,main).selectedOptions).map(o=>o.value).filter(Boolean),matches=(id,value)=>{const a=filterValues(id);return !a.length||a.includes(String(value))};const getFiltered=()=>rows.filter(r=>matches("bn-year",r.year)&&matches("bn-dept",r.departmentId)&&matches("bn-person",r.employeeId)&&matches("bn-status",r.status)&&(!$("#bn-search",main).value||[r.employeeName,r.departmentName,r.notes].join(" ").toLowerCase().includes($("#bn-search",main).value.toLowerCase()))).sort((a,b)=>periodKey(b)-periodKey(a)||String(a.employeeName).localeCompare(String(b.employeeName),"fa"));
+  main.innerHTML=content;let page=1,pageSize=10;
+  const filterValues=id=>{const value=$("#"+id,main).value;return value?[value]:[]},matches=(id,value)=>{const a=filterValues(id);return !a.length||a.includes(String(value))};const getFiltered=()=>rows.filter(r=>matches("bn-year",r.year)&&matches("bn-dept",r.departmentId)&&matches("bn-person",r.employeeId)&&matches("bn-status",r.status)&&(!$("#bn-search",main).value||[r.employeeName,r.departmentName,r.notes].join(" ").toLowerCase().includes($("#bn-search",main).value.toLowerCase()))).sort((a,b)=>periodKey(b)-periodKey(a)||String(a.employeeName).localeCompare(String(b.employeeName),"fa"));
   const draw=()=>{
    const a=getFiltered(),avg=k=>a.length?a.reduce((s,r)=>s+n(r[k]),0)/a.length:0,high=a.length?Math.max(...a.map(r=>n(r.appliedPercent))):0,low=a.length?Math.min(...a.map(r=>n(r.appliedPercent))):0;
    $("#bn-metrics",main).innerHTML=metric("میانگین درصد نهایی",f(avg("appliedPercent"))+"٪","میانگین ساده رکوردها")+metric("مجموع مبالغ",f(moneyTotal(a))+" تومان","مبالغ ثبت‌شده")+metric("بیشترین درصد",f(high)+"٪","بالاترین مقدار در فیلتر")+metric("کمترین درصد",f(low)+"٪","پایین‌ترین مقدار در فیلتر");
@@ -533,11 +533,11 @@ function renderBonusWorkspace(){
   ["bn-year","bn-dept","bn-person","bn-status"].forEach(id=>$("#"+id,main).addEventListener("change",()=>{page=1;draw()}));
   $("#bn-search",main).addEventListener("input",()=>{page=1;draw()});
   $("#bn-size",main).onchange=e=>{pageSize=n(e.target.value)||10;page=1;draw()};
-  $("#bn-reset",main).onclick=()=>{["bn-year","bn-dept","bn-person","bn-status"].forEach(id=>{const s=$("#"+id,main);Array.from(s.options).forEach((o,i)=>o.selected=i===0);s._syncMultiSelect?.();s.dispatchEvent(new Event("change",{bubbles:true}))});$("#bn-search",main).value="";page=1;draw()};
+  $("#bn-reset",main).onclick=()=>{["bn-year","bn-dept","bn-person","bn-status"].forEach(id=>{$("#"+id,main).value="";$("#"+id,main).dispatchEvent(new Event("change",{bubbles:true}))});$("#bn-search",main).value="";page=1;draw()};
   draw();
  }else{
   content='<div class="dept2-page-head d1-standard-intro"><div><span class="dept2-kicker">تحلیل و پایش · کارانه عملکردی</span><h1>گزارش‌های کارانه</h1><p>روند زمانی، مقایسه اداره‌ها و کارکنان، توزیع درصدها و اختلاف پیشنهاد مدیر با تصمیم معاون</p></div></div>'+tabs+
-  '<section class="ot-filter-panel"><div class="ot-filter-heading"><div><b>فیلترهای گزارش‌ها</b><small>گزارش‌ها با تغییر بازه، اداره، پرسنل و وضعیت بازسازی می‌شوند</small></div><button class="dept2-btn small" id="br-reset" type="button">پاک‌کردن فیلترها</button></div><div class="ot-filter-grid">'+filterBox("br-from","از سال",'<option value="">ابتدای سوابق</option>'+yearOptions)+filterBox("br-to","تا سال",'<option value="">انتهای سوابق</option>'+yearOptions)+filterBox("br-dept","اداره",'<option value="">کل معاونت</option>'+deptOptions)+filterBox("br-person","کارمند",'<option value="">همه کارکنان</option>'+staffOptions())+filterBox("br-status","وضعیت",'<option value="">همه وضعیت‌ها</option>'+["پیش‌نویس","در انتظار تأیید","تأییدشده","پرداخت‌شده","ردشده"].map(s=>'<option>'+s+'</option>').join(""))+'</div></section>'+
+  '<section class="ot-filter-panel"><div class="ot-filter-heading"><div><b>فیلترهای گزارش‌ها</b><small>گزارش‌ها با تغییر بازه، اداره، پرسنل و وضعیت بازسازی می‌شوند</small></div><button class="dept2-btn small" id="br-reset" type="button">پاک‌کردن فیلترها</button></div><div class="ot-filter-grid d1-bonus-filter-grid">'+filterBox("br-from","از سال",'<option value="">ابتدای سوابق</option>'+yearOptions)+filterBox("br-to","تا سال",'<option value="">انتهای سوابق</option>'+yearOptions)+filterBox("br-dept","اداره",'<option value="">کل معاونت</option>'+deptOptions)+filterBox("br-person","کارمند",'<option value="">همه کارکنان</option>'+staffOptions())+filterBox("br-status","وضعیت",'<option value="">همه وضعیت‌ها</option>'+["پیش‌نویس","در انتظار تأیید","تأییدشده","پرداخت‌شده","ردشده"].map(s=>'<option>'+s+'</option>').join(""))+'</div></section>'+
   '<div class="d1-bonus-metrics" id="br-metrics"></div><div class="d1-bonus-report-grid">'+
   '<article class="d1-bonus-panel"><h3>میانگین درصد نهایی به تفکیک اداره</h3><div id="br-dept-chart"></div></article>'+
   '<article class="d1-bonus-panel"><h3>روند ماهانه درصد کارانه</h3><div id="br-month-chart"></div></article>'+
@@ -547,8 +547,8 @@ function renderBonusWorkspace(){
   '<article class="d1-bonus-panel"><h3>روند کارانه فرد منتخب</h3><div id="br-person-chart"></div></article><article class="d1-bonus-panel"><h3>رشد یا کاهش ماهانه درصد کارانه</h3><div id="br-growth-chart"></div></article><article class="d1-bonus-panel"><h3>مقایسه مدیریت‌ها</h3><div id="br-management-chart"></div></article></div>'+
   '<div class="d1-bonus-table-wrap"><h3>خلاصه عملکرد اداره‌ها</h3><table class="d1-bonus-table"><thead><tr><th>اداره</th><th>تعداد رکورد</th><th>میانگین پیشنهاد مدیر</th><th>میانگین نهایی معاون</th><th>اختلاف میانگین</th><th>مجموع مبلغ</th><th>تغییر نسبت به دوره قبل</th></tr></thead><tbody id="br-dept-table"></tbody></table></div>';
   main.innerHTML=content;
-  ["br-from","br-to","br-dept","br-person","br-status"].forEach(id=>enhanceMultiSelect($("#"+id,main)));
-  const filterValues=id=>Array.from($("#"+id,main).selectedOptions).map(o=>o.value).filter(Boolean),matches=(id,value)=>{const a=filterValues(id);return !a.length||a.includes(String(value))};
+  
+  const filterValues=id=>{const value=$("#"+id,main).value;return value?[value]:[]},matches=(id,value)=>{const a=filterValues(id);return !a.length||a.includes(String(value))};
   const draw=()=>{
    const fromValues=filterValues("br-from").map(n),toValues=filterValues("br-to").map(n),from=fromValues.length?Math.min(...fromValues):0,to=toValues.length?Math.max(...toValues):9999;
    const a=rows.filter(r=>Number(r.year)>=from&&Number(r.year)<=to&&matches("br-dept",r.departmentId)&&matches("br-person",r.employeeId)&&matches("br-status",r.status)).sort((x,y)=>periodKey(x)-periodKey(y));
@@ -565,20 +565,22 @@ function renderBonusWorkspace(){
    const bands=[{name:"کمتر از ۴۰٪",value:a.filter(r=>n(r.appliedPercent)<40).length,color:"#f3cbd2"},{name:"۴۰ تا ۶۹٪",value:a.filter(r=>n(r.appliedPercent)>=40&&n(r.appliedPercent)<70).length,color:"#f4dfaa"},{name:"۷۰٪ و بیشتر",value:a.filter(r=>n(r.appliedPercent)>=70).length,color:"#bfe5df"}],total=Math.max(1,a.length);
    $("#br-distribution",main).innerHTML='<div class="d1-bonus-donut" style="background:conic-gradient('+bands.map((b,i)=>b.color+' '+(bands.slice(0,i).reduce((s,x)=>s+x.value,0)/total*100)+'% '+(bands.slice(0,i+1).reduce((s,x)=>s+x.value,0)/total*100)+'%').join(",")+')"><b>'+f(a.length)+'</b></div><div class="d1-bonus-legend">'+bands.map(b=>'<span><i style="background:'+b.color+'"></i>'+b.name+' · '+f(b.value)+'</span>').join("")+'</div>';
    $("#br-amount-chart",main).innerHTML=chartBars(byDept,"amount","name"," تومان");
-   const individual=person?a.filter(r=>String(r.employeeId)===person):a.slice().sort((x,y)=>n(y.appliedPercent)-n(x.appliedPercent)).filter((r,i,arr)=>arr.findIndex(x=>x.employeeId===r.employeeId)===i).slice(0,8);
-   const personPeriods=person?[...new Set(individual.map(periodKey))].sort((x,y)=>x-y).map(k=>{const list=individual.filter(r=>periodKey(r)===k),r=list[0];return {name:monthNames[r.month-1]+" "+f(r.year),applied:avg("appliedPercent",list)}}):individual.map(r=>({name:r.employeeName,applied:n(r.appliedPercent)}));
+   const selectedPeople=filterValues("br-person"),individual=selectedPeople.length?a:a.slice().sort((x,y)=>n(y.appliedPercent)-n(x.appliedPercent)).filter((r,i,arr)=>arr.findIndex(x=>x.employeeId===r.employeeId)===i).slice(0,8);
+   const personPeriods=selectedPeople.length?[...new Set(individual.map(periodKey))].sort((x,y)=>x-y).map(k=>{const list=individual.filter(r=>periodKey(r)===k),r=list[0];return {name:monthNames[r.month-1]+" "+f(r.year),applied:avg("appliedPercent",list)}}):individual.map(r=>({name:r.employeeName,applied:n(r.appliedPercent)}));
    $("#br-person-chart",main).innerHTML=chartBars(personPeriods,"applied","name","٪");
    $("#br-dept-table",main).innerHTML=previousByDept.length?previousByDept.map(x=>'<tr><td>'+escv(x.name)+'</td><td>'+f(x.count)+'</td><td>'+f(x.manager)+'٪</td><td>'+f(x.applied)+'٪</td><td>'+f(x.applied-x.manager)+' واحد درصد</td><td>'+f(x.amount)+'</td><td>'+(x.change===null?"—":(x.change>0?"+":"")+f(x.change)+" واحد درصد")+'</td></tr>').join(""):'<tr><td colspan="7">رکوردی برای گزارش وجود ندارد.</td></tr>';
   };
   ["br-from","br-to","br-dept","br-person","br-status"].forEach(id=>$("#"+id,main).addEventListener("change",draw));
-  $("#br-reset",main).onclick=()=>{["br-from","br-to","br-dept","br-person","br-status"].forEach(id=>{const s=$("#"+id,main);Array.from(s.options).forEach((o,i)=>o.selected=i===0);s._syncMultiSelect?.();s.dispatchEvent(new Event("change",{bubbles:true}))});draw()};draw();
+  $("#br-reset",main).onclick=()=>{["br-from","br-to","br-dept","br-person","br-status"].forEach(id=>{$("#"+id,main).value="";$("#"+id,main).dispatchEvent(new Event("change",{bubbles:true}))});draw()};draw();
  }
  const bonusNav=main.querySelectorAll("[data-bonus-tab]");
  bonusNav.forEach(a=>a.addEventListener("click",e=>{
-  if(a.dataset.bonusTab==="register"){
-   e.preventDefault();
+  e.preventDefault();const destination=a.dataset.bonusTab;
+  if(destination==="register"){
    if(tab==="register")openBonusModal();
-   else{const target=new URL(href("bonus","register"));target.searchParams.set("open","1");location.href=target.href}
+   else{const target=new URL(href("bonus","register"));target.searchParams.set("open","1");location.assign(target.href)}
+  }else if(["bank","reports"].includes(destination)){
+   location.assign(href("bonus",destination));
   }
  }));
  if(tab==="register"&&params.get("open")==="1")openBonusModal();
