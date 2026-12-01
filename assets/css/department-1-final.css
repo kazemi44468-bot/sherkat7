@@ -2112,3 +2112,14 @@ body.ops-page.dept1-unified-shell .or-extreme-note{margin:8px 0 0;color:#6d7b70;
  body.ops-page.dept1-unified-shell #or-editor .ot-editor-card{width:100%;max-height:calc(100vh - 20px);padding:12px}
  body.ops-page.dept1-unified-shell #or-editor .ot-form{grid-template-columns:1fr 1fr}
 }
+
+/* Independent overlays and filter menus, above the department navigation */
+body.ops-page.dept1-unified-shell #bn-editor.is-open,
+body.ops-page.dept1-unified-shell #or-editor.is-open{position:fixed!important;inset:0!important;z-index:2147483000!important;width:100vw;height:100dvh;box-sizing:border-box;overflow:auto;overscroll-behavior:contain}
+body.ops-page.dept1-unified-shell #bn-editor:not(.is-open),
+body.ops-page.dept1-unified-shell #or-editor:not(.is-open){display:none!important}
+body.ops-page.dept1-unified-shell .ot-multiselect-menu{position:fixed!important;z-index:2147483647!important;max-height:min(270px,calc(100dvh - 24px));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+body.ops-page.dept1-unified-shell .ot-filter-grid{overflow:visible!important}
+body.ops-page.dept1-unified-shell .ot-filter-panel{overflow:visible!important;position:relative;z-index:12}
+body.ops-page.dept1-unified-shell .ot-filter-field:focus-within{position:relative;z-index:120}
+@media(max-width:700px){body.ops-page.dept1-unified-shell .ot-multiselect-menu{max-height:min(220px,calc(100dvh - 24px))}}
