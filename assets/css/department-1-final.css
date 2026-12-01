@@ -1,3 +1,13 @@
+/* بازگردانی زمینه روشن سربرگ اداره یکم؛ رنگ سازمانی زیتونی بسیار روشن */
+body.ops-page.dept1-unified-shell header.ops-header{
+ background:#f3f5ee!important;
+ border-bottom:1px solid #e3e7d8!important;
+ box-shadow:0 2px 10px rgba(58,67,43,.045)!important;
+}
+body.ops-page.dept1-unified-shell header.ops-header .ops-header-inner{
+ background:transparent!important;
+}
+
 /* Final, page-scoped visual overrides for Deputy 7 Department 1 */
 body.ops-page.dept1-unified-shell{
   font-family:"Vazirmatn",sans-serif!important;
