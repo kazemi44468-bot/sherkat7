@@ -109,6 +109,7 @@ const inPages=location.pathname.includes('/pages/');
  const registeredPageHref=p=>{const path=String(p.path||"");return inPages?(path.startsWith("pages/")?path.slice(6):"../"+path):inLocalData?"../"+path:path;};
  const nav=document.querySelector('.ops-nav');
  const preserveStructureNav=body.classList.contains('deputy-structure-page')||body.classList.contains('dept-shell-page');
+ const executivePortalFiles=["calendar.html","notifications-center.html","employee-economic-center.html","staff-coop-store.html","retiree-center.html"];
  /* داخل سامانه، نشان و پیوندهای خانه باید به نمای اصلی سامانه برگردند، نه درگاه معرفی. */
  document.querySelectorAll('a[href="../index.html"],a[href="index.html"]').forEach(link=>{link.href=home;});
  /* Enforce mobile header-menu removal in the primary navigation controller. */
@@ -129,7 +130,28 @@ const inPages=location.pathname.includes('/pages/');
   if(mobileNavQuery.addEventListener)mobileNavQuery.addEventListener('change',syncHeaderNav);
   else mobileNavQuery.addListener(syncHeaderNav);
  }
- if(nav&&!preserveStructureNav){
+ if(nav&&inPages&&executivePortalFiles.includes(location.pathname.split("/").pop())){
+  const currentFile=location.pathname.split("/").pop();
+  const link=(href,label,file)=>'<a href="'+href+'"'+(currentFile===file?' class="active" aria-current="page"':'')+'>'+label+'</a>';
+  nav.classList.add("deputy-executive-nav");
+  nav.setAttribute("aria-label","ناوبری مدیریتی معاون");
+  nav.innerHTML=
+   link("../index.html","معاونت","index.html")+
+   link("../dashboard.html","معاون","dashboard.html")+
+   '<details class="nav-dropdown"><summary>مدیریت</summary><div class="nav-menu">'+
+   link("calendar.html","تقویم رویدادها","calendar.html")+
+   link("notifications-center.html","مرکز اعلانات","notifications-center.html")+
+   link("employee-economic-center.html","امور اقتصادی کارکنان","employee-economic-center.html")+
+   link("staff-coop-store.html","تعاونی کارکنان","staff-coop-store.html")+
+   link("retiree-center.html","مرکز بازنشستگان","retiree-center.html")+
+   link("information-portal.html","مرکز خبری و اطلاع‌رسانی","information-portal.html")+
+   '</div></details>'+
+   '<details class="nav-dropdown"><summary>اداره‌ها</summary><div class="nav-menu">'+
+   ['اداره یکم · اداری و پشتیبانی','اداره دوم · تحقیق و توسعه','اداره سوم · پارکبان و معبربانان','اداره چهارم · تأسیسات فنی و نگهداری','اداره پنجم','اداره ششم · فاوا و خدمات فنی','اداره هفتم · جمع‌آوری و بازیافت پسماند','اداره هشتم · بازرسی و تحقیقات محلی'].map((name,i)=>'<a href="department-'+(i+1)+'.html">'+name+'</a>').join('')+
+   link("deputy-office.html","دفتر معاون","deputy-office.html")+
+   '</div></details>'+
+   link("command-center/index.html","راهبردی","index.html");
+ }else if(nav&&!preserveStructureNav){
   nav.innerHTML='<details class="nav-dropdown"><summary>ادارات کل</summary><div class="nav-menu">'+
    ['اداره یکم · اداری و پشتیبانی','اداره دوم · تحقیق و توسعه','اداره سوم · پارکبان و معبربانان','اداره چهارم · تأسیسات فنی و امور نگهداری','اداره پنجم','اداره ششم · فاوا و خدمات فنی','اداره هفتم · جمع‌آوری و بازیافت پسماند','اداره هشتم · بازرسی و تحقیقات محلی'].map((n,i)=>'<a href="'+urls.departments[i]+'">'+n+'</a>').join('')+
    '</div></details><details class="nav-dropdown"><summary>مدیریت</summary><div class="nav-menu">'+
