@@ -574,6 +574,65 @@ a{color:inherit;text-decoration:none}
  .app-shell .event-row-head{align-items:flex-start;flex-wrap:wrap}.app-shell .event-time{width:100%;padding-right:42px}
 }
 
+
+/* پوسته نهایی کارتابل: یک مرجع واحد برای عرض منو و فضای محتوای اصلی */
+.app-shell .app-layout{display:block;min-height:100vh}
+.app-shell .sp-sidebar{
+ position:fixed;z-index:55;right:14px;top:14px;bottom:14px;transform:none;
+ width:238px;height:auto;min-height:0;max-height:none;overflow:hidden;
+ display:flex;flex-direction:column;align-items:stretch;padding:9px 8px;
+ border-radius:22px;transition:width .24s ease,padding .24s ease,transform .24s ease
+}
+.app-shell .sp-sidebar.menu-expanded{width:238px;padding:9px 8px}
+.app-shell.sidebar-collapsed .sp-sidebar{width:54px;padding:8px 0;align-items:center}
+.app-shell.sidebar-collapsed .sp-sidebar .sp-brand{justify-content:center;padding:5px 0;margin:7px 0 10px;border:0}
+.app-shell.sidebar-collapsed .sp-sidebar .sp-brand-text,
+.app-shell.sidebar-collapsed .sp-sidebar .sp-side-note,
+.app-shell.sidebar-collapsed .sp-sidebar .sp-user-copy{display:none}
+.app-shell.sidebar-collapsed .sp-sidebar .sp-nav{align-items:center;overflow:visible}
+.app-shell.sidebar-collapsed .sp-sidebar .sp-item{width:42px;height:36px;margin:0 auto;padding:0;justify-content:center}
+.app-shell.sidebar-collapsed .sp-sidebar .sp-item .sp-icon{display:block;width:auto}
+.app-shell.sidebar-collapsed .sp-sidebar .sp-item .sp-label{display:none}
+.app-shell.sidebar-collapsed .sp-sidebar .sp-sub{display:none!important}
+.app-shell.sidebar-collapsed .sp-sidebar .sp-user-foot{justify-content:center;padding:10px 0 2px}
+.app-shell.sidebar-collapsed .sp-sidebar .side-logout{display:none}
+.app-shell .main-content{box-sizing:border-box;min-width:0;margin:0;padding:78px 270px 42px 28px;transition:padding-right .24s ease}
+.app-shell.sidebar-collapsed .main-content{padding-right:86px}
+.app-shell .content-wrap{width:100%;max-width:1500px;margin:0 auto}
+.app-shell .content-wrap.overview-canvas{width:100%;max-width:1500px}
+.app-shell .sp-sidebar .sp-nav{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin}
+.app-shell .sp-sidebar .sp-brand{flex:0 0 auto}
+.app-shell .sp-sidebar .sp-side-note,.app-shell .sp-sidebar .sp-user-foot{flex:0 0 auto}
+.app-shell .sidebar-backdrop{display:none}
+@media(max-width:850px){
+ .app-shell .app-layout{display:block;min-height:100vh}
+ .app-shell .sp-sidebar,
+ .app-shell .sp-sidebar.menu-expanded,
+ .app-shell.sidebar-collapsed .sp-sidebar{
+  right:0;top:0;bottom:0;width:285px;height:100vh;min-height:100vh;max-height:100vh;
+  padding:12px 10px;align-items:stretch;border-radius:0;overflow:hidden;
+  transform:translateX(110%);transition:transform .24s ease
+ }
+ .app-shell .sp-sidebar.is-open{transform:translateX(0)}
+ .app-shell .sp-sidebar .sp-brand{justify-content:flex-start;padding:3px 6px 12px;margin:0 0 10px;border-bottom:1px solid rgba(29,41,40,.1)}
+ .app-shell .sp-sidebar .sp-brand-text,.app-shell .sp-sidebar .sp-brand-purpose,
+ .app-shell .sp-sidebar .sp-user-copy{display:block}
+ .app-shell .sp-sidebar .sp-side-note{display:block}
+ .app-shell .sp-sidebar .sp-nav{align-items:stretch;overflow-x:hidden;overflow-y:auto;padding:0 4px 10px}
+ .app-shell .sp-sidebar .sp-item{width:auto;height:42px;margin:0;justify-content:flex-start;padding:0 13px}
+ .app-shell .sp-sidebar .sp-item .sp-icon{display:block;width:27px}
+ .app-shell .sp-sidebar .sp-item .sp-label{display:block;flex:1;text-align:right}
+ .app-shell .sp-sidebar .sp-sub{display:block;max-height:0;overflow:hidden;opacity:0;visibility:hidden}
+ .app-shell .sp-sidebar .sp-sub.is-open{max-height:60vh;overflow-y:auto;opacity:1;visibility:visible;padding:3px 0 4px}
+ .app-shell .sp-sidebar .sp-subitem{width:calc(100% - 13px);height:36px;margin-left:13px;justify-content:flex-start;padding:0 10px}
+ .app-shell .sp-sidebar .sp-subitem .sp-label{display:block}
+ .app-shell .main-content,
+ .app-shell.sidebar-collapsed .main-content{padding:74px 12px 28px}
+ .app-shell .content-wrap,.app-shell .content-wrap.overview-canvas{width:100%;max-width:none}
+ .app-shell .sidebar-backdrop{display:none;position:fixed;inset:0;z-index:54;background:rgba(18,45,53,.24)}
+ .app-shell .sidebar-backdrop.is-open{display:block}
+ .app-shell .utility-dock{top:10px;left:10px}
+}
 </style>
 </head>
 <body>
@@ -687,7 +746,7 @@ function renderNav(){
  const all=groups.flatMap(x=>x.type==='group'?x.items:[x]);
  const current=all.find(x=>x.id===activeView);
 }
-function closeMobileSidebar(){appShell.classList.remove('sidebar-open');document.getElementById('sidebarToggle').setAttribute('aria-expanded','false')}
+function closeMobileSidebar(){const sidebar=document.getElementById('appSidebar'),backdrop=document.getElementById('sidebarBackdrop'),toggle=document.getElementById('sidebarToggle');sidebar.classList.remove('is-open');backdrop.classList.remove('is-open');appShell.classList.remove('sidebar-open');toggle.setAttribute('aria-expanded',String(window.matchMedia('(max-width:850px)').matches?false:sidebar.classList.contains('menu-expanded')))}
 function go(view){
  if(!admin()&&view!=='profile'&&view!=='messages'&&view!==(activeUser&&activeUser.scope)){view=activeUser.scope;}
  activeView=view;renderNav();renderView();
@@ -777,8 +836,8 @@ function enter(user){
 function logout(){if(activeUser){auditLog(activeUser.username,activeUser.scope,'خروج از سامانه','پایان نشست کاربر')}setPresence(false);activeUser=null;try{sessionStorage.removeItem('haftActionsDemoUser')}catch(e){}appShell.hidden=true;loginScreen.hidden=false;document.getElementById('password').value='';document.getElementById('loginError').textContent='';document.getElementById('username').focus()}
 document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();const u=document.getElementById('username').value.trim().toLowerCase(),p=document.getElementById('password').value;const user=users[u];if(!user||user.password!==p){document.getElementById('loginError').textContent='نام کاربری یا رمز عبور صحیح نیست.';return}document.getElementById('loginError').textContent='';enter(user)});
 document.getElementById('logoutBtn').addEventListener('click',logout);document.getElementById('topLogoutBtn').addEventListener('click',logout);const nb=document.getElementById('topProfileBtn'),np=document.getElementById('notificationPanel');nb.addEventListener('click',()=>{np.hidden=!np.hidden;nb.setAttribute('aria-expanded',String(!np.hidden));refreshNoticeBar()});document.getElementById('openProfileFromMenu').addEventListener('click',()=>{np.hidden=true;nb.setAttribute('aria-expanded','false');go('profile')});document.getElementById('markNotificationsRead').addEventListener('click',()=>{const a=readStore(NOTICE_KEY,[]);a.forEach(n=>{if(n.to===activeUser?.username||n.to==='all')n.read=true});writeStore(NOTICE_KEY,a);refreshNoticeBar()});
-const sidebarToggle=document.getElementById('sidebarToggle'),sidebarBackdrop=document.getElementById('sidebarBackdrop');
-sidebarToggle.addEventListener('click',()=>{if(window.matchMedia('(max-width:760px)').matches){appShell.classList.toggle('sidebar-open');sidebarToggle.setAttribute('aria-expanded',String(appShell.classList.contains('sidebar-open')))}else{appShell.classList.toggle('sidebar-collapsed');sidebarToggle.setAttribute('aria-expanded',String(!appShell.classList.contains('sidebar-collapsed')))}});
+const sidebarToggle=document.getElementById('sidebarToggle'),sidebarBackdrop=document.getElementById('sidebarBackdrop'),appSidebar=document.getElementById('appSidebar');
+sidebarToggle.addEventListener('click',()=>{if(window.matchMedia('(max-width:850px)').matches){const open=!appSidebar.classList.contains('is-open');appSidebar.classList.toggle('is-open',open);sidebarBackdrop.classList.toggle('is-open',open);appShell.classList.toggle('sidebar-open',open);sidebarToggle.setAttribute('aria-expanded',String(open))}else{const collapsed=appShell.classList.toggle('sidebar-collapsed');appSidebar.classList.toggle('menu-expanded',!collapsed);sidebarToggle.setAttribute('aria-expanded',String(!collapsed))}});
 sidebarBackdrop.addEventListener('click',closeMobileSidebar);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileSidebar()});
 setInterval(()=>{if(activeUser){setPresence(true);refreshNoticeBar();if(activeView==='messages')renderMessages()}},15000);
