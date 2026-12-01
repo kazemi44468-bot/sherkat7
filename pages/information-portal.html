@@ -147,18 +147,15 @@ h1,h2{font-family:ShekastehDisplay,Vazirmatn,sans-serif!important;font-weight:40
 </style>
 </head>
 <body class="ops-page">
-<header class="ops-header"><div class="ops-header-inner">
-<a class="ops-brand" href="../dashboard.html"><img class="ops-logo" src="../assets/images/iran-flag.svg" alt="پرچم ایران"><span><b>پایگاه خبری و اطلاع‌رسانی</b><small>معاونت ۷</small></span></a>
-<nav class="ops-nav" aria-label="ناوبری مدیریتی معاون">
-<a href="../index.html">معاونت</a><a href="../dashboard.html">معاون</a>
-<details class="nav-dropdown"><summary>مدیریت</summary><div class="nav-menu"><a href="information-portal.html" class="active" aria-current="page">مرکز خبری و اطلاع‌رسانی</a></div></details>
-<details class="nav-dropdown"><summary>اداره‌ها</summary><div class="nav-menu"></div></details><a href="command-center/index.html">راهبردی</a>
-</nav>
-<div class="ops-clock"><span>زمان سامانه</span><b id="clock">—</b><small id="date">—</small></div>
-</div></header>
+<header class="site-header">
+ <div class="masthead">
+  <a class="brand" href="../index.html" aria-label="صفحه آغازین معاونت هفت"><span class="brand-symbol"><span>۷</span></span><span class="brand-copy"><b>پایگاه خبری و اطلاع‌رسانی معاونت هفت</b><small>اخبار، گزارش‌ها و روایت فعالیت‌های معاونت</small></span></a>
+  <div class="masthead-tools"><label class="portal-search"><span aria-hidden="true">⌕</span><input id="portalSearch" type="search" placeholder="جست‌وجو در خبرها و گزارش‌ها" aria-label="جست‌وجو در محتوای پورتال"><kbd>جست‌وجو</kbd></label><a class="member-link" href="#members">ورود اعضا <span>←</span></a></div>
+ </div>
+ <div class="nav-wrap"><nav class="main-nav" aria-label="ناوبری اصلی"><div class="nav-links"><a class="active" href="#home">صفحه نخست</a><a href="#news">اخبار</a><a href="#announcements">اطلاعیه‌ها</a><a href="#departments">ادارات</a><a href="#public-reports">عملکرد و دستاوردها</a><a href="#dialogues">گفت‌وگو و تحلیل</a><a href="#videos">چندرسانه‌ای</a><a href="#gallery">گالری تصاویر</a><a href="#members">سرمایه انسانی</a></div><span class="nav-date">پایگاه اطلاع‌رسانی سازمانی</span></nav></div>
+</header>
 <main class="page" id="home">
-<div class="portal-content-tools"><label class="portal-search"><span aria-hidden="true">⌕</span><input id="portalSearch" type="search" placeholder="جست‌وجو در خبرها و گزارش‌ها" aria-label="جست‌وجو در محتوای پورتال"><kbd>جست‌وجو</kbd></label><a class="member-link" href="#members">ورود اعضا ←</a></div>
- <div class="breaking"><span class="breaking-label">خبرهای کوتاه</span><div class="breaking-track"><span>نمونه تحریریه: نشست هماهنگی برنامه‌های دوره‌ای معاونت · نمونه تحریریه: انتشار گزارش تجربه‌های بهبود فرایند · نمونه تحریریه: معرفی دستاوردهای قابل انتشار ادارات · نمونه تحریریه: فراخوان مشارکت همکاران در ثبت تجربه‌های کاری</span></div></div>
+<div class="breaking"><span class="breaking-label">خبرهای کوتاه</span><div class="breaking-track"><span>نمونه تحریریه: نشست هماهنگی برنامه‌های دوره‌ای معاونت · نمونه تحریریه: انتشار گزارش تجربه‌های بهبود فرایند · نمونه تحریریه: معرفی دستاوردهای قابل انتشار ادارات · نمونه تحریریه: فراخوان مشارکت همکاران در ثبت تجربه‌های کاری</span></div></div>
  <div class="editorial-note"><span>نمونه محتوای نمایشی</span><span>مطالب این نسخه برای نمایش ساختار رسانه درج شده‌اند و خبر یا آمار رسمی محسوب نمی‌شوند.</span></div>
  <section class="hero-grid" aria-label="خبرهای برگزیده">
   <div class="hero-slider" id="heroSlider">
@@ -265,6 +262,5 @@ h1,h2{font-family:ShekastehDisplay,Vazirmatn,sans-serif!important;font-weight:40
  if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-25% 0px -65% 0px'});sections.forEach(s=>io.observe(s))}
 })();
 </script>
-<script src="../assets/js/main.js?v=executive-nav-20261201-5"></script>
 </body>
 </html>
