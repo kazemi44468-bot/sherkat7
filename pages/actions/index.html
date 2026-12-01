@@ -860,6 +860,97 @@ a{color:inherit;text-decoration:none}
  .app-shell .event-entry-actions button{width:100%}
 }
 
+
+/* Refined cards and expanded action-notice center */
+.app-shell .org-dashboard{padding:clamp(20px,2.4vw,34px);border:1px solid #dce6ef;border-radius:22px;background:linear-gradient(145deg,#fff 0%,#f8fbfe 100%);box-shadow:0 12px 34px rgba(34,68,101,.055)}
+.app-shell .org-parent-card{overflow:hidden;border:1px solid #245f89;border-radius:19px;background:linear-gradient(115deg,#174f79 0%,#286b98 58%,#397da5 100%);box-shadow:0 12px 26px rgba(28,83,122,.14)}
+.app-shell .org-parent-main{gap:17px;padding:24px 25px}
+.app-shell .org-parent-mark{width:54px;height:54px;border:1px solid rgba(255,255,255,.32);border-radius:16px;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);font-size:25px}
+.app-shell .org-parent-main h2{font-size:clamp(17px,1.5vw,21px);letter-spacing:-.2px}
+.app-shell .org-parent-main p{color:#d7e8f4;font-size:11px}
+.app-shell .org-open-central{min-height:42px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:11px;background:#fff;color:#245b80;font-weight:700;box-shadow:0 5px 14px rgba(10,43,67,.12)}
+.app-shell .org-open-central:hover{background:#f0f7fc;transform:translateY(-1px)}
+.app-shell .org-parent-stats{background:rgba(8,42,69,.19)}
+.app-shell .org-parent-stats>div{padding:15px 12px}
+.app-shell .org-parent-stats b{font-size:25px}
+.app-shell .org-departments{gap:16px}
+.app-shell .org-dept-card{min-height:226px;padding:17px 17px 13px;border:1px solid #dce6ef;border-radius:16px;background:linear-gradient(160deg,#fff 0%,#fbfdff 100%);box-shadow:0 5px 16px rgba(34,68,101,.045);transition:transform .2s,border-color .2s,box-shadow .2s}
+.app-shell .org-dept-card:hover{transform:translateY(-4px);border-color:#9fc0d8;box-shadow:0 13px 25px rgba(34,87,126,.11)}
+.app-shell .org-dept-number{border-radius:12px;background:#eaf3f9;color:#24648f}
+.app-shell .org-dept-name{color:#234e6d}
+.app-shell .org-dept-total{margin:17px 0 14px}
+.app-shell .org-dept-total b{font-size:32px}
+.app-shell .org-dept-stats>span{padding:8px 9px;border:1px solid #edf2f6;border-radius:9px;background:#f9fbfd}
+.app-shell .org-progress{height:6px;margin-top:13px;background:#edf1e9}
+.app-shell .org-dept-foot{margin-top:12px;padding-top:11px;border-color:#eaf0f4;color:#376f96;font-weight:700}
+.app-shell .metric,.app-shell .workspace-stat{position:relative;overflow:hidden;border-radius:13px;box-shadow:0 4px 14px rgba(35,73,104,.04)}
+.app-shell .metric:before,.app-shell .workspace-stat:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:#9bbbd0}
+.app-shell .metric b,.app-shell .workspace-stat b{font-variant-numeric:tabular-nums}
+.app-shell .workspace-banner{padding:18px 20px;border-radius:14px;box-shadow:0 4px 14px rgba(35,73,104,.035)}
+.app-shell .workspace-badge{border-radius:13px;background:#eaf3f9}
+.app-shell .event-entry-panel,.app-shell .workflow-panel,.app-shell .network-panel{border-radius:15px;box-shadow:0 5px 18px rgba(35,73,104,.04)}
+.app-shell .event-entry-panel{padding:19px 20px;border-color:#dbe6ef;background:linear-gradient(145deg,#fff,#f8fbfd)}
+.app-shell .event-field input,.app-shell .event-field select,.app-shell .event-field textarea{border-radius:10px;background:#fff}
+.app-shell .event-entry-actions button{min-height:41px;border-radius:10px;box-shadow:0 5px 13px rgba(35,101,145,.13)}
+.app-shell .announcements-page{padding:22px;border:1px solid #dce6ee;border-radius:19px;background:linear-gradient(145deg,#fff 0%,#f9fbfd 100%);box-shadow:0 12px 32px rgba(34,68,101,.055)}
+.app-shell .announcements-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:2px 2px 19px;border-bottom:1px solid #e8eef3}
+.app-shell .announcements-heading>div{min-width:0}
+.app-shell .announcement-kicker{display:inline-flex;align-items:center;gap:8px;color:#8b744d;font-size:10px;font-weight:700}
+.app-shell .announcement-kicker:before{content:"";width:20px;height:2px;border-radius:2px;background:#b89a65}
+.app-shell .announcements-heading h1{margin:7px 0 4px;color:#254f6c;font-size:23px}
+.app-shell .announcements-heading p{margin:0;color:#7e91a1;font-size:10px;line-height:2}
+.app-shell .announcements-heading button{height:38px;padding:0 13px;border:1px solid #d7e4ed;border-radius:10px;background:#fff;color:#376b8d;font-size:10px;font-weight:700;white-space:nowrap}
+.app-shell .announcement-metrics{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:17px 0 22px}
+.app-shell .announcement-metrics>div{position:relative;min-width:0;padding:13px 14px;border:1px solid #e0e8ef;border-radius:12px;background:#fff;box-shadow:0 3px 11px rgba(34,68,101,.035)}
+.app-shell .announcement-metrics>div:before{content:"";position:absolute;right:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:#91b3c9}
+.app-shell .announcement-metrics>div.critical:before{background:#c77d72}
+.app-shell .announcement-metrics>div.early:before{background:#6ca58a}
+.app-shell .announcement-metrics small,.app-shell .announcement-metrics em{display:block;color:#71869a;font-size:9px;font-style:normal}
+.app-shell .announcement-metrics b{display:block;margin:7px 0 4px;color:#28658d;font-size:25px;line-height:1.2}
+.app-shell .announcement-metrics em{color:#9aa8b4;font-size:8px}
+.app-shell .announcement-metrics .critical{border-color:#ecdeda;background:#fffaf9}
+.app-shell .announcement-metrics .critical b{color:#ad5c53}
+.app-shell .announcement-metrics .early{border-color:#dce9e0;background:#f9fcf9}
+.app-shell .announcement-metrics .early b{color:#438164}
+.app-shell .event-feed-section{padding:17px;border:1px solid #e3ebf1;border-radius:15px;background:#fff}
+.app-shell .event-feed-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px}
+.app-shell .event-feed-head h2{margin:0;color:#315b78;font-size:14px}
+.app-shell .event-feed-head p{margin:5px 0 0;color:#8798a6;font-size:9px}
+.app-shell .event-result-count{padding:6px 10px;border:1px solid #dce8f0;border-radius:20px;background:#f5f9fc;color:#527b98;font-size:9px;white-space:nowrap}
+.app-shell .event-feed-tools{display:grid;grid-template-columns:minmax(220px,1.5fr) repeat(2,minmax(145px,.7fr));gap:9px;min-width:0;width:100%;margin-bottom:13px}
+.app-shell .event-feed-tools input,.app-shell .event-feed-tools select{height:39px;padding:0 12px;border:1px solid #dce6ed;border-radius:10px;background:#fbfdff;color:#4f6b80;font:inherit;font-size:10px;outline:none}
+.app-shell .event-feed-tools input:focus,.app-shell .event-feed-tools select:focus{border-color:#8eb2ca;box-shadow:0 0 0 3px rgba(52,113,153,.1);background:#fff}
+.app-shell .event-feed{display:grid;gap:10px}
+.app-shell .event-row{padding:15px 16px;border:1px solid #e2eaf0;border-radius:13px;background:#fff;box-shadow:0 3px 10px rgba(34,68,101,.025);transition:border-color .18s,box-shadow .18s}
+.app-shell .event-row:hover{border-color:#c6d9e6;box-shadow:0 7px 17px rgba(34,68,101,.06)}
+.app-shell .event-row[hidden]{display:none}
+.app-shell .event-row.critical{border-right:3px solid #bd7168;background:linear-gradient(100deg,#fff 0%,#fffafa 100%)}
+.app-shell .event-row.high{border-right:3px solid #6c9c7d}
+.app-shell .event-row.success{border-right:3px solid #6c9c7d}
+.app-shell .event-symbol{width:34px;height:34px;display:grid;place-items:center;flex:none;border:1px solid #dce8f0;border-radius:11px;background:#eff5f9;color:#34749b;font-size:14px;font-weight:800}
+.app-shell .event-symbol.critical{border-color:#ecd8d4;background:#fff0ed;color:#b45e54}
+.app-shell .event-symbol.high,.app-shell .event-symbol.success{border-color:#d9e9df;background:#f0f8f2;color:#4d8968}
+.app-shell .event-symbol.info{border-color:#dce8f0;background:#f1f7fb;color:#38789e}
+.app-shell .event-row-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.app-shell .event-row-top b{color:#2e536f;font-size:11px}
+.app-shell .event-type{padding:4px 8px;border:1px solid #e0e9ef;border-radius:20px;background:#f5f9fc;color:#5e7d92;font-size:8px;white-space:nowrap}
+.app-shell .event-type.critical{border-color:#ecd9d5;background:#fff1ee;color:#ac5d54}
+.app-shell .event-type.high,.app-shell .event-type.success{border-color:#dce9df;background:#f1f8f2;color:#4b8565}
+.app-shell .event-ref-line{margin-top:6px!important}
+.app-shell .event-ref-line strong{color:#315f7e}
+.app-shell .event-time{padding:5px 8px;border:1px solid #edf1f4;border-radius:8px;background:#fafcfd;color:#8093a2;font-size:8px}
+.app-shell .event-details-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px;padding:11px 0;border-color:#edf1f4}
+.app-shell .event-details-grid>div{padding:8px 9px;border:1px solid #edf1f4;border-radius:9px;background:#fafcfd}
+.app-shell .event-details-grid small{font-size:8px}
+.app-shell .event-details-grid b{font-size:9px;color:#3e6079}
+.app-shell .event-note{margin-top:9px;padding:9px 11px;border:1px solid #eaf0f4;border-radius:9px;background:#f8fbfd}
+.app-shell .event-note p{color:#607b8f;font-size:9px}
+.app-shell .event-feed-empty,.app-shell .event-no-results{padding:32px 18px;border:1px dashed #d7e4ed;border-radius:12px;background:#f9fcfe;text-align:center;color:#71899a}
+.app-shell .event-feed-empty b,.app-shell .event-no-results b{display:block;color:#426b86;font-size:11px}
+.app-shell .event-feed-empty p,.app-shell .event-no-results p{margin:7px 0 0;color:#8a9ba8;font-size:9px;line-height:2}
+@media(max-width:1050px){.app-shell .announcement-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.app-shell .announcements-page{padding:15px}.app-shell .announcement-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.app-shell .event-feed-section{padding:12px}.app-shell .event-feed-tools{grid-template-columns:1fr 1fr}.app-shell .event-feed-tools input{grid-column:1/-1}}
+@media(max-width:520px){.app-shell .announcements-heading{align-items:flex-start}.app-shell .announcements-heading h1{font-size:20px}.app-shell .announcements-heading button span{display:none}.app-shell .announcement-metrics{gap:7px}.app-shell .announcement-metrics>div{padding:11px}.app-shell .event-feed-head{align-items:flex-start}.app-shell .event-feed-tools{grid-template-columns:1fr}.app-shell .event-feed-tools input{grid-column:auto}.app-shell .event-details-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -1011,7 +1102,25 @@ function renderWorkspace(id){
  const d=departments[id];if(!d){renderOverview();return}
  mainView.innerHTML=head('فضای کاری مستقل','کارتابل '+d.title,'مدیریت ارجاعات، مراحل اجرا و گزارش‌های همین اداره',activeUser.roleLabel)+'<section class="event-entry-panel"><div class="event-entry-head"><div class="event-entry-title"><span class="event-entry-symbol" aria-hidden="true">↗</span><div><h3>گزارش وضعیت ارجاع</h3><p>آخرین وضعیت اجرا را ثبت کنید تا در کارتابل معاونت قابل پیگیری باشد.</p></div></div><span class="event-entry-tag"><i></i> ارسال گزارش به معاونت</span></div><form id="actionEventForm" class="event-entry-form"><label class="event-field"><span>شناسه ارجاع</span><input name="reference" required maxlength="40" placeholder="برای نمونه: ۱۴۰۵-۰۲۱"></label><label class="event-field"><span>عنوان اقدام</span><input name="title" required maxlength="100" placeholder="عنوان یا موضوع اقدام"></label><label class="event-field"><span>وضعیت اقدام</span><select name="eventType"><option value="started">شروع اقدام</option><option value="progress">به‌روزرسانی پیشرفت</option><option value="completed">اتمام اقدام</option></select></label><label class="event-field"><span>موعد برنامه‌ریزی‌شده</span><input name="dueDate" type="date"></label><label class="event-field event-note-field"><span>شرح گزارش <small>اختیاری</small></span><textarea name="note" rows="3" maxlength="300" placeholder="اقدام انجام‌شده، نتیجه، تغییر وضعیت یا علت تأخیر را بنویسید..."></textarea></label><div class="event-entry-actions"><small>پس از ثبت، رویداد برای معاونت اعلان می‌شود.</small><button type="submit"><span>ثبت گزارش و ارسال</span><b aria-hidden="true">←</b></button></div></form></section><div class="workspace-banner"><span class="workspace-badge">'+d.no+'</span><div><h2>'+d.title+'</h2><p>'+d.description+'</p></div></div>'+metrics([['ارجاعات ثبت‌شده',fa(d.total),'ارجاع از کارتابل معاونت'],['تکمیل‌شده',fa(d.done),'گزارش‌های آماده بازگشت'],['در حال پیگیری',fa(d.pending),'اقدامات باز']])+'<div class="section-title"><div><h2>چرخه فعالیت اداره</h2><p>چرخه اختصاصی اداره به پرونده مادر معاونت متصل است.</p></div></div><section class="workflow-panel"><div class="workflow">'+['دریافت ارجاع و بررسی اولیه','تعیین مسئول و برنامه اجرا','اقدام، تکمیل اطلاعات و مستندات','ثبت گزارش و ارسال به معاونت'].map((x,i)=>'<div class="workflow-step"><span>گام '+fa(i+1)+'</span><b>'+x+'</b></div>').join('')+'</div><div class="empty-state"><b>هنوز ارجاعی برای این کارتابل ثبت نشده است</b><p>پس از ایجاد و ارجاع اقدام از سوی معاونت، پرونده مربوط در این بخش نمایش داده می‌شود.</p></div></section><div class="access-note">دسترسی این حساب به '+d.title+' محدود است. مشاهده یا تغییر کارتابل سایر اداره‌ها از این حساب امکان‌پذیر نیست.</div><div class="app-footer"><span>کارتابل '+d.title+'</span><span>نسخه نمایشی و محلی</span></div>';
 }
-function renderAnnouncements(){const a=readStore(ACTION_EVENTS_KEY,[]),late=a.filter(x=>x.severity==='critical').length,early=a.filter(x=>x.eventType==='early').length,started=a.filter(x=>x.eventType==='started').length,done=a.filter(x=>['completed','early'].includes(x.eventType)).length;const rows=a.map(e=>'<article class="event-row '+e.severity+'"><span class="event-symbol">'+(e.severity==='critical'?'!':e.eventType==='early'?'↗':e.eventType==='completed'?'✓':e.eventType==='started'?'▶':'•')+'</span><div class="event-row-main"><div class="event-row-top"><b>'+escapeHTML(e.title)+'</b><span class="event-type '+e.severity+'">'+eventTitle(e.eventType)+'</span></div><p>'+escapeHTML(e.departmentName)+' · ارجاع '+escapeHTML(e.reference)+'</p><small>'+escapeHTML(e.actorName)+(e.note?' · '+escapeHTML(e.note):'')+'</small></div><time>'+faDate(e.at)+'</time></article>').join('');mainView.innerHTML='<section class="announcements-page"><div class="announcements-heading"><div><span>پایش فعالیت اداره‌های مجری</span><h1>اعلان اقدامات</h1><p>رویدادهای ثبت‌شده روی ارجاع‌ها و موارد مهم زمان‌بندی</p></div><button type="button" id="refreshEvents">به‌روزرسانی</button></div><div class="announcement-metrics"><div><small>کل رویدادها</small><b>'+fa(a.length)+'</b></div><div class="critical"><small>تأخیرها</small><b>'+fa(late)+'</b></div><div class="early"><small>اتمام زودتر از موعد</small><b>'+fa(early)+'</b></div><div><small>شروع اقدام</small><b>'+fa(started)+'</b></div><div><small>اتمام اقدام</small><b>'+fa(done)+'</b></div></div><div class="event-feed-head"><div><h2>جریان تغییرات اداره‌ها</h2><p>جدیدترین رویدادها در ابتدای فهرست قرار می‌گیرند</p></div><select id="eventFilter"><option value="all">همه رویدادها</option><option value="critical">تأخیرها</option><option value="early">اتمام زودهنگام</option><option value="started">شروع‌ها</option><option value="completed">اتمام‌ها</option><option value="progress">به‌روزرسانی‌ها</option></select></div><div class="event-feed">'+(rows||'<div class="event-feed-empty"><b>هنوز رویدادی ثبت نشده است</b><p>با ثبت شروع، پیشرفت، اتمام یا تأخیر یک ارجاع در کارتابل اداره، اعلان آن در این بخش نمایش داده می‌شود.</p></div>')+'</div></section>';document.getElementById('refreshEvents').addEventListener('click',renderAnnouncements);document.getElementById('eventFilter').addEventListener('change',ev=>{const v=ev.target.value;document.querySelectorAll('.event-row').forEach(el=>{const t=el.querySelector('.event-type').textContent;el.hidden=v==='critical'?!el.classList.contains('critical'):v==='early'?!t.includes('زودتر'):v==='started'?!t.includes('شروع'):v==='completed'?!t.includes('اتمام'):v==='progress'?!t.includes('به‌روزرسانی'):false})})}
+function renderAnnouncements(){
+ const all=readStore(ACTION_EVENTS_KEY,[]).slice().sort((x,y)=>new Date(y.at)-new Date(x.at));
+ const late=all.filter(x=>['delayed','delayed-completed'].includes(x.eventType)).length;
+ const early=all.filter(x=>x.eventType==='early').length;
+ const started=all.filter(x=>x.eventType==='started').length;
+ const done=all.filter(x=>['completed','early','delayed-completed'].includes(x.eventType)).length;
+ const depts=Object.entries(departments).map(([id,d])=>'<option value="'+id+'">'+escapeHTML(d.title)+'</option>').join('');
+ const rows=all.map(e=>{
+  const severity=['critical','high','success','info'].includes(e.severity)?e.severity:'normal';
+  const symbol=severity==='critical'?'!':['early','completed'].includes(e.eventType)?'✓':e.eventType==='started'?'▶':'↗';
+  const timing=e.eventType==='delayed'||e.eventType==='delayed-completed'?'late':e.eventType==='early'?'early':'';
+  return '<article class="event-row '+severity+'" data-type="'+escapeHTML(e.eventType)+'" data-department="'+escapeHTML(e.department||'')+'" data-search="'+escapeHTML([e.title,e.reference,e.departmentName,e.actorName,e.note,eventTitle(e.eventType)].join(' ').toLowerCase())+'"><div class="event-row-head"><span class="event-symbol '+severity+'">'+symbol+'</span><div class="event-row-main"><div class="event-row-top"><b>'+escapeHTML(e.title)+'</b><span class="event-type '+severity+'">'+eventTitle(e.eventType)+'</span></div><p class="event-ref-line"><span>شناسه ارجاع: <strong>'+escapeHTML(e.reference)+'</strong></span><span>واحد مجری: <strong>'+escapeHTML(e.departmentName)+'</strong></span></p></div><time class="event-time">'+faDate(e.at)+'</time></div><div class="event-details-grid"><div><small>ثبت‌کننده</small><b>'+escapeHTML(e.actorName||'—')+'</b></div><div><small>موعد برنامه‌ریزی‌شده</small><b>'+ (e.dueDate?escapeHTML(e.dueDate):'تعیین نشده')+'</b></div><div><small>وضعیت زمان‌بندی</small><b class="timing-state '+timing+'">'+(timing==='late'?'دارای تأخیر':timing==='early'?'اتمام زودهنگام':'بدون هشدار')+'</b></div><div><small>نوع رویداد</small><b>'+eventTitle(e.eventType)+'</b></div></div>'+(e.note?'<div class="event-note"><small>شرح گزارش</small><p>'+escapeHTML(e.note)+'</p></div>':'')+'</article>';
+ }).join('');
+ mainView.innerHTML='<section class="announcements-page"><header class="announcements-heading"><div><span class="announcement-kicker">مرکز پایش و پیگیری</span><h1>اعلان اقدامات</h1><p>نمای یکپارچه رویدادهای اجرایی، تغییر وضعیت ارجاع‌ها و هشدارهای زمان‌بندی اداره‌ها</p></div><button type="button" id="refreshEvents">↻ <span>به‌روزرسانی</span></button></header><div class="announcement-metrics"><div><small>مجموع رویدادها</small><b>'+fa(all.length)+'</b><em>تمام گزارش‌های ثبت‌شده</em></div><div class="critical"><small>تأخیر و عبور از موعد</small><b>'+fa(late)+'</b><em>نیازمند بررسی معاونت</em></div><div class="early"><small>اتمام زودتر از موعد</small><b>'+fa(early)+'</b><em>اقدامات زودتر از برنامه</em></div><div><small>شروع اقدامات</small><b>'+fa(started)+'</b><em>آغاز عملیات اجرایی</em></div><div><small>اقدامات خاتمه‌یافته</small><b>'+fa(done)+'</b><em>شامل اتمام با تأخیر</em></div></div><section class="event-feed-section"><div class="event-feed-head"><div><h2>جریان رویدادها</h2><p>رویدادها به ترتیب جدیدترین زمان ثبت مرتب شده‌اند.</p></div><span class="event-result-count" id="eventResultCount">'+fa(all.length)+' رویداد</span></div><div class="event-feed-tools"><input id="eventSearch" type="search" placeholder="جست‌وجو در عنوان، شناسه، اداره یا شرح گزارش…"><select id="eventFilter"><option value="all">همه وضعیت‌ها</option><option value="critical">تأخیرها</option><option value="early">اتمام زودهنگام</option><option value="started">شروع اقدام</option><option value="progress">پیشرفت</option><option value="completed">اتمام اقدام</option></select><select id="eventDepartment"><option value="all">همه اداره‌ها</option>'+depts+'</select></div><div class="event-feed" id="eventFeed">'+(rows||'<div class="event-feed-empty"><b>هنوز رویدادی ثبت نشده است</b><p>با ثبت شروع، پیشرفت، اتمام یا تأخیر یک ارجاع در کارتابل اداره، رویداد آن در این بخش ثبت و قابل پیگیری می‌شود.</p></div>')+'</div><div class="event-no-results" id="eventNoResults" hidden><b>موردی با این فیلترها پیدا نشد</b><p>عبارت جست‌وجو یا محدوده انتخابی را تغییر دهید.</p></div></section></section>';
+ document.getElementById('refreshEvents').addEventListener('click',renderAnnouncements);
+ const search=document.getElementById('eventSearch'),filter=document.getElementById('eventFilter'),department=document.getElementById('eventDepartment');
+ const apply=()=>{const q=search.value.trim().toLocaleLowerCase(),f=filter.value,d=department.value;let count=0;document.querySelectorAll('.event-row').forEach(el=>{const type=el.dataset.type,matchType=f==='all'||(f==='critical'?['delayed','delayed-completed'].includes(type):f==='early'?type==='early':f==='started'?type==='started':f==='progress'?type==='progress':['completed','delayed-completed'].includes(type)),matchDept=d==='all'||el.dataset.department===d,matchText=!q||el.dataset.search.includes(q),show=matchType&&matchDept&&matchText;el.hidden=!show;if(show)count++});document.getElementById('eventResultCount').textContent=fa(count)+' رویداد';document.getElementById('eventNoResults').hidden=count!==0||all.length===0};
+ [search,filter,department].forEach(el=>el.addEventListener(el===search?'input':'change',apply));
+}
 function renderCentral(){
  mainView.innerHTML=head('سطح راهبری و تصمیم','کارتابل اقدام معاونت','مدیریت پرونده مادر، بررسی درخواست‌ها، صدور دستور، ارجاع به اداره‌ها و تصمیم‌گیری نهایی','دسترسی کامل')+'<div class="welcome-strip"><div><b>مالکیت و اختیار تصمیم‌گیری در سطح معاونت باقی می‌ماند</b><p>اداره‌ها مسئول اجرای بخش ارجاع‌شده و ارائه گزارش هستند؛ معاونت تصویر کامل همه ارجاعات و نتایج را در اختیار دارد.</p></div><span class="welcome-mark">۷</span></div>'+metrics([['پرونده‌های مادر','۴۲','اقدامات ثبت‌شده'],['ارجاعات فعال','۳۶','در اداره‌های مجری'],['گزارش‌های تکمیل‌شده','۲۱','بازگشته از اداره‌ها'],['در حال پیگیری','۱۵','ارجاعات باز اداره‌ها']])+'<div class="section-title"><div><h2>چرخه اصلی اقدام</h2><p>چرخه مادر و ارتباط آن با چرخه مستقل هر اداره</p></div></div><section class="workflow-panel"><div class="workflow">'+['دریافت و ثبت درخواست','بررسی و صدور دستور معاون','ارجاع به اداره‌های مرتبط','اجرا و ثبت گزارش اداره‌ها','بررسی و تأیید گزارش','تکمیل بانک‌ها و خاتمه'].map((x,i)=>'<div class="workflow-step"><span>مرحله '+fa(i+1)+'</span><b>'+x+'</b></div>').join('')+'</div><div class="empty-state"><b>هنوز اقدام عملیاتی ثبت نشده است</b><p>پس از تعیین جزئیات فرایند، فرم ثبت اقدام و سازوکار ارجاع به اداره‌ها به این بخش افزوده می‌شود.</p></div></section><div class="app-footer"><span>کارتابل اقدام معاونت</span><span>نسخه نمایشی و محلی</span></div>';
 }
