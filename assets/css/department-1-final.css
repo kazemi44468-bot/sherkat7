@@ -1865,3 +1865,10 @@ body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-bar:nth-child(6n+3
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-bar:nth-child(6n+4) .d1-bonus-bar-track i{background:#e5ad9d}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-bar:nth-child(6n+5) .d1-bonus-bar-track i{background:#e5cb83}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-bar:nth-child(6n) .d1-bonus-bar-track i{background:#8fc5c8}
+
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filters>.ot-filter-field{display:flex;flex:1 0 132px;flex-direction:column;gap:4px;min-width:132px;color:#62736a;font-size:10px;font-weight:700}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filters .ot-filter-caption{color:#718078;font-size:10px;font-weight:700}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filters .ot-multiselect{width:100%;min-width:0}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filters .ot-multiselect-trigger{width:100%;text-align:right;font-size:11px!important}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filters .ot-multiselect-menu{z-index:160;min-width:220px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filters .ot-multiselect-search{width:100%;box-sizing:border-box}
