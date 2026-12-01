@@ -21,8 +21,7 @@ const nav=[
 ]},
 {id:'data-banks',label:'بانک‌های داده معاونت',href:'data-banks-intro.html',icon:'۰۴',children:[
 {id:'data-banks-intro',label:'معرفی بانک‌های داده',href:'data-banks-intro.html',icon:'۰۱'},
-{id:'data-banks-list',label:'فهرست بانک‌های داده',href:'data-banks.html',icon:'۰۲'},
-{id:'comprehensive-actions-bank',label:'بانک جامع اقدامات معاونت',href:'comprehensive-actions-bank.html',icon:'۰۳'}
+{id:'data-banks-list',label:'فهرست بانک‌های داده',href:'data-banks.html',icon:'۰۲'}
 ]},
 {id:'access-center',label:'مرکز جامع دسترسی‌ها',href:'access-center.html',icon:'۰۵',children:[
 {id:'access-center-overview',label:'نمای کلی و چارچوب دسترسی‌ها',href:'access-center.html',icon:'۰۱'},
@@ -44,7 +43,19 @@ const nav=[
 {id:'management-05',label:'اداره پنجم',href:'management-05.html',icon:'۰۵'},
 {id:'management-06',label:'اداره ششم | فاوا و خدمات فنی',href:'management-06.html',icon:'۰۶'},
 {id:'management-07',label:'اداره هفتم | جمع‌آوری و بازیافت پسماند',href:'management-07.html',icon:'۰۷'},
-{id:'management-08',label:'اداره هشتم | بازرسی و تحقیقات محلی',href:'management-08.html',icon:'۰۸'}
+{id:'management-08',label:'اداره هشتم | بازرسی و تحقیقات محلی',href:'management-08.html',icon:'۰۸'},
+{id:'actions-process',label:'اقدامات معاونت',icon:'۰۹',children:[
+{id:'actions-main',label:'کارتابل اقدامات معاونت',href:'../actions/index.html',icon:'۰۱'},
+{id:'actions-plan',label:'طرح فرایند اقدامات معاونت',href:'comprehensive-actions-bank.html',icon:'۰۲'},
+{id:'actions-dept-01',label:'ارجاعات اداره اول',href:'../actions/departments/management-01/index.html',icon:'۰۱'},
+{id:'actions-dept-02',label:'ارجاعات اداره دوم',href:'../actions/departments/management-02/index.html',icon:'۰۲'},
+{id:'actions-dept-03',label:'ارجاعات اداره سوم',href:'../actions/departments/management-03/index.html',icon:'۰۳'},
+{id:'actions-dept-04',label:'ارجاعات اداره چهارم',href:'../actions/departments/management-04/index.html',icon:'۰۴'},
+{id:'actions-dept-05',label:'ارجاعات اداره پنجم',href:'../actions/departments/management-05/index.html',icon:'۰۵'},
+{id:'actions-dept-06',label:'ارجاعات اداره ششم',href:'../actions/departments/management-06/index.html',icon:'۰۶'},
+{id:'actions-dept-07',label:'ارجاعات اداره هفتم',href:'../actions/departments/management-07/index.html',icon:'۰۷'},
+{id:'actions-dept-08',label:'ارجاعات اداره هشتم',href:'../actions/departments/management-08/index.html',icon:'۰۸'}
+]}
 ]}
 ]}
 ];
@@ -52,7 +63,8 @@ const has=x=>x.id===page||(x.children||[]).some(has);
 const render=(items,level=0)=>items.map(x=>{
  const active=x.id===page,child=!!(x.children&&x.children.length),open=child&&(has(x)||x.id==='deputy'||x.id==='managements');
  const tag=level?'sp-subitem':'sp-item';
- const link=x.href?'<a class="'+tag+(active?' active':'')+'" href="'+x.href+'"'+(active?' aria-current="page"':'')+(child?' aria-expanded="'+open+'"':'')+'><span class="sp-icon" aria-hidden="true">'+x.icon+'</span><span class="sp-label">'+x.label+'</span></a>':'<div class="'+tag+' sp-placeholder"'+(child?' aria-expanded="'+open+'"':'')+'><span class="sp-icon" aria-hidden="true">'+x.icon+'</span><span class="sp-label">'+x.label+'</span></div>';
+ const target=x.href&&x.href.charAt(0)!=='#'?(b.dataset.sidebarBase||'')+x.href:x.href;
+ const link=x.href?'<a class="'+tag+(active?' active':'')+'" href="'+target+'"'+(active?' aria-current="page"':'')+(child?' aria-expanded="'+open+'"':'')+'><span class="sp-icon" aria-hidden="true">'+x.icon+'</span><span class="sp-label">'+x.label+'</span></a>':'<div class="'+tag+' sp-placeholder"'+(child?' aria-expanded="'+open+'"':'')+'><span class="sp-icon" aria-hidden="true">'+x.icon+'</span><span class="sp-label">'+x.label+'</span></div>';
  return '<div class="sp-group sp-depth-'+level+(open?' has-active':'')+'"><div class="sp-item-wrap">'+link+'</div>'+(child?'<div class="sp-sub'+(open?' is-open':'')+'">'+render(x.children,level+1)+'</div>':'')+'</div>';
 }).join('');
 const side=d.createElement('aside');side.className='sp-sidebar menu-expanded';side.setAttribute('aria-label','منوی کناری مرکز اشراف و راهبری');
