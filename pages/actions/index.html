@@ -32,11 +32,34 @@
 .mobile-menu{display:none}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.action-side{position:static;height:auto;border-left:0;border-bottom:1px solid var(--line);padding:12px}.side-brand{display:none}.side-caption{padding-bottom:7px}.side-nav{display:flex;overflow:auto;padding-bottom:3px}.side-nav button{width:auto;white-space:nowrap;flex:none}.content{padding:14px}.app-head{padding:0 15px}}
 @media(max-width:600px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.app-head h1{font-size:17px}.app-head p{font-size:10px}.row{flex-direction:column}.login{padding:22px}}
+
+/* Branded entrance with the supplied repeating artwork */
+body{background:#e8eee8 url('../../assets/images/b1.png') repeat!important;background-size:auto!important}
+.access{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;padding:128px 22px 132px!important;background-image:url('../../assets/images/b1.png')!important;background-repeat:repeat!important;background-position:top left!important;background-size:auto!important;overflow:hidden}
+.access:before{content:"";position:absolute;z-index:0;top:0;right:0;left:0;height:92px;background-image:url('../../assets/images/fbac.png');background-repeat:repeat-x;background-position:top center;background-size:auto;box-shadow:0 5px 16px #324c3c12}
+.access:after{content:"";position:absolute;z-index:0;right:0;bottom:0;left:0;height:112px;background-image:url('../../assets/images/back-foo.png');background-repeat:repeat-x;background-position:bottom center;background-size:auto}
+.login{position:relative;z-index:1;width:min(490px,100%);padding:34px 38px 30px;border:1px solid #d6e2d7;border-radius:20px;background:linear-gradient(145deg,#fffefaF5,#f5f8f1F2);box-shadow:0 22px 65px #344c3a24,0 3px 12px #344c3a0d;backdrop-filter:blur(3px)}
+.mark{width:58px;height:58px;margin:0 auto 17px;border-radius:18px 18px 18px 6px;border:1px solid #d7c79e;background:linear-gradient(145deg,#f8edcf,#e0eee4);color:#557d6b;font-size:26px;box-shadow:inset 0 0 0 4px #ffffff90,0 7px 17px #647f6820}
+.login h1{text-align:center;font-size:25px;letter-spacing:-.4px;color:#365b4b;margin:0 0 7px}
+.login>p{text-align:center;color:#718276;font-size:12px;margin:0 0 23px}
+.field{gap:8px;margin:14px 0}
+.field label{color:#536c5c;font-weight:700}
+.field input{height:45px;border:1px solid #d9e4d9;border-radius:10px;background:#fffefa;padding:0 13px;outline:none;transition:border-color .2s,box-shadow .2s}
+.field input:focus{border-color:#9bb9a0;box-shadow:0 0 0 3px #dceade}
+.btn{height:42px;border-radius:10px;border-color:#d6e2d6;background:#f1f5ee;color:#526e59;transition:transform .18s,background .18s,box-shadow .18s}
+.btn:hover{background:#e7f0e6;transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(120deg,#638c75,#78977b);border-color:#638c75;color:#fff;box-shadow:0 6px 15px #638c7530}
+.btn.primary:hover{background:linear-gradient(120deg,#557d67,#6e8f72);box-shadow:0 8px 18px #638c7540}
+.row{margin-top:19px}
+.note{color:#8a8b72;line-height:2;margin-top:13px}
+#message{padding:7px 10px;border-radius:8px;background:#f5f2e7;border:1px solid #eee5cf;color:#8a7952}
+@media(max-width:600px){.access{padding:112px 14px 120px!important}.access:before{height:78px}.access:after{height:95px}.login{padding:27px 21px 24px;border-radius:16px}.login h1{font-size:22px}}
+
 </style>
 </head>
 <body>
 <section class="access" id="access"><div class="login"><div class="mark">۷</div><h1>کارتابل اقدامات</h1><p>سامانه رسیدگی به مأموریت‌های ویژه و اصلی معاونت</p>
-<form id="loginForm"><div class="field"><label for="username">نام کاربری</label><input id="username" autocomplete="username" placeholder="نام کاربری"></div><div class="field"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور"></div><div id="message" class="note">ورود با حساب کاربری هنوز پیکربندی نشده است.</div><div class="row"><button class="btn primary" type="submit">ورود با حساب کاربری</button><button class="btn" type="button" id="temporary">ورود موقت بدون رمز</button></div></form>
+<form id="loginForm"><div class="field"><label for="username">نام کاربری</label><input id="username" autocomplete="username" placeholder="نام کاربری"></div><div class="field"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور"></div><div id="message" class="note">ورود با حساب کاربری هنوز پیکربندی نشده است.</div><div class="row"><button class="btn primary" type="submit">ورود به کارتابل اقدامات</button><button class="btn" type="button" id="temporary">ورود موقت بدون رمز</button></div></form>
 <div class="note">ورود موقت برای بررسی و ادامه طراحی فعال است و احراز هویت امن یا کنترل دسترسی واقعی محسوب نمی‌شود.</div></div></section>
 <section class="app" id="app">
 <header class="app-head"><div><h1>کارتابل اقدامات</h1><p>رسیدگی یکپارچه به مأموریت‌های ویژه و اصلی معاونت</p></div><button class="btn" id="logout">خروج</button></header>
