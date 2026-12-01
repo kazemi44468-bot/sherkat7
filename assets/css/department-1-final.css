@@ -1779,18 +1779,18 @@ body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-tabs a.active{back
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-mode{display:flex;gap:7px;margin:12px 0}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-mode button{border:1px solid #e0e9e3;border-radius:7px;padding:8px 16px;background:#fff;color:#607269;font:inherit;font-size:12px;cursor:pointer}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-mode button.active{background:#eaf4ef;border-color:#cfe2d7;color:#28634d}
-body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-panel,.d1-bonus-report-grid .d1-bonus-panel{padding:16px;border:1px solid #e5ece7;border-radius:11px;background:#fff}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-panel,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-report-grid .d1-bonus-panel{padding:16px;border:1px solid #e5ece7;border-radius:11px;background:#fff}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form label,.d1-bonus-filter{display:flex;flex-direction:column;gap:6px;min-width:0;color:#62736a;font-size:11px;font-weight:700}
-body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form input,.d1-bonus-form select,.d1-bonus-form textarea,.d1-bonus-filter input,.d1-bonus-filter select,.d1-bonus-table input{width:100%;min-width:0;min-height:36px;padding:7px 9px;border:1px solid #dfe8e2;border-radius:7px;background:#fff;color:#344a3d;font:inherit;font-size:12px;box-sizing:border-box}
-body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form input:focus,.d1-bonus-form select:focus,.d1-bonus-form textarea:focus,.d1-bonus-filter input:focus,.d1-bonus-filter select:focus{outline:2px solid #d8ece2;border-color:#a9cdb8}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form label,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filter{display:flex;flex-direction:column;gap:6px;min-width:0;color:#62736a;font-size:11px;font-weight:700}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form input,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form select,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form textarea,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filter input,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filter select,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-table input{width:100%;min-width:0;min-height:36px;padding:7px 9px;border:1px solid #dfe8e2;border-radius:7px;background:#fff;color:#344a3d;font:inherit;font-size:12px;box-sizing:border-box}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form input:focus,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form select:focus,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form textarea:focus,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filter input:focus,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filter select:focus{outline:2px solid #d8ece2;border-color:#a9cdb8}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form .wide{grid-column:1/-1}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-actions{display:flex;justify-content:flex-start;gap:8px;margin-top:8px}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filters{display:flex;align-items:end;gap:9px;flex-wrap:nowrap;overflow-x:auto;padding:10px;margin:12px 0;border:1px solid #e7ede8;border-radius:9px;background:#fafcfb}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filter{flex:1 0 145px}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-metric{padding:13px;border:1px solid #e5ece7;border-radius:9px;background:#fff;min-width:0}
-body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-metric small,.d1-bonus-metric span{display:block;color:#809087;font-size:10px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-metric small,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-metric span{display:block;color:#809087;font-size:10px}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-metric b{display:block;margin:6px 0;color:#385b49;font-size:19px;font-weight:800;overflow-wrap:anywhere}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-table-wrap{overflow:auto;margin:14px 0;border:1px solid #e6ece8;border-radius:10px;background:#fff}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-table{width:100%;border-collapse:collapse;min-width:850px;font-size:11px}
@@ -1803,7 +1803,7 @@ body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-pill.low{backgroun
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-pill.mid{background:#fff6e3;color:#98742d}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-pill.high{background:#e8f6f2;color:#347e70}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-report-grid h3,.d1-bonus-table-wrap h3{margin:0;padding:13px 14px 0;color:#52675b;font-size:12px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-report-grid h3,body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-table-wrap h3{margin:0;padding:13px 14px 0;color:#52675b;font-size:12px}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-bars{display:flex;align-items:stretch;gap:12px;min-height:190px;padding:18px 14px 10px;overflow-x:auto}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-bar{display:flex;flex:1 0 52px;flex-direction:column;align-items:center;justify-content:flex-end;min-width:52px;gap:6px}
 body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-bar-value{color:#62766b;font-size:10px;font-weight:700}
