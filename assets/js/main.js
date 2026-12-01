@@ -109,13 +109,13 @@ const inPages=location.pathname.includes('/pages/');
  const pageMeta=path=>{const raw=normalizePagePath(path),exact=pageCatalog.find(p=>p.kind==="static"&&normalizePagePath(p.path)===raw);if(exact)return exact;const base=raw.split("/").pop();return pageCatalog.find(p=>p.kind==="static"&&String(p.path||"").split("/").pop()===base&&(String(p.path||"").startsWith("pages/")||!inPages));};
  const registeredPageHref=p=>{const path=String(p.path||"");return inPages?(path.startsWith("pages/")?path.slice(6):"../"+path):inLocalData?"../"+path:path;};
  const nav=document.querySelector('.ops-nav');
- const executivePortalFiles=["calendar.html","notifications-center.html","employee-economic-center.html","staff-coop-store.html","retiree-center.html"];
+ const executivePortalFiles=["calendar.html","notifications-center.html","employee-economic-center.html","staff-coop-store.html","retiree-center.html","information-portal.html"];
  /* داخل سامانه، نشان و پیوندهای خانه باید به نمای اصلی سامانه برگردند، نه درگاه معرفی. */
  document.querySelectorAll('a[href="../index.html"],a[href="index.html"]').forEach(link=>{link.href=home;});
  /* Enforce mobile header-menu removal in the primary navigation controller. */
  if(nav){
   const mobileNavQuery=window.matchMedia('(max-width: 900px)');
-  const keepHeaderNav=body.classList.contains("dept-shell-page")||body.classList.contains("deputy-structure-page")||["calendar.html","notifications-center.html","employee-economic-center.html","staff-coop-store.html","retiree-center.html"].includes(location.pathname.split("/").pop());
+  const keepHeaderNav=body.classList.contains("dept-shell-page")||body.classList.contains("deputy-structure-page")||["calendar.html","notifications-center.html","employee-economic-center.html","staff-coop-store.html","retiree-center.html","information-portal.html"].includes(location.pathname.split("/").pop());
   const syncHeaderNav=()=>{
    if(mobileNavQuery.matches&&!keepHeaderNav){
     nav.style.setProperty('display','none','important');
@@ -134,7 +134,6 @@ const inPages=location.pathname.includes('/pages/');
  if(nav&&inPages&&executivePortalFiles.includes(location.pathname.split("/").pop())){
   const currentFile=location.pathname.split("/").pop();
   const link=(href,label,file)=>'<a href="'+href+'"'+(currentFile===file?' class="active" aria-current="page"':'')+'>'+label+'</a>';
-  nav.classList.add("deputy-executive-nav");
   nav.setAttribute("aria-label","ناوبری مدیریتی معاون");
   nav.innerHTML=
    link("../index.html","معاونت","index.html")+
@@ -152,6 +151,7 @@ const inPages=location.pathname.includes('/pages/');
    link("deputy-office.html","دفتر معاون","deputy-office.html")+
    '</div></details>'+
    link("command-center/index.html","راهبردی","index.html");
+  nav.querySelectorAll(".nav-dropdown").forEach(menu=>{if(menu.querySelector('a[href$="'+currentFile+'"]'))menu.querySelector("summary").classList.add("active")});
  }else if(nav&&!preserveStructureNav){
   nav.innerHTML='<details class="nav-dropdown"><summary>ادارات کل</summary><div class="nav-menu">'+
    ['اداره یکم · اداری و پشتیبانی','اداره دوم · تحقیق و توسعه','اداره سوم · پارکبان و معبربانان','اداره چهارم · تأسیسات فنی و امور نگهداری','اداره پنجم','اداره ششم · فاوا و خدمات فنی','اداره هفتم · جمع‌آوری و بازیافت پسماند','اداره هشتم · بازرسی و تحقیقات محلی'].map((n,i)=>'<a href="'+urls.departments[i]+'">'+n+'</a>').join('')+
