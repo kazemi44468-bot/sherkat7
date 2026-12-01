@@ -21,7 +21,8 @@ const nav=[
 ]},
 {id:'data-banks',label:'بانک‌های داده معاونت',href:'data-banks-intro.html',icon:'۰۴',children:[
 {id:'data-banks-intro',label:'معرفی بانک‌های داده',href:'data-banks-intro.html',icon:'۰۱'},
-{id:'data-banks-list',label:'فهرست بانک‌های داده',href:'data-banks.html',icon:'۰۲'}
+{id:'data-banks-list',label:'فهرست بانک‌های داده',href:'data-banks.html',icon:'۰۲'},
+{id:'comprehensive-actions-bank',label:'طرح اقدامات معاونت',href:'comprehensive-actions-bank.html',icon:'۰۳'}
 ]},
 {id:'access-center',label:'مرکز جامع دسترسی‌ها',href:'access-center.html',icon:'۰۵',children:[
 {id:'access-center-overview',label:'نمای کلی و چارچوب دسترسی‌ها',href:'access-center.html',icon:'۰۱'},
@@ -47,7 +48,7 @@ const nav=[
 ]}
 ]}
 ];
-if(page==='deputy-command'){const deputy=nav.find(x=>x.id==='deputy');const managements=deputy&&deputy.children.find(x=>x.id==='managements');if(managements)managements.children.push({id:'actions-process',label:'کارتابل اقدامات',href:'../actions/index.html',icon:'۰۹'});}
+if(page==='deputy-command'){const deputy=nav.find(x=>x.id==='deputy');const managements=deputy&&deputy.children.find(x=>x.id==='managements');if(managements)managements.children.push({id:'actions-process',label:'کارتابل معاونت',href:'../actions/index.html?utm_source=chatgpt.com',icon:'۰۹'});}
 const has=x=>x.id===page||(x.children||[]).some(has);
 const render=(items,level=0)=>items.map(x=>{
  const active=x.id===page,child=!!(x.children&&x.children.length),open=child&&(has(x)||x.id==='deputy'||x.id==='managements');
