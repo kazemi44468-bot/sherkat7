@@ -1,0 +1,24 @@
+/* معاونت: دسترسی مدیریتی یکسان در صفحات مقصد منوی مدیریت */
+body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav{
+ display:flex!important;visibility:visible!important;align-items:center!important;justify-content:center!important;gap:5px!important;flex-wrap:wrap!important;min-width:0!important;margin:0 auto!important;padding:0!important;background:transparent!important
+}
+body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>a,
+body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>details>summary{
+ display:flex!important;align-items:center!important;justify-content:center!important;min-height:34px!important;padding:6px 11px!important;border:1px solid #e4e9e9!important;border-radius:8px!important;background:#fff!important;color:#526b78!important;font:700 10.5px Vazirmatn,Tahoma,sans-serif!important;text-decoration:none!important;white-space:nowrap!important;cursor:pointer!important;list-style:none!important
+}
+body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>details>summary::-webkit-details-marker{display:none}
+body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>a:hover,
+body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>details[open]>summary,
+body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>a.active{background:#edf4f6!important;border-color:#cfdee3!important;color:#315b70!important}
+body.ops-page nav.deputy-executive-nav .nav-menu{position:absolute;z-index:1600;top:calc(100% + 4px);right:0;display:grid;min-width:220px;max-height:min(65vh,460px);overflow:auto;gap:2px;padding:6px;border:1px solid #e1e8e9;border-radius:10px;background:#fff;box-shadow:0 12px 28px rgba(37,60,70,.13)}
+body.ops-page nav.deputy-executive-nav .nav-menu a{display:block;padding:8px 10px;border-radius:7px;color:#526a76;font-size:10px;text-decoration:none;white-space:nowrap}
+body.ops-page nav.deputy-executive-nav .nav-menu a:hover,
+body.ops-page nav.deputy-executive-nav .nav-menu a.active{background:#edf4f6;color:#315b70}
+body.ops-page nav.deputy-executive-nav details{position:relative}
+@media(max-width:900px){
+ body.ops-page header.ops-header .ops-header-inner{flex-wrap:wrap;gap:7px;padding-block:8px}
+ body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav{order:3;flex:1 0 100%;width:100%;justify-content:flex-start!important;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:visible;scrollbar-width:thin;padding:2px 0 5px!important}
+ body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>a,
+ body.ops-page header.ops-header .ops-header-inner nav.deputy-executive-nav>details>summary{flex:0 0 auto;padding:6px 9px!important}
+ body.ops-page nav.deputy-executive-nav .nav-menu{position:fixed;top:76px;right:12px;left:auto;max-width:calc(100vw - 24px);max-height:calc(100vh - 100px)}
+}
