@@ -1126,3 +1126,9 @@ body.ops-page.dept-unified-shell .dept-local-page-nav .nav-menu{z-index:1400}
  body.ops-page.dept-unified-shell header.ops-header .ops-header-inner>.dept-profile-trigger{margin-inline-start:auto!important}
  body.ops-page.dept-unified-shell .dept-local-page-nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:visible;scrollbar-width:thin}
 }
+
+
+body.ops-page.dept-unified-shell .dept-local-page-nav>details{position:relative}
+body.ops-page.dept-unified-shell .dept-local-page-nav>details>.nav-menu{position:absolute;top:calc(100% + 3px);right:0;min-width:205px;max-height:60vh;overflow:auto;display:grid;gap:2px;padding:6px;border:1px solid #e3e9e1;border-radius:9px;background:#fff;box-shadow:0 12px 26px rgba(40,56,42,.12)}
+body.ops-page.dept-unified-shell .dept-local-page-nav>details>.nav-menu a{display:block;padding:7px 9px;border-radius:6px;color:#586b5c;font-size:10px;text-decoration:none;white-space:nowrap}
+body.ops-page.dept-unified-shell .dept-local-page-nav>details>.nav-menu a:hover{background:#edf5ee;color:#31533a}
