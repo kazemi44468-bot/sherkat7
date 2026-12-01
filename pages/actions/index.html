@@ -9,7 +9,6 @@
 <link rel="icon" href="../../files/icons/favicon.ico">
 <link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=pdf-preserve-a4-20261201-1">
 <style>
-
 :root{--ink:#243b3c;--muted:#758587;--line:#e4e9e5;--paper:#fff;--canvas:#f3f5f1;--teal:#315e5a;--teal2:#47766e;--gold:#b3935d;--gold-soft:#f5f0e5;--red:#a65d50;--shadow:0 18px 55px rgba(32,55,49,.09)}
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--canvas)}
@@ -80,7 +79,7 @@ a{color:inherit;text-decoration:none}
 .side-link.active .side-icon{border-color:#d8e5d8;color:#527761;background:#fff}
 .side-foot{margin-top:24px;padding:12px 10px;border-top:1px solid #edf0eb;color:#9aa59f;font-size:9px;line-height:2}
 .main-content{min-width:0;padding:25px 28px 36px}
-.content-wrap{width:100%;max-width:none;margin:0}
+.content-wrap{width:min(1220px,100%);margin:0 auto}
 .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:19px}
 .page-head small{color:#a48b5e;font-size:9px;font-weight:700}
 .page-head h1{margin:5px 0 3px;color:#304b49;font-size:22px}
@@ -178,7 +177,8 @@ a{color:inherit;text-decoration:none}
 
 
 /* Dashboard redesign inspired by the supplied DeepSeek layout; login remains untouched */
-.app-shell .content-wrap.overview-canvas{width:100%;max-width:none}
+.app-shell .main-content{background:#f3f6fc}
+.app-shell .content-wrap.overview-canvas{width:100%;max-width:1440px}
 .org-dashboard{width:100%;min-height:calc(100vh - 132px);padding:30px 32px 24px;border:1px solid #e8edf4;border-radius:28px;background:#fff;box-shadow:0 12px 38px rgba(32,65,99,.055);color:#1e293b}
 .org-dashboard-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
 .org-eyebrow{display:block;color:#9a8051;font-size:11px;font-weight:700;letter-spacing:.1px}
@@ -259,6 +259,7 @@ a{color:inherit;text-decoration:none}
 
 
 /* Navigation system: grouped, collapsible, accessible; isolated from login screen */
+.app-shell .app-layout{grid-template-columns:276px minmax(0,1fr);transition:grid-template-columns .22s ease}
 .app-shell .sidebar{z-index:31;padding:18px 13px 16px;box-shadow:-5px 0 22px rgba(34,70,102,.025);transition:width .22s ease,transform .22s ease}
 .app-shell .side-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px 15px}
 .app-shell .side-heading>div{min-width:0}
@@ -294,6 +295,7 @@ a{color:inherit;text-decoration:none}
 .app-shell .sidebar-toggle span{width:15px;height:1.5px;border-radius:2px;background:#638198}
 .app-shell .sidebar-toggle:hover{border-color:#bcd2e2;background:#f5f9fc}
 .app-shell .sidebar-backdrop{display:none}
+.app-shell.sidebar-collapsed .app-layout{grid-template-columns:82px minmax(0,1fr)}
 .app-shell.sidebar-collapsed .sidebar{padding-right:10px;padding-left:10px}
 .app-shell.sidebar-collapsed .side-heading{justify-content:center;padding:7px 0 13px}
 .app-shell.sidebar-collapsed .side-heading>div,.app-shell.sidebar-collapsed .side-label,.app-shell.sidebar-collapsed .side-link-label,.app-shell.sidebar-collapsed .side-chevron,.app-shell.sidebar-collapsed .side-subnav,.app-shell.sidebar-collapsed .side-foot>span:last-child{display:none}
@@ -302,6 +304,7 @@ a{color:inherit;text-decoration:none}
 .app-shell.sidebar-collapsed .side-icon{margin:0}
 .app-shell.sidebar-collapsed .side-foot{justify-content:center;padding:15px 0 4px}
 @media(max-width:760px){
+ .app-shell .app-layout{display:block}
  .app-shell .sidebar{position:fixed;top:62px;right:0;bottom:0;width:min(310px,86vw);height:auto;max-height:calc(100vh - 62px);padding:16px 13px;transform:translateX(105%);box-shadow:-12px 0 32px rgba(30,60,88,.13);z-index:42}
  .app-shell.sidebar-open .sidebar{transform:translateX(0)}
  .app-shell .sidebar-backdrop{position:fixed;inset:62px 0 0;background:rgba(31,53,72,.25);z-index:41}
@@ -312,6 +315,7 @@ a{color:inherit;text-decoration:none}
  .app-shell .side-nav{display:grid;overflow:visible}
  .app-shell .side-link{width:100%;min-height:44px;white-space:normal}
  .app-shell .side-icon{width:31px;height:31px}
+ .app-shell.sidebar-collapsed .app-layout{grid-template-columns:1fr}
  .app-shell.sidebar-collapsed .sidebar{width:min(310px,86vw)}
  .app-shell.sidebar-collapsed .side-heading>div,.app-shell.sidebar-collapsed .side-label,.app-shell.sidebar-collapsed .side-link-label,.app-shell.sidebar-collapsed .side-chevron,.app-shell.sidebar-collapsed .side-foot>span:last-child{display:block}
  .app-shell.sidebar-collapsed .side-subnav{display:grid}
@@ -321,7 +325,9 @@ a{color:inherit;text-decoration:none}
 
 
 /* Headerless workbench, profile and internal messenger */
+.app-shell .app-layout{grid-template-columns:276px minmax(0,1fr);min-height:100vh}
 .app-shell .sidebar{top:0;height:100vh;padding:18px 13px 15px}
+.app-shell .main-content{padding:30px 32px 42px}
 .app-shell .side-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px 17px}
 .app-shell .side-brand{display:flex;align-items:center;gap:10px;min-width:0}
 .app-shell .side-brand-mark{width:37px;height:37px;display:grid;place-items:center;flex:none;border:1px solid #dfe9e2;border-radius:11px;background:#f3f7f3;color:#426c5b;font-size:17px;font-weight:800}
@@ -337,6 +343,7 @@ a{color:inherit;text-decoration:none}
 .app-shell .side-logout{width:100%;margin-top:10px;padding:8px;border:1px solid #e8ece8;border-radius:8px;background:#fff;color:#7a8981;font-size:9px;text-align:center}
 .app-shell .side-logout:hover{border-color:#d8e2d9;background:#f8faf8;color:#49695a}
 .app-shell .side-nav{min-height:120px}
+.app-shell.sidebar-collapsed .app-layout{grid-template-columns:82px minmax(0,1fr)}
 .app-shell.sidebar-collapsed .side-brand span:last-child,.app-shell.sidebar-collapsed .side-user span:last-child,.app-shell.sidebar-collapsed .side-logout{display:none}
 .app-shell.sidebar-collapsed .side-heading{justify-content:center;padding-inline:0}
 .app-shell.sidebar-collapsed .side-user{justify-content:center}
@@ -417,10 +424,13 @@ a{color:inherit;text-decoration:none}
 .app-shell .chat-attach input{display:none}
 @media(max-width:900px){.app-shell .profile-columns{grid-template-columns:1fr}.app-shell .chat-shell{grid-template-columns:210px minmax(0,1fr)}}
 @media(max-width:760px){
+ .app-shell .app-layout{display:block}
  .app-shell .sidebar{position:fixed;top:0;right:0;bottom:0;width:min(310px,86vw);height:100vh;max-height:100vh;transform:translateX(105%);z-index:42}
  .app-shell.sidebar-open .sidebar{transform:translateX(0)}
  .app-shell .sidebar-backdrop{position:fixed;inset:0;background:rgba(31,53,72,.25);z-index:41}
  .app-shell.sidebar-open .sidebar-backdrop{display:block}
+ .app-shell .main-content{padding:17px 13px 28px}
+ .app-shell.sidebar-collapsed .app-layout{grid-template-columns:1fr}
  .app-shell.sidebar-collapsed .sidebar{width:min(310px,86vw)}
  .app-shell.sidebar-collapsed .side-brand span:last-child,.app-shell.sidebar-collapsed .side-user span:last-child,.app-shell.sidebar-collapsed .side-logout{display:block}
  .app-shell.sidebar-collapsed .side-foot{padding:14px 5px 3px}
@@ -437,129 +447,145 @@ a{color:inherit;text-decoration:none}
 
 
 
-
-
-/* منوی کارتابل: انتقال ساختار و رفتار منوی پورتال اداره اول */
-.login-art .intro-flag{width:64px;height:42px;object-fit:cover;display:block;border:1px solid rgba(255,255,255,.55);border-radius:8px;box-shadow:0 5px 16px rgba(0,0,0,.13);padding:0;background:#fff}
+/* Floating command-center sidebar and compact identity/notification controls */
+.app-shell{position:relative;min-height:100vh;background:#f3f5f2}
 .app-shell .app-layout{display:block;min-height:100vh}
-.app-shell .sp-sidebar{
- position:fixed;z-index:2147482000;right:14px;top:94px;bottom:14px;transform:none;
- width:54px;height:auto;min-height:0;max-height:none;overflow:hidden;
- display:flex;flex-direction:column;align-items:stretch;padding:8px 6px;
- background:rgba(255,255,255,.98);border:1px solid #dce7ed;border-radius:21px;
- box-shadow:0 14px 38px rgba(31,65,82,.13);
- transition:width .24s ease,padding .24s ease,transform .24s ease;
-}
-.app-shell .sp-sidebar.menu-expanded{width:238px;padding:9px}
-.app-shell .sp-toggle{
- position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;
- width:38px;height:36px;margin:0 auto 7px;padding:8px;
- border:1px solid #e1e9ed;border-radius:9px;background:#fff;cursor:pointer;flex:none;
-}
-.app-shell .sp-toggle span{display:block;width:100%;height:1.5px;border-radius:2px;background:#668391;transition:transform .2s,opacity .2s}
-.app-shell .sp-sidebar.menu-expanded .sp-toggle span:first-child{transform:translateY(5.5px) rotate(45deg)}
-.app-shell .sp-sidebar.menu-expanded .sp-toggle span:nth-child(2){opacity:0}
-.app-shell .sp-sidebar.menu-expanded .sp-toggle span:last-child{transform:translateY(-5.5px) rotate(-45deg)}
-.app-shell .sp-brand{
- width:100%;min-height:43px;display:flex;align-items:center;justify-content:center;gap:9px;
- padding:4px 2px 10px;margin:0 0 7px;border-bottom:1px solid #e7eef1;overflow:hidden;
-}
-.app-shell .sp-logo{flex:0 0 28px;width:28px;height:28px;object-fit:contain;padding:2px;border-radius:8px;background:#f4f8f8;border:1px solid #e1e9ed}
-.app-shell .sp-brand-text{display:none;min-width:0;text-align:right}
-.app-shell .sp-sidebar.menu-expanded .sp-brand{justify-content:flex-start;padding:4px 5px 11px}
-.app-shell .sp-sidebar.menu-expanded .sp-brand-text{display:block}
-.app-shell .sp-brand-text strong{display:block;color:#35576a;font-size:11px;line-height:1.7}
-.app-shell .sp-brand-text small{display:block;color:#8296a0;font-size:9px}
-.app-shell .sp-brand-purpose{display:none;max-width:168px;margin-top:5px;padding:2px 8px 2px 0;border-right:2px solid #c5a36d;color:#7a6a50;font-size:9px;line-height:1.8}
-.app-shell .sp-sidebar.menu-expanded .sp-brand-purpose{display:block}
-.app-shell .sp-nav{display:flex;flex:1 1 auto;flex-direction:column;gap:3px;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;padding:2px 0 8px}
-.app-shell .sp-group{position:relative;width:100%;flex:0 0 auto;margin:0}
-.app-shell .sp-item,.app-shell .sp-subitem{
- position:relative;display:flex;align-items:center;justify-content:center;gap:9px;
- width:42px;min-height:40px;height:auto;margin:0 auto;padding:0 8px;overflow:hidden;
- border:0;border-radius:12px;background:transparent;color:#486777;
- font-size:11px;font-weight:600;white-space:nowrap;text-decoration:none;cursor:pointer;
-}
-.app-shell .sp-sidebar.menu-expanded .sp-item{width:100%;min-height:40px;margin:0;justify-content:flex-start;padding:0 9px}
-.app-shell .sp-icon{flex:0 0 24px;width:24px;height:24px;display:grid;place-items:center;border-radius:8px;background:#edf5f7;color:#43859b;font-size:11px}
-.app-shell .sp-label{display:none;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:right;line-height:1.7}
-.app-shell .sp-sidebar.menu-expanded .sp-label{display:block;flex:1}
-.app-shell .sp-item.active,.app-shell .sp-subitem.active,
-.app-shell .sp-item:hover,.app-shell .sp-group.has-active>.sp-item,
-.app-shell .sp-group-toggle[aria-expanded="true"]{background:#eaf4f7;color:#216e89}
-.app-shell .sp-arrow{display:none;color:#7294a1;font-size:12px}
-.app-shell .sp-sidebar.menu-expanded .sp-arrow{display:block}
-.app-shell .sp-sub{display:none;max-height:0;overflow:hidden;opacity:0;visibility:hidden}
-.app-shell .sp-sub.is-open{display:block;max-height:520px;overflow-y:auto;opacity:1;visibility:visible;padding:3px 0 6px}
-.app-shell .sp-subitem{display:flex;align-items:center;justify-content:flex-start;width:calc(100% - 14px);min-height:0;margin:2px 0 2px 14px;padding:7px 11px;border-right:2px solid #d7e7ed;border-radius:0 8px 8px 0;color:#607d8c;font-size:10px;line-height:1.8;text-align:right}
-.app-shell .sp-sidebar.menu-expanded .sp-subitem{width:calc(100% - 14px);margin:2px 0 2px 14px}.app-shell .sp-subitem .sp-icon{display:none}.app-shell .sp-subitem .sp-label{display:block;flex:1}
-.app-shell .sp-subitem:hover,.app-shell .sp-subitem.active{background:#eaf5f8;color:#216e89;border-right-color:#4296b0;font-weight:700}
-.app-shell .sp-sidebar:not(.menu-expanded) .sp-group>.sp-sub.is-open{
- position:absolute;right:49px;top:0;width:210px;max-height:65vh;padding:7px;
- background:#fff;border:1px solid #dce7ed;border-radius:13px;
- box-shadow:0 12px 30px rgba(31,65,82,.14);overflow-y:auto;z-index:4;
-}
-.app-shell .sp-sidebar:not(.menu-expanded) .sp-group:hover>.sp-sub:not(.is-open),
-.app-shell .sp-sidebar:not(.menu-expanded) .sp-group:focus-within>.sp-sub:not(.is-open){
- display:block;position:absolute;right:49px;top:0;width:210px;max-height:65vh;
- padding:7px;background:#fff;border:1px solid #dce7ed;border-radius:13px;
- box-shadow:0 12px 30px rgba(31,65,82,.14);opacity:1;visibility:visible;overflow:auto;z-index:4;
-}
-.app-shell .sp-side-note{display:none}
-.app-shell .sp-sidebar.menu-expanded .sp-side-note{
- display:block;flex:0 0 auto;margin:8px 2px 2px;padding:10px 11px;
- border:1px solid #e1e9ed;border-radius:10px;background:#f7fafb;color:#718895;
- font-size:9px;line-height:1.9;
-}
-.app-shell .sp-sidebar.menu-expanded .sp-side-note b{display:block;margin-bottom:2px;color:#426879;font-size:10px}
-.app-shell .sp-user-foot{display:none}
-.app-shell .main-content{min-width:0;margin:0;padding:78px 0 42px 28px}
-
-.app-shell .sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(30,48,57,.38);z-index:2147481900}
+.app-shell .main-content{min-width:0;margin:0;padding:78px 86px 42px 28px;transition:padding-right .28s ease}
+.app-shell.menu-body-expanded .main-content{padding-right:264px}
+.app-shell .content-wrap{width:min(1260px,100%);margin:0 auto}
+.app-shell .sp-sidebar{position:fixed;z-index:55;right:14px;top:50%;transform:translateY(-50%);width:54px;height:auto;max-height:calc(100vh - 36px);min-height:300px;overflow:visible;background:rgba(255,253,249,.97);border:1px solid rgba(29,41,40,.1);border-radius:24px;box-shadow:0 14px 38px rgba(51,48,39,.10);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;flex-direction:column;align-items:center;padding:8px 0;transition:width .28s ease,padding .28s ease}
+.app-shell .sp-sidebar.menu-expanded{width:238px;padding:9px 8px;align-items:stretch}
+.app-shell .sp-toggle{border:0;background:transparent;width:36px;height:36px;border-radius:50%;cursor:pointer;display:grid;place-content:center;gap:4px;padding:0;flex:0 0 36px;align-self:center}
+.app-shell .sp-toggle span{width:16px;height:1.5px;background:#1d2928;display:block;transition:.25s ease}
+.app-shell .sp-sidebar.menu-expanded .sp-toggle span:nth-child(1){transform:translateY(5px) rotate(45deg)}.app-shell .sp-sidebar.menu-expanded .sp-toggle span:nth-child(2){opacity:0}.app-shell .sp-sidebar.menu-expanded .sp-toggle span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.app-shell .sp-brand{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;margin:7px 0 10px;direction:rtl;overflow:hidden}
+.app-shell .sp-logo{width:36px;height:36px;object-fit:contain;flex:0 0 36px;padding:4px;border-radius:10px;background:#f4eee2;border:1px solid #e8dcc6}
+.app-shell .sp-brand-text{display:none;min-width:0;text-align:right;direction:rtl;line-height:1.35;white-space:normal}
+.app-shell .sp-brand-text strong{display:block;font-size:13px;font-weight:700;color:#1d2928}.app-shell .sp-brand-text small{display:block;font-size:9px;font-weight:500;color:#7b8582;margin-top:3px}
+.app-shell .sp-brand-purpose{display:none;font-size:9px;line-height:1.8;color:#7a6a50;margin-top:5px;max-width:168px}
+.app-shell .sp-sidebar.menu-expanded .sp-brand{justify-content:flex-start;padding:5px 6px 12px;border-bottom:1px solid rgba(29,41,40,.1)}
+.app-shell .sp-sidebar.menu-expanded .sp-brand-text,.app-shell .sp-sidebar.menu-expanded .sp-brand-purpose{display:block}
+.app-shell .sp-nav{width:100%;display:flex;flex-direction:column;gap:3px;align-items:center;overflow-y:hidden;overflow-x:hidden;padding:2px 0 8px;scrollbar-width:none;flex:1}
+.app-shell .sp-sidebar.menu-expanded .sp-nav{align-items:stretch;overflow-y:auto}
+.app-shell .sp-group{width:100%;position:relative;overflow:visible}
+.app-shell .sp-item,.app-shell .sp-subitem{position:relative;width:42px;height:36px;margin:0 auto;border:0;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#1d2928;direction:rtl;transition:background .2s ease,color .2s ease,transform .2s ease;flex:0 0 auto;overflow:hidden;background:transparent;cursor:pointer;font:inherit}
+.app-shell .sp-icon{font-size:10px;font-weight:600;line-height:1;color:#8b9491;flex:0 0 auto;white-space:nowrap}
+.app-shell .sp-label{display:none;font-size:11px;font-weight:500;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-shell .sp-item.active,.app-shell .sp-subitem.active{background:#edf3ef;color:#176b67}.app-shell .sp-item.active .sp-icon,.app-shell .sp-subitem.active .sp-icon{color:#176b67;font-weight:700}
+.app-shell .sp-item:hover,.app-shell .sp-subitem:hover{background:#f0f4f1}
+.app-shell .sp-sidebar:not(.menu-expanded) .sp-item:hover{transform:translateX(-1px)}
+.app-shell .sp-sidebar:not(.menu-expanded) .sp-label{display:none}
+.app-shell .sp-sidebar.menu-expanded .sp-item{width:auto;height:36px;margin:0;justify-content:flex-start;padding:0 11px;border-radius:13px;overflow:hidden;flex:1}
+.app-shell .sp-sidebar.menu-expanded .sp-item .sp-icon{width:26px;text-align:center}
+.app-shell .sp-sidebar.menu-expanded .sp-item .sp-label{display:block;flex:1;text-align:right}
+.app-shell .sp-sub{display:none;max-height:0;overflow:hidden;opacity:0;padding:0;visibility:hidden;transition:max-height .3s ease,opacity .2s ease}
+.app-shell .sp-sidebar.menu-expanded .sp-sub{display:block}
+.app-shell .sp-sidebar.menu-expanded .sp-sub.is-open{max-height:60vh;overflow-y:auto;opacity:1;padding:3px 0 4px;visibility:visible}
+.app-shell .sp-sidebar.menu-expanded .sp-subitem{width:calc(100% - 12px);height:33px;margin:0 0 0 13px;justify-content:flex-start;padding:0 10px;border-radius:11px;border-right:1px solid rgba(23,107,103,.18);gap:8px;overflow:hidden}
+.app-shell .sp-sidebar.menu-expanded .sp-subitem .sp-icon{width:27px;text-align:center;color:#9a8767}
+.app-shell .sp-sidebar.menu-expanded .sp-subitem .sp-label{display:block}
+.app-shell .sp-sidebar.menu-expanded .sp-subitem.active{border-right-color:#176b67}
+.app-shell .sp-sidebar:not(.menu-expanded) .sp-group>.sp-sub{position:absolute;right:51px;top:0;width:174px;padding:7px;background:rgba(255,253,249,.97);border:1px solid rgba(29,41,40,.1);border-radius:16px;box-shadow:0 14px 38px rgba(51,48,39,.10);opacity:0;visibility:hidden;pointer-events:none;transform:translateX(7px);transition:opacity .18s ease,transform .18s ease,visibility .18s ease;z-index:8;display:block;max-height:none}
+.app-shell .sp-sidebar:not(.menu-expanded) .sp-group:hover>.sp-sub,.app-shell .sp-sidebar:not(.menu-expanded) .sp-group:focus-within>.sp-sub{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.app-shell .sp-sidebar:not(.menu-expanded) .sp-subitem{width:100%;height:34px;margin:0;justify-content:flex-start;padding:0 9px;border-radius:11px;overflow:hidden}
+.app-shell .sp-sidebar:not(.menu-expanded) .sp-subitem .sp-label{display:block}
+.app-shell .sp-count{min-width:17px;height:17px;padding:0 4px;display:grid;place-items:center;border-radius:10px;background:#b94e4b;color:#fff;font-size:8px;font-style:normal}
+.app-shell .sp-sidebar:not(.menu-expanded) .sp-count{position:absolute;top:0;right:0}
+.app-shell .sp-sidebar.menu-expanded .sp-arrow{margin-right:auto;color:#99a39d;font-size:12px}
+.app-shell .sp-side-note{margin-top:auto;padding:10px 9px 8px;border-top:1px solid rgba(29,41,40,.1);color:#7b8582;font-size:9px;line-height:1.9}
+.app-shell .sp-side-note b,.app-shell .sp-side-note span{display:block}
+.app-shell .sp-side-note b{color:#52665c;font-size:10px;margin-bottom:3px}
+.app-shell .sp-user-foot{display:flex;align-items:center;gap:8px;width:100%;padding:10px 5px 2px;border-top:1px solid rgba(29,41,40,.1)}
+.app-shell .sp-user-copy{display:none;min-width:0;flex:1}.app-shell .sp-user-copy b,.app-shell .sp-user-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.app-shell .sp-user-copy b{font-size:9px;color:#52665c}.app-shell .sp-user-copy small{font-size:8px;color:#8a9690;margin-top:3px}
+.app-shell .sp-sidebar.menu-expanded .sp-user-copy{display:block}
+.app-shell .side-user-avatar{width:31px;height:31px;display:grid;place-items:center;flex:none;border:1px solid #e8dcc6;border-radius:10px;background:#f4eee2;color:#806c48;font-size:11px;font-weight:700}
+.app-shell .side-logout{width:29px;height:29px;display:grid;place-items:center;border:1px solid #e7e5dd;border-radius:9px;background:#fff;color:#8c7168;font-size:16px;cursor:pointer}
+.app-shell .sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(18,45,53,.24);z-index:54}
 .app-shell .sidebar-backdrop.is-open{display:block}
-.app-shell .sp-mobile-btn{display:none}
-.app-shell .sp-sidebar a:focus-visible,.app-shell .sp-sidebar button:focus-visible{outline:2px solid #80b4c5;outline-offset:2px}
+.app-shell .utility-dock{position:fixed;z-index:75;top:14px;left:20px;display:flex;align-items:center;gap:8px;direction:rtl}
+.app-shell .profile-notice-wrap{position:relative}
+.app-shell .profile-notice-trigger{height:44px;display:flex;align-items:center;gap:9px;padding:4px 10px;border:1px solid rgba(29,41,40,.12);border-radius:15px;background:rgba(255,253,249,.96);box-shadow:0 8px 24px rgba(51,48,39,.09);backdrop-filter:blur(14px);cursor:pointer;color:#1d2928}
+.app-shell .dock-avatar{width:32px;height:32px;display:grid;place-items:center;border:1px solid #e8dcc6;border-radius:10px;background:#f4eee2;color:#806c48;font-weight:800;font-size:11px}
+.app-shell .dock-user-copy{text-align:right}.app-shell .dock-user-copy b,.app-shell .dock-user-copy small{display:block}.app-shell .dock-user-copy b{font-size:10px;color:#40594e}.app-shell .dock-user-copy small{font-size:8px;color:#87938b;margin-top:2px}
+.app-shell .dock-notice-count{min-width:19px;height:19px;padding:0 5px;display:grid;place-items:center;border-radius:10px;background:#b84e4b;color:#fff;font-size:9px;font-weight:700}
+.app-shell .dock-chevron{color:#8b9890;font-size:12px}
+.app-shell .dock-logout{width:42px;height:42px;border:1px solid rgba(29,41,40,.12);border-radius:14px;background:rgba(255,253,249,.96);box-shadow:0 8px 24px rgba(51,48,39,.09);color:#8a7168;font-size:18px;cursor:pointer}
+.app-shell .profile-notice-panel{position:absolute;top:51px;left:0;width:min(370px,90vw);max-height:min(72vh,580px);overflow:auto;border:1px solid rgba(29,41,40,.12);border-radius:16px;background:rgba(255,253,249,.99);box-shadow:0 18px 48px rgba(27,62,53,.17);backdrop-filter:blur(18px)}
+.app-shell .profile-panel-head{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid #eceee8}
+.app-shell .profile-panel-head b,.app-shell .profile-panel-head small{display:block}.app-shell .profile-panel-head b{color:#3e5d4d;font-size:11px}.app-shell .profile-panel-head small{margin-top:3px;color:#849088;font-size:9px}
+.app-shell .profile-panel-head button,.app-shell .notification-panel-head button{border:1px solid #e1e7df;border-radius:8px;padding:6px 9px;background:#fff;color:#527363;font-size:9px;cursor:pointer}
+.app-shell .notification-panel-head{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-bottom:1px solid #eceee8;color:#52665c;font-size:10px}
+.app-shell .notification-panel-head span{color:#b34e4a;font-size:9px}
+.app-shell .notification-item{display:flex;gap:10px;width:100%;padding:11px 13px;border:0;border-bottom:1px solid #f0f1ed;background:transparent;text-align:right;cursor:pointer}
+.app-shell .notification-item.unread{background:#f2f6f2}.app-shell .notification-item b,.app-shell .notification-item small,.app-shell .notification-item time{display:block}
+.app-shell .notification-item b{color:#40594e;font-size:10px}.app-shell .notification-item small{margin-top:4px;color:#748078;font-size:9px;line-height:1.7}.app-shell .notification-item time{margin-top:4px;color:#9aa39d;font-size:8px}
+.app-shell .notification-empty{padding:22px;text-align:center;color:#8b9690;font-size:10px}
+.app-shell .notice-mark{width:8px;height:8px;margin-top:4px;border-radius:50%;background:#9ba79e;flex:none}.app-shell .notice-mark.action{background:#b38a4b}.app-shell .notice-mark.chat{background:#176b67}
+.app-shell .event-entry-form{grid-template-columns:repeat(3,minmax(0,1fr))}
+.app-shell .event-entry-form .event-note-field{grid-column:span 2}
+.app-shell .announcements-page{border-color:#e3e6dd;background:#fffdfa;box-shadow:0 8px 28px rgba(51,48,39,.055)}
+.app-shell .announcements-heading h1{color:#36564d}
+.app-shell .announcement-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.app-shell .announcement-metrics>div{border-color:#e5e8df;background:#fafbf8}
+.app-shell .announcement-metrics .critical{border-color:#e9d4cf;background:#fff8f6}
+.app-shell .announcement-metrics .early{border-color:#dce7dc;background:#f5faf5}
+.app-shell .event-feed-head{align-items:flex-end}
+.app-shell .event-feed-tools{display:flex;align-items:center;gap:8px;min-width:min(420px,50%)}
+.app-shell .event-feed-tools input,.app-shell .event-feed-tools select{height:35px;min-width:0;padding:0 10px;border:1px solid #dfe5dc;border-radius:9px;background:#fff;color:#52665c;font:inherit;font-size:9px}
+.app-shell .event-feed-tools input{flex:1}
+.app-shell .event-row{display:block;padding:14px;border-color:#e5e8df;background:#fff}
+.app-shell .event-row-head{display:flex;align-items:center;gap:11px}
+.app-shell .event-row-main{min-width:0;flex:1}
+.app-shell .event-row-top b{color:#36564d;font-size:11px}
+.app-shell .event-ref-line{display:flex;flex-wrap:wrap;gap:7px 15px;margin:5px 0 0!important;color:#718078!important;font-size:9px}
+.app-shell .event-ref-line strong{color:#527363}
+.app-shell .event-time{color:#8b968f;font-size:8px;white-space:nowrap}
+.app-shell .event-details-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0 0;padding:10px 0;border-top:1px solid #eef0ea;border-bottom:1px solid #eef0ea}
+.app-shell .event-details-grid>div{min-width:0}
+.app-shell .event-details-grid small,.app-shell .event-note small{color:#8a968d;font-size:8px}
+.app-shell .event-details-grid b{display:block;margin-top:4px;color:#4e6559;font-size:9px;overflow-wrap:anywhere}
+.app-shell .timing-state.late{color:#b34e4a}.app-shell .timing-state.early{color:#3d805d}
+.app-shell .event-note{padding-top:8px}.app-shell .event-note p{margin:4px 0 0;color:#66766d;font-size:9px;line-height:1.8}
+.app-shell .notice-metric{border-color:#eadfca!important;background:#fdf9f1!important}.app-shell .notice-metric b{color:#9c783e!important}
 @media(max-width:850px){
- .app-shell .sp-sidebar,.app-shell .sp-sidebar.menu-expanded{
-  right:0;top:0;bottom:0;left:auto;transform:translateX(110%);
-  width:min(285px,88vw);height:100vh;min-height:100vh;max-height:none;
-  overflow-x:hidden;overflow-y:hidden;border-radius:0;padding:12px 10px;align-items:stretch;
- }
- .app-shell .sp-sidebar.is-open{transform:translateX(0)}
- .app-shell .sp-sidebar .sp-toggle{display:none}
- .app-shell .sp-sidebar .sp-brand{justify-content:flex-start;padding:3px 6px 12px;border-bottom:1px solid #dce7ed;margin:0 0 10px}
- .app-shell .sp-sidebar .sp-brand-text,.app-shell .sp-sidebar .sp-brand-purpose{display:block}
- .app-shell .sp-sidebar .sp-nav{align-items:stretch;gap:4px;padding:0 4px 10px;overflow-y:auto}
- .app-shell .sp-sidebar .sp-item,.app-shell .sp-sidebar .sp-subitem{width:auto;min-height:42px;margin:0;justify-content:flex-start;padding:0 13px;border-radius:10px}
- .app-shell .sp-sidebar .sp-item .sp-label,.app-shell .sp-sidebar .sp-subitem .sp-label{display:block;flex:1;text-align:right}
- .app-shell .sp-sidebar .sp-sub{display:block;max-height:0;overflow:hidden;opacity:0;transition:max-height .3s ease,opacity .2s ease}
- .app-shell .sp-sidebar .sp-sub.is-open{max-height:60vh;opacity:1;padding:3px 0 4px}
- .app-shell .sp-sidebar .sp-side-note{display:block;margin-top:auto}
- .app-shell .sp-mobile-btn{display:flex;position:fixed;right:13px;bottom:15px;z-index:2147482100;width:46px;height:46px;align-items:center;justify-content:center;border:1px solid #d7e4e9;border-radius:13px;background:#fff;color:#3d788f;box-shadow:0 8px 24px rgba(31,65,82,.16);font-size:19px;cursor:pointer}
+ .app-shell .sp-sidebar{right:0;top:0;bottom:0;transform:translateX(110%);width:285px;max-height:none;min-height:100vh;height:100vh;overflow-x:hidden;border-radius:0;padding:12px 10px;align-items:stretch;transition:transform .25s ease}
+ .app-shell .sp-sidebar.menu-expanded{width:285px;padding:12px 10px}.app-shell .sp-sidebar.is-open{transform:translateX(0)}
+ .app-shell .sp-toggle{display:none}.app-shell .sp-brand{justify-content:flex-start;padding:3px 6px 12px;border-bottom:1px solid rgba(29,41,40,.1);margin:0 0 10px}
+ .app-shell .sp-brand-text,.app-shell .sp-brand-purpose{display:block}.app-shell .sp-nav{align-items:stretch;gap:4px;padding:0 4px 10px;overflow-y:auto}
+ .app-shell .sp-item,.app-shell .sp-subitem{width:auto;height:42px;margin:0;justify-content:flex-start;padding:0 13px;border-radius:13px}
+ .app-shell .sp-item .sp-icon,.app-shell .sp-subitem .sp-icon{width:27px;text-align:center}.app-shell .sp-item .sp-label,.app-shell .sp-subitem .sp-label{display:block;flex:1;text-align:right}
+ .app-shell .sp-sub{display:block;max-height:0;overflow:hidden;opacity:0;transition:max-height .3s ease,opacity .2s ease}.app-shell .sp-sub.is-open{max-height:60vh;opacity:1;padding:3px 0 4px}
+ .app-shell .sp-subitem{width:calc(100% - 13px);margin-left:13px;height:36px;border-right:1px solid rgba(23,107,103,.18);border-radius:10px}
+ .app-shell .sp-side-note{font-size:10px}.app-shell .sp-user-copy{display:block}
  .app-shell .main-content,.app-shell.menu-body-expanded .main-content{padding:74px 12px 28px}
- .app-shell .sp-sidebar:not(.menu-expanded) .sp-group>.sp-sub.is-open{position:static;width:auto;max-height:60vh;padding:3px 0 4px;border:0;border-radius:0;box-shadow:none}
+ .app-shell .utility-dock{top:10px;left:10px}
+ .app-shell .profile-notice-trigger{height:40px;padding:3px 7px;gap:6px}.app-shell .dock-user-copy small{display:none}.app-shell .dock-logout{width:38px;height:38px}
+ .app-shell .event-feed-head{align-items:stretch;flex-direction:column}.app-shell .event-feed-tools{min-width:0;width:100%}
+ .app-shell .event-details-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-shell .event-entry-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-shell .event-entry-form .event-note-field{grid-column:1/-1}
 }
 @media(max-width:480px){
- .app-shell .sp-mobile-btn{right:12px;bottom:12px}
+ .app-shell .dock-user-copy{display:none}.app-shell .profile-notice-trigger{width:42px;justify-content:center;padding:3px}
+ .app-shell .dock-chevron{display:none}.app-shell .profile-notice-panel{left:-45px;width:min(350px,calc(100vw - 20px))}
+ .app-shell .event-feed-tools{flex-direction:column}.app-shell .event-feed-tools input,.app-shell .event-feed-tools select{width:100%;height:38px}
+ .app-shell .event-details-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-shell .event-entry-form{grid-template-columns:1fr}.app-shell .event-entry-form .event-note-field{grid-column:1}
+ .app-shell .event-row-head{align-items:flex-start;flex-wrap:wrap}.app-shell .event-time{width:100%;padding-right:42px}
 }
-
-
-/* دکمه خروج متنی؛ عملکرد و متن فعلی حفظ شود */
-.app-shell .dock-logout{width:auto;min-width:112px;height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;border:1px solid #dfe7ed;border-radius:9px;background:#fff;box-shadow:0 4px 14px rgba(31,65,82,.06);color:#61788b;font-family:inherit;font-size:10px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
-.app-shell .dock-logout:hover{border-color:#b9cfdf;background:#f4f8fb;color:#28658d}
-@media(max-width:850px){.app-shell .dock-logout{min-width:100px;height:38px;padding:0 10px;font-size:9px}}
 
 </style>
 </head>
 <body>
 <section class="login-screen" id="loginScreen">
  <aside class="login-art">
-  <div class="art-brand"><img class="brand-seal intro-flag" src="../../assets/images/iran-flag.svg" alt="پرچم ایران"><div><b>معاونت هفت</b><small>محیط یکپارچه راهبری و پیگیری اقدامات</small></div></div>
+  <div class="art-brand"><div class="brand-seal">۷</div><div><b>معاونت هفت</b><small>محیط یکپارچه راهبری و پیگیری اقدامات</small></div></div>
   <div class="art-copy"><span class="art-kicker">سامانه اختصاصی معاونت</span><h1>کارتابل اقدامات</h1><p>محیطی یکپارچه برای ثبت و راهبری مأموریت‌ها، ارجاع به اداره‌های مجری، پیگیری اجرا و بازگشت گزارش‌ها به معاونت.</p></div>
+  <div class="art-points"><span><i></i> دسترسی متناسب با نقش</span><span><i></i> چرخه مرتبط معاونت و اداره‌ها</span><span><i></i> ثبت محلی در این نسخه</span></div>
  </aside>
  <main class="login-side">
   <div class="login-card">
-   <div class="login-heading"><h2>ورود به سامانه</h2><p>برای مشاهده کارتابل، نام کاربری و رمز عبور حساب خود را وارد کنید.</p></div>
+   <div class="login-heading"><span class="login-eyebrow">ورود کاربران سازمانی</span><h2>ورود به سامانه</h2><p>برای مشاهده کارتابل، نام کاربری و رمز عبور حساب خود را وارد کنید.</p></div>
    <form id="loginForm" autocomplete="on">
     <div class="form-field"><label for="username">نام کاربری</label><input id="username" name="username" autocomplete="username" placeholder="نام کاربری خود را وارد کنید" required></div>
     <div class="form-field"><label for="password">رمز عبور</label><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="رمز عبور" required><button class="password-toggle" type="button" id="togglePassword">نمایش</button></div></div>
@@ -568,7 +594,7 @@ a{color:inherit;text-decoration:none}
    <details class="demo-access" open><summary>حساب‌های آزمایشی برای بررسی سامانه</summary><p>این حساب‌ها صرفاً برای نسخه نمایشی هستند. رمز عبور مشترک همه حساب‌ها: <b>demo1405</b></p>
     <div class="demo-grid">
      <button class="demo-account" type="button" data-user="deputy"><span>معاون</span><b>deputy</b></button>
-     <button class="demo-account" type="button" data-user="technical"><span>راهبری</span><b>technical</b></button>
+     <button class="demo-account" type="button" data-user="technical"><span>مدیر فنی</span><b>technical</b></button>
      <button class="demo-account" type="button" data-user="dept03"><span>اداره سوم</span><b>dept03</b></button>
      <button class="demo-account" type="button" data-user="dept04"><span>اداره چهارم</span><b>dept04</b></button>
      <button class="demo-account" type="button" data-user="dept05"><span>اداره پنجم</span><b>dept05</b></button>
@@ -581,10 +607,10 @@ a{color:inherit;text-decoration:none}
   </div>
  </main>
 </section>
-<section class="app-shell menu-body-expanded" id="appShell" hidden>
- <div class="utility-dock" id="utilityDock"><div class="profile-notice-wrap"><button class="profile-notice-trigger" id="topProfileBtn" type="button" aria-expanded="false" aria-label="پروفایل و اعلان‌ها"><span class="dock-avatar" id="topUserAvatar">م</span><span class="dock-user-copy"><b id="topUserName">کاربر</b><small id="topUserRole">نقش کاربر</small></span><span class="dock-notice-count" id="notificationCount" hidden>۰</span><span class="dock-chevron">⌄</span></button><section class="profile-notice-panel" id="notificationPanel" hidden><div class="profile-panel-head"><div><b id="panelUserName">کاربر</b><small id="panelUserRole">نقش کاربر</small></div><button type="button" id="openProfileFromMenu">حساب کاربری</button></div><div class="notification-panel-head"><b>اعلان‌ها <span id="notificationTotal">۰</span></b><button type="button" id="markNotificationsRead">خواندن همه</button></div><div id="notificationList"></div></section></div><button class="dock-logout" id="topLogoutBtn" type="button">خروج از سامانه</button></div>
+<section class="app-shell" id="appShell" hidden>
+ <div class="utility-dock" id="utilityDock"><div class="profile-notice-wrap"><button class="profile-notice-trigger" id="topProfileBtn" type="button" aria-expanded="false" aria-label="پروفایل و اعلان‌ها"><span class="dock-avatar" id="topUserAvatar">م</span><span class="dock-user-copy"><b id="topUserName">کاربر</b><small id="topUserRole">نقش کاربر</small></span><span class="dock-notice-count" id="notificationCount" hidden>۰</span><span class="dock-chevron">⌄</span></button><section class="profile-notice-panel" id="notificationPanel" hidden><div class="profile-panel-head"><div><b id="panelUserName">کاربر</b><small id="panelUserRole">نقش کاربر</small></div><button type="button" id="openProfileFromMenu">حساب کاربری</button></div><div class="notification-panel-head"><b>اعلان‌ها <span id="notificationTotal">۰</span></b><button type="button" id="markNotificationsRead">خواندن همه</button></div><div id="notificationList"></div></section></div><button class="dock-logout" id="topLogoutBtn" type="button" aria-label="خروج از سامانه" title="خروج از سامانه"><span>↪</span></button></div>
  <div class="app-layout">
-  <div class="sidebar-backdrop" id="sidebarBackdrop"></div><aside class="sp-sidebar menu-expanded" id="appSidebar" aria-label="منوی کناری معاونت هفت"><button class="sp-toggle" id="sidebarToggle" type="button" aria-label="جمع و باز کردن منوی کناری" aria-expanded="true"><span></span><span></span><span></span></button><div class="sp-brand"><img class="sp-logo" src="../../assets/images/logo.webp" alt="نشان شرکت هفت"><div class="sp-brand-text"><strong>معاونت هفت</strong><small id="sideWorkspace">کارتابل اقدامات</small><div class="sp-brand-purpose">راهبری ارجاعات، پیگیری اجرا و سنجش نتیجه اقدامات</div></div></div><nav class="sp-nav" id="sideNav" aria-label="ناوبری سامانه"></nav><div class="sp-side-note"><b>سامانه راهبری اقدامات</b><span>ارتباط معاونت با اداره‌های مجری و پایش نتیجه مأموریت‌ها</span></div><div class="sp-user-foot"><span class="side-user-avatar" id="userAvatar">م</span><span class="sp-user-copy"><b id="userName">کاربر</b><small id="userRole">نقش کاربر</small></span><button class="side-logout" id="logoutBtn" type="button" title="خروج از سامانه" aria-label="خروج از سامانه">↪</button></div></aside><button class="sp-mobile-btn" id="mobileSidebarBtn" type="button" aria-label="باز کردن منوی کناری" aria-controls="appSidebar" aria-expanded="false">☰</button>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div><aside class="sp-sidebar menu-expanded" id="appSidebar" aria-label="منوی کناری معاونت هفت"><button class="sp-toggle" id="sidebarToggle" type="button" aria-label="جمع و باز کردن منوی کناری" aria-expanded="true"><span></span><span></span><span></span></button><div class="sp-brand"><img class="sp-logo" src="../../assets/images/logo.webp" alt="نشان شرکت هفت"><div class="sp-brand-text"><strong>معاونت هفت</strong><small>شرکت هفت · سامانه اقدامات</small><div class="sp-brand-purpose">راهبری ارجاعات، پیگیری اجرا و سنجش نتیجه اقدامات</div></div></div><nav class="sp-nav" id="sideNav" aria-label="ناوبری سامانه"></nav><div class="sp-side-note"><b>سامانه راهبری اقدامات</b><span>ارتباط معاونت با اداره‌های مجری و پایش نتیجه مأموریت‌ها</span></div><div class="sp-user-foot"><span class="side-user-avatar" id="userAvatar">م</span><span class="sp-user-copy"><b id="userName">کاربر</b><small id="userRole">نقش کاربر</small></span><button class="side-logout" id="logoutBtn" type="button" title="خروج از سامانه" aria-label="خروج از سامانه">↪</button></div></aside>
   <main class="main-content"><div class="content-wrap" id="mainView"></div></main>
  </div>
 </section>
@@ -601,7 +627,7 @@ const departments={
 };
 const users={
  deputy:{username:'deputy',password:PASSWORD,name:'معاون',role:'deputy',roleLabel:'معاون · دسترسی کامل',scope:'all'},
- technical:{username:'technical',password:PASSWORD,name:'راهبری',role:'technical',roleLabel:'راهبری · دسترسی کامل',scope:'all'},
+ technical:{username:'technical',password:PASSWORD,name:'مدیر فنی',role:'technical',roleLabel:'مدیر فنی · دسترسی کامل',scope:'all'},
  dept03:{username:'dept03',password:PASSWORD,name:'مدیر اداره سوم',role:'department',roleLabel:'مدیر اداره سوم',scope:'dept03'},
  dept04:{username:'dept04',password:PASSWORD,name:'مدیر اداره چهارم',role:'department',roleLabel:'مدیر اداره چهارم',scope:'dept04'},
  dept05:{username:'dept05',password:PASSWORD,name:'مدیر اداره پنجم',role:'department',roleLabel:'مدیر اداره پنجم',scope:'dept05'},
@@ -633,19 +659,35 @@ function navItems(){
 let expandedMenu='workspaces';
 function renderNav(){
  sideNav.replaceChildren();
- const groups=navItems(),unreadMessages=readStore(CHAT_KEY,[]).filter(m=>m.to===activeUser?.username&&!m.read).length,unreadActions=noticeForMe().filter(n=>!n.read&&n.type==='action').length;
- const make=(item,sub=false)=>{const b=document.createElement('button');b.type='button';b.className=(sub?'sp-subitem':'sp-item')+(activeView===item.id?' active':'');b.setAttribute('aria-current',activeView===item.id?'page':'false');const icon=document.createElement('span');icon.className='sp-icon';icon.textContent=item.icon;const label=document.createElement('span');label.className='sp-label';label.textContent=item.label;b.append(icon,label);const badgeCount=item.id==='messages'?unreadMessages:item.id==='announcements'?unreadActions:0;if(badgeCount){const badge=document.createElement('i');badge.className='sp-count';badge.textContent=fa(badgeCount);b.append(badge)}b.title=item.label;b.addEventListener('click',()=>{closeMobileSidebar();go(item.id)});return b};
+ const groups=navItems();
  groups.forEach(item=>{
   if(item.type==='group'){
-   const group=document.createElement('section');group.className='sp-group'+(item.items.some(x=>x.id===activeView)?' has-active':'');
-   const toggle=document.createElement('button');toggle.type='button';toggle.className='sp-item sp-group-toggle'+(item.items.some(x=>x.id===activeView)?' active':'');toggle.setAttribute('aria-expanded',String(expandedMenu===item.id));
-   const icon=document.createElement('span');icon.className='sp-icon';icon.textContent=item.icon;const label=document.createElement('span');label.className='sp-label';label.textContent=item.label;const arrow=document.createElement('span');arrow.className='sp-arrow';arrow.textContent='⌄';toggle.append(icon,label,arrow);toggle.addEventListener('click',()=>{expandedMenu=expandedMenu===item.id?'':item.id;renderNav()});group.append(toggle);
-   const sub=document.createElement('div');sub.className='sp-sub'+(expandedMenu===item.id?' is-open':'');item.items.forEach(child=>sub.append(make(child,true)));group.append(sub);sideNav.append(group);
-  }else sideNav.append(make(item));
+   const group=document.createElement('section');group.className='side-group'+(item.items.some(x=>x.id===activeView)?' has-active':'');
+   const toggle=document.createElement('button');toggle.type='button';toggle.className='side-link side-group-toggle'+(item.items.some(x=>x.id===activeView)?' active':'');toggle.setAttribute('aria-expanded',String(expandedMenu===item.id));
+   const icon=document.createElement('span');icon.className='side-icon';icon.textContent=item.icon;
+   const label=document.createElement('span');label.className='side-link-label';label.textContent=item.label;
+   const chevron=document.createElement('span');chevron.className='side-chevron';chevron.textContent='⌄';
+   toggle.append(icon,label,chevron);toggle.addEventListener('click',()=>{expandedMenu=expandedMenu===item.id?'':item.id;renderNav()});
+   group.appendChild(toggle);
+   const children=document.createElement('div');children.className='side-subnav';children.hidden=expandedMenu!==item.id;
+   item.items.forEach(child=>{
+    const b=document.createElement('button');b.type='button';b.className='side-sublink'+(activeView===child.id?' active':'');b.setAttribute('aria-current',activeView===child.id?'page':'false');
+    const marker=document.createElement('span');marker.className='side-submarker';marker.textContent=child.icon;
+    const text=document.createElement('span');text.textContent=child.label;
+    b.append(marker,text);b.addEventListener('click',()=>{closeMobileSidebar();go(child.id)});children.appendChild(b);
+   });
+   group.appendChild(children);sideNav.appendChild(group);
+  }else{
+   const b=document.createElement('button');b.type='button';b.className='side-link'+(activeView===item.id?' active':'');b.setAttribute('aria-current',activeView===item.id?'page':'false');
+   const icon=document.createElement('span');icon.className='side-icon';icon.textContent=item.icon;
+   const label=document.createElement('span');label.className='side-link-label';label.textContent=item.label;
+   b.append(icon,label);b.addEventListener('click',()=>{closeMobileSidebar();go(item.id)});sideNav.appendChild(b);
+  }
  });
- const all=groups.flatMap(x=>x.type==='group'?x.items:[x]),current=all.find(x=>x.id===activeView);document.getElementById('sideWorkspace').textContent=current?current.label:'کارتابل اقدامات';
+ const all=groups.flatMap(x=>x.type==='group'?x.items:[x]);
+ const current=all.find(x=>x.id===activeView);document.getElementById('sideWorkspace').textContent=current?current.label:'کارتابل اقدامات';
 }
-function closeMobileSidebar(){appShell.classList.remove('sidebar-open');const side=document.getElementById('appSidebar');side.classList.remove('is-open');document.getElementById('sidebarBackdrop').classList.remove('is-open');const mobile=window.matchMedia('(max-width:850px)').matches;document.getElementById('sidebarToggle').setAttribute('aria-expanded',String(!mobile&&side.classList.contains('menu-expanded')));document.getElementById('mobileSidebarBtn').setAttribute('aria-expanded','false')}
+function closeMobileSidebar(){appShell.classList.remove('sidebar-open');document.getElementById('sidebarToggle').setAttribute('aria-expanded','false')}
 function go(view){
  if(!admin()&&view!=='profile'&&view!=='messages'&&view!==(activeUser&&activeUser.scope)){view=activeUser.scope;}
  activeView=view;renderNav();renderView();
@@ -668,17 +710,9 @@ function renderOverview(){
 function renderWorkspace(id){
  if(id==='central'&&!admin()){go(activeUser.scope);return}
  const d=departments[id];if(!d){renderOverview();return}
- mainView.innerHTML=head('فضای کاری مستقل','کارتابل '+d.title,'مدیریت ارجاعات، مراحل اجرا و گزارش‌های همین اداره',activeUser.roleLabel)+'<section class="event-entry-panel"><div class="event-entry-head"><div><h3>ثبت رویداد روی ارجاع</h3><p>شروع، پیشرفت، اتمام و وضعیت زمان‌بندی را برای اطلاع معاونت ثبت کنید</p></div><span class="event-entry-tag">اعلان مستقیم به معاونت</span></div><form id="actionEventForm" class="event-entry-form"><label>شناسه ارجاع<input name="reference" required maxlength="40" placeholder="۱۴۰۵-۰۲۱"></label><label>عنوان دقیق اقدام<input name="title" required maxlength="120" placeholder="عنوان اقدام یا فعالیت"></label><label>مسئول اجرا<input name="responsible" maxlength="80" placeholder="نام مسئول یا واحد"></label><label>نوع رویداد<select name="eventType"><option value="started">شروع اقدام</option><option value="progress">به‌روزرسانی پیشرفت</option><option value="completed">اتمام اقدام</option></select></label><label>موعد برنامه‌ریزی‌شده<input name="dueDate" type="date"></label><label class="event-note-field">شرح رویداد / نتیجه<textarea name="note" rows="2" maxlength="400" placeholder="شرح اقدام انجام‌شده، نتیجه یا علت تأخیر"></textarea></label><button type="submit">ثبت رویداد و اعلان</button></form></section><div class="workspace-banner"><span class="workspace-badge">'+d.no+'</span><div><h2>'+d.title+'</h2><p>'+d.description+'</p></div></div>'+metrics([['ارجاعات ثبت‌شده',fa(d.total),'ارجاع از کارتابل معاونت'],['تکمیل‌شده',fa(d.done),'گزارش‌های آماده بازگشت'],['در حال پیگیری',fa(d.pending),'اقدامات باز']])+'<div class="section-title"><div><h2>چرخه فعالیت اداره</h2><p>چرخه اختصاصی اداره به پرونده مادر معاونت متصل است.</p></div></div><section class="workflow-panel"><div class="workflow">'+['دریافت ارجاع و بررسی اولیه','تعیین مسئول و برنامه اجرا','اقدام، تکمیل اطلاعات و مستندات','ثبت گزارش و ارسال به معاونت'].map((x,i)=>'<div class="workflow-step"><span>گام '+fa(i+1)+'</span><b>'+x+'</b></div>').join('')+'</div><div class="empty-state"><b>هنوز ارجاعی برای این کارتابل ثبت نشده است</b><p>پس از ایجاد و ارجاع اقدام از سوی معاونت، پرونده مربوط در این بخش نمایش داده می‌شود.</p></div></section><div class="access-note">دسترسی این حساب به '+d.title+' محدود است. مشاهده یا تغییر کارتابل سایر اداره‌ها از این حساب امکان‌پذیر نیست.</div><div class="app-footer"><span>کارتابل '+d.title+'</span><span>نسخه نمایشی و محلی</span></div>';
+ mainView.innerHTML=head('فضای کاری مستقل','کارتابل '+d.title,'مدیریت ارجاعات، مراحل اجرا و گزارش‌های همین اداره',activeUser.roleLabel)+'<section class="event-entry-panel"><div class="event-entry-head"><div><h3>ثبت رویداد روی ارجاع</h3><p>شروع، پیشرفت، اتمام و وضعیت زمان‌بندی را برای اطلاع معاونت ثبت کنید</p></div><span class="event-entry-tag">اعلان مستقیم به معاونت</span></div><form id="actionEventForm" class="event-entry-form"><label>شناسه ارجاع<input name="reference" required maxlength="40" placeholder="۱۴۰۵-۰۲۱"></label><label>عنوان اقدام<input name="title" required maxlength="100" placeholder="عنوان کوتاه اقدام"></label><label>نوع رویداد<select name="eventType"><option value="started">شروع اقدام</option><option value="progress">به‌روزرسانی پیشرفت</option><option value="completed">اتمام اقدام</option></select></label><label>موعد برنامه‌ریزی‌شده<input name="dueDate" type="date"></label><label class="event-note-field">شرح کوتاه<textarea name="note" rows="2" maxlength="300" placeholder="شرح نتیجه، تغییر یا علت تأخیر"></textarea></label><button type="submit">ثبت و اعلام به معاونت</button></form></section><div class="workspace-banner"><span class="workspace-badge">'+d.no+'</span><div><h2>'+d.title+'</h2><p>'+d.description+'</p></div></div>'+metrics([['ارجاعات ثبت‌شده',fa(d.total),'ارجاع از کارتابل معاونت'],['تکمیل‌شده',fa(d.done),'گزارش‌های آماده بازگشت'],['در حال پیگیری',fa(d.pending),'اقدامات باز']])+'<div class="section-title"><div><h2>چرخه فعالیت اداره</h2><p>چرخه اختصاصی اداره به پرونده مادر معاونت متصل است.</p></div></div><section class="workflow-panel"><div class="workflow">'+['دریافت ارجاع و بررسی اولیه','تعیین مسئول و برنامه اجرا','اقدام، تکمیل اطلاعات و مستندات','ثبت گزارش و ارسال به معاونت'].map((x,i)=>'<div class="workflow-step"><span>گام '+fa(i+1)+'</span><b>'+x+'</b></div>').join('')+'</div><div class="empty-state"><b>هنوز ارجاعی برای این کارتابل ثبت نشده است</b><p>پس از ایجاد و ارجاع اقدام از سوی معاونت، پرونده مربوط در این بخش نمایش داده می‌شود.</p></div></section><div class="access-note">دسترسی این حساب به '+d.title+' محدود است. مشاهده یا تغییر کارتابل سایر اداره‌ها از این حساب امکان‌پذیر نیست.</div><div class="app-footer"><span>کارتابل '+d.title+'</span><span>نسخه نمایشی و محلی</span></div>';
 }
-function renderAnnouncements(){
- const a=readStore(ACTION_EVENTS_KEY,[]).slice().sort((x,y)=>new Date(y.at)-new Date(x.at));
- const count=t=>a.filter(x=>x.eventType===t).length,late=a.filter(x=>['delayed','delayed-completed'].includes(x.eventType)).length,early=count('early'),started=count('started'),done=count('completed')+early+count('delayed-completed'),unread=noticeForMe().filter(n=>!n.read&&n.type==='action').length;
- const rows=a.map(e=>{const timing=e.eventType==='early'?'اتمام زودتر از موعد':(['delayed','delayed-completed'].includes(e.eventType)?'پس از موعد / با تأخیر':e.eventType==='completed'?'در موعد یا بدون موعد ثبت‌شده':'در جریان');return '<article class="event-row '+escapeHTML(e.severity||'normal')+'" data-event-type="'+escapeHTML(e.eventType)+'" data-search="'+escapeHTML([e.title,e.reference,e.departmentName,e.actorName,e.responsible,e.note].join(' ').toLowerCase())+'"><div class="event-row-head"><span class="event-symbol">'+(['delayed','delayed-completed'].includes(e.eventType)?'!':e.eventType==='early'?'↗':e.eventType==='completed'?'✓':e.eventType==='started'?'▶':'•')+'</span><div class="event-row-main"><div class="event-row-top"><b>'+escapeHTML(e.title)+'</b><span class="event-type '+escapeHTML(e.severity||'normal')+'">'+eventTitle(e.eventType)+'</span></div><p class="event-ref-line"><strong>'+escapeHTML(e.departmentName)+'</strong><span>شناسه ارجاع: '+escapeHTML(e.reference)+'</span></p></div><time class="event-time">زمان ثبت · '+faDate(e.at)+'</time></div><div class="event-details-grid"><div><small>مسئول ثبت</small><b>'+escapeHTML(e.actorName||e.actor||'ثبت نشده')+'</b></div><div><small>مسئول اجرا</small><b>'+escapeHTML(e.responsible||'ثبت نشده')+'</b></div><div><small>موعد برنامه‌ریزی</small><b>'+escapeHTML(e.dueDate?faDate(e.dueDate+'T12:00:00'):'ثبت نشده')+'</b></div><div><small>وضعیت زمان‌بندی</small><b class="timing-state '+(['delayed','delayed-completed'].includes(e.eventType)?'late':e.eventType==='early'?'early':'')+'">'+timing+'</b></div></div>'+(e.note?'<div class="event-note"><small>شرح / نتیجه ثبت‌شده</small><p>'+escapeHTML(e.note)+'</p></div>':'')+'</article>'}).join('');
- mainView.innerHTML='<section class="announcements-page"><div class="announcements-heading"><div><span>پایش رویدادهای ارجاع و اجرای اداره‌ها</span><h1>اعلان اقدامات</h1><p>هر اعلان به یک ارجاع مشخص متصل است و زمان، اداره، عنوان اقدام و مسئول آن را نشان می‌دهد.</p></div><button type="button" id="refreshEvents">به‌روزرسانی</button></div><div class="announcement-metrics"><div><small>کل رویدادها</small><b>'+fa(a.length)+'</b></div><div class="critical"><small>تأخیر / اتمام با تأخیر</small><b>'+fa(late)+'</b></div><div class="early"><small>اتمام زودتر از موعد</small><b>'+fa(early)+'</b></div><div><small>شروع اقدام</small><b>'+fa(started)+'</b></div><div><small>اتمام اقدام</small><b>'+fa(done)+'</b></div><div class="notice-metric"><small>اعلان خوانده‌نشده</small><b>'+fa(unread)+'</b></div></div><div class="event-feed-head"><div><h2>سوابق رویدادها به تفکیک ارجاع</h2><p>زمان ثبت و مشخصات هر تغییر در کارت همان رویداد درج شده است</p></div><div class="event-feed-tools"><input id="eventSearch" type="search" placeholder="جستجو در عنوان، شناسه، اداره یا مسئول"><select id="eventFilter"><option value="all">همه رویدادها</option><option value="late">تأخیرها</option><option value="early">اتمام زودهنگام</option><option value="started">شروع‌ها</option><option value="completed">اتمام‌ها</option><option value="progress">به‌روزرسانی‌ها</option></select></div></div><div class="event-feed" id="eventFeed">'+(rows||'<div class="event-feed-empty"><b>هنوز رویدادی ثبت نشده است</b><p>پس از ثبت شروع، پیشرفت یا اتمام یک ارجاع در کارتابل اداره، جزئیات آن در این بخش نمایش داده می‌شود.</p></div>')+'</div></section>';
- document.getElementById('refreshEvents').addEventListener('click',renderAnnouncements);
- const apply=()=>{const v=document.getElementById('eventFilter').value,q=document.getElementById('eventSearch').value.trim().toLowerCase();document.querySelectorAll('.event-row').forEach(el=>{const t=el.dataset.eventType,late=['delayed','delayed-completed'].includes(t),typeOK=v==='all'||(v==='late'?late:v==='early'?t==='early':v==='started'?t==='started':v==='completed'?['completed','early','delayed-completed'].includes(t):t==='progress'),searchOK=!q||el.dataset.search.includes(q);el.hidden=!(typeOK&&searchOK)})};
- document.getElementById('eventFilter').addEventListener('change',apply);document.getElementById('eventSearch').addEventListener('input',apply);
-}
+function renderAnnouncements(){const a=readStore(ACTION_EVENTS_KEY,[]),late=a.filter(x=>x.severity==='critical').length,early=a.filter(x=>x.eventType==='early').length,started=a.filter(x=>x.eventType==='started').length,done=a.filter(x=>['completed','early'].includes(x.eventType)).length;const rows=a.map(e=>'<article class="event-row '+e.severity+'"><span class="event-symbol">'+(e.severity==='critical'?'!':e.eventType==='early'?'↗':e.eventType==='completed'?'✓':e.eventType==='started'?'▶':'•')+'</span><div class="event-row-main"><div class="event-row-top"><b>'+escapeHTML(e.title)+'</b><span class="event-type '+e.severity+'">'+eventTitle(e.eventType)+'</span></div><p>'+escapeHTML(e.departmentName)+' · ارجاع '+escapeHTML(e.reference)+'</p><small>'+escapeHTML(e.actorName)+(e.note?' · '+escapeHTML(e.note):'')+'</small></div><time>'+faDate(e.at)+'</time></article>').join('');mainView.innerHTML='<section class="announcements-page"><div class="announcements-heading"><div><span>پایش فعالیت اداره‌های مجری</span><h1>اعلان اقدامات</h1><p>رویدادهای ثبت‌شده روی ارجاع‌ها و موارد مهم زمان‌بندی</p></div><button type="button" id="refreshEvents">به‌روزرسانی</button></div><div class="announcement-metrics"><div><small>کل رویدادها</small><b>'+fa(a.length)+'</b></div><div class="critical"><small>تأخیرها</small><b>'+fa(late)+'</b></div><div class="early"><small>اتمام زودتر از موعد</small><b>'+fa(early)+'</b></div><div><small>شروع اقدام</small><b>'+fa(started)+'</b></div><div><small>اتمام اقدام</small><b>'+fa(done)+'</b></div></div><div class="event-feed-head"><div><h2>جریان تغییرات اداره‌ها</h2><p>جدیدترین رویدادها در ابتدای فهرست قرار می‌گیرند</p></div><select id="eventFilter"><option value="all">همه رویدادها</option><option value="critical">تأخیرها</option><option value="early">اتمام زودهنگام</option><option value="started">شروع‌ها</option><option value="completed">اتمام‌ها</option><option value="progress">به‌روزرسانی‌ها</option></select></div><div class="event-feed">'+(rows||'<div class="event-feed-empty"><b>هنوز رویدادی ثبت نشده است</b><p>با ثبت شروع، پیشرفت، اتمام یا تأخیر یک ارجاع در کارتابل اداره، اعلان آن در این بخش نمایش داده می‌شود.</p></div>')+'</div></section>';document.getElementById('refreshEvents').addEventListener('click',renderAnnouncements);document.getElementById('eventFilter').addEventListener('change',ev=>{const v=ev.target.value;document.querySelectorAll('.event-row').forEach(el=>{const t=el.querySelector('.event-type').textContent;el.hidden=v==='critical'?!el.classList.contains('critical'):v==='early'?!t.includes('زودتر'):v==='started'?!t.includes('شروع'):v==='completed'?!t.includes('اتمام'):v==='progress'?!t.includes('به‌روزرسانی'):false})})}
 function renderCentral(){
  mainView.innerHTML=head('سطح راهبری و تصمیم','کارتابل اقدام معاونت','مدیریت پرونده مادر، بررسی درخواست‌ها، صدور دستور، ارجاع به اداره‌ها و تصمیم‌گیری نهایی','دسترسی کامل')+'<div class="welcome-strip"><div><b>مالکیت و اختیار تصمیم‌گیری در سطح معاونت باقی می‌ماند</b><p>اداره‌ها مسئول اجرای بخش ارجاع‌شده و ارائه گزارش هستند؛ معاونت تصویر کامل همه ارجاعات و نتایج را در اختیار دارد.</p></div><span class="welcome-mark">۷</span></div>'+metrics([['پرونده‌های مادر','۴۲','اقدامات ثبت‌شده'],['ارجاعات فعال','۳۶','در اداره‌های مجری'],['گزارش‌های تکمیل‌شده','۲۱','بازگشته از اداره‌ها'],['در حال پیگیری','۱۵','ارجاعات باز اداره‌ها']])+'<div class="section-title"><div><h2>چرخه اصلی اقدام</h2><p>چرخه مادر و ارتباط آن با چرخه مستقل هر اداره</p></div></div><section class="workflow-panel"><div class="workflow">'+['دریافت و ثبت درخواست','بررسی و صدور دستور معاون','ارجاع به اداره‌های مرتبط','اجرا و ثبت گزارش اداره‌ها','بررسی و تأیید گزارش','تکمیل بانک‌ها و خاتمه'].map((x,i)=>'<div class="workflow-step"><span>مرحله '+fa(i+1)+'</span><b>'+x+'</b></div>').join('')+'</div><div class="empty-state"><b>هنوز اقدام عملیاتی ثبت نشده است</b><p>پس از تعیین جزئیات فرایند، فرم ثبت اقدام و سازوکار ارجاع به اداره‌ها به این بخش افزوده می‌شود.</p></div></section><div class="app-footer"><span>کارتابل اقدام معاونت</span><span>نسخه نمایشی و محلی</span></div>';
 }
@@ -687,13 +721,13 @@ function readStore(key,fallback){try{return JSON.parse(localStorage.getItem(key)
 function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
 function pushNotice(to,type,title,detail,ref){const a=readStore(NOTICE_KEY,[]);a.unshift({id:'n'+Date.now()+Math.random().toString(16).slice(2,6),to,type,title,detail,ref,at:new Date().toISOString(),read:false});writeStore(NOTICE_KEY,a.slice(0,250))}
 function noticeForMe(){return readStore(NOTICE_KEY,[]).filter(n=>n.to===activeUser?.username||n.to==='all')}
-function refreshNoticeBar(){if(!activeUser)return;const a=noticeForMe(),unread=a.filter(n=>!n.read).length,b=document.getElementById('notificationCount'),list=document.getElementById('notificationList'),total=document.getElementById('notificationTotal');if(b){b.hidden=!unread;b.textContent=fa(Math.min(unread,99))}if(total)total.textContent=fa(unread)+' خوانده‌نشده';if(list){list.innerHTML=a.slice(0,20).map(n=>'<button type="button" class="notification-item '+(!n.read?'unread':'')+'" data-notice="'+n.id+'"><i class="notice-mark '+escapeHTML(n.type)+'"></i><span><b>'+escapeHTML(n.title)+'</b><small>'+escapeHTML(n.detail||'')+'</small><time>'+faDate(n.at)+'</time></span></button>').join('')||'<div class="notification-empty">اعلان تازه‌ای وجود ندارد.</div>';list.querySelectorAll('[data-notice]').forEach(x=>x.addEventListener('click',()=>{const all=readStore(NOTICE_KEY,[]),n=all.find(z=>z.id===x.dataset.notice);if(n)n.read=true;writeStore(NOTICE_KEY,all);refreshNoticeBar();document.getElementById('notificationPanel').hidden=true;document.getElementById('topProfileBtn').setAttribute('aria-expanded','false');if(n?.type==='chat')go('messages');if(n?.type==='action'&&admin())go('announcements')}))}if(sideNav)renderNav()}
+function refreshNoticeBar(){if(!activeUser)return;const a=noticeForMe(),unread=a.filter(n=>!n.read).length,b=document.getElementById('notificationCount'),list=document.getElementById('notificationList');if(b){b.hidden=!unread;b.textContent=fa(Math.min(unread,99))}if(list){list.innerHTML=a.slice(0,15).map(n=>'<button type="button" class="notification-item '+(!n.read?'unread':'')+'" data-notice="'+n.id+'"><i class="notice-mark '+escapeHTML(n.type)+'"></i><span><b>'+escapeHTML(n.title)+'</b><small>'+escapeHTML(n.detail||'')+'</small><time>'+faDate(n.at)+'</time></span></button>').join('')||'<div class="notification-empty">اعلان تازه‌ای وجود ندارد.</div>';list.querySelectorAll('[data-notice]').forEach(x=>x.addEventListener('click',()=>{const all=readStore(NOTICE_KEY,[]),n=all.find(z=>z.id===x.dataset.notice);if(n)n.read=true;writeStore(NOTICE_KEY,all);refreshNoticeBar();if(n?.type==='chat')go('messages');if(n?.type==='action'&&admin())go('announcements')}))}}
 function profileFor(username){const all=readStore(PROFILE_KEY,{});return {...(users[username]||{}),...(all[username]||{})}}
 function auditLog(actor,scope,action,detail){const a=readStore(AUDIT_KEY,[]);a.unshift({id:'a'+Date.now()+Math.random().toString(16).slice(2,6),actor,scope,action,detail,at:new Date().toISOString()});writeStore(AUDIT_KEY,a.slice(0,500))}
 function faDate(value){if(!value)return 'ثبت نشده';const d=new Date(value);if(Number.isNaN(d.getTime()))return 'ثبت نشده';return new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium',timeStyle:'short'}).format(d)}
 function visibleAudit(){const a=readStore(AUDIT_KEY,[]);return admin()?a:a.filter(x=>x.scope===activeUser.scope)}
 function eventTitle(t){return ({started:'شروع اقدام',progress:'به‌روزرسانی اقدام',completed:'اتمام اقدام',early:'اتمام زودتر از موعد',delayed:'تأخیر در زمان‌بندی', 'delayed-completed':'اتمام با تأخیر'})[t]||'رویداد اقدام'}
-function recordActionEvent(p){const a=readStore(ACTION_EVENTS_KEY,[]),now=new Date(),today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'),dueDay=p.dueDate||'';let type=p.eventType,sev='normal';if(type==='completed'&&dueDay&&dueDay>today){type='early';sev='high'}else if(type==='completed'&&dueDay&&dueDay<today){type='delayed-completed';sev='critical'}else if(type!=='completed'&&dueDay&&dueDay<today){type='delayed';sev='critical'}else if(type==='completed')sev='success';else if(type==='started')sev='info';const e={id:'e'+Date.now()+Math.random().toString(16).slice(2,6),department:activeUser.scope,departmentName:departments[activeUser.scope].title,actor:activeUser.username,actorName:profileFor(activeUser.username).name||activeUser.name,responsible:p.responsible||'ثبت نشده',reference:p.reference,title:p.title,eventType:type,severity:sev,dueDate:p.dueDate,note:p.note,at:now.toISOString()};a.unshift(e);writeStore(ACTION_EVENTS_KEY,a.slice(0,500));auditLog(activeUser.username,activeUser.scope,'ثبت رویداد اقدام',p.title+' · '+type);['deputy','technical'].forEach(u=>pushNotice(u,'action',eventTitle(type)+' · '+e.departmentName,e.title+' | شناسه '+e.reference+' | مسئول: '+e.responsible+' | ثبت: '+faDate(e.at)+(e.dueDate?' | موعد: '+e.dueDate:'')+(e.note?' | '+e.note:''),e.id));return e}
+function recordActionEvent(p){const a=readStore(ACTION_EVENTS_KEY,[]),now=new Date(),due=p.dueDate?new Date(p.dueDate+'T23:59:59'):null;let type=p.eventType,sev='normal';if(type==='completed'&&due&&due>now){type='early';sev='high'}else if(type==='completed'&&due&&due<now){type='delayed-completed';sev='critical'}else if(type!=='completed'&&due&&due<now){type='delayed';sev='critical'}else if(type==='completed')sev='success';else if(type==='started')sev='info';const e={id:'e'+Date.now()+Math.random().toString(16).slice(2,6),department:activeUser.scope,departmentName:departments[activeUser.scope].title,actor:activeUser.username,actorName:profileFor(activeUser.username).name||activeUser.name,reference:p.reference,title:p.title,eventType:type,severity:sev,dueDate:p.dueDate,note:p.note,at:now.toISOString()};a.unshift(e);writeStore(ACTION_EVENTS_KEY,a.slice(0,500));auditLog(activeUser.username,activeUser.scope,'ثبت رویداد اقدام',p.title+' · '+type);['deputy','technical'].forEach(u=>pushNotice(u,'action',eventTitle(type)+' · '+e.departmentName,p.title+' · ارجاع '+p.reference+(p.note?' — '+p.note:''),e.id));return e}
 function setPresence(isOnline){if(!activeUser)return;const state=readStore(PRESENCE_KEY,{});state[activeUser.username]={online:isOnline,seenAt:new Date().toISOString()};writeStore(PRESENCE_KEY,state)}
 function isOnline(username){const p=readStore(PRESENCE_KEY,{})[username];return !!(p&&p.online&&(Date.now()-new Date(p.seenAt).getTime()<90000))}
 function chatUsers(){return Object.values(users).filter(u=>u.username!==activeUser.username)}
@@ -701,7 +735,7 @@ function chatThreadKey(a,b){return [a,b].sort().join('::')}
 function renderMessages(){
  const contacts=chatUsers(),stored=readStore(CHAT_KEY,[]),selected=window.haftChatPeer&&contacts.some(x=>x.username===window.haftChatPeer)?window.haftChatPeer:(contacts[0]?.username||'');
  window.haftChatPeer=selected;
- const peer=users[selected],thread=stored.filter(m=>m.thread===chatThreadKey(activeUser.username,selected));let chatChanged=false;thread.forEach(m=>{if(m.to===activeUser.username&&!m.read){m.read=true;chatChanged=true}});if(chatChanged){writeStore(CHAT_KEY,stored);renderNav();}
+ const peer=users[selected],thread=stored.filter(m=>m.thread===chatThreadKey(activeUser.username,selected));
  const contactHTML=contacts.map(u=>'<button type="button" class="chat-contact'+(u.username===selected?' active':'')+'" data-peer="'+u.username+'"><span class="chat-contact-avatar">'+escapeHTML((profileFor(u.username).name||u.name).slice(0,1))+'<i class="presence-dot '+(isOnline(u.username)?'online':'')+'"></i></span><span class="chat-contact-meta"><b>'+escapeHTML(profileFor(u.username).name||u.name)+'</b><small>'+(isOnline(u.username)?'آنلاین':'آفلاین / خارج از دسترس')+'</small></span></button>').join('');
  mainView.innerHTML=head('ارتباطات سازمانی','پیام‌رسان داخلی','گفتگوی مستقیم و تبادل مکاتبات و فایل میان کاربران سامانه','ارتباطات')+
  '<section class="chat-shell"><aside class="chat-contacts"><div class="chat-contacts-head"><h2>گفتگوها</h2><p>کاربران و وضعیت حضور</p></div><div class="chat-contact-list">'+contactHTML+'</div></aside><section class="chat-main"><div class="chat-thread-head"><span class="chat-contact-avatar">'+escapeHTML(peer?(profileFor(peer.username).name||peer.name).slice(0,1):'؟')+'<i class="presence-dot '+(peer&&isOnline(peer.username)?'online':'')+'"></i></span><div><h3>'+escapeHTML(peer?(profileFor(peer.username).name||peer.name):'گفتگو')+'</h3><p>'+(peer?(isOnline(peer.username)?'آنلاین':'آخرین حضور ثبت‌شده: '+faDate(readStore(PRESENCE_KEY,{})[selected]?.seenAt)):'مخاطبی انتخاب نشده')+'</p></div></div><div class="chat-messages" id="chatMessages">'+(thread.length?thread.map(m=>'<article class="chat-bubble '+(m.from===activeUser.username?'mine':'')+'">'+(m.text?'<div>'+escapeHTML(m.text)+'</div>':'')+(m.file?'<div class="chat-file">'+(m.file.type&&m.file.type.startsWith('image/')?'<img class="chat-image-preview" src="data:'+escapeHTML(m.file.type)+';base64,'+m.file.data+'" alt="'+escapeHTML(m.file.name)+'">':'<span class="chat-file-icon">▧</span>')+'<span>'+escapeHTML(m.file.name)+' · '+fa(Math.ceil(m.file.size/1024))+' کیلوبایت</span><button type="button" data-download="'+m.id+'">دریافت</button></div>':'')+'<small>'+escapeHTML(profileFor(m.from).name||users[m.from]?.name||m.from)+' · '+faDate(m.at)+'</small></article>').join(''):'<div class="chat-empty">هنوز پیامی در این گفتگو ثبت نشده است.</div>')+'</div><form class="chat-composer" id="chatForm"><textarea id="chatText" placeholder="پیام خود را بنویسید..." rows="1"></textarea><label class="chat-attach">پیوست فایل<input type="file" id="chatFile" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt"></label><span class="chat-file-hint" id="chatFileHint">حداکثر ۱٫۲ مگابایت</span><button class="chat-send" type="submit">ارسال پیام</button></form></section></section>'+
@@ -723,18 +757,18 @@ function renderProfile(){
  '<div class="profile-stats"><div><span>آخرین ورود</span><b>'+faDate(p.lastLogin)+'</b></div><div><span>آخرین ویرایش پروفایل</span><b>'+faDate(p.updatedAt)+'</b></div><div><span>آخرین تغییر ثبت‌شده</span><b>'+faDate(latest?.at)+'</b></div><div><span>تعداد فعالیت‌های ثبت‌شده</span><b>'+fa(own.length)+'</b></div></div>'+
  '<div class="profile-columns"><section class="profile-panel"><div class="profile-panel-head"><div><h3>اطلاعات حساب</h3><p>مشخصات قابل ویرایش این حساب</p></div><span class="profile-lock">نقش و محدوده دسترسی ثابت</span></div><form id="profileForm" class="profile-form"><label>نام و نام خانوادگی<input name="name" maxlength="70" required value="'+escapeHTML(p.name||'')+'"></label><label>عنوان شغلی<input name="jobTitle" maxlength="70" value="'+escapeHTML(p.jobTitle||p.roleLabel||'')+'"></label><label>شماره تماس<input name="phone" inputmode="tel" maxlength="20" value="'+escapeHTML(p.phone||'')+'" placeholder="شماره تماس سازمانی"></label><label>پست الکترونیکی<input name="email" type="email" maxlength="100" value="'+escapeHTML(p.email||'')+'" placeholder="name@example.com"></label><label class="profile-wide">واحد سازمانی<input value="'+escapeHTML(activeUser.scope==='all'?'معاونت هفت':departments[activeUser.scope]?.title||'')+'" disabled></label><div class="profile-form-actions"><button class="profile-save" type="submit">ذخیره تغییرات</button><span id="profileSaveStatus" role="status"></span></div></form></section><section class="profile-panel"><div class="profile-panel-head"><div><h3>سوابق فعالیت</h3><p>'+(admin()?'نمای تجمیعی فعالیت‌های اداره‌ها':'سوابق ثبت‌شده در '+(departments[activeUser.scope]?.title||''))+'</p></div></div>'+(admin()?'<div class="scope-history">'+scopeSummary+'</div>':'')+'<div class="history-list">'+(changes||'<div class="history-empty">هنوز رویدادی برای نمایش ثبت نشده است.</div>')+'</div></section></div>'+
  '<div class="profile-footnote">زمان‌ها و سوابق در این نسخه در مرورگر جاری ثبت می‌شوند؛ ثبت مرکزی و همگام‌سازی بین دستگاه‌ها به پایگاه‌داده مشترک نیاز دارد.</div>';
- document.getElementById('profileForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget),before=profileFor(activeUser.username),name=String(f.get('name')||'').trim();if(!name)return;const next={name,jobTitle:String(f.get('jobTitle')||''),phone:String(f.get('phone')||''),email:String(f.get('email')||''),lastLogin:before.lastLogin||null,updatedAt:new Date().toISOString()};const all=readStore(PROFILE_KEY,{});all[activeUser.username]=next;if(!writeStore(PROFILE_KEY,all)){document.getElementById('profileSaveStatus').textContent='ذخیره‌سازی مرورگر در دسترس نیست';return}activeUser.name=name;document.getElementById('userName').textContent=name;document.getElementById('userAvatar').textContent=name.slice(0,1);document.getElementById('topUserName').textContent=name;document.getElementById('topUserAvatar').textContent=name.slice(0,1);document.getElementById('panelUserName').textContent=name;document.getElementById('panelUserRole').textContent=activeUser.roleLabel;auditLog(activeUser.username,activeUser.scope,'ویرایش حساب کاربری','اطلاعات پروفایل به‌روزرسانی شد');document.getElementById('profileSaveStatus').textContent='تغییرات ذخیره شد';renderProfile()});
+ document.getElementById('profileForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget),before=profileFor(activeUser.username),name=String(f.get('name')||'').trim();if(!name)return;const next={name,jobTitle:String(f.get('jobTitle')||''),phone:String(f.get('phone')||''),email:String(f.get('email')||''),lastLogin:before.lastLogin||null,updatedAt:new Date().toISOString()};const all=readStore(PROFILE_KEY,{});all[activeUser.username]=next;if(!writeStore(PROFILE_KEY,all)){document.getElementById('profileSaveStatus').textContent='ذخیره‌سازی مرورگر در دسترس نیست';return}activeUser.name=name;document.getElementById('userName').textContent=name;document.getElementById('userAvatar').textContent=name.slice(0,1);document.getElementById('topUserName').textContent=name;document.getElementById('topUserAvatar').textContent=name.slice(0,1);auditLog(activeUser.username,activeUser.scope,'ویرایش حساب کاربری','اطلاعات پروفایل به‌روزرسانی شد');document.getElementById('profileSaveStatus').textContent='تغییرات ذخیره شد';renderProfile()});
 }
 function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
-document.addEventListener('submit',e=>{if(e.target?.id!=='actionEventForm')return;e.preventDefault();const f=new FormData(e.target),p={reference:String(f.get('reference')||'').trim(),title:String(f.get('title')||'').trim(),responsible:String(f.get('responsible')||'').trim(),eventType:String(f.get('eventType')||'progress'),dueDate:String(f.get('dueDate')||''),note:String(f.get('note')||'').trim()};if(!p.reference||!p.title)return;const ev=recordActionEvent(p);alert(ev.severity==='critical'?'رویداد ثبت شد و به‌عنوان تأخیر مهم به معاونت اعلام شد.':ev.eventType==='early'?'اتمام زودتر از موعد ثبت و به معاونت اعلام شد.':'رویداد اقدام به معاونت اعلام شد.');renderWorkspace(activeUser.scope);refreshNoticeBar()});
+document.addEventListener('submit',e=>{if(e.target?.id!=='actionEventForm')return;e.preventDefault();const f=new FormData(e.target),p={reference:String(f.get('reference')||'').trim(),title:String(f.get('title')||'').trim(),eventType:String(f.get('eventType')||'progress'),dueDate:String(f.get('dueDate')||''),note:String(f.get('note')||'').trim()};if(!p.reference||!p.title)return;const ev=recordActionEvent(p);alert(ev.severity==='critical'?'رویداد ثبت شد و به‌عنوان تأخیر مهم به معاونت اعلام شد.':ev.eventType==='early'?'اتمام زودتر از موعد ثبت و به معاونت اعلام شد.':'رویداد اقدام به معاونت اعلام شد.');renderWorkspace(activeUser.scope);refreshNoticeBar()});
 function renderView(){if(activeView==='overview')renderOverview();else if(activeView==='central')renderCentral();else if(activeView==='profile')renderProfile();else if(activeView==='messages')renderMessages();else if(activeView==='announcements'&&admin())renderAnnouncements();else renderWorkspace(activeView)}
 function enter(user){
  activeUser=user;const saved=profileFor(user.username);activeUser={...user,...saved};activeView=admin()?'overview':user.scope;
  loginScreen.hidden=true;appShell.hidden=false;
  document.getElementById('userName').textContent=activeUser.name;
  document.getElementById('userRole').textContent=activeUser.roleLabel;
- document.getElementById('userAvatar').textContent=activeUser.name.slice(0,1);document.getElementById('topUserName').textContent=activeUser.name;document.getElementById('topUserRole').textContent=activeUser.roleLabel;document.getElementById('topUserAvatar').textContent=activeUser.name.slice(0,1);document.getElementById('panelUserName').textContent=activeUser.name;document.getElementById('panelUserRole').textContent=activeUser.roleLabel;
+ document.getElementById('userAvatar').textContent=activeUser.name.slice(0,1);document.getElementById('topUserName').textContent=activeUser.name;document.getElementById('topUserRole').textContent=activeUser.roleLabel;document.getElementById('topUserAvatar').textContent=activeUser.name.slice(0,1);
  const profiles=readStore(PROFILE_KEY,{});profiles[user.username]={...(profiles[user.username]||{}),lastLogin:new Date().toISOString()};writeStore(PROFILE_KEY,profiles);
  auditLog(user.username,user.scope,'ورود به سامانه','ورود به محیط کارتابل');
  setPresence(true);renderNav();renderView();refreshNoticeBar();
@@ -742,12 +776,11 @@ function enter(user){
 }
 function logout(){if(activeUser){auditLog(activeUser.username,activeUser.scope,'خروج از سامانه','پایان نشست کاربر')}setPresence(false);activeUser=null;try{sessionStorage.removeItem('haftActionsDemoUser')}catch(e){}appShell.hidden=true;loginScreen.hidden=false;document.getElementById('password').value='';document.getElementById('loginError').textContent='';document.getElementById('username').focus()}
 document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();const u=document.getElementById('username').value.trim().toLowerCase(),p=document.getElementById('password').value;const user=users[u];if(!user||user.password!==p){document.getElementById('loginError').textContent='نام کاربری یا رمز عبور صحیح نیست.';return}document.getElementById('loginError').textContent='';enter(user)});
-document.getElementById('logoutBtn').addEventListener('click',logout);document.getElementById('topLogoutBtn').addEventListener('click',logout);const profileTrigger=document.getElementById('topProfileBtn'),profilePanel=document.getElementById('notificationPanel');profileTrigger.addEventListener('click',()=>{profilePanel.hidden=!profilePanel.hidden;profileTrigger.setAttribute('aria-expanded',String(!profilePanel.hidden));refreshNoticeBar()});document.getElementById('openProfileFromMenu').addEventListener('click',()=>{profilePanel.hidden=true;go('profile')});document.getElementById('markNotificationsRead').addEventListener('click',()=>{const a=readStore(NOTICE_KEY,[]);a.forEach(n=>{if(n.to===activeUser?.username||n.to==='all')n.read=true});writeStore(NOTICE_KEY,a);refreshNoticeBar();renderNav()});document.addEventListener('click',e=>{if(!document.getElementById('utilityDock').contains(e.target)){profilePanel.hidden=true;profileTrigger.setAttribute('aria-expanded','false')}});
-const sidebarToggle=document.getElementById('sidebarToggle'),sidebarBackdrop=document.getElementById('sidebarBackdrop'),appSidebar=document.getElementById('appSidebar');
-sidebarToggle.addEventListener('click',()=>{if(window.matchMedia('(max-width:850px)').matches){appSidebar.classList.toggle('is-open');sidebarBackdrop.classList.toggle('is-open');sidebarToggle.setAttribute('aria-expanded',String(appSidebar.classList.contains('is-open')))}else{const opening=!appSidebar.classList.contains('menu-expanded');appSidebar.classList.toggle('menu-expanded',opening);appSidebar.classList.toggle('menu-collapsed',!opening);appShell.classList.toggle('menu-body-expanded',opening);sidebarToggle.setAttribute('aria-expanded',String(opening))}});
-sidebarBackdrop.addEventListener('click',closeMobileSidebar);document.getElementById('mobileSidebarBtn').addEventListener('click',()=>{appSidebar.classList.add('is-open');sidebarBackdrop.classList.add('is-open');document.getElementById('mobileSidebarBtn').setAttribute('aria-expanded','true')});
+document.getElementById('logoutBtn').addEventListener('click',logout);document.getElementById('topLogoutBtn').addEventListener('click',logout);document.getElementById('topProfileBtn').addEventListener('click',()=>go('profile'));const nb=document.getElementById('notificationBtn'),np=document.getElementById('notificationPanel');nb.addEventListener('click',()=>{np.hidden=!np.hidden;nb.setAttribute('aria-expanded',String(!np.hidden));refreshNoticeBar()});document.getElementById('markNotificationsRead').addEventListener('click',()=>{const a=readStore(NOTICE_KEY,[]);a.forEach(n=>{if(n.to===activeUser?.username||n.to==='all')n.read=true});writeStore(NOTICE_KEY,a);refreshNoticeBar()});
+const sidebarToggle=document.getElementById('sidebarToggle'),sidebarBackdrop=document.getElementById('sidebarBackdrop');
+sidebarToggle.addEventListener('click',()=>{if(window.matchMedia('(max-width:760px)').matches){appShell.classList.toggle('sidebar-open');sidebarToggle.setAttribute('aria-expanded',String(appShell.classList.contains('sidebar-open')))}else{appShell.classList.toggle('sidebar-collapsed');sidebarToggle.setAttribute('aria-expanded',String(!appShell.classList.contains('sidebar-collapsed')))}});
+sidebarBackdrop.addEventListener('click',closeMobileSidebar);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileSidebar()});
- window.addEventListener('resize',()=>{if(!window.matchMedia('(max-width:850px)').matches)closeMobileSidebar()});
 setInterval(()=>{if(activeUser){setPresence(true);refreshNoticeBar();if(activeView==='messages')renderMessages()}},15000);
 window.addEventListener('pagehide',()=>setPresence(false));
 window.addEventListener('storage',e=>{if(e.key===PRESENCE_KEY&&activeView==='messages')renderMessages();if([NOTICE_KEY,ACTION_EVENTS_KEY,CHAT_KEY].includes(e.key)){refreshNoticeBar();if(activeView==='announcements'&&admin())renderAnnouncements();if(activeView==='messages')renderMessages()}});
