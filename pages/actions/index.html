@@ -633,8 +633,8 @@ a{color:inherit;text-decoration:none}
 .app-shell .sp-sidebar.menu-expanded .sp-arrow{display:block}
 .app-shell .sp-sub{display:none;max-height:0;overflow:hidden;opacity:0;visibility:hidden}
 .app-shell .sp-sub.is-open{display:block;max-height:520px;overflow-y:auto;opacity:1;visibility:visible;padding:3px 0 6px}
-.app-shell .sp-subitem{display:block;width:calc(100% - 14px);min-height:0;margin:2px 0 2px 14px;padding:7px 11px;border-right:2px solid #d7e7ed;border-radius:0 8px 8px 0;color:#607d8c;font-size:10px;line-height:1.8;text-align:right}
-.app-shell .sp-sidebar.menu-expanded .sp-subitem{width:calc(100% - 14px);margin:2px 0 2px 14px}
+.app-shell .sp-subitem{display:flex;align-items:center;justify-content:flex-start;width:calc(100% - 14px);min-height:0;margin:2px 0 2px 14px;padding:7px 11px;border-right:2px solid #d7e7ed;border-radius:0 8px 8px 0;color:#607d8c;font-size:10px;line-height:1.8;text-align:right}
+.app-shell .sp-sidebar.menu-expanded .sp-subitem{width:calc(100% - 14px);margin:2px 0 2px 14px}.app-shell .sp-subitem .sp-icon{display:none}.app-shell .sp-subitem .sp-label{display:block;flex:1}
 .app-shell .sp-subitem:hover,.app-shell .sp-subitem.active{background:#eaf5f8;color:#216e89;border-right-color:#4296b0;font-weight:700}
 .app-shell .sp-sidebar:not(.menu-expanded) .sp-group>.sp-sub.is-open{
  position:absolute;right:49px;top:0;width:210px;max-height:65vh;padding:7px;
