@@ -1364,3 +1364,5 @@ body.ops-page.dept1-unified-shell .d1-intro-actions .lv-hero-primary{min-height:
 body.ops-page.dept1-unified-shell .d1-intro-actions .dept2-btn:hover,
 body.ops-page.dept1-unified-shell .d1-intro-actions .lv-hero-primary:hover{background:#dff0ee!important;border-color:#b9dcd7!important}
 @media(max-width:620px){body.ops-page.dept1-unified-shell .d1-standard-intro{align-items:flex-start!important;flex-wrap:wrap!important;gap:10px!important;padding:13px 14px!important}body.ops-page.dept1-unified-shell .d1-intro-actions{width:100%!important;justify-content:flex-start!important}}
+
+body.ops-page.dept1-unified-shell .d1-intro-actions .survey-action{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:33px!important;padding:7px 13px!important;border:1px solid #cfe5e2!important;border-radius:6px!important;background:#e8f4f3!important;color:#397978!important;font-size:10px!important;font-weight:750!important;text-decoration:none!important;box-shadow:none!important}
