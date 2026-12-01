@@ -171,14 +171,33 @@ function buildPageNavigation(){
   const heading=main.querySelector(".dept2-page-head h1,.department-intro h1,.ops-intro h1,.dept2-main h1,main h1");
   if(heading&&heading.textContent.trim()&&heading.textContent.trim()!==title)current=heading.textContent.trim();
  }
+ nav.className="ops-nav dept1-page-nav";
  nav.setAttribute("aria-label","ناوبری اصلی اداره");
- const isDepartmentHome=file==="department-1.html"&&(!here.searchParams.has("module")||module==="overview");
+ const isDepartmentHome=file==="department-"+num+".html"&&(!here.searchParams.has("module")||module==="overview");
  nav.innerHTML=
   '<a href="../index.html">معاونت</a>'+
   '<a href="../dashboard.html">معاون</a>'+
   '<a href="command-center/index.html">راهبردی</a>'+
-  '<a href="department-1.html"'+(isDepartmentHome?' class="active" aria-current="page"':'')+'>اداره اداری و پشتیبانی</a>'+
+  '<a href="department-'+num+'.html"'+(isDepartmentHome?' class="active" aria-current="page"':'')+'>'+title+'</a>'+
   (isDepartmentHome?'':'<a href="#'+(intro&&intro.id?intro.id:"dept-page-top")+'" class="active" aria-current="page">'+current+'</a>');
+}
+function prepareUnifiedDepartmentHeader(){
+ if(!header)return;
+ let oldNav=$(".ops-nav",header);
+ if(num>1&&oldNav){
+  const localNav=oldNav;
+  const pageRoot=main.querySelector(".dept2-main,.dept1-content")||main;
+  const hero=pageRoot.querySelector(".lv-intro-hero,.department-intro,.ops-intro,.dept2-page-head,.survey-hero,.company-service-intro");
+  localNav.classList.remove("ops-nav","dept-section-nav");
+  localNav.classList.add("portal-page-nav","dept-local-page-nav");
+  if(hero)hero.after(localNav);else pageRoot.prepend(localNav);
+  const globalNav=document.createElement("nav");
+  globalNav.className="ops-nav dept1-page-nav";
+  globalNav.setAttribute("aria-label","ناوبری اصلی اداره");
+  const inner=header.querySelector(".ops-header-inner");
+  const profile=inner&&inner.querySelector(".dept-profile-trigger");
+  if(inner)inner.insertBefore(globalNav,profile||null);
+ }
 }
 function buildLocalPageNavigation(){
  const pageRoot=main.querySelector(".dept2-main,.dept1-content")||main;
@@ -261,7 +280,6 @@ if(num===1){
  }
  document.body.append(aside);
  markDepartmentOneSidebar(aside);
- buildPageNavigation();
  buildLocalPageNavigation();
  document.body.classList.add("d2-menu-body-expanded");
  if(window.matchMedia("(max-width:850px)").matches){
@@ -270,5 +288,8 @@ if(num===1){
   setupMobileSidebar(aside);
  }
 }
-document.body.classList.add("dept-unified-shell","dept-no-top-overflow","dept1-unified-shell");
+prepareUnifiedDepartmentHeader();
+buildPageNavigation();
+document.body.classList.add("dept-unified-shell","dept-no-top-overflow");
+if(num===1)document.body.classList.add("dept1-unified-shell");
 })();
