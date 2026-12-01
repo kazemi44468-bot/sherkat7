@@ -714,6 +714,56 @@ a{color:inherit;text-decoration:none}
  .app-shell .workflow{grid-template-columns:1fr}
  .app-shell .workflow-step{min-height:70px}
 }
+
+/* Department dashboard typography and card hierarchy refinement */
+.app-shell .org-dashboard{background:#f8fafc;padding:clamp(17px,2vw,28px);border-color:#e3eaf1}
+.app-shell .org-parent-main p{max-width:620px;font-size:12px;line-height:2}
+.app-shell .org-connection{height:54px}
+.app-shell .org-department-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 14px;padding:0 2px}
+.app-shell .org-department-heading h2{margin:0;color:#254d6b;font-size:16px;line-height:1.7;font-weight:800}
+.app-shell .org-department-heading p{margin:4px 0 0;color:#74889a;font-size:11px;line-height:2}
+.app-shell .org-department-heading>span{flex:none;padding:6px 10px;border:1px solid #dce7ef;border-radius:8px;background:#fff;color:#5d7b93;font-size:10px;font-weight:700}
+.app-shell .org-departments{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:stretch}
+.app-shell .org-dept-card{min-width:0;min-height:0;padding:16px 16px 13px;border:1px solid #e0e8ef;border-radius:13px;background:#fff;box-shadow:0 3px 11px rgba(34,68,101,.035);text-align:right;display:flex;flex-direction:column;transition:border-color .18s,box-shadow .18s,transform .18s}
+.app-shell .org-dept-card:before{display:none}
+.app-shell .org-dept-card:hover,.app-shell .org-dept-card:focus-visible{transform:translateY(-2px);border-color:#b9d0e1;background:#fff;box-shadow:0 9px 22px rgba(34,68,101,.085);outline:none}
+.app-shell .org-dept-head{gap:10px;align-items:center;padding-bottom:12px;border-bottom:1px solid #edf1f5}
+.app-shell .org-dept-number{width:37px;height:37px;border-radius:10px;font-size:12px}
+.app-shell .org-dept-name{min-width:0;display:block;white-space:normal;line-height:1.55}
+.app-shell .org-dept-name b{display:block;color:#244a69;font-size:13px;font-weight:800}
+.app-shell .org-dept-name small{display:block;margin-top:3px;color:#8a9aaa;font-size:9px;font-weight:500;line-height:1.6}
+.app-shell .org-dept-arrow{font-size:21px;color:#8ca3b6}
+.app-shell .org-dept-total{align-items:center;gap:10px;margin:13px 0 11px}
+.app-shell .org-dept-total b{font-size:28px;line-height:1.2}
+.app-shell .org-dept-total span{font-size:10px;line-height:1.8}
+.app-shell .org-dept-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.app-shell .org-dept-stats>span{min-width:0;display:grid;grid-template-columns:7px minmax(0,1fr) auto;align-items:center;gap:6px;padding:8px 8px;border:1px solid #edf1f5;border-radius:8px;background:#fafcfe;color:#657c90;font-size:9px;line-height:1.7}
+.app-shell .org-dept-stats>span>span{min-width:0;overflow-wrap:anywhere}
+.app-shell .org-dept-stats b{margin:0;color:#34546e;font-size:12px}
+.app-shell .org-progress{height:5px;margin-top:12px;background:#edf1f4}
+.app-shell .org-dept-foot{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:auto;padding-top:11px;border-top:1px solid #edf1f5;color:#426e8d;font-size:10px;line-height:1.8;font-weight:700}
+.app-shell .org-dept-foot b{font-size:15px;font-weight:400}
+.app-shell .org-board-footer{gap:12px 20px;line-height:1.9}
+.app-shell .org-board-footer small{line-height:1.9}
+@media(max-width:1100px){
+ .app-shell .org-departments{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+}
+@media(max-width:850px){
+ .app-shell .org-dashboard{padding:14px}
+ .app-shell .org-department-heading{align-items:flex-start}
+ .app-shell .org-department-heading h2{font-size:14px}
+ .app-shell .org-department-heading p{font-size:10px}
+ .app-shell .org-dept-card{padding:13px}
+}
+@media(max-width:520px){
+ .app-shell .org-departments{grid-template-columns:1fr}
+ .app-shell .org-dept-card{padding:14px}
+ .app-shell .org-dept-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-shell .org-department-heading>span{font-size:9px}
+ .app-shell .org-board-footer{align-items:flex-start;flex-direction:column;gap:7px}
+ .app-shell .org-board-footer small{width:100%;margin:0}
+}
+
 </style>
 </head>
 <body>
@@ -851,8 +901,8 @@ function renderOverview(){
  const isAdmin=admin();
  mainView.classList.toggle('overview-canvas',isAdmin);
  if(isAdmin){
-  const cards=Object.values(departments).map(d=>'<button class="org-dept-card" type="button" data-open="'+d.id+'"><div class="org-dept-head"><span class="org-dept-number">'+d.no+'</span><span class="org-dept-name">'+d.title+'</span><span class="org-dept-arrow">‹</span></div><div class="org-dept-total"><b>'+fa(d.total)+'</b><span>ارجاع ثبت‌شده</span></div><div class="org-dept-stats"><span><i class="status-dot done"></i>تکمیل‌شده <b>'+fa(d.done)+'</b></span><span><i class="status-dot pending"></i>باقی‌مانده <b>'+fa(d.pending)+'</b></span></div><div class="org-progress"><span style="width:'+Math.round(d.done/d.total*100)+'%"></span></div><small class="org-dept-foot">مشاهده کارتابل اداره</small></button>').join('');
-  mainView.innerHTML='<section class="org-dashboard"><div class="org-parent-card"><div class="org-parent-main"><span class="org-parent-mark">۷</span><div><small>مرکز راهبری و تصمیم‌گیری</small><h2>کارتابل اقدام معاونت</h2><p>پرونده مادر · بررسی · دستور · ارجاع · پایش و تأیید نهایی</p></div><button class="org-open-central" type="button" data-open="central">ورود به کارتابل معاونت <b>←</b></button></div><div class="org-parent-stats"><div><span>کل اقدامات</span><b>۴۲</b></div><div><span>ارجاع به اداره‌ها</span><b>۳۶</b></div><div><span>تکمیل‌شده</span><b>۲۱</b></div><div><span>در حال پیگیری</span><b>۱۵</b></div></div></div><div class="org-connection"><span>ارتباط با کارتابل‌های اداره‌ای</span></div><div class="org-departments">'+cards+'</div><div class="org-board-footer"><span><i class="status-dot done"></i> تکمیل‌شده</span><span><i class="status-dot pending"></i> در حال اقدام / باقی‌مانده</span><small>گزارش هر اداره به پرونده مرکزی معاونت بازمی‌گردد</small></div></section>';
+  const cards=Object.values(departments).map(d=>'<button class="org-dept-card" type="button" data-open="'+d.id+'" aria-label="ورود به کارتابل '+d.title+'"><div class="org-dept-head"><span class="org-dept-number">'+d.no+'</span><span class="org-dept-name"><b>'+d.title+'</b><small>کارتابل مستقل اداره</small></span><span class="org-dept-arrow" aria-hidden="true">‹</span></div><div class="org-dept-total"><b>'+fa(d.total)+'</b><span>ارجاع ثبت‌شده</span></div><div class="org-dept-stats"><span><i class="status-dot done"></i><span>تکمیل‌شده</span><b>'+fa(d.done)+'</b></span><span><i class="status-dot pending"></i><span>باقی‌مانده</span><b>'+fa(d.pending)+'</b></span></div><div class="org-progress" role="progressbar" aria-label="درصد تکمیل اقدامات" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(d.done/d.total*100)+'"><span style="width:'+Math.round(d.done/d.total*100)+'%"></span></div><span class="org-dept-foot">ورود به کارتابل اداره <b aria-hidden="true">←</b></span></button>').join('');
+  mainView.innerHTML='<section class="org-dashboard"><div class="org-parent-card"><div class="org-parent-main"><span class="org-parent-mark">۷</span><div><small>مرکز راهبری و تصمیم‌گیری</small><h2>کارتابل اقدام معاونت</h2><p>مدیریت پرونده‌ها، ارجاع اقدامات و پایش عملکرد اداره‌ها</p></div><button class="org-open-central" type="button" data-open="central">ورود به کارتابل معاونت <b>←</b></button></div><div class="org-parent-stats"><div><span>کل اقدامات</span><b>۴۲</b></div><div><span>ارجاع به اداره‌ها</span><b>۳۶</b></div><div><span>تکمیل‌شده</span><b>۲۱</b></div><div><span>در حال پیگیری</span><b>۱۵</b></div></div></div><div class="org-connection"><span>ارتباط با کارتابل‌های اداره‌ای</span></div><div class="org-department-heading"><div><h2>کارتابل اداره‌ها</h2><p>برای مشاهده ارجاعات، وضعیت اجرا و گزارش هر واحد، کارتابل همان اداره را انتخاب کنید.</p></div><span>۶ اداره</span></div><div class="org-departments">'+cards+'</div><div class="org-board-footer"><span><i class="status-dot done"></i> تکمیل‌شده</span><span><i class="status-dot pending"></i> باقی‌مانده / در حال اقدام</span><small>گزارش عملکرد هر اداره در کارتابل مرکزی معاونت قابل پیگیری است.</small></div></section>';
   mainView.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>{const id=el.dataset.open;if(departments[id])openDepartment(id);else go(id)}));
   return;
  }
