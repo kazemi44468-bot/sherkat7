@@ -381,7 +381,7 @@ function renderBonusWorkspace(){
  const moneyTotal=a=>a.reduce((s,r)=>s+n(r.amount),0);
  const pctTone=v=>n(v)<40?"low":n(v)<70?"mid":"high";
  const metric=(label,value,note)=>'<div class="d1-bonus-metric"><small>'+label+'</small><b>'+value+'</b><span>'+note+'</span></div>';
- const tabs='<nav class="ot-workspace-tabs portal-page-nav d1-bonus-tabs" aria-label="بخش‌های کارانه"><a href="'+href("bonus","register")+'" class="'+(tab==="register"?"active":"")+'">ثبت کارانه</a><a href="'+href("bonus","bank")+'" class="'+(tab==="bank"?"active":"")+'">بانک کارانه‌ها</a><a href="'+href("bonus","reports")+'" class="'+(tab==="reports"?"active":"")+'">گزارش‌های کارانه</a></nav>';
+ const tabs='<nav class="ot-workspace-tabs portal-page-nav" aria-label="بخش‌های کارانه"><a href="'+href("bonus","register")+'" class="'+(tab==="register"?"active":"")+'">ثبت کارانه</a><a href="'+href("bonus","bank")+'" class="'+(tab==="bank"?"active":"")+'">بانک کارانه‌ها</a><a href="'+href("bonus","reports")+'" class="'+(tab==="reports"?"active":"")+'">گزارش‌های کارانه</a></nav>';
  const staffOptions=(filterDept="")=>people.filter(p=>!filterDept||deptOf(p)===filterDept).map(p=>'<option value="'+escv(p.id)+'">'+escv(personName(p.id))+' · '+escv(deptName(deptOf(p)))+'</option>').join("");
  const deptOptions=depts.map(d=>'<option value="'+escv(d.id)+'">'+escv(d.name)+'</option>').join("");
  const years=[...new Set([cy,cy-1,cy-2,...rows.map(r=>Number(r.year)).filter(Boolean)])].sort((a,b)=>b-a);
@@ -401,8 +401,8 @@ function renderBonusWorkspace(){
  const sampleNote='<div class="d1-bonus-sample-note"><b>داده‌های آزمایشی فعال است</b><span>برای نمایش نمودارها، سوابق نمونه به‌صورت خودکار ایجاد شده‌اند. این ارقام واقعی نیستند و با برچسب «نمونه» مشخص شده‌اند.</span></div>';
  let content="";
  if(tab==="register"){
-  content='<div class="dept2-page-head d1-standard-intro"><div><span class="dept2-kicker">مدیریت منابع انسانی · نظام جبران خدمات</span><h1>کارانه</h1><p>ثبت پیشنهاد مدیر مستقیم، بررسی میانگین سالانه و اعمال درصد نهایی توسط معاون</p></div><div class="d1-intro-actions"><button type="button" class="dept2-btn primary" id="bonus-hero-single">ثبت کارانه</button><button type="button" class="dept2-btn" id="bonus-hero-group">ثبت گروهی</button></div></div>'+tabs+sampleNote+
-  '<div class="d1-bonus-mode"><button type="button" class="active" data-bmode="single">ثبت انفرادی</button><button type="button" data-bmode="group">ثبت گروهی</button></div>'+
+  content='<div class="dept2-page-head"><div><span class="dept2-kicker">مدیریت منابع انسانی · نظام جبران خدمات</span><h1>کارانه</h1><p>ثبت پیشنهاد مدیر مستقیم، بررسی میانگین سالانه و اعمال درصد نهایی توسط معاون</p></div><div><button type="button" class="dept2-btn primary" id="bonus-hero-new">ثبت کارانه</button></div></div>'+tabs+sampleNote+
+  '<div id="bn-editor"><section class="dept2-form-card ot-editor-card"><div class="dept2-section-head"><div><h2>ثبت کارانه</h2><p>روش ثبت را انتخاب کنید و اطلاعات را در پنجره ثبت تکمیل کنید.</p></div><button type="button" class="dept2-btn small" id="bonus-editor-close">بستن</button></div><div class="d1-bonus-mode"><button type="button" class="active" data-bmode="single">ثبت انفرادی</button><button type="button" data-bmode="group">ثبت گروهی</button></div>'+
   '<section class="d1-bonus-panel" id="bonus-single"><form id="bonus-single-form" class="d1-bonus-form">'+
   '<label>اداره<select name="departmentId"><option value="">همه ادارات</option>'+deptOptions+'</select></label>'+
   '<label>کارمند<select name="employeeId" required><option value="">انتخاب کارمند</option>'+staffOptions()+'</select></label>'+
@@ -422,10 +422,11 @@ function renderBonusWorkspace(){
   '<label>درصد نهایی مشترک معاون (%)<input id="bonus-group-applied" type="number" min="0" max="100" step=".1" placeholder="اعمال به همه و امکان اصلاح فردی"></label>'+
   '<label>توضیحات مشترک<input id="bonus-group-notes" maxlength="500" placeholder="اختیاری"></label></div>'+
   '<div class="d1-bonus-table-wrap"><table class="d1-bonus-table"><thead><tr><th><input type="checkbox" id="bonus-group-all" checked aria-label="انتخاب همه"></th><th>کارمند</th><th>مدیریت</th><th>میانگین سالانه</th><th>پیشنهاد مدیر (%)</th><th>درصد معاون (%)</th><th>مبلغ (تومان)</th><th>توضیحات اختصاصی</th></tr></thead><tbody id="bonus-group-rows"></tbody></table></div><div class="d1-bonus-actions"><button class="dept2-btn primary" id="bonus-group-save" type="button">ثبت کارانه کارکنان انتخاب‌شده</button></div></section>';
+  content=content.replace('<div class="d1-bonus-actions"><button class="dept2-btn primary" type="submit">ذخیره کارانه</button></div></form></section><section class="d1-bonus-panel" id="bonus-group" hidden>','<div class="d1-bonus-actions"><button class="dept2-btn primary" type="submit">ذخیره کارانه</button></div></form></section><section class="d1-bonus-panel" id="bonus-group" hidden>');
   main.innerHTML=content;
-  const modeBtns=main.querySelectorAll("[data-bmode]"),single=$("#bonus-single",main),group=$("#bonus-group",main);
-  $("#bonus-hero-single",main).onclick=()=>{modeBtns[0]?.click();single.scrollIntoView?.({behavior:"smooth",block:"start"})};
-  $("#bonus-hero-group",main).onclick=()=>{modeBtns[1]?.click();group.scrollIntoView?.({behavior:"smooth",block:"start"})};
+  const modeBtns=main.querySelectorAll("[data-bmode]"),single=$("#bonus-single",main),group=$("#bonus-group",main),editor=$("#bn-editor",main);
+  $("#bonus-hero-new",main).onclick=()=>{editor.classList.add("is-open");modeBtns[0]?.click()};
+  $("#bonus-editor-close",main).onclick=()=>editor.classList.remove("is-open");
   modeBtns.forEach(b=>b.onclick=()=>{modeBtns.forEach(x=>x.classList.toggle("active",x===b));single.hidden=b.dataset.bmode!=="single";group.hidden=b.dataset.bmode!=="group"});
   const sf=$("#bonus-single-form",main),emp=sf.elements.employeeId,dept=sf.elements.departmentId;
   const updateAnnual=()=>{sf.elements.annualMean.value=emp.value?f(annualMeanFor(emp.value,n(sf.elements.year.value)))+"٪":"پس از انتخاب کارمند محاسبه می‌شود"};
