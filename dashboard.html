@@ -7,21 +7,53 @@
 <link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css?v=shekasteh-20261130-2">
-<link rel="stylesheet" href="assets/css/deputy-structure.css?v=deputy7-structure-20261128-1">
+<link rel="stylesheet" href="assets/css/deputy-structure.css?v=deputy-nav-20261201-1">
 <link rel="stylesheet" href="assets/css/deputy-executive.css?v=executive-dashboard-20261128-1">
 </head>
 <body class="ops-page deputy-structure-page executive-home">
 <header class="ops-header"><div class="ops-header-inner">
 <a class="ops-brand" href="index.html"><img class="ops-logo" src="assets/images/iran-flag.svg" alt="پرچم ایران"><span><b>داشبورد مدیریتی</b><small>ویژه معاون</small></span></a>
-<nav class="ops-nav" aria-label="ناوبری صفحه نخست">
-<a href="index.html">درگاه آغازین</a>
-<a class="active" href="dashboard.html">داشبورد معاونت</a>
-<a href="#executive-overview">نمای مدیریتی</a>
-<a href="#executive-departments">وضعیت اداره‌ها</a>
-<a href="#executive-shortcuts">دسترسی سریع</a>
-<a href="pages/command-center.html">مرکز راهبرد و راهبری معاونت هفت</a>
+<nav class="ops-nav deputy-executive-nav" aria-label="ناوبری مدیریتی معاون">
+<a href="index.html">معاونت</a>
+<a class="active" href="dashboard.html" aria-current="page">معاون</a>
+<details class="nav-dropdown"><summary>مدیریت</summary><div class="nav-menu">
+<a href="pages/calendar.html">تقویم و رویدادها</a>
+<a href="pages/command-center/deputy-office-workspace.html">دفتر معاون</a>
+<a href="pages/mission-bank.html">بانک مأموریت‌ها</a>
+<a href="pages/projects.html">پروژه‌ها</a>
+<a href="pages/center-actions.html">اقدامات و برنامه‌ها</a>
+<a href="pages/special-followups.html">پیگیری‌های ویژه</a>
+</div></details>
+<details class="nav-dropdown"><summary>منابع انسانی</summary><div class="nav-menu">
+<a href="pages/workforce.html">سرمایه انسانی</a>
+<a href="pages/personnel-profile.html">پرونده‌های پرسنلی</a>
+<a href="pages/employee-economic-center.html">امور اقتصادی کارکنان</a>
+<a href="pages/welfare-center.html">مرکز رفاهی</a>
+<a href="pages/retiree-center.html">مرکز بازنشستگان</a>
+</div></details>
+<details class="nav-dropdown"><summary>مالی و پشتیبانی</summary><div class="nav-menu">
+<a href="pages/finance-management.html">مدیریت مالی</a>
+<a href="pages/company-services.html">خدمات شرکت</a>
+<a href="pages/services.html">خدمات و پشتیبانی</a>
+<a href="pages/staff-coop-store.html">تعاونی مصرف کارکنان</a>
+</div></details>
+<details class="nav-dropdown"><summary>گزارش‌ها</summary><div class="nav-menu">
+<a href="pages/department-reports.html">گزارش‌های معاونت</a>
+<a href="pages/participation.html">مرکز نظرسنجی</a>
+<a href="pages/information-portal.html">اطلاع‌رسانی</a>
+<a href="pages/internal-communications.html">ارتباطات داخلی</a>
+<a href="pages/notifications-center.html">مرکز اعلان‌ها</a>
+</div></details>
+<a href="pages/command-center/index.html">راهبردی</a>
 <details class="nav-dropdown"><summary>اداره‌ها</summary><div class="nav-menu">
-<a href="pages/department-1.html">اداره یکم · اداری و پشتیبانی</a><a href="pages/department-2.html">اداره دوم · تحقیق و توسعه</a><a href="pages/department-3.html">اداره سوم · پارکبان و معبربانان</a><a href="pages/department-4.html">اداره چهارم · تأسیسات فنی و نگهداری</a><a href="pages/department-5.html">اداره پنجم</a><a href="pages/department-6.html">اداره ششم · فاوا و خدمات فنی</a><a href="pages/department-7.html">اداره هفتم · جمع‌آوری و بازیافت پسماند</a><a href="pages/department-8.html">اداره هشتم · بازرسی و تحقیقات محلی</a>
+<a href="pages/department-1.html">اداره یکم · اداری و پشتیبانی</a>
+<a href="pages/department-2.html">اداره دوم · تحقیق و توسعه</a>
+<a href="pages/department-3.html">اداره سوم · پارکبان و معبربانان</a>
+<a href="pages/department-4.html">اداره چهارم · تأسیسات فنی و نگهداری</a>
+<a href="pages/department-5.html">اداره پنجم</a>
+<a href="pages/department-6.html">اداره ششم · فاوا و خدمات فنی</a>
+<a href="pages/department-7.html">اداره هفتم · جمع‌آوری و بازیافت پسماند</a>
+<a href="pages/department-8.html">اداره هشتم · بازرسی و تحقیقات محلی</a>
 </div></details>
 </nav>
 <div class="ops-clock"><span>جایگاه صفحه</span><b>ویژه معاون</b><small id="executive-date">—</small></div>
@@ -32,7 +64,7 @@
 <div class="executive-seal"><b>۰۷</b><span>مدیریت</span></div>
 </section>
 <section class="executive-section" id="executive-overview">
-<div class="executive-section-head"><div><h2>خلاصه مدیریتی معاونت</h2><p>نمای کلی وضعیت اجرایی و مدیریتی اداره‌های معاونت</p></div><a href="pages/command-center.html">ورود به مرکز راهبرد و راهبری معاونت هفت ←</a></div>
+<div class="executive-section-head"><div><h2>خلاصه مدیریتی معاونت</h2><p>نمای کلی وضعیت اجرایی و مدیریتی اداره‌های معاونت</p></div><a href="pages/command-center/index.html">ورود به مرکز راهبرد و راهبری معاونت هفت ←</a></div>
 <div class="executive-kpis" id="executive-kpis"></div>
 </section>
 <section class="executive-section executive-overview-grid">
@@ -42,7 +74,7 @@
 <section class="executive-section" id="executive-shortcuts">
 <div class="executive-section-head"><div><h2>دسترسی‌های مدیریتی</h2><p>ورود مستقیم به سامانه‌های راهبری و پشتیبانی معاونت</p></div></div>
 <div class="executive-shortcuts">
-<a class="executive-shortcut" href="pages/command-center.html"><span>ر</span><div><b>مرکز راهبرد و راهبری معاونت هفت</b><small>پایش، تحلیل، برنامه‌ریزی و اقدامات بین‌اداره‌ای</small></div><i>←</i></a>
+<a class="executive-shortcut" href="pages/command-center/index.html"><span>ر</span><div><b>مرکز راهبرد و راهبری معاونت هفت</b><small>پایش، تحلیل، برنامه‌ریزی و اقدامات بین‌اداره‌ای</small></div><i>←</i></a>
 <a class="executive-shortcut" href="pages/department-1.html"><span>ا</span><div><b>اداره اداری و پشتیبانی</b><small>دسترسی به اطلاعات اداری و پشتیبانی</small></div><i>←</i></a>
 </div>
 </section>
@@ -50,7 +82,7 @@
 <div class="executive-section-head"><div><h2>ساختار اجرایی معاونت</h2><p>هشت اداره مستقل با حوزه مسئولیت و فضای اطلاعاتی اختصاصی</p></div><span>۸ اداره</span></div>
 <div class="executive-departments" id="executive-departments-grid"></div>
 </section>
-<footer class="ops-footer"><span>معاونت ۷ · داشبورد مدیریتی ویژه معاون</span><a href="index.html">درگاه آغازین</a><a href="pages/command-center.html">مرکز راهبرد و راهبری معاونت هفت</a></footer>
+<footer class="ops-footer"><span>معاونت ۷ · داشبورد مدیریتی ویژه معاون</span><a href="index.html">درگاه آغازین</a><a href="pages/command-center/index.html">مرکز راهبرد و راهبری معاونت هفت</a></footer>
 </main>
 <script src="assets/js/main.js?v=executive-dashboard-20261128-1"></script>
 <script src="assets/js/mobile-nav.js?v=internal-routing-20261110" defer></script>
