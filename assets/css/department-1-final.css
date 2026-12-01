@@ -2210,3 +2210,17 @@ body.ops-page.dept1-unified-shell #rd-editor .rd-form-actions{grid-column:1/-1;d
  body.ops-page.dept1-unified-shell #rd-editor .rd-form .rd-wide{grid-column:auto}
  body.ops-page.dept1-unified-shell .rd-register-start{align-items:flex-start;flex-direction:column}
 }
+
+
+/* Final interaction corrections: no document scroll on multi-filter selection */
+body.ops-page.dept1-unified-shell .ot-multiselect-option[role="checkbox"]{cursor:pointer;user-select:none}
+body.ops-page.dept1-unified-shell .ot-multiselect-option[role="checkbox"]::before{content:"";flex:0 0 14px;width:14px;height:14px;margin-inline-end:7px;border:1px solid #cfdad1;border-radius:4px;background:#fff}
+body.ops-page.dept1-unified-shell .ot-multiselect-option[role="checkbox"][aria-checked="true"]::before{background:#e8f2e9;border-color:#a9c5ad;box-shadow:inset 0 0 0 3px #fff}
+body.ops-page.dept1-unified-shell .ot-multiselect-option input{pointer-events:none!important}
+body.ops-page.dept1-unified-shell .ot-multiselect-menu{overscroll-behavior:contain!important;touch-action:pan-y!important}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-tabs a{pointer-events:auto!important;cursor:pointer}
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-tabs a.active,
+body.ops-page.dept1-unified-shell.d1-workspace-page .rd-tabs a[aria-current="page"]{background:#edf5f1;border-color:#cfe0d6;color:#557968}
+body.ops-page.dept1-unified-shell #rd-editor.is-open{z-index:2147483646!important;width:100vw!important;height:100dvh!important;min-height:100vh!important;box-sizing:border-box!important;overscroll-behavior:contain!important}
+body.ops-page.dept1-unified-shell #rd-editor.is-open .rd-editor-card{width:min(980px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
+@media(max-width:560px){body.ops-page.dept1-unified-shell #rd-editor.is-open{padding:8px}body.ops-page.dept1-unified-shell #rd-editor.is-open .rd-editor-card{width:100%;max-height:calc(100dvh - 16px)}}
