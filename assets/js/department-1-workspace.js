@@ -359,7 +359,8 @@ function renderBonusWorkspace(){
  const readRows=()=>{try{const a=JSON.parse(localStorage.getItem(STORE)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}};
  const saveRows=a=>{try{localStorage.setItem(STORE,JSON.stringify(a));return true}catch(e){alert("ذخیره اطلاعات ممکن نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کنید.");return false}};
  let rows=readRows();
- if(!localStorage.getItem(SEED)){
+ let seedAlreadyCreated=false;try{seedAlreadyCreated=localStorage.getItem(SEED)==="1"}catch(e){seedAlreadyCreated=true}
+ if(!seedAlreadyCreated){
   const additions=[];
   people.forEach((p,i)=>{
    for(let back=0;back<12;back++){
@@ -406,7 +407,7 @@ function renderBonusWorkspace(){
   '<label>اداره<select name="departmentId"><option value="">همه ادارات</option>'+deptOptions+'</select></label>'+
   '<label>کارمند<select name="employeeId" required><option value="">انتخاب کارمند</option>'+staffOptions()+'</select></label>'+
   '<label>مدیریت / واحد سازمانی<input name="managementName" maxlength="100" placeholder="نام مدیریت مربوط به کارمند"></label>'+
-  '<label>ماه ارزیابی<select name="month">'+monthOptions+'</select></label><label>سال ارزیابی<select name="year">'+yearOptions.map(x=>x.replace('value="'+cy+'"','value="'+cy+'" selected')).join("")+'</select></label>'+
+  '<label>ماه ارزیابی<select name="month">'+monthOptions+'</select></label><label>سال ارزیابی<select name="year">'+yearOptions.replace('value="'+cy+'"','value="'+cy+'" selected')+'</select></label>'+
   '<label>درصد پیشنهادی مدیر مستقیم (%)<input name="managerPercent" type="number" min="0" max="100" step=".1" required></label>'+
   '<label>میانگین سالانه کارانه فرد<input name="annualMean" readonly value="پس از انتخاب کارمند محاسبه می‌شود"></label>'+
   '<label>درصد نهایی اعمال‌شده توسط معاون (%)<input name="appliedPercent" type="number" min="0" max="100" step=".1" required></label>'+
@@ -416,7 +417,7 @@ function renderBonusWorkspace(){
   '<div class="wide d1-bonus-actions"><button class="dept2-btn primary" type="submit">ذخیره کارانه</button></div></form></section>'+
   '<section class="d1-bonus-panel" id="bonus-group" hidden><div class="d1-bonus-form">'+
   '<label>اداره<select id="bonus-group-dept"><option value="">همه ادارات</option>'+deptOptions+'</select></label>'+
-  '<label>ماه<select id="bonus-group-month">'+monthOptions+'</select></label><label>سال<select id="bonus-group-year">'+yearOptions.map(x=>x.replace('value="'+cy+'"','value="'+cy+'" selected')).join("")+'</select></label>'+
+  '<label>ماه<select id="bonus-group-month">'+monthOptions+'</select></label><label>سال<select id="bonus-group-year">'+yearOptions.replace('value="'+cy+'"','value="'+cy+'" selected')+'</select></label>'+
   '<label>درصد پیشنهادی مشترک مدیر (%)<input id="bonus-group-manager" type="number" min="0" max="100" step=".1" placeholder="اعمال به همه و امکان اصلاح فردی"></label>'+
   '<label>درصد نهایی مشترک معاون (%)<input id="bonus-group-applied" type="number" min="0" max="100" step=".1" placeholder="اعمال به همه و امکان اصلاح فردی"></label>'+
   '<label>توضیحات مشترک<input id="bonus-group-notes" maxlength="500" placeholder="اختیاری"></label></div>'+
