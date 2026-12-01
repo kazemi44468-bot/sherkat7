@@ -59,5 +59,12 @@
 <footer class="ops-footer"><span>شرکت هفت · دفتر معاون</span><a href="../dashboard.html">بازگشت به صفحه معاون ↑</a></footer>
 <script src="../assets/js/main.js?v=page-studio-survey-label-20261130-1"></script>
 <script src="../assets/js/mobile-nav.js?v=internal-routing-20261110" defer></script>
+<script>
+(()=>{const aside=document.querySelector(".dept2-sidebar");if(!aside)return;let button=null,overlay=null;
+const close=()=>{aside.classList.remove("is-open");overlay?.classList.remove("is-open");button?.setAttribute("aria-expanded","false")};
+const sync=()=>{const mobile=window.matchMedia("(max-width:850px)").matches;if(mobile&&!button){button=document.createElement("button");button.type="button";button.className="d2-mobile-menu";button.setAttribute("aria-label","باز کردن منوی دفتر معاون");button.setAttribute("aria-expanded","false");button.textContent="☰";overlay=document.createElement("div");overlay.className="d2-menu-overlay";document.body.append(button,overlay);button.addEventListener("click",()=>{aside.classList.add("is-open");overlay.classList.add("is-open");button.setAttribute("aria-expanded","true")});overlay.addEventListener("click",close);aside.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));}else if(!mobile&&button){close();button.remove();overlay.remove();button=null;overlay=null;}};
+sync();window.addEventListener("resize",sync);
+})();
+</script>
 </body>
 </html>
