@@ -1770,3 +1770,51 @@ body.ops-page.dept1-unified-shell .ot-multiselect-trigger{
 body.ops-page.dept1-unified-shell .ot-filter-chip{
   white-space:nowrap!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;
 }
+
+
+/* Performance bonus workspace — isolated to Department 1 */
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 18px;padding:5px;border:1px solid #e6ece8;border-radius:10px;background:#f8faf8}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-tabs a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 15px;border-radius:7px;color:#66766d;background:transparent;font-size:12px;font-weight:700;text-decoration:none}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-tabs a.active{background:#e8f3ed;color:#28634d;box-shadow:inset 0 0 0 1px #d0e4d8}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-mode{display:flex;gap:7px;margin:12px 0}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-mode button{border:1px solid #e0e9e3;border-radius:7px;padding:8px 16px;background:#fff;color:#607269;font:inherit;font-size:12px;cursor:pointer}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-mode button.active{background:#eaf4ef;border-color:#cfe2d7;color:#28634d}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-panel,.d1-bonus-report-grid .d1-bonus-panel{padding:16px;border:1px solid #e5ece7;border-radius:11px;background:#fff}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form label,.d1-bonus-filter{display:flex;flex-direction:column;gap:6px;min-width:0;color:#62736a;font-size:11px;font-weight:700}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form input,.d1-bonus-form select,.d1-bonus-form textarea,.d1-bonus-filter input,.d1-bonus-filter select,.d1-bonus-table input{width:100%;min-width:0;min-height:36px;padding:7px 9px;border:1px solid #dfe8e2;border-radius:7px;background:#fff;color:#344a3d;font:inherit;font-size:12px;box-sizing:border-box}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form input:focus,.d1-bonus-form select:focus,.d1-bonus-form textarea:focus,.d1-bonus-filter input:focus,.d1-bonus-filter select:focus{outline:2px solid #d8ece2;border-color:#a9cdb8}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form .wide{grid-column:1/-1}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-actions{display:flex;justify-content:flex-start;gap:8px;margin-top:8px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filters{display:flex;align-items:end;gap:9px;flex-wrap:nowrap;overflow-x:auto;padding:10px;margin:12px 0;border:1px solid #e7ede8;border-radius:9px;background:#fafcfb}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-filter{flex:1 0 145px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-metric{padding:13px;border:1px solid #e5ece7;border-radius:9px;background:#fff;min-width:0}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-metric small,.d1-bonus-metric span{display:block;color:#809087;font-size:10px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-metric b{display:block;margin:6px 0;color:#385b49;font-size:19px;font-weight:800;overflow-wrap:anywhere}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-table-wrap{overflow:auto;margin:14px 0;border:1px solid #e6ece8;border-radius:10px;background:#fff}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-table{width:100%;border-collapse:collapse;min-width:850px;font-size:11px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-table th{padding:11px 9px;background:#f5f8f6;color:#62736a;text-align:right;white-space:nowrap}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-table td{padding:9px;border-top:1px solid #edf1ee;color:#4d6055;vertical-align:middle}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-table td small{display:block;color:#8a9890;font-size:9px;margin-top:3px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-table .empty{text-align:center;padding:22px;color:#89968f}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-pill{display:inline-flex;min-width:54px;justify-content:center;padding:5px 8px;border-radius:6px;font-weight:800}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-pill.low{background:#fff0f2;color:#a95c69}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-pill.mid{background:#fff6e3;color:#98742d}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-pill.high{background:#e8f6f2;color:#347e70}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-report-grid h3,.d1-bonus-table-wrap h3{margin:0;padding:13px 14px 0;color:#52675b;font-size:12px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-bars{display:flex;align-items:stretch;gap:12px;min-height:190px;padding:18px 14px 10px;overflow-x:auto}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-bar{display:flex;flex:1 0 52px;flex-direction:column;align-items:center;justify-content:flex-end;min-width:52px;gap:6px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-bar-value{color:#62766b;font-size:10px;font-weight:700}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-bar-track{display:flex;align-items:flex-end;justify-content:center;width:25px;height:112px;border-radius:6px;background:#f0f4f1;overflow:hidden}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-bar-track i{display:block;width:100%;min-height:3px;border-radius:6px 6px 0 0;background:#83b9a5}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-bar small{max-width:90px;color:#7a8a80;font-size:9px;text-align:center;white-space:normal}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-donut{display:grid;place-items:center;width:128px;height:128px;margin:18px auto;border-radius:50%;position:relative}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-donut:before{content:"";position:absolute;inset:23px;border-radius:50%;background:#fff}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-donut b{position:relative;color:#52675b;font-size:20px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-legend{display:grid;gap:7px;padding:0 15px 15px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-legend span{display:flex;align-items:center;gap:7px;color:#718077;font-size:10px}
+body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-legend i{width:9px;height:9px;border-radius:3px}
+@media(max-width:760px){body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form{grid-template-columns:repeat(2,minmax(0,1fr))}body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-report-grid{grid-template-columns:1fr}}
+@media(max-width:480px){body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form{grid-template-columns:1fr}body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-form .wide{grid-column:auto}body.ops-page.dept1-unified-shell.d1-workspace-page .d1-bonus-metric b{font-size:16px}}
