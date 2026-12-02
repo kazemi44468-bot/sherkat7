@@ -1783,8 +1783,8 @@ function renderCentral(){
   const syncSubtopics=()=>{const item=secretCfg.subjects.find(x=>x.label===subjectSelect.value),subs=item?.subtopics||[];subSelect.innerHTML='<option value="">'+(subs.length?'انتخاب زیرموضوع':'زیرموضوعی برای این موضوع تعریف نشده')+'</option>'+subs.map(x=>'<option>'+escapeHTML(x)+'</option>').join('');subSelect.disabled=!subs.length};
   subjectSelect.addEventListener('change',syncSubtopics);syncSubtopics();
   const requestedEditor=document.getElementById('requestedActionsEditor'),workRadios=[...form.querySelectorAll('input[name="workType"]')];
-  const syncRequestedActions=()=>{const mode=workRadios.find(x=>x.checked)?.value||'تک‌اقدام',count=document.getElementById('requestedActionCount')?.value||2;requestedEditor.innerHTML=requestedActionsMarkup(mode,count);const countInput=document.getElementById('requestedActionCount');if(countInput)countInput.addEventListener('change',()=>{requestedEditor.innerHTML=requestedActionsMarkup(mode,countInput.value)})};
-  workRadios.forEach(x=>x.addEventListener('change',syncRequestedActions));
+  const syncRequestedActions=()=>{const mode=workRadios.find(x=>x.checked)?.value||'تک‌اقدام',count=document.getElementById('requestedActionCount')?.value||2;requestedEditor.innerHTML=requestedActionsMarkup(mode,count)};
+  workRadios.forEach(x=>x.addEventListener('change',syncRequestedActions));requestedEditor.addEventListener('change',e=>{if(e.target.id==='requestedActionCount')syncRequestedActions()});
   form.addEventListener('submit',e=>{
    e.preventDefault();const f=new FormData(form),value=name=>String(f.get(name)||'').trim();
    const now=new Date().toISOString(),actorName=profileFor(activeUser.username).name||activeUser.name,requestedActions=[...form.querySelectorAll('[name="requestedAction"]')].map(x=>x.value.trim()).filter(Boolean);
@@ -1886,13 +1886,13 @@ function getFormConfig(id){
  forms=forms.map((f,i)=>({id:String(f.id||('form-'+id+'-'+i)),name:String(f.name||'کاربرگ بدون عنوان'),fields:Array.isArray(f.fields)?f.fields:[]}));
  const fields=Array.isArray(stored.fields)?stored.fields:(forms[0]?.fields||[]);
  let subjects=Array.isArray(stored.subjects)?stored.subjects:base.subjects;
- if(id==='secretariat'&&subjects.length===6&&subjects.every((x,i)=>x.label==='موضوع '+fa(i+1)))subjects=base.subjects;
+ if(id==='secretariat'&&stored.topicsVersion!==2)subjects=base.subjects;
  return {...base,...stored,forms,fields,subjects};
 }
 function saveFormConfig(id,cfg){
  const all=readStore(FORM_CONFIG_KEY,null)||defaultFormConfig();
  const forms=Array.isArray(cfg.forms)?cfg.forms:[];
- all[id]={...cfg,forms,fields:forms[0]?.fields||[]};
+ all[id]={...cfg,forms,fields:forms[0]?.fields||[],topicsVersion:2};
  return writeStore(FORM_CONFIG_KEY,all);
 }
 function configuredFieldMarkup(id,values,formId){
@@ -1959,7 +1959,7 @@ function renderFormBuilder(embedded=false){
  mainView.querySelectorAll('[data-preview-form]').forEach(b=>b.addEventListener('click',()=>openFormDefinitionPreview(chosen,b.dataset.previewForm)));
  const previewButton=document.getElementById('previewBuilderForm');if(previewButton)previewButton.addEventListener('click',()=>{
   const draft={id:selectedId,name:document.querySelector('#formBuilderForm [name=formName]').value,fields:[...document.querySelectorAll('#builderFields [data-builder-row]')].map((row,i)=>({id:'draft-'+i,label:row.querySelector('[name=fieldLabel]').value,type:row.querySelector('[name=fieldType]').value,options:row.querySelector('[name=fieldOptions]').value.split(/[،,]/).map(x=>x.trim()).filter(Boolean),required:row.querySelector('[name=fieldRequired]').checked}))};
-  const all=getFormConfig(chosen);all.forms=all.forms.map(x=>x.id===selectedId?draft:x);saveFormConfig(chosen,all);openFormDefinitionPreview(chosen,selectedId);
+  openFormDefinitionPreview(chosen,selectedId,draft);
  });
  const create=document.getElementById('createBuilderForm');if(create)create.addEventListener('click',()=>{const id='form-'+chosen+'-'+Date.now().toString(36),all=getFormConfig(chosen);all.forms.push({id,name:'',fields:[]});if(!saveFormConfig(chosen,all)){showActionNotice('ایجاد کاربرگ ذخیره نشد.',false);return}window.haftFormId=id;renderFormBuilder(embedded);showActionNotice('کاربرگ جدید ایجاد شد؛ نام و فیلدهای آن را تنظیم کنید.')});
  const settingsForm=document.getElementById('builderSettingsForm');if(settingsForm)settingsForm.addEventListener('submit',e=>{
@@ -2033,15 +2033,15 @@ function leadershipNavMarkup(active){
  const tabs=[['overview','نمای کلی چرخه','شاخص‌ها و وضعیت پرونده‌ها'],['operations','پرونده‌ها و عملیات','فهرست و مدیریت پرونده‌ها'],['timeline','خط زمانی فعالیت‌ها','گردش و سوابق کاربران'],['forms','کاربرگ‌های سامانه','تعریف و تنظیم فرم‌ها']];
  return '<nav class="leadership-nav" aria-label="ناوبری راهبری">'+tabs.map((x,i)=>'<button type="button" class="leadership-nav-item '+(active===x[0]?'active':'')+'" data-lead-tab="'+x[0]+'"><span class="leadership-nav-index">'+fa(i+1)+'</span><span class="leadership-nav-copy"><b>'+x[1]+'</b><small>'+x[2]+'</small></span></button>').join('')+'</nav>';
 }
-function openFormDefinitionPreview(workspaceId,formId){
- const cfg=getFormConfig(workspaceId),item=(cfg.forms||[]).find(x=>x.id===formId);if(!item)return;
+function openFormDefinitionPreview(workspaceId,formId,draftItem){
+ const cfg=getFormConfig(workspaceId),item=draftItem||(cfg.forms||[]).find(x=>x.id===formId);if(!item)return;
  const fields=(item.fields||[]).map(f=>'<div class="form-preview-field"><label>'+escapeHTML(f.label)+(f.required?' <em>الزامی</em>':'')+'</label>'+(f.type==='textarea'?'<div class="form-preview-control tall"></div>':f.type==='select'?'<div class="form-preview-control">انتخاب کنید</div>':'<div class="form-preview-control"></div>')+(f.type==='select'&&(f.options||[]).length?'<small>گزینه‌ها: '+escapeHTML(f.options.join('، '))+'</small>':'')+'</div>').join('');
  const overlay=document.createElement('div');overlay.className='form-preview-overlay';overlay.innerHTML='<section class="form-preview-modal" role="dialog" aria-modal="true"><header><div><small>پیش‌نمایش کاربرگ</small><h2>'+escapeHTML(item.name)+'</h2><p>'+escapeHTML(workspaceId==='secretariat'?'دبیرخانه / دفتر معاونت':workspaceId==='deputy'?'کارتابل معاونت':departments[workspaceId]?.title||'')+'</p></div><button type="button" class="form-preview-close" aria-label="بستن">×</button></header><div class="form-preview-content">'+(fields||'<div class="action-empty">برای این کاربرگ هنوز فیلدی تعریف نشده است.</div>')+'</div><footer><span>'+fa((item.fields||[]).length)+' فیلد در این کاربرگ</span><button type="button" class="action-primary form-preview-close">بستن پیش‌نمایش</button></footer></section>';
  document.body.appendChild(overlay);const close=()=>overlay.remove();overlay.querySelectorAll('.form-preview-close').forEach(b=>b.addEventListener('click',close));overlay.addEventListener('click',e=>{if(e.target===overlay)close()});const esc=e=>{if(e.key==='Escape'){close();document.removeEventListener('keydown',esc)}};document.addEventListener('keydown',esc);
 }
 function requestedActionsMarkup(mode,count){
  const n=mode==='چنداقدام'?Math.max(2,Math.min(20,Number(count)||2)):1;
- return (mode==='چنداقدام'?'<label class="action-field requested-count-field">تعداد اقدام‌های درخواستی<input id="requestedActionCount" type="number" min="2" max="20" value="'+n+'" required></label>':'')+'<div class="requested-actions-list">'+Array.from({length:n},(_,i)=>'<label class="action-field">'+(mode==='چنداقدام'?'اقدام درخواستی '+fa(i+1):'شرح اقدام درخواستی')+'<input name="requestedAction" maxlength="240" '+(i===0?'required':'')+' placeholder="شرح اقدام مورد انتظار"></label>').join('')+'</div>';
+ return (mode==='چنداقدام'?'<label class="action-field requested-count-field">تعداد اقدام‌های درخواستی<input id="requestedActionCount" type="number" min="2" max="20" value="'+n+'" required></label>':'')+'<div class="requested-actions-list">'+Array.from({length:n},(_,i)=>'<label class="action-field">'+(mode==='چنداقدام'?'اقدام درخواستی '+fa(i+1):'شرح اقدام درخواستی')+'<input name="requestedAction" maxlength="240" '+(mode==='چنداقدام'||i===0?'required':'')+' placeholder="شرح اقدام مورد انتظار"></label>').join('')+'</div>';
 }
 
 
