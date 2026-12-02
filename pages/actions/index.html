@@ -1565,7 +1565,7 @@ function renderCentral(){
  const secretariatTabs=[{id:'register',label:'ثبت درخواست و ارجاع به معاون'},{id:'archive',label:'بانک و آرشیو'},{id:'reports',label:'گزارش'}];
  const isSecretariat=activeView==='secretariat';
  const secretCfg=getFormConfig('secretariat');
- if(isSecretariat&&activeUser.role==='secretariat'&&centralTab==='orders')centralTab='register';
+ if(isSecretariat&&!['register','archive','reports'].includes(centralTab))centralTab='register';
  const canRegister=['technical','secretariat'].includes(activeUser.role);
  const intro=pageIntro(isSecretariat?'دبیرخانه / دفتر معاونت':'کارتابل اقدام معاونت',isSecretariat?'ثبت درخواست‌های ورودی، تکمیل اطلاعات اولیه و ارجاع رسمی پرونده به معاون.':'ثبت اولیه درخواست‌ها، بررسی معاون، ارجاع به اداره‌های مسئول و پیگیری پرونده مادر.',isSecretariat?'ثبت و ارجاع اولیه':'سطح تصمیم‌گیری معاونت');
  const menu=isSecretariat?'<nav class="page-menu central-page-menu" aria-label="بخش‌های دبیرخانه">'+secretariatTabs.map((x,i)=>'<button type="button" class="page-menu-item'+(x.id===centralTab?' active':'')+'" data-page-tab="'+x.id+'" data-tab-no="'+fa(i+1)+'">'+x.label+'</button>').join('')+'</nav>':'<nav class="page-menu central-page-menu" aria-label="بخش‌های کارتابل معاونت">'+tabs.map((x,i)=>'<button type="button" class="page-menu-item'+(x.id===centralTab?' active':'')+'" data-page-tab="'+x.id+'" data-tab-no="'+fa(i+1)+'">'+x.label+'</button>').join('')+'</nav>';
@@ -1612,7 +1612,7 @@ function renderCentral(){
  }else{
   body='<section class="central-module-placeholder"><span class="central-module-index">۴</span><div><h2>پاراف و دستورها</h2><p>ثبت و مشاهده پاراف‌ها و دستورهای معاون برای هر پرونده در مرحله بعد بر اساس ساختار اختصاصی این بخش تکمیل می‌شود.</p></div></section>';
  }
- if(isSecretariat){const held=all.filter(x=>x.status==='secretariat_hold');body+='<section class="action-list-panel"><div class="action-section-title"><h2>پرونده‌های در اختیار دفتر</h2><span>'+fa(held.length)+' پرونده</span></div><div class="action-record-list">'+(held.map(a=>actionRecordCard(a)+'<form class="secretariat-forward-form" data-forward-secretariat="'+a.id+'"><label>تاریخ ارجاع به معاون<input type="date" name="forwardDate" required value="'+new Date().toISOString().slice(0,10)+'"></label><button class="action-primary" type="submit">ارجاع به معاون</button></form>').join('')||'<div class="action-empty">پرونده‌ای در اختیار دفتر نیست.</div>')+'</div></section>'}
+ if(isSecretariat&&activeUser.role==='secretariat'&&centralTab==='register'){const held=all.filter(x=>x.status==='secretariat_hold');body+='<section class="action-list-panel"><div class="action-section-title"><h2>پرونده‌های در اختیار دفتر</h2><span>'+fa(held.length)+' پرونده</span></div><div class="action-record-list">'+(held.map(a=>actionRecordCard(a)+'<form class="secretariat-forward-form" data-forward-secretariat="'+a.id+'"><label>تاریخ ارجاع به معاون<input type="date" name="forwardDate" required value="'+new Date().toISOString().slice(0,10)+'"></label><button class="action-primary" type="submit">ارجاع به معاون</button></form>').join('')||'<div class="action-empty">پرونده‌ای در اختیار دفتر نیست.</div>')+'</div></section>'}
  mainView.innerHTML=intro+menu+body+'<div class="app-footer"><span>کارتابل اقدام معاونت</span><span>مرکز یکپارچه مدیریت اقدامات</span></div>';
  mainView.querySelectorAll('[data-page-tab]').forEach(b=>b.addEventListener('click',()=>{centralTab=b.dataset.pageTab;renderCentral()}));
  const form=document.getElementById('actionRegisterForm');
