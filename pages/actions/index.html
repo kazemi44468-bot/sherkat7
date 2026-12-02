@@ -1500,6 +1500,18 @@ a{color:inherit;text-decoration:none}
 @media(max-width:850px){.app-shell .leadership-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.app-shell .leadership-nav-item:nth-child(2){border-left:0}.app-shell .leadership-nav-item:nth-child(-n+2){border-bottom:1px solid #edf1f4}}
 @media(max-width:600px){.app-shell .leadership-nav-copy small{white-space:normal}.app-shell .builder-field-row{grid-template-columns:1fr 1fr}.app-shell .builder-field-row .builder-options{grid-column:1/-1}.app-shell .builder-row-tools{grid-column:1/-1;justify-content:flex-start}.app-shell .requested-actions-list,.form-preview-content{grid-template-columns:1fr}.app-shell .form-definition-card{align-items:flex-start;flex-direction:column}.action-notice-toast{top:10px;left:10px;right:10px;max-width:none}}
 .app-shell .leadership-nav *, .app-shell .form-workspaces-panel *, .app-shell .form-editor-panel *, .app-shell .builder-settings *, .app-shell .form-definition-list *{font-family:inherit!important}
+
+/* خوانایی و سلسله‌مراتب بصری فرم‌ها در تمام کاربرگ‌ها */
+.app-shell .action-form-section{margin:12px 0 2px;padding:11px 13px;border:1px solid #dce7e4;border-radius:10px;background:#f1f6f3;color:#315e58;font-size:13px;font-weight:800;line-height:1.8}
+.app-shell .action-form-section span{width:28px;height:28px;flex:0 0 28px;border-color:#cbded6;border-radius:8px;background:#fff;color:#315e58;font-size:11px}
+.app-shell .action-form-subsection{grid-column:1/-1;margin:7px 2px 0;padding:7px 11px;border-right:3px solid #b3935d;border-radius:0 6px 6px 0;background:#faf7ef;color:#68583c;font-size:11px;font-weight:800}
+.app-shell .action-field{gap:8px;padding:12px 13px;border-color:#dfe7e2;background:#fff;color:#435e57;font-size:11px;font-weight:800;line-height:1.8}
+.app-shell .action-field input,.app-shell .action-field select,.app-shell .action-field textarea{min-height:42px;padding:9px 11px;border-color:#d9e3dd;color:#263f39;font-size:12px;line-height:1.8}
+.app-shell .action-field textarea{min-height:96px}
+.app-shell .action-field small{font-size:10px}
+.app-shell .action-field:focus-within{border-color:#b8cec3;background:#fcfefd}
+@media(max-width:760px){.app-shell .action-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px}.app-shell .action-form-section{font-size:12px}.app-shell .action-field{padding:10px;font-size:10px}.app-shell .action-field input,.app-shell .action-field select,.app-shell .action-field textarea{font-size:12px}}
+@media(max-width:480px){.app-shell .action-form{grid-template-columns:minmax(0,1fr)}.app-shell .action-field.wide,.app-shell .action-field.full{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -1754,11 +1766,11 @@ function renderCentral(){
    '<label class="action-field">نوع دریافت<select name="receiveType" required><option value="">انتخاب کنید</option>'+secretCfg.receiveTypes.map(x=>'<option>'+escapeHTML(x)+'</option>').join('')+'</select></label>'+
    '<label class="action-field">تاریخ و ساعت دریافت درخواست'+jalaliDateFieldMarkup('receivedDate','',true,true)+'</label>'+
    '<label class="action-field">اعلام اولیه توسط<select name="announcedBy" required><option value="">انتخاب کنید</option>'+secretCfg.announcedBy.map(x=>'<option>'+escapeHTML(x)+'</option>').join('')+'</select></label>'+
-   '<div class="action-form-section"><span>۲</span>موضوع و مشخصات ارتباطی</div>'+
+   '<div class="action-form-section"><span>۲</span>موضوع درخواست</div>'+
    '<label class="action-field">موضوع<select name="subject" id="actionSubject" required><option value="">انتخاب موضوع</option>'+secretCfg.subjects.map(x=>'<option value="'+escapeHTML(x.label)+'">'+escapeHTML(x.label)+'</option>').join('')+'</select></label>'+
    '<label class="action-field">زیرموضوع<select name="subsubject" id="actionSubsubject"><option value="">ابتدا موضوع را انتخاب کنید</option></select></label>'+
    '<div class="action-field full"><span>موضوع کاری</span><div class="action-choice-row"><label><input type="radio" name="workType" value="تک‌اقدام" checked> تک‌اقدام</label><label><input type="radio" name="workType" value="چنداقدام"> چنداقدام</label></div><div id="requestedActionsEditor">'+requestedActionsMarkup('تک‌اقدام',1)+'</div></div>'+
-   '<label class="action-field">رابط مستقیم درخواست<input name="contactName" maxlength="140"></label>'+
+   '<div class="action-form-subsection">مشخصات ارتباطی</div><label class="action-field">رابط مستقیم درخواست<input name="contactName" maxlength="140"></label>'+
    '<label class="action-field">شماره تماس رابط<input name="contactPhone" inputmode="tel" maxlength="30"></label>'+
    '<label class="action-field">شماره ویپ<input name="voip" maxlength="30"></label>'+
    '<label class="action-field">شماره درخواست / نامه<input name="letterNo" maxlength="100"></label>'+
@@ -1770,10 +1782,10 @@ function renderCentral(){
    body=isSecretariat?'<section class="action-list-panel"><div class="action-section-title"><h2>پرونده‌های دبیرخانه</h2><span>'+fa(all.length)+' پرونده</span></div><div class="action-record-list">'+(all.map(action=>actionRecordCard(action)).join('')||'<div class="action-empty">پرونده‌ای ثبت نشده است.</div>')+'</div></section>':'<section class="action-list-panel"><div class="action-section-title"><h2>درخواست‌های در انتظار بررسی شما</h2><span>'+fa(pending.length)+' پرونده</span></div><div class="action-record-list">'+(pending.map(action=>actionReviewCard(action)).join('')||'<div class="action-empty"><b>درخواست در انتظاری وجود ندارد</b>پس از ارجاع دبیرخانه، پرونده‌ها برای بررسی در این بخش نمایش داده می‌شوند.</div>')+'</div></section>';
   }
  }else if(centralTab==='archive'){
-  const archiveRows=isSecretariat&&activeUser.role==='secretariat'?all.filter(a=>a.registeredBy==='secretariat'||(a.history||[]).some(h=>h.actor==='secretariat')):all;
+  const archiveRows=isSecretariat&&activeUser.role==='secretariat'?all.filter(a=>{const username=activeUser.username,profileName=profileFor(username).name||activeUser.name;return a.registeredBy===username||a.registeredBy==='secretariat'||a.registeredByName===profileName||(a.history||[]).some(h=>h.actor===username||h.actor==='secretariat'||h.actorName===profileName)}):all;
   body=renderArchivePanel(archiveRows,'بانک و آرشیو اقدامات');
  }else if(centralTab==='reports'){
-  const reportRows=isSecretariat&&activeUser.role==='secretariat'?all.filter(a=>a.registeredBy==='secretariat'||(a.history||[]).some(h=>h.actor==='secretariat')):all;
+  const reportRows=isSecretariat&&activeUser.role==='secretariat'?all.filter(a=>{const username=activeUser.username,profileName=profileFor(username).name||activeUser.name;return a.registeredBy===username||a.registeredBy==='secretariat'||a.registeredByName===profileName||(a.history||[]).some(h=>h.actor===username||h.actor==='secretariat'||h.actorName===profileName)}):all;
   const reportHold=reportRows.filter(a=>a.status==='secretariat_hold').length,reportPending=reportRows.filter(a=>a.status==='pending_deputy').length,reportRouted=reportRows.filter(a=>a.status==='routed').length;
   body=metrics([['کل پرونده‌های مرتبط',fa(reportRows.length),'سوابق قابل مشاهده این بخش'],['در اختیار دفتر',fa(reportHold),'نیازمند اقدام دبیرخانه'],['ارجاع‌شده به معاون',fa(reportPending),'در انتظار بررسی معاون'],['ارجاع‌شده به اداره‌ها',fa(reportRouted),'ادامه چرخه در اداره‌ها']])+'<section class="action-list-panel"><div class="action-section-title"><h2>گزارش وضعیت پرونده‌ها</h2><span>'+fa(reportRows.length)+' پرونده</span></div><div class="action-record-list">'+(reportRows.map(action=>actionRecordCard(action)).join('')||'<div class="action-empty"><b>داده‌ای برای گزارش وجود ندارد</b></div>')+'</div></section>';
  }else{
