@@ -1910,7 +1910,7 @@ function englishDigits(value){return String(value||'').replace(/[۰-۹]/g,d=>'۰
 function jalaliParts(date){const parts=new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date),out={};parts.forEach(p=>{if(['year','month','day'].includes(p.type))out[p.type]=Number(p.value)});return out;}
 function jalaliDateText(value){
  if(!value)return '';let d;if(/^\d{4}-\d{2}-\d{2}$/.test(String(value))){const p=String(value).split('-').map(Number);d=new Date(p[0],p[1]-1,p[2],12)}else d=new Date(value);
- if(Number.isNaN(d.getTime()))return String(value);const p=jalaliParts(d);return String(p.year).padStart(4,'0')+'/'+String(p.month).padStart(2,'0')+'/'+String(p.day).padStart(2,'0');
+ if(Number.isNaN(d.getTime()))return String(value);const p=jalaliParts(d),digits=v=>String(v).replace(/\d/g,n=>'۰۱۲۳۴۵۶۷۸۹'[Number(n)]);return digits(String(p.year).padStart(4,'0'))+'/'+digits(String(p.month).padStart(2,'0'))+'/'+digits(String(p.day).padStart(2,'0'));
 }
 function jalaliDateToIso(value){
  const normalized=englishDigits(value).trim().replace(/[.\-]/g,'/'),m=normalized.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);if(!m)return '';
@@ -1923,7 +1923,7 @@ function syncJalaliDateInputs(root){
   if(input.dataset.jalaliReady==='1')return;input.dataset.jalaliReady='1';
   const hidden=input.parentElement.querySelector('input[type="hidden"][name="'+input.dataset.target+'"]'),time=input.parentElement.querySelector('input[type="time"]');
   if(hidden?.value)input.value=jalaliDateText(hidden.value);else if(input.dataset.defaultNow==='true')input.value=jalaliDateText(new Date());
-  if(time&&!time.value)time.value=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
+  if(time&&!time.value){const n=new Date();time.value=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')}
   const update=()=>{const iso=jalaliDateToIso(input.value);if(hidden)hidden.value=iso;input.setCustomValidity(iso?'':'تاریخ شمسی را به صورت سال/ماه/روز وارد کنید.')};
   input.addEventListener('input',update);input.addEventListener('change',()=>{update();if(hidden?.value)input.value=jalaliDateText(hidden.value)});update();
  });
