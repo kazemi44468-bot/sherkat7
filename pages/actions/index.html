@@ -1297,7 +1297,44 @@ a{color:inherit;text-decoration:none}
 @media(max-width:1050px){.app-shell .announcement-metrics{grid-template-columns:repeat(3,minmax(0,1fr))!important}.app-shell .leadership-metrics{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:760px){.app-shell .sp-sidebar{width:285px}.app-shell .announcement-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}.app-shell .event-feed{grid-template-columns:1fr!important}.app-shell .event-feed-tools{grid-template-columns:1fr!important}.app-shell .event-feed-tools input{grid-column:auto!important}.app-shell .leadership-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}.app-shell .leadership-overview-grid,.app-shell .operation-monitor-list{grid-template-columns:1fr!important}.app-shell .announcements-page{padding:12px!important}.app-shell .announcements-heading{align-items:flex-start!important;flex-direction:column!important}.app-shell .event-feed-section{padding:12px!important}}
 @media(max-width:420px){.app-shell .announcement-metrics>div{min-height:90px;padding:11px!important}.app-shell .announcement-metrics b{font-size:22px!important}.app-shell .leadership-metrics{grid-template-columns:1fr 1fr!important}}
-</style>
+
+/* Navigation reliability: keep the complete menu visible, scrollable and clickable */
+.app-shell .sp-sidebar.menu-expanded{position:fixed!important;right:14px!important;top:18px!important;bottom:18px!important;transform:none!important;width:252px!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important;z-index:80!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;pointer-events:auto!important}
+.app-shell .sp-sidebar.menu-expanded .sp-nav{display:flex!important;flex:1 1 auto!important;min-height:0!important;width:100%!important;align-items:stretch!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;gap:8px!important;padding:4px 2px 12px!important}
+.app-shell .sp-sidebar .side-group{width:100%;flex:none;position:relative;padding:5px;border:1px solid #e4ebf1;border-radius:12px;background:#fbfcfe}
+.app-shell .sp-sidebar .side-link{width:100%;min-height:42px;display:flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid transparent;border-radius:9px;background:transparent;text-align:right;color:#5e788d;font-size:10px;font-weight:650;cursor:pointer;pointer-events:auto}
+.app-shell .sp-sidebar .side-link:hover{background:#f0f6fa;color:#245b7d}
+.app-shell .sp-sidebar .side-link.active{border-color:#d5e4ef;background:#eaf3f9;color:#205a80}
+.app-shell .sp-sidebar .side-link .sp-icon{width:25px;height:25px;display:grid;place-items:center;flex:none;border:1px solid #e2eaf0;border-radius:8px;background:#fff;color:#6f8ba0;font-size:9px}
+.app-shell .sp-sidebar .side-link-label{display:block;min-width:0;flex:1}
+.app-shell .sp-sidebar .side-subnav{display:grid;gap:3px;margin:5px 5px 4px 2px;padding:5px 9px 3px 0;border-right:2px solid #dce7ef;overflow:visible}
+.app-shell .sp-sidebar .side-subnav[hidden]{display:none!important}
+.app-shell .sp-sidebar .side-sublink{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:37px;padding:6px 8px;border:1px solid transparent;border-radius:8px;background:transparent;text-align:right;color:#71869a;font-size:9px;cursor:pointer;pointer-events:auto}
+.app-shell .sp-sidebar .side-sublink:hover{background:#f0f6fa}
+.app-shell .sp-sidebar .side-sublink.active{border-color:#d3e3ee;background:#eaf3f9;color:#205a80;font-weight:700}
+.app-shell .sp-sidebar .sp-user-foot{flex:none;display:flex;align-items:center;gap:8px;padding:12px 5px 3px;border-top:1px solid #e8eef3}
+.app-shell .sp-sidebar .sp-user-copy{display:block;min-width:0;flex:1}
+.app-shell .sp-sidebar .side-logout{flex:none}
+.app-shell.sidebar-collapsed .sp-sidebar{right:14px!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;width:54px!important;height:auto!important;min-height:300px!important;max-height:calc(100vh - 36px)!important;overflow:visible!important}
+.app-shell.sidebar-collapsed .sp-sidebar .sp-nav{display:flex!important;flex:1 1 auto!important;align-items:center!important;overflow:visible!important}
+.app-shell.sidebar-collapsed .sp-sidebar .side-group{width:42px;padding:2px;border:0;background:transparent}
+.app-shell.sidebar-collapsed .sp-sidebar .side-link{width:36px;min-height:36px;justify-content:center;padding:0;margin:0 auto;border-radius:10px}
+.app-shell.sidebar-collapsed .sp-sidebar .side-link-label,.app-shell.sidebar-collapsed .sp-sidebar .side-chevron,.app-shell.sidebar-collapsed .sp-sidebar .side-subnav,.app-shell.sidebar-collapsed .sp-sidebar .sp-brand-text,.app-shell.sidebar-collapsed .sp-sidebar .sp-brand-purpose,.app-shell.sidebar-collapsed .sp-sidebar .sp-user-copy,.app-shell.sidebar-collapsed .sp-sidebar .side-logout{display:none!important}
+.app-shell.sidebar-collapsed .sp-sidebar .side-link .sp-icon{width:auto;height:auto;border:0;background:transparent}
+.app-shell.sidebar-collapsed .sp-sidebar .sp-user-foot{justify-content:center;padding:9px 0 2px}
+@media(max-width:850px){
+ .app-shell .sp-sidebar,.app-shell .sp-sidebar.menu-expanded{right:0!important;top:0!important;bottom:0!important;left:auto!important;transform:translateX(110%)!important;width:285px!important;height:100vh!important;min-height:100vh!important;max-height:none!important;overflow:hidden!important;border-radius:0!important;padding:12px 10px!important;z-index:100!important}
+ .app-shell .sp-sidebar.is-open{transform:translateX(0)!important}
+ .app-shell .sp-sidebar .sp-toggle{display:none!important}
+ .app-shell .sp-sidebar .sp-nav{align-items:stretch!important;overflow-y:auto!important}
+ .app-shell .sp-sidebar .side-group{width:100%!important;padding:5px!important;border:1px solid #e4ebf1!important;background:#fbfcfe!important}
+ .app-shell .sp-sidebar .side-link{width:100%!important;min-height:42px!important;justify-content:flex-start!important;padding:7px 10px!important}
+ .app-shell .sp-sidebar .side-link-label{display:block!important}
+ .app-shell .sp-sidebar .side-subnav{display:grid!important}
+ .app-shell .sp-sidebar .side-subnav[hidden]{display:none!important}
+ .app-shell .sp-sidebar .sp-user-copy{display:block!important}
+ .app-shell .main-content,.app-shell.sidebar-collapsed .main-content{padding-right:18px!important;padding-left:18px!important}
+}</style>
 </head>
 <body>
 <section class="login-screen" id="loginScreen">
@@ -1319,7 +1356,6 @@ a{color:inherit;text-decoration:none}
      <button class="demo-account" type="button" data-user="deputy"><span>معاون</span><b>deputy</b></button>
      <button class="demo-account" type="button" data-user="technical"><span>راهبری</span><b>technical</b></button>
      <button class="demo-account" type="button" data-user="secretariat"><span>دبیرخانه / دفتر معاونت</span><b>secretariat</b></button>
-     <button class="demo-account" type="button" data-user="dept01"><span>اداره اول</span><b>dept01</b></button>
      <button class="demo-account" type="button" data-user="dept03"><span>اداره سوم</span><b>dept03</b></button>
      <button class="demo-account" type="button" data-user="dept04"><span>اداره چهارم</span><b>dept04</b></button>
      <button class="demo-account" type="button" data-user="dept05"><span>اداره پنجم</span><b>dept05</b></button>
@@ -1343,32 +1379,37 @@ a{color:inherit;text-decoration:none}
 (()=>{
 (()=>{
 const localFileStorage=location.hostname==='127.0.0.1'||location.hostname==='localhost';
-if(localFileStorage){
- const nativeGet=Storage.prototype.getItem,nativeSet=Storage.prototype.setItem,nativeRemove=Storage.prototype.removeItem;
- const request=(method,url,payload)=>{
-  const xhr=new XMLHttpRequest();xhr.open(method,url,false);
-  if(method==='POST')xhr.setRequestHeader('Content-Type','application/json;charset=UTF-8');
-  xhr.send(payload===undefined?null:JSON.stringify(payload));
-  if(xhr.status<200||xhr.status>=300)throw new Error('Local database unavailable ('+xhr.status+')');
-  return xhr.responseText?JSON.parse(xhr.responseText):{};
- };
- Storage.prototype.getItem=function(key){
-  if(this!==window.localStorage)return nativeGet.call(this,key);
-  return request('GET','/__localdb?key='+encodeURIComponent(String(key))).value??null;
- };
- Storage.prototype.setItem=function(key,value){
-  if(this!==window.localStorage)return nativeSet.call(this,key,value);
-  request('POST','/__localdb',{key:String(key),value:String(value)});
- };
- Storage.prototype.removeItem=function(key){
-  if(this!==window.localStorage)return nativeRemove.call(this,key);
-  request('POST','/__localdb',{key:String(key),remove:true});
- };
-}
+if(!localFileStorage)return;
+const nativeGet=Storage.prototype.getItem,nativeSet=Storage.prototype.setItem,nativeRemove=Storage.prototype.removeItem;
+let fileBackend=false;
+const request=(method,url,payload)=>{
+ const xhr=new XMLHttpRequest();
+ xhr.open(method,url,false);
+ if(method==='POST')xhr.setRequestHeader('Content-Type','application/json;charset=UTF-8');
+ xhr.send(payload===undefined?null:JSON.stringify(payload));
+ if(xhr.status<200||xhr.status>=300)throw new Error('Local database unavailable ('+xhr.status+')');
+ return xhr.responseText?JSON.parse(xhr.responseText):{};
+};
+try{fileBackend=!!request('GET','/__health').ok}catch(e){fileBackend=false}
+Storage.prototype.getItem=function(key){
+ if(this!==window.localStorage)return nativeGet.call(this,key);
+ if(!fileBackend)return nativeGet.call(this,key);
+ try{return request('GET','/__localdb?key='+encodeURIComponent(String(key))).value??null}
+ catch(e){fileBackend=false;return nativeGet.call(this,key)}
+};
+Storage.prototype.setItem=function(key,value){
+ if(this!==window.localStorage)return nativeSet.call(this,key,value);
+ if(fileBackend){try{request('POST','/__localdb',{key:String(key),value:String(value)});return}catch(e){fileBackend=false}}
+ return nativeSet.call(this,key,value);
+};
+Storage.prototype.removeItem=function(key){
+ if(this!==window.localStorage)return nativeRemove.call(this,key);
+ if(fileBackend){try{request('POST','/__localdb',{key:String(key),remove:true});return}catch(e){fileBackend=false}}
+ return nativeRemove.call(this,key);
+};
 })();
 const PASSWORD='demo1405';
 const departments={
- dept01:{id:'dept01',no:'۰۱',title:'اداره اول',username:'dept01',manager:'مدیر اداره اول',description:'فضای اختصاصی اداره اول برای دریافت ارجاعات، پیگیری اجرا و ارسال گزارش به معاونت.',total:0,done:0,pending:0},
  dept03:{id:'dept03',no:'۰۳',title:'اداره سوم',username:'dept03',manager:'مدیر اداره سوم',description:'فضای اختصاصی اداره سوم برای دریافت ارجاعات، پیگیری اجرا و ارسال گزارش به معاونت.',total:8,done:5,pending:3},
  dept04:{id:'dept04',no:'۰۴',title:'اداره چهارم',username:'dept04',manager:'مدیر اداره چهارم',description:'فضای اختصاصی اداره چهارم برای دریافت ارجاعات، پیگیری اجرا و ارسال گزارش به معاونت.',total:6,done:4,pending:2},
  dept05:{id:'dept05',no:'۰۵',title:'اداره پنجم',username:'dept05',manager:'مدیر اداره پنجم',description:'فضای اختصاصی اداره پنجم برای دریافت ارجاعات، پیگیری اجرا و ارسال گزارش به معاونت.',total:7,done:3,pending:4},
@@ -1377,7 +1418,6 @@ const departments={
  dept08:{id:'dept08',no:'۰۸',title:'اداره هشتم',username:'dept08',manager:'مدیر اداره هشتم',description:'فضای اختصاصی اداره هشتم برای دریافت ارجاعات، پیگیری اجرا و ارسال گزارش به معاونت.',total:6,done:3,pending:3}
 };
 const users={
- dept01:{username:'dept01',password:PASSWORD,name:'مدیر اداره اول',role:'department',roleLabel:'مدیر اداره اول',scope:'dept01'},
  deputy:{username:'deputy',password:PASSWORD,name:'معاون',role:'deputy',roleLabel:'معاون · دسترسی کامل',scope:'all'},
  technical:{username:'technical',password:PASSWORD,name:'راهبری',role:'technical',roleLabel:'راهبری · دسترسی کامل',scope:'all'},
  secretariat:{username:'secretariat',password:PASSWORD,name:'دبیرخانه / دفتر معاونت',role:'secretariat',roleLabel:'دبیرخانه / دفتر معاونت',scope:'secretariat'},
@@ -1423,7 +1463,8 @@ function renderNav(){
    const toggle=document.createElement('button');toggle.type='button';toggle.className='side-link side-group-toggle'+(item.items.some(x=>x.id===activeView)?' active':'');toggle.setAttribute('aria-expanded',String(expandedMenu===item.id));
    const label=document.createElement('span');label.className='side-link-label';label.textContent=item.label;
    const chevron=document.createElement('span');chevron.className='side-chevron';chevron.setAttribute('aria-hidden','true');
-   toggle.append(label,chevron);toggle.addEventListener('click',()=>{expandedMenu=expandedMenu===item.id?'':item.id;renderNav()});
+   const icon=document.createElement('span');icon.className='sp-icon';icon.textContent=item.icon||'•';
+   toggle.append(icon,label,chevron);toggle.addEventListener('click',()=>{expandedMenu=expandedMenu===item.id?'':item.id;renderNav()});
    group.appendChild(toggle);
    const children=document.createElement('div');children.className='side-subnav';children.hidden=expandedMenu!==item.id;
    item.items.forEach(child=>{
@@ -1436,7 +1477,8 @@ function renderNav(){
   }else{
    const b=document.createElement('button');b.type='button';b.className='side-link'+(activeView===item.id?' active':'');b.setAttribute('aria-current',activeView===item.id?'page':'false');
    const label=document.createElement('span');label.className='side-link-label';label.textContent=item.label;
-   b.append(label);b.addEventListener('click',()=>{closeMobileSidebar();go(item.id)});sideNav.appendChild(b);
+   const icon=document.createElement('span');icon.className='sp-icon';icon.textContent=item.icon||'•';
+   b.append(icon,label);b.addEventListener('click',()=>{closeMobileSidebar();go(item.id)});sideNav.appendChild(b);
   }
  });
  const all=groups.flatMap(x=>x.type==='group'?x.items:[x]);
