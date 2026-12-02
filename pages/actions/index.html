@@ -1350,6 +1350,7 @@ function renderAnnouncements(){
 function renderCentral(){
  const tabs=[{id:'register',label:'ثبت اقدام'},{id:'archive',label:'بانک و آرشیو اقدام'},{id:'reports',label:'گزارش'},{id:'orders',label:'پاراف و دستورها'}];
  const isSecretariat=activeView==='secretariat';
+ const secretCfg=getFormConfig('secretariat');
  if(isSecretariat)centralTab='register';
  const canRegister=['technical','secretariat'].includes(activeUser.role);
  const intro=pageIntro(isSecretariat?'دبیرخانه / دفتر معاونت':'کارتابل اقدام معاونت',isSecretariat?'ثبت درخواست‌های ورودی، تکمیل اطلاعات اولیه و ارجاع رسمی پرونده به معاون.':'ثبت اولیه درخواست‌ها، بررسی معاون، ارجاع به اداره‌های مسئول و پیگیری پرونده مادر.',isSecretariat?'ثبت و ارجاع اولیه':'سطح تصمیم‌گیری معاونت');
@@ -1367,23 +1368,23 @@ function renderCentral(){
    '<label class="action-field">درخواست‌کننده<input name="requester" required maxlength="160" placeholder="نام شخص یا سازمان درخواست‌کننده"></label>'+
    '<label class="action-field">رده / واحد درخواست‌کننده<input name="requestUnit" maxlength="160" placeholder="رده یا واحد سازمانی"></label>'+
    '<label class="action-field">مبدأ درخواست<select name="origin" required><option value="">انتخاب کنید</option><option>داخل سازمان</option><option>خارج سازمان</option></select></label>'+
-   '<label class="action-field">نوع دریافت<input name="receiveType" maxlength="100" placeholder="نامه، مکاتبه، جلسه، تماس و ..."></label>'+
+   '<label class="action-field">نوع دریافت<select name="receiveType" required><option value="">انتخاب کنید</option>'+secretCfg.receiveTypes.map(x=>'<option>'+escapeHTML(x)+'</option>').join('')+'</select></label>'+
    '<label class="action-field">تاریخ دریافت درخواست<input name="receivedDate" type="date" required></label>'+
-   '<label class="action-field">اعلام اولیه توسط<input name="announcedBy" maxlength="120" placeholder="نام اعلام‌کننده اولیه"></label>'+
+   '<label class="action-field">اعلام اولیه توسط<select name="announcedBy" required><option value="">انتخاب کنید</option>'+secretCfg.announcedBy.map(x=>'<option>'+escapeHTML(x)+'</option>').join('')+'</select></label>'+
    '<div class="action-form-section"><span>۲</span>موضوع و مشخصات ارتباطی</div>'+
-   '<label class="action-field">موضوع<input name="subject" required maxlength="220"></label>'+
-   '<label class="action-field">زیرموضوع<input name="subsubject" maxlength="220"></label>'+
+   '<label class="action-field">موضوع<select name="subject" id="actionSubject" required><option value="">انتخاب موضوع</option>'+secretCfg.subjects.map(x=>'<option value="'+escapeHTML(x.label)+'">'+escapeHTML(x.label)+'</option>').join('')+'</select></label>'+
+   '<label class="action-field">زیرموضوع<select name="subsubject" id="actionSubsubject"><option value="">ابتدا موضوع را انتخاب کنید</option></select></label>'+
    '<div class="action-field"><span>موضوع کاری</span><div class="action-choice-row"><label><input type="radio" name="workType" value="تک‌اقدام" checked> تک‌اقدام</label><label><input type="radio" name="workType" value="چنداقدام"> چنداقدام</label></div></div>'+
    '<label class="action-field">رابط مستقیم درخواست<input name="contactName" maxlength="140"></label>'+
    '<label class="action-field">شماره تماس رابط<input name="contactPhone" inputmode="tel" maxlength="30"></label>'+
    '<label class="action-field">شماره ویپ<input name="voip" maxlength="30"></label>'+
    '<label class="action-field">شماره درخواست / نامه<input name="letterNo" maxlength="100"></label>'+
    '<div class="action-form-section"><span>۳</span>ثبت دبیرخانه و ارجاع به معاون</div>'+
-   '<label class="action-field">وضعیت فعلی<input name="currentStatus" maxlength="160" value="ثبت اولیه دبیرخانه"></label>'+
+   '<label class="action-field">وضعیت فعلی<select name="currentStatus" required>'+secretCfg.statuses.map(x=>'<option '+(x==='ارجاع شده به معاون'?'selected':'')+'>'+escapeHTML(x)+'</option>').join('')+'</select></label>'+
    '<label class="action-field">ثبت اولیه دبیرخانه<select name="registryStatus"><option value="ثبت شد">ثبت شد</option><option value="در انتظار تکمیل">در انتظار تکمیل</option></select></label>'+
    '<label class="action-field">ارجاع به معاون<input value="پس از ثبت کاربرگ" readonly></label>'+
    '<label class="action-field">تاریخ ارجاع به معاون<input name="referredToDeputyDate" type="date" required></label>'+
-   '<div class="action-form-actions"><small>پس از ثبت، پرونده با وضعیت «در انتظار بررسی معاون» وارد کارتابل معاون می‌شود.</small><button class="action-primary" type="submit">ثبت و ارجاع به معاون ←</button></div></form></section>';
+   configuredFieldMarkup('secretariat')+'<div class="action-form-actions"><small>پس از ثبت، وضعیت پرونده مطابق انتخاب شما ثبت می‌شود.</small><button class="action-primary" type="submit">ثبت کاربرگ و ارجاع ←</button></div></form></section>';
   }else{
    body='<section class="action-list-panel"><div class="action-section-title"><h2>درخواست‌های در انتظار بررسی شما</h2><span>'+fa(pending.length)+' پرونده</span></div><div class="action-record-list">'+(pending.map(action=>actionReviewCard(action)).join('')||'<div class="action-empty"><b>درخواست در انتظاری وجود ندارد</b>پس از ثبت توسط راهبری، پرونده‌ها در این بخش نمایش داده می‌شوند.</div>')+'</div></section>';
   }
@@ -1400,6 +1401,9 @@ function renderCentral(){
  if(form){
   const today=new Date().toISOString().slice(0,10);
   form.elements.receivedDate.value=today;form.elements.referredToDeputyDate.value=today;
+  const subjectSelect=form.elements.subject,subSelect=form.elements.subsubject;
+  const syncSubtopics=()=>{const item=secretCfg.subjects.find(x=>x.label===subjectSelect.value),subs=item?.subtopics||[];subSelect.innerHTML='<option value="">'+(subs.length?'انتخاب زیرموضوع':'زیرموضوعی برای این موضوع تعریف نشده')+'</option>'+subs.map(x=>'<option>'+escapeHTML(x)+'</option>').join('');subSelect.disabled=!subs.length};
+  subjectSelect.addEventListener('change',syncSubtopics);syncSubtopics();
   form.addEventListener('submit',e=>{
    e.preventDefault();const f=new FormData(form),value=name=>String(f.get(name)||'').trim();
    const now=new Date().toISOString(),actorName=profileFor(activeUser.username).name||activeUser.name;
