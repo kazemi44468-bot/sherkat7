@@ -1562,6 +1562,42 @@ a{color:inherit;text-decoration:none}
 @media(max-width:600px){.archive-summary-meta{grid-template-columns:1fr}.archive-summary-card .action-record-head{align-items:flex-start}}
 
 .deputy-followup-panel{margin-top:18px}
+
+/* Enterprise archive register layout */
+.archive-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 19px;border-bottom:1px solid #e8eef2}
+.archive-heading h2{margin:0;color:#315b77;font-size:14px;font-weight:800}
+.archive-heading p{margin:5px 0 0;color:#8495a2;font-size:9px}
+.archive-total{min-width:72px;padding:7px 12px;border:1px solid #e4ebef;border-radius:8px;background:#fbfcfd;text-align:center}
+.archive-total b,.archive-total small{display:block}.archive-total b{color:#315d7a;font-size:17px}.archive-total small{color:#8a9aa6;font-size:8px}
+.archive-stat-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#e8eef2;border-bottom:1px solid #e8eef2}
+.archive-stat-strip>div{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;background:#fbfcfd}
+.archive-stat-strip b{color:#315d7a;font-size:14px}.archive-stat-strip span{color:#788d9d;font-size:9px}
+.archive-segmented{display:flex;gap:5px;padding:12px 15px 0;border-bottom:1px solid #e8eef2}
+.archive-segment{display:flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;background:transparent;color:#718698;font:inherit;font-size:10px;cursor:pointer}
+.archive-segment span{padding:2px 6px;border-radius:10px;background:#edf2f5;color:#708494;font-size:8px}
+.archive-segment.active{border-color:#dfe8ee;background:#fff;color:#315f7d;font-weight:800}
+.archive-segment.active span{background:#eaf2f7;color:#315f7d}
+.archive-controls{display:grid;grid-template-columns:minmax(210px,1.8fr) repeat(3,minmax(125px,1fr));gap:9px;padding:13px 15px;background:#fbfcfd;border-bottom:1px solid #e8eef2}
+.archive-controls label{display:grid;gap:5px;min-width:0}
+.archive-controls label>span{color:#8293a0;font-size:8px;font-weight:700}
+.archive-controls input,.archive-controls select{width:100%;height:34px;min-width:0;padding:5px 9px;border:1px solid #e0e8ed;border-radius:7px;background:#fff;color:#526b7e;font:inherit;font-size:9px;outline:none}
+.archive-controls input:focus,.archive-controls select:focus{border-color:#9bbbd0;box-shadow:0 0 0 2px #eaf2f7}
+.archive-table-scroll{width:100%;overflow-x:auto}
+.archive-data-table{width:100%;min-width:850px;border-collapse:collapse;text-align:right}
+.archive-data-table th{padding:11px 12px;background:#f7f9fa;color:#81919d;font-size:8px;font-weight:800;white-space:nowrap}
+.archive-data-table td{padding:11px 12px;border-top:1px solid #edf1f4;color:#5e7485;font-size:9px;vertical-align:middle}
+.archive-data-table tbody tr:hover{background:#fbfdfe}
+.archive-data-table .archive-code-cell b{color:#46677f;font-size:9px;white-space:nowrap}
+.archive-subject-cell b,.archive-subject-cell small{display:block}
+.archive-subject-cell b{color:#355b75;font-size:9px;line-height:1.8}
+.archive-subject-cell small{margin-top:3px;color:#91a0aa;font-size:8px}
+.archive-latest-cell{min-width:145px;line-height:1.8}
+.archive-table-empty{padding:24px;text-align:center;color:#8a9aa6;font-size:10px}
+.archive-filter-empty{padding:18px;text-align:center;color:#8a9aa6;font-size:10px}
+.archive-table-view[hidden],.archive-filter-empty[hidden],.archive-data-table tr[hidden]{display:none!important}
+.archive-data-table .action-status{white-space:nowrap}
+@media(max-width:850px){.archive-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.archive-controls .archive-search{grid-column:1/-1}}
+@media(max-width:560px){.archive-heading{padding:13px}.archive-stat-strip>div{flex-direction:column;gap:3px;padding:9px 3px}.archive-stat-strip span{font-size:8px}.archive-segmented{padding-right:8px;padding-left:8px}.archive-segment{padding:8px 7px;font-size:8px}.archive-controls{padding:10px;gap:7px}.archive-controls input,.archive-controls select{font-size:8px}}
 </style>
 </head>
 <body>
@@ -1845,6 +1881,32 @@ function renderCentral(){
  mainView.innerHTML=intro+menu+body+'<div class="app-footer"><span>کارتابل اقدام معاونت</span><span>مرکز یکپارچه مدیریت اقدامات</span></div>';
  mainView.querySelectorAll('[data-page-tab]').forEach(b=>b.addEventListener('click',()=>{centralTab=b.dataset.pageTab;renderCentral()}));
  mainView.querySelectorAll('[data-archive-mode]').forEach(b=>b.addEventListener('click',()=>{archiveDisplayMode=b.dataset.archiveMode;renderCentral()}));
+ const archivePanel=mainView.querySelector('.archive-panel');
+ if(archivePanel){
+  let archiveView='bank';
+  const applyArchiveFilters=()=>{
+   const q=(archivePanel.querySelector('[data-archive-search]')?.value||'').trim().toLowerCase();
+   const status=archivePanel.querySelector('[data-archive-status]')?.value||'';
+   const department=archivePanel.querySelector('[data-archive-department]')?.value||'';
+   const sort=archivePanel.querySelector('[data-archive-sort]')?.value||'newest';
+   const tableView=archivePanel.querySelector('[data-archive-table-view="'+archiveView+'"]');
+   const body=tableView?.querySelector('tbody');if(!body)return;
+   const rows=[...body.querySelectorAll('[data-archive-row]')];
+   rows.sort((a,b)=>{
+    if(sort==='code')return a.querySelector('.archive-code-cell b').textContent.localeCompare(b.querySelector('.archive-code-cell b').textContent,'fa');
+    const date=row=>{const cell=row.querySelector('.archive-latest-cell');return cell?.textContent||''};
+    return sort==='oldest'?date(a).localeCompare(date(b),'fa'):date(b).localeCompare(date(a),'fa');
+   }).forEach(row=>body.appendChild(row));
+   let visible=0;
+   rows.forEach(row=>{const match=(!q||row.dataset.search.includes(q))&&(!status||row.dataset.status===status)&&(!department||row.dataset.departments.split(',').includes(department));row.hidden=!match;if(match)visible++});
+   archivePanel.querySelectorAll('[data-archive-table-view]').forEach(v=>v.hidden=v.dataset.archiveTableView!==archiveView);
+   archivePanel.querySelectorAll('[data-archive-view]').forEach(b=>{const active=b.dataset.archiveView===archiveView;b.classList.toggle('active',active);b.setAttribute('aria-selected',active?'true':'false')});
+   archivePanel.querySelector('[data-archive-filter-empty]').hidden=visible>0;
+  };
+  archivePanel.querySelectorAll('[data-archive-view]').forEach(b=>b.addEventListener('click',()=>{archiveView=b.dataset.archiveView;archivePanel.querySelector('[data-archive-status]').value='';applyArchiveFilters()}));
+  archivePanel.querySelectorAll('[data-archive-search],[data-archive-status],[data-archive-department],[data-archive-sort]').forEach(el=>el.addEventListener(el.tagName==='INPUT'?'input':'change',applyArchiveFilters));
+  applyArchiveFilters();
+ }
  mainView.querySelectorAll('[data-action-preview]').forEach(b=>b.addEventListener('click',()=>openActionPreview(b.dataset.actionPreview)));
  mainView.querySelectorAll('.action-topic-editor').forEach(editor=>{const prefix=editor.dataset.topicEditorPrefix||'',topicName=prefix+'subject',subName=prefix+'subsubject',topicRoot=editor.querySelector('[data-choice-group="'+topicName+'"]'),subRoot=editor.querySelector('[data-choice-group="'+subName+'"]'),cfg=getFormConfig('secretariat');topicRoot?.addEventListener('change',()=>{const chosen=[...topicRoot.querySelectorAll('input:checked')].map(x=>x.value),items=(cfg.subjects||[]).filter(t=>chosen.includes(t.label)).flatMap(t=>(t.subtopics||[]).map(label=>({label}))),old=[...subRoot.querySelectorAll('input:checked')].map(x=>x.value);subRoot.innerHTML=items.map(x=>'<label><input type="checkbox" name="'+subName+'" value="'+escapeHTML(x.label)+'" '+(old.includes(x.label)?'checked':'')+'> '+escapeHTML(x.label)+'</label>').join('')||'<small>زیرموضوعی برای انتخاب وجود ندارد.</small>'})});
  mainView.querySelectorAll('[data-secretariat-edit]').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const records=readStore(ACTIONS_KEY,[]),a=records.find(x=>x.id===form.dataset.secretariatEdit);if(!a)return;const returned=a.status==='secretariat_hold'&&(a.history||[]).some(h=>h.stage==='در اختیار دبیرخانه'&&String(h.detail||'').includes('بازگردانده شد'));if(activeUser?.role!=='secretariat'||!returned)return;const f=new FormData(form),subjects=f.getAll('return-subject').map(String),subsubjects=f.getAll('return-subsubject').map(String);if(!subjects.length){alert('حداقل یک موضوع درخواست انتخاب کنید.');return}a.subjects=subjects;a.subsubjects=subsubjects;a.subject=subjects.join('، ');a.subsubject=subsubjects.join('، ');a.generalDescription=String(f.get('returnDescription')||'').trim();a.history=Array.isArray(a.history)?a.history:[];a.history.push({stage:'ویرایش درخواست توسط دبیرخانه',actor:activeUser.username,actorName:profileFor(activeUser.username).name||activeUser.name,at:new Date().toISOString(),detail:'اصلاح شرح کلی، موضوع و زیرموضوع درخواست پس از بازگشت از معاون'});if(!writeStore(ACTIONS_KEY,records)){alert('ذخیره ویرایش دبیرخانه انجام نشد.');return}renderCentral();showActionNotice('ویرایش درخواست ذخیره شد؛ پرونده آماده ارجاع مجدد به معاون است.')}));
@@ -1907,13 +1969,19 @@ function archiveModeButton(mode,label,svg){
  return '<button type="button" class="archive-mode-button'+(archiveDisplayMode===mode?' active':'')+'" data-archive-mode="'+mode+'" aria-pressed="'+(archiveDisplayMode===mode?'true':'false')+'" aria-label="'+label+'" title="'+label+'">'+svg+'<span>'+label+'</span></button>';
 }
 function renderArchivePanel(rows,title,allowDeputyActions=false){
- const entries=rows.map(action=>{
-  const card=actionRecordCard(action,{preview:true,deputyManage:allowDeputyActions&&['technical','deputy'].includes(activeUser.role)});
-  if(archiveDisplayMode!=='accordion')return card;
-  return '<details class="archive-accordion"><summary><span class="archive-accordion-title">'+escapeHTML(action.subject||'بدون عنوان')+'</span><span class="archive-accordion-code">'+escapeHTML(action.code||'—')+'</span><span class="archive-accordion-status">'+operationStatusLabel(action.status)+'</span><span class="archive-accordion-chevron" aria-hidden="true"></span></summary><div class="archive-accordion-body">'+card+'</div></details>';
- }).join('');
- const listClass='action-record-list archive-record-list mode-'+archiveDisplayMode;
- return '<section class="action-list-panel archive-panel"><div class="action-section-title"><h2>'+title+'</h2><span>'+fa(rows.length)+' پرونده</span></div><div class="archive-toolbar"><span class="archive-toolbar-label">نحوه نمایش</span><div class="archive-mode-switch" role="group" aria-label="حالت نمایش بانک و آرشیو">'+archiveModeButton('list','فهرستی','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>')+archiveModeButton('grid','دو ستونه','<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg>')+archiveModeButton('accordion','باز و بسته','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M8 8l4 4 4-4"/></svg>')+'</div></div><div class="'+listClass+'">'+(entries||'<div class="action-empty"><b>هنوز اقدامی ثبت نشده است</b></div>')+'</div></section>';
+ const bankRows=rows.filter(a=>!['completed','cancelled'].includes(a.status));
+ const archiveRows=rows.filter(a=>['completed','cancelled'].includes(a.status));
+ const departmentsList=Object.values(departments).map(d=>'<option value="'+escapeHTML(d.id)+'">'+escapeHTML(d.title)+'</option>').join('');
+ const summary=(a)=>{
+  const destinations=(a.departments||[]).map(id=>departments[id]?.title||id).join('، ')||'—';
+  const latest=(Array.isArray(a.history)?a.history:[]).slice().sort((x,y)=>new Date(y.at)-new Date(x.at))[0];
+  const latestAt=latest?.at||a.updatedAt||a.createdAt;
+  const latestText=latest?(String(latest.stage||'')+' · '+faDate(latestAt)):(latestAt?faDate(latestAt):'—');
+  const statusClass=a.status==='routed'?'routed':a.status==='completed'?'closed':a.status==='cancelled'?'cancelled':a.status==='secretariat_hold'?'hold':'pending';
+  return '<tr class="archive-table-row" data-archive-row data-status="'+escapeHTML(a.status||'')+'" data-departments="'+escapeHTML((a.departments||[]).join(','))+'" data-search="'+escapeHTML([a.code,a.subject,a.requester,a.requestUnit,destinations].join(' ').toLowerCase())+'"><td class="archive-code-cell"><b>'+escapeHTML(a.code||'—')+'</b></td><td class="archive-subject-cell"><b>'+escapeHTML(a.subject||'بدون عنوان')+'</b><small>'+escapeHTML(a.requestUnit||'بدون واحد سازمانی')+'</small></td><td>'+escapeHTML(a.requester||'—')+'</td><td>'+escapeHTML(destinations)+'</td><td><span class="action-status '+statusClass+'">'+operationStatusLabel(a.status,a.departments)+'</span></td><td class="archive-latest-cell">'+escapeHTML(latestText)+'</td><td><button type="button" class="action-preview-button" data-action-preview="'+escapeHTML(a.id)+'">پیش‌نمایش</button></td></tr>';
+ };
+ const renderTable=(list,empty)=>'<div class="archive-table-scroll"><table class="archive-data-table"><thead><tr><th>کد پرونده</th><th>موضوع پرونده</th><th>درخواست‌کننده</th><th>اداره مقصد</th><th>وضعیت</th><th>آخرین گردش</th><th>جزئیات</th></tr></thead><tbody>'+list.map(summary).join('')+'</tbody></table>'+(list.length?'':'<div class="archive-table-empty">'+empty+'</div>')+'</div>';
+ return '<section class="action-list-panel archive-panel"><header class="archive-heading"><div><h2>'+title+'</h2><p>سوابق پرونده‌ها بر اساس مرحله جاری و وضعیت نهایی</p></div><div class="archive-total"><b>'+fa(rows.length)+'</b><small>کل سوابق</small></div></header><div class="archive-stat-strip"><div><b>'+fa(bankRows.length)+'</b><span>پرونده‌های بانک</span></div><div><b>'+fa(bankRows.filter(a=>a.status==='routed').length)+'</b><span>ارجاع‌شده به اداره‌ها</span></div><div><b>'+fa(archiveRows.length)+'</b><span>پرونده‌های آرشیو</span></div></div><div class="archive-segmented" role="tablist" aria-label="بانک و آرشیو"><button type="button" class="archive-segment active" data-archive-view="bank" role="tab" aria-selected="true">بانک پرونده‌ها <span>'+fa(bankRows.length)+'</span></button><button type="button" class="archive-segment" data-archive-view="archive" role="tab" aria-selected="false">آرشیو مختومه و لغوشده <span>'+fa(archiveRows.length)+'</span></button></div><div class="archive-controls"><label class="archive-search"><span>جست‌وجو</span><input type="search" data-archive-search placeholder="کد، موضوع، درخواست‌کننده یا واحد"></label><label><span>وضعیت</span><select data-archive-status><option value="">همه وضعیت‌ها</option><option value="pending_deputy">در انتظار تصمیم معاون</option><option value="routed">ارجاع‌شده به اداره‌ها</option><option value="secretariat_hold">در اختیار دبیرخانه</option><option value="completed">مختومه</option><option value="cancelled">لغوشده</option></select></label><label><span>اداره مقصد</span><select data-archive-department><option value="">همه اداره‌ها</option>'+departmentsList+'</select></label><label><span>مرتب‌سازی</span><select data-archive-sort><option value="newest">جدیدترین گردش</option><option value="oldest">قدیمی‌ترین گردش</option><option value="code">کد پرونده</option></select></label></div><div class="archive-table-view" data-archive-table-view="bank">'+renderTable(bankRows,'پرونده جاری در بانک وجود ندارد.')+'</div><div class="archive-table-view" data-archive-table-view="archive" hidden>'+renderTable(archiveRows,'پرونده مختومه یا لغوشده‌ای در آرشیو وجود ندارد.')+'</div><div class="archive-filter-empty" data-archive-filter-empty hidden>پرونده‌ای با معیارهای انتخاب‌شده پیدا نشد.</div></section>';
 }
 function openActionPreview(actionId){
  const action=readStore(ACTIONS_KEY,[]).find(item=>item.id===actionId);
