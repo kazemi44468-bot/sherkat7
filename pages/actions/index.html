@@ -1348,6 +1348,7 @@ function renderAnnouncements(){
 function renderCentral(){
  const tabs=[{id:'register',label:'ثبت اقدام'},{id:'archive',label:'بانک و آرشیو اقدام'},{id:'reports',label:'گزارش'},{id:'orders',label:'پاراف و دستورها'}];
  const isSecretariat=activeView==='secretariat';
+ if(isSecretariat)centralTab='register';
  const canRegister=['technical','secretariat'].includes(activeUser.role);
  const intro=pageIntro(isSecretariat?'دبیرخانه / دفتر معاونت':'کارتابل اقدام معاونت',isSecretariat?'ثبت درخواست‌های ورودی، تکمیل اطلاعات اولیه و ارجاع رسمی پرونده به معاون.':'ثبت اولیه درخواست‌ها، بررسی معاون، ارجاع به اداره‌های مسئول و پیگیری پرونده مادر.',isSecretariat?'ثبت و ارجاع اولیه':'سطح تصمیم‌گیری معاونت');
  const menu=isSecretariat?'<nav class="page-menu central-page-menu" aria-label="بخش‌های دبیرخانه"><button type="button" class="page-menu-item active" data-page-tab="register" data-tab-no="۱">ثبت درخواست و ارجاع به معاون</button></nav>':'<nav class="page-menu central-page-menu" aria-label="بخش‌های کارتابل معاونت">'+tabs.map((x,i)=>'<button type="button" class="page-menu-item'+(x.id===centralTab?' active':'')+'" data-page-tab="'+x.id+'" data-tab-no="'+fa(i+1)+'">'+x.label+'</button>').join('')+'</nav>';
