@@ -1034,6 +1034,71 @@ a{color:inherit;text-decoration:none}
 .app-shell .event-row+.event-row{margin-top:9px}
 .app-shell .event-feed-tools input,.app-shell .event-feed-tools select{min-height:39px;border:1px solid #dfe7ed;border-radius:8px;background:#fbfcfd}
 @media(max-width:760px){.app-shell .page-intro{padding:13px 14px}.app-shell .page-intro h1{font-size:16px}.app-shell .page-menu{margin-bottom:13px}.app-shell .page-menu-item{padding-inline:11px}.app-shell .central-intro-panel,.app-shell .central-module-placeholder{align-items:flex-start;padding:15px;gap:11px}.app-shell .central-intro-mark{width:38px;height:38px}.app-shell .announcements-heading{padding:15px}}
+
+/* Refined central action navigation */
+.app-shell .page-menu.central-page-menu{position:relative;display:flex;align-items:stretch;gap:4px;margin:0 0 20px;padding:6px;border:1px solid #dce6ee;border-radius:13px;background:linear-gradient(180deg,#fff 0%,#f8fafc 100%);box-shadow:0 5px 16px rgba(37,76,105,.045)}
+.app-shell .central-page-menu:before{content:"بخش‌های کارتابل";display:flex;align-items:center;flex:none;padding:0 12px;border-left:1px solid #e8eef3;color:#8a9baa;font-size:9px;font-weight:700}
+.app-shell .central-page-menu .page-menu-item{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;min-height:43px;flex:1;padding:8px 13px;border:1px solid transparent;border-radius:9px;color:#71869a;font-size:10px;font-weight:600;transition:background .18s,border-color .18s,color .18s,box-shadow .18s}
+.app-shell .central-page-menu .page-menu-item:before{content:attr(data-tab-no);width:22px;height:22px;display:grid;place-items:center;flex:none;border:1px solid #e3eaf0;border-radius:7px;background:#fff;color:#8b9eac;font-size:9px;font-weight:700}
+.app-shell .central-page-menu .page-menu-item:hover{border-color:#e4ebf1;background:#f4f8fb;color:#315f7d}
+.app-shell .central-page-menu .page-menu-item.active{border-color:#d4e2ec;background:#edf4f9;color:#245a7c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
+.app-shell .central-page-menu .page-menu-item.active:after{right:10px;left:10px;bottom:0;height:2px;background:#6c96b1}
+.app-shell .central-page-menu .page-menu-item.active:before{border-color:#cbdde9;background:#fff;color:#28658d}
+.app-shell .central-page-menu .page-menu-item:focus-visible{outline:2px solid #8eb3ca;outline-offset:2px}
+.app-shell .action-form-panel,.app-shell .action-review-panel,.app-shell .action-list-panel{overflow:hidden;margin:0 0 16px;border:1px solid #dfe8ef;border-radius:15px;background:#fff;box-shadow:0 6px 20px rgba(35,73,104,.04)}
+.app-shell .action-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 19px;border-bottom:1px solid #e9eff3;background:linear-gradient(110deg,#fff,#f5f9fc)}
+.app-shell .action-panel-head h2{margin:0;color:#315a77;font-size:13px}
+.app-shell .action-panel-head p{margin:5px 0 0;color:#8798a6;font-size:9px;line-height:1.9}
+.app-shell .action-code{padding:7px 10px;border:1px solid #dce7ef;border-radius:8px;background:#fff;color:#376d8e;font-size:10px;font-weight:700;white-space:nowrap;direction:ltr}
+.app-shell .action-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;padding:18px}
+.app-shell .action-form-section{grid-column:1/-1;display:flex;align-items:center;gap:9px;margin:4px 0 0;padding:0 0 8px;border-bottom:1px solid #edf1f4;color:#426b86;font-size:10px;font-weight:800}
+.app-shell .action-form-section:first-child{margin-top:0}
+.app-shell .action-form-section span{width:24px;height:24px;display:grid;place-items:center;border:1px solid #dce8ef;border-radius:7px;background:#f1f6fa;color:#467b9b;font-size:9px}
+.app-shell .action-field{display:flex;flex-direction:column;gap:6px;min-width:0;padding:10px 11px;border:1px solid #e7edf1;border-radius:10px;background:#fbfdfe;color:#526f83;font-size:9px;font-weight:700}
+.app-shell .action-field input,.app-shell .action-field select,.app-shell .action-field textarea{width:100%;min-width:0;min-height:37px;padding:7px 9px;border:1px solid #dfe8ee;border-radius:7px;background:#fff;color:#365b75;font:500 10px/1.8 TarhhaBody,Tahoma,sans-serif;outline:none}
+.app-shell .action-field textarea{min-height:82px;resize:vertical}
+.app-shell .action-field input:focus,.app-shell .action-field select:focus,.app-shell .action-field textarea:focus{border-color:#8fb3c9;box-shadow:0 0 0 3px rgba(70,127,164,.09)}
+.app-shell .action-field input[readonly]{background:#f2f6f9;color:#6c8293;direction:ltr;text-align:center;font-weight:700}
+.app-shell .action-field small{color:#9aa8b2;font-size:8px;font-weight:400}
+.app-shell .action-field.wide{grid-column:span 2}
+.app-shell .action-field.full{grid-column:1/-1}
+.app-shell .action-choice-row{display:flex;align-items:center;gap:15px;flex-wrap:wrap;min-height:37px}
+.app-shell .action-choice-row label{display:flex;align-items:center;gap:6px;color:#5e778a;font-size:9px;font-weight:500}
+.app-shell .action-choice-row input{width:14px;height:14px;min-height:0;accent-color:#36799f}
+.app-shell .action-form-actions{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:13px;border-top:1px solid #eaf0f4}
+.app-shell .action-form-actions small{color:#8b9ba8;font-size:9px;line-height:1.8}
+.app-shell .action-primary{min-height:40px;padding:0 17px;border:1px solid #2c668b;border-radius:9px;background:linear-gradient(135deg,#367ba2,#285f84);color:#fff;font:700 10px TarhhaBody,Tahoma,sans-serif;box-shadow:0 5px 13px rgba(43,101,140,.14)}
+.app-shell .action-primary:hover{background:#245979;transform:translateY(-1px)}
+.app-shell .action-status{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid #e4eaf0;border-radius:7px;background:#f8fafc;color:#708698;font-size:8px;white-space:nowrap}
+.app-shell .action-status.pending{border-color:#eadfc9;background:#fbf8f0;color:#92784a}
+.app-shell .action-status.routed{border-color:#d7e8dc;background:#f3f9f4;color:#548064}
+.app-shell .action-record-list{display:grid;gap:10px;padding:15px}
+.app-shell .action-record{padding:14px;border:1px solid #e4ebf0;border-radius:11px;background:#fff}
+.app-shell .action-record-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.app-shell .action-record-head h3{margin:0;color:#315a77;font-size:11px;line-height:1.9}
+.app-shell .action-record-meta{display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:6px;color:#8495a2;font-size:8px}
+.app-shell .action-record-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:11px}
+.app-shell .action-record-grid>div{min-width:0;padding:8px;border:1px solid #edf1f4;border-radius:8px;background:#fafcfd}
+.app-shell .action-record-grid small,.app-shell .action-record-grid b{display:block}
+.app-shell .action-record-grid small{color:#8c9ba7;font-size:8px}
+.app-shell .action-record-grid b{margin-top:4px;color:#496a82;font-size:9px;overflow-wrap:anywhere}
+.app-shell .action-record-note{margin-top:10px;padding:10px;border:1px solid #e9eff3;border-radius:8px;background:#f8fbfd;color:#5f788b;font-size:9px;line-height:2;white-space:pre-wrap}
+.app-shell .action-review-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid #edf1f4}
+.app-shell .action-review-form label{display:flex;flex-direction:column;gap:6px;color:#637c8e;font-size:9px;font-weight:700}
+.app-shell .action-review-form textarea,.app-shell .action-review-form input{width:100%;min-width:0;min-height:38px;padding:8px 9px;border:1px solid #dfe8ee;border-radius:8px;background:#fff;color:#365b75;font:500 10px/1.8 TarhhaBody,Tahoma,sans-serif}
+.app-shell .action-review-form textarea{min-height:67px;resize:vertical}
+.app-shell .action-review-form .wide{grid-column:1/-1}
+.app-shell .action-dept-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.app-shell .action-dept-choices label{display:flex;align-items:center;gap:7px;padding:8px;border:1px solid #e5ecf1;border-radius:8px;background:#fbfdfe;font-weight:500}
+.app-shell .action-dept-choices input{width:14px;min-height:0;height:14px;accent-color:#36799f}
+.app-shell .action-empty{padding:24px 15px;text-align:center;color:#8b9ba7;font-size:10px;line-height:2}
+.app-shell .action-empty b{display:block;color:#56758c;font-size:11px}
+.app-shell .action-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid #eaf0f4}
+.app-shell .action-section-title h2{margin:0;color:#355e79;font-size:12px}
+.app-shell .action-section-title span{color:#8798a6;font-size:9px}
+@media(max-width:950px){.app-shell .action-form{grid-template-columns:repeat(2,minmax(0,1fr))}.app-shell .action-record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app-shell .central-page-menu:before{display:none}}
+@media(max-width:600px){.app-shell .central-page-menu{gap:3px;padding:4px}.app-shell .central-page-menu .page-menu-item{min-width:0;flex-direction:column;gap:3px;padding:7px 5px;font-size:8px;white-space:normal;text-align:center}.app-shell .central-page-menu .page-menu-item:before{width:19px;height:19px}.app-shell .action-form{grid-template-columns:1fr;padding:13px}.app-shell .action-field,.app-shell .action-field.wide,.app-shell .action-field.full{grid-column:1}.app-shell .action-panel-head{align-items:flex-start;flex-direction:column;padding:14px}.app-shell .action-form-actions{align-items:stretch;flex-direction:column}.app-shell .action-primary{width:100%}.app-shell .action-review-form{grid-template-columns:1fr}.app-shell .action-review-form .wide{grid-column:1}.app-shell .action-dept-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.app-shell .action-record-head{flex-direction:column}.app-shell .action-record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -1166,7 +1231,7 @@ function head(kicker,title,desc,tag){return '<div class="page-head"><div><small>
 function metrics(items){return '<div class="overview-grid">'+items.map(x=>'<div class="metric"><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></div>').join('')+'</div>'}
 function pageIntro(title,description,tag){return '<section class="page-intro"><div class="page-intro-top"><span>معرفی</span><small>'+escapeHTML(tag||'کارتابل اقدامات')+'</small></div><h1>'+escapeHTML(title)+'</h1><p>'+escapeHTML(description)+'</p></section>'}
 function pageMenu(items,active){return '<nav class="page-menu" aria-label="بخش‌های صفحه">'+items.map(x=>'<button type="button" class="page-menu-item'+(x.id===active?' active':'')+'" data-page-tab="'+x.id+'">'+x.label+'</button>').join('')+'</nav>'}
-let centralTab='intro';
+let centralTab='register';
 function renderOverview(){
  const isAdmin=admin();
  mainView.classList.toggle('overview-canvas',isAdmin);
@@ -1183,8 +1248,11 @@ function renderOverview(){
 function renderWorkspace(id){
  if(id==='central'&&!admin()){go(activeUser.scope);return}
  const d=departments[id];if(!d){renderOverview();return}
- mainView.innerHTML=pageIntro('کارتابل '+d.title,'فضای اختصاصی اداره برای مدیریت کاربرگ‌ها و فعالیت‌های مرتبط؛ ساختار بخش‌های تخصصی پس از تعیین نیازهای همین اداره تکمیل می‌شود.',activeUser.roleLabel)+pageMenu([{id:'intro',label:'معرفی'}],'intro')+'<div class="workspace-banner"><span class="workspace-badge">'+d.no+'</span><div><h2>'+d.title+'</h2><p>'+d.description+'</p></div></div>'+metrics([['ارجاعات ثبت‌شده',fa(d.total),'ارجاع از کارتابل معاونت'],['تکمیل‌شده',fa(d.done),'گزارش‌های آماده بازگشت'],['در حال پیگیری',fa(d.pending),'اقدامات باز']])+'<div class="section-title"><div><h2>چرخه فعالیت اداره</h2><p>چرخه اختصاصی اداره به پرونده مادر معاونت متصل است.</p></div></div><section class="workflow-panel"><div class="workflow">'+['دریافت ارجاع و بررسی اولیه','تعیین مسئول و برنامه اجرا','اقدام، تکمیل اطلاعات و مستندات','ثبت گزارش و ارسال به معاونت'].map((x,i)=>'<div class="workflow-step"><span>گام '+fa(i+1)+'</span><b>'+x+'</b></div>').join('')+'</div><div class="empty-state"><b>هنوز ارجاعی برای این کارتابل ثبت نشده است</b><p>پس از ایجاد و ارجاع اقدام از سوی معاونت، پرونده مربوط در این بخش نمایش داده می‌شود.</p></div></section><div class="access-note">دسترسی این حساب به '+d.title+' محدود است. مشاهده یا تغییر کارتابل سایر اداره‌ها از این حساب امکان‌پذیر نیست.</div><div class="app-footer"><span>کارتابل '+d.title+'</span><span>نسخه نمایشی و محلی</span></div>';
+ const actions=readStore(ACTIONS_KEY,[]).filter(x=>x.status==='routed'&&(x.departments||[]).includes(id)).sort((a,b)=>new Date(b.routedAt||b.createdAt)-new Date(a.routedAt||a.createdAt));
+ const actionCards=actions.map(action=>'<article class="action-record"><div class="action-record-head"><div><h3>'+escapeHTML(action.subject)+'</h3><div class="action-record-meta"><span>کد: '+escapeHTML(action.code)+'</span><span>درخواست‌کننده: '+escapeHTML(action.requester)+'</span><span>تاریخ دریافت: '+escapeHTML(action.receivedDate)+'</span><span>تاریخ ارجاع: '+escapeHTML(action.routedAt||'—')+'</span></div></div><span class="action-status routed">ارجاع‌شده به اداره</span></div><div class="action-record-grid"><div><small>رده / واحد درخواست‌کننده</small><b>'+escapeHTML(action.requestUnit||'—')+'</b></div><div><small>مبدأ درخواست</small><b>'+escapeHTML(action.origin)+'</b></div><div><small>موضوع کاری</small><b>'+escapeHTML(action.workType)+'</b></div><div><small>شماره درخواست / نامه</small><b>'+escapeHTML(action.letterNo||'—')+'</b></div></div><div class="action-record-note"><b>نظر معاون:</b> '+escapeHTML(action.review||'—')+'<br><b>دستور ارجاع:</b> '+escapeHTML(action.instruction||'—')+'</div></article>').join('');
+ mainView.innerHTML=pageIntro('کارتابل '+d.title,'ارجاعات تأییدشده معاونت و پرونده‌های مربوط به این اداره در این بخش نمایش داده می‌شوند.',activeUser.roleLabel)+pageMenu([{id:'intro',label:'معرفی'}],'intro')+'<div class="workspace-banner"><span class="workspace-badge">'+d.no+'</span><div><h2>'+d.title+'</h2><p>'+d.description+'</p></div></div>'+metrics([['ارجاعات ثبت‌شده',fa(actions.length),'پرونده‌های ارجاع‌شده به این اداره'],['در انتظار پیگیری',fa(actions.length),'ارجاعات قابل بررسی'],['تکمیل‌شده', '۰','پس از تعریف کاربرگ اختصاصی اداره']])+'<section class="action-list-panel"><div class="action-section-title"><h2>کارتابل ارجاعات اداره</h2><span>'+fa(actions.length)+' پرونده</span></div><div class="action-record-list">'+(actionCards||'<div class="action-empty"><b>ارجاعی برای این کارتابل ثبت نشده است</b>پس از تأیید معاون، پرونده در این بخش نمایش داده می‌شود.</div>')+'</div></section><div class="app-footer"><span>کارتابل '+d.title+'</span><span>پرونده‌های ارجاع‌شده از معاونت</span></div>';
 }
+
 function renderAnnouncements(){
  const all=readStore(ACTION_EVENTS_KEY,[]).slice().sort((x,y)=>new Date(y.at)-new Date(x.at));
  const late=all.filter(x=>['delayed','delayed-completed'].includes(x.eventType)).length;
@@ -1206,15 +1274,86 @@ function renderAnnouncements(){
 }
 function renderCentral(){
  const tabs=[{id:'register',label:'ثبت اقدام'},{id:'archive',label:'بانک و آرشیو اقدام'},{id:'reports',label:'گزارش'},{id:'orders',label:'پاراف و دستورها'}];
- const intro=pageIntro('کارتابل اقدام معاونت','مرکز یکپارچه ثبت و شناسنامه‌دار کردن اقدامات، نگهداری بانک و آرشیو، تهیه گزارش و مدیریت پاراف‌ها و دستورهای معاونت.','سطح راهبری و تصمیم‌گیری');
- const menu=pageMenu(tabs,centralTab);
+ const intro=pageIntro('کارتابل اقدام معاونت','ثبت اولیه درخواست‌ها، بررسی معاون، ارجاع به اداره‌های مسئول و پیگیری پرونده مادر.','سطح راهبری و تصمیم‌گیری');
+ const menu='<nav class="page-menu central-page-menu" aria-label="بخش‌های کارتابل معاونت">'+tabs.map((x,i)=>'<button type="button" class="page-menu-item'+(x.id===centralTab?' active':'')+'" data-page-tab="'+x.id+'" data-tab-no="'+fa(i+1)+'">'+x.label+'</button>').join('')+'</nav>';
+ const all=readStore(ACTIONS_KEY,[]).slice().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+ const pending=all.filter(x=>x.status==='pending_deputy');
+ const routed=all.filter(x=>x.status==='routed');
  let body='';
- if(centralTab==='intro') body='<section class="central-intro-panel"><div class="central-intro-mark">۷</div><div><h2>معرفی کارتابل اقدام معاونت</h2><p>تمامی اقدامات و مأموریت‌های معاونت در یک مسیر منسجم مدیریت می‌شوند. جزئیات فرم ثبت، شناسنامه اقدام، فیلترهای بانک و آرشیو، قالب گزارش‌ها و گردش پاراف و دستورها مطابق مشخصاتی که ارائه می‌کنید تکمیل خواهد شد.</p></div></section>'+metrics([['پرونده‌های مادر','۴۲','بانک اقدامات معاونت'],['ارجاعات فعال','۳۶','در اداره‌های مجری'],['گزارش‌های تکمیل‌شده','۲۱','بازگشته از اداره‌ها'],['در حال پیگیری','۱۵','ارجاعات باز اداره‌ها']])+'<section class="workflow-panel"><div class="workflow">'+['ثبت و شناسنامه‌دار کردن اقدام','نگهداری در بانک و آرشیو','پایش و تهیه گزارش','ثبت پاراف و دستور معاونت'].map((x,i)=>'<div class="workflow-step"><span>بخش '+fa(i+1)+'</span><b>'+x+'</b></div>').join('')+'</div></section>';
- else {const titles={register:['ثبت اقدام','فرم ثبت مأموریت یا اقدام پس از دریافت مشخصات فیلدها و شناسنامه آن طراحی می‌شود.'],archive:['بانک و آرشیو اقدام','ساختار بانک، طبقه‌بندی، فیلترها و قواعد انتقال به آرشیو پس از تعیین فیلدها پیاده‌سازی خواهد شد.'],reports:['گزارش','گزارش‌های مدیریتی و تحلیلی پس از مشخص شدن شاخص‌ها و خروجی‌های موردنیاز تعریف می‌شوند.'],orders:['پاراف و دستورها','محل یکپارچه ثبت و مشاهده پاراف‌ها، دستورها و نکات معاونت درباره هر اقدام؛ جزئیات گردش کار در مرحله بعد تعیین می‌شود.']};const t=titles[centralTab];body='<section class="central-module-placeholder"><span class="central-module-index">'+fa(tabs.findIndex(x=>x.id===centralTab)+1)+'</span><div><h2>'+t[0]+'</h2><p>'+t[1]+'</p></div></section>'}
+ if(centralTab==='register'){
+  if(activeUser.role==='technical'){
+   const code='H7-ACT-'+Date.now().toString(36).toUpperCase();
+   body='<section class="action-form-panel"><header class="action-panel-head"><div><h2>کاربرگ ثبت اولیه اقدام</h2><p>اطلاعات درخواست را تکمیل و برای بررسی به معاون ارجاع کنید.</p></div><span class="action-code">'+code+'</span></header><form class="action-form" id="actionRegisterForm">'+
+   '<div class="action-form-section"><span>۱</span>مشخصات شناسایی و دریافت درخواست</div>'+
+   '<label class="action-field">کد اختصاصی اقدام<input name="code" value="'+code+'" readonly></label>'+
+   '<label class="action-field">درخواست‌کننده<input name="requester" required maxlength="160" placeholder="نام شخص یا سازمان درخواست‌کننده"></label>'+
+   '<label class="action-field">رده / واحد درخواست‌کننده<input name="requestUnit" maxlength="160" placeholder="رده یا واحد سازمانی"></label>'+
+   '<label class="action-field">مبدأ درخواست<select name="origin" required><option value="">انتخاب کنید</option><option>داخل سازمان</option><option>خارج سازمان</option></select></label>'+
+   '<label class="action-field">نوع دریافت<input name="receiveType" maxlength="100" placeholder="نامه، مکاتبه، جلسه، تماس و ..."></label>'+
+   '<label class="action-field">تاریخ دریافت درخواست<input name="receivedDate" type="date" required></label>'+
+   '<label class="action-field">اعلام اولیه توسط<input name="announcedBy" maxlength="120" placeholder="نام اعلام‌کننده اولیه"></label>'+
+   '<div class="action-form-section"><span>۲</span>موضوع و مشخصات ارتباطی</div>'+
+   '<label class="action-field">موضوع<input name="subject" required maxlength="220"></label>'+
+   '<label class="action-field">زیرموضوع<input name="subsubject" maxlength="220"></label>'+
+   '<div class="action-field"><span>موضوع کاری</span><div class="action-choice-row"><label><input type="radio" name="workType" value="تک‌اقدام" checked> تک‌اقدام</label><label><input type="radio" name="workType" value="چنداقدام"> چنداقدام</label></div></div>'+
+   '<label class="action-field">رابط مستقیم درخواست<input name="contactName" maxlength="140"></label>'+
+   '<label class="action-field">شماره تماس رابط<input name="contactPhone" inputmode="tel" maxlength="30"></label>'+
+   '<label class="action-field">شماره ویپ<input name="voip" maxlength="30"></label>'+
+   '<label class="action-field">شماره درخواست / نامه<input name="letterNo" maxlength="100"></label>'+
+   '<div class="action-form-section"><span>۳</span>ثبت دبیرخانه و ارجاع به معاون</div>'+
+   '<label class="action-field">وضعیت فعلی<input name="currentStatus" maxlength="160" value="ثبت اولیه دبیرخانه"></label>'+
+   '<label class="action-field">ثبت اولیه دبیرخانه<select name="registryStatus"><option value="ثبت شد">ثبت شد</option><option value="در انتظار تکمیل">در انتظار تکمیل</option></select></label>'+
+   '<label class="action-field">ارجاع به معاون<input value="پس از ثبت کاربرگ" readonly></label>'+
+   '<label class="action-field">تاریخ ارجاع به معاون<input name="referredToDeputyDate" type="date" required></label>'+
+   '<div class="action-form-actions"><small>پس از ثبت، پرونده با وضعیت «در انتظار بررسی معاون» وارد کارتابل معاون می‌شود.</small><button class="action-primary" type="submit">ثبت و ارجاع به معاون ←</button></div></form></section>';
+  }else{
+   body='<section class="action-list-panel"><div class="action-section-title"><h2>درخواست‌های در انتظار بررسی شما</h2><span>'+fa(pending.length)+' پرونده</span></div><div class="action-record-list">'+(pending.map(action=>actionReviewCard(action)).join('')||'<div class="action-empty"><b>درخواست در انتظاری وجود ندارد</b>پس از ثبت توسط راهبری، پرونده‌ها در این بخش نمایش داده می‌شوند.</div>')+'</div></section>';
+  }
+ }else if(centralTab==='archive'){
+  body='<section class="action-list-panel"><div class="action-section-title"><h2>بانک و آرشیو اقدامات</h2><span>'+fa(all.length)+' پرونده</span></div><div class="action-record-list">'+(all.map(action=>actionRecordCard(action)).join('')||'<div class="action-empty"><b>هنوز اقدامی ثبت نشده است</b>پرونده‌های ثبت‌شده در این بخش نگهداری می‌شوند.</div>')+'</div></section>';
+ }else if(centralTab==='reports'){
+  body=metrics([['کل پرونده‌ها',fa(all.length),'تمام اقدامات ثبت‌شده'],['در انتظار بررسی معاون',fa(pending.length),'مرحله بررسی و تصمیم'],['ارجاع‌شده به اداره‌ها',fa(routed.length),'در کارتابل مجری']])+'<section class="action-list-panel"><div class="action-section-title"><h2>وضعیت پرونده‌ها</h2><span>نمای کلی</span></div><div class="action-record-list">'+(all.map(action=>actionRecordCard(action)).join('')||'<div class="action-empty"><b>داده‌ای برای گزارش وجود ندارد</b></div>')+'</div></section>';
+ }else{
+  body='<section class="central-module-placeholder"><span class="central-module-index">۴</span><div><h2>پاراف و دستورها</h2><p>ثبت و مشاهده پاراف‌ها و دستورهای معاون برای هر پرونده در مرحله بعد بر اساس ساختار اختصاصی این بخش تکمیل می‌شود.</p></div></section>';
+ }
  mainView.innerHTML=intro+menu+body+'<div class="app-footer"><span>کارتابل اقدام معاونت</span><span>مرکز یکپارچه مدیریت اقدامات</span></div>';
  mainView.querySelectorAll('[data-page-tab]').forEach(b=>b.addEventListener('click',()=>{centralTab=b.dataset.pageTab;renderCentral()}));
+ const form=document.getElementById('actionRegisterForm');
+ if(form){
+  const today=new Date().toISOString().slice(0,10);
+  form.elements.receivedDate.value=today;form.elements.referredToDeputyDate.value=today;
+  form.addEventListener('submit',e=>{
+   e.preventDefault();const f=new FormData(form),value=name=>String(f.get(name)||'').trim();
+   const record={id:'act-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),code:value('code'),requester:value('requester'),requestUnit:value('requestUnit'),origin:value('origin'),receiveType:value('receiveType'),receivedDate:value('receivedDate'),announcedBy:value('announcedBy'),subject:value('subject'),subsubject:value('subsubject'),workType:value('workType'),contactName:value('contactName'),contactPhone:value('contactPhone'),voip:value('voip'),letterNo:value('letterNo'),currentStatus:value('currentStatus'),registryStatus:value('registryStatus'),referredToDeputyDate:value('referredToDeputyDate'),registeredBy:activeUser.username,registeredByName:profileFor(activeUser.username).name||activeUser.name,createdAt:new Date().toISOString(),status:'pending_deputy',review:'',instruction:'',departments:[],routedAt:null};
+   const records=readStore(ACTIONS_KEY,[]);records.unshift(record);
+   if(!writeStore(ACTIONS_KEY,records)){alert('ذخیره اطلاعات در مرورگر انجام نشد. فضای ذخیره‌سازی را بررسی کنید.');return}
+   auditLog(activeUser.username,'all','ثبت اقدام',record.code+' · '+record.subject);
+   centralTab='register';renderCentral();
+  });
+ }
+ mainView.querySelectorAll('[data-route-action]').forEach(form=>form.addEventListener('submit',e=>{
+  e.preventDefault();const id=form.dataset.routeAction,records=readStore(ACTIONS_KEY,[]),record=records.find(x=>x.id===id);if(!record)return;
+  const f=new FormData(form),departmentsSelected=f.getAll('departments'),review=String(f.get('review')||'').trim(),instruction=String(f.get('instruction')||'').trim(),routeDate=String(f.get('routeDate')||'').trim();
+  if(!departmentsSelected.length){alert('حداقل یک اداره برای ارجاع انتخاب کنید.');return}
+  if(!review){alert('نظر و بررسی معاون را ثبت کنید.');return}
+  if(!instruction){alert('دستور ارجاع را وارد کنید.');return}
+  record.review=review;record.instruction=instruction;record.departments=departmentsSelected;record.routedAt=routeDate||new Date().toISOString().slice(0,10);record.reviewedBy=activeUser.username;record.reviewedByName=profileFor(activeUser.username).name||activeUser.name;record.status='routed';
+  if(!writeStore(ACTIONS_KEY,records)){alert('ذخیره ارجاع انجام نشد.');return}
+  departmentsSelected.forEach(id=>pushNotice(departments[id].username,'action','ارجاع اقدام جدید',record.code+' · '+record.subject,record.id));
+  auditLog(activeUser.username,'all','بررسی و ارجاع اقدام',record.code+' به '+departmentsSelected.map(id=>departments[id].title).join('، '));
+  renderCentral();
+ }));
 }
-const PROFILE_KEY='haftActionsProfilesV1',AUDIT_KEY='haftActionsAuditV1',PRESENCE_KEY='haftActionsPresenceV1',CHAT_KEY='haftActionsMessagesV1',ACTION_EVENTS_KEY='haftActionsEventsV1',NOTICE_KEY='haftActionsNoticesV1';
+function actionRecordCard(action){
+ const d=(action.departments||[]).map(id=>departments[id]?.title||id).join('، ')||'هنوز ارجاع نشده';
+ return '<article class="action-record"><div class="action-record-head"><div><h3>'+escapeHTML(action.subject||'بدون عنوان')+'</h3><div class="action-record-meta"><span>کد: '+escapeHTML(action.code)+'</span><span>درخواست‌کننده: '+escapeHTML(action.requester)+'</span><span>تاریخ دریافت: '+escapeHTML(action.receivedDate)+'</span></div></div><span class="action-status '+(action.status==='routed'?'routed':'pending')+'">'+(action.status==='routed'?'ارجاع‌شده به اداره':'در انتظار بررسی معاون')+'</span></div><div class="action-record-grid"><div><small>مبدأ درخواست</small><b>'+escapeHTML(action.origin)+'</b></div><div><small>نوع کاری</small><b>'+escapeHTML(action.workType)+'</b></div><div><small>واحد درخواست‌کننده</small><b>'+escapeHTML(action.requestUnit||'—')+'</b></div><div><small>اداره مقصد</small><b>'+escapeHTML(d)+'</b></div></div>'+(action.review?'<div class="action-record-note"><b>نظر و بررسی معاون</b><br>'+escapeHTML(action.review)+'<br><b>دستور ارجاع:</b> '+escapeHTML(action.instruction||'—')+'</div>':'')+'</article>';
+}
+function actionReviewCard(action){
+ const deptChoices=Object.values(departments).map(d=>'<label><input type="checkbox" name="departments" value="'+d.id+'"> '+escapeHTML(d.title)+'</label>').join('');
+ return '<article class="action-record"><div class="action-record-head"><div><h3>'+escapeHTML(action.subject)+'</h3><div class="action-record-meta"><span>کد: '+escapeHTML(action.code)+'</span><span>درخواست‌کننده: '+escapeHTML(action.requester)+'</span><span>ثبت‌کننده: '+escapeHTML(action.registeredByName)+'</span><span>دریافت: '+escapeHTML(action.receivedDate)+'</span></div></div><span class="action-status pending">در انتظار بررسی</span></div><div class="action-record-grid"><div><small>رده / واحد</small><b>'+escapeHTML(action.requestUnit||'—')+'</b></div><div><small>مبدأ</small><b>'+escapeHTML(action.origin)+'</b></div><div><small>نوع کاری</small><b>'+escapeHTML(action.workType)+'</b></div><div><small>شماره درخواست / نامه</small><b>'+escapeHTML(action.letterNo||'—')+'</b></div></div><div class="action-record-note"><b>شرح درخواست:</b> '+escapeHTML(action.subject)+(action.subsubject?'<br><b>زیرموضوع:</b> '+escapeHTML(action.subsubject):'')+'<br><b>وضعیت فعلی:</b> '+escapeHTML(action.currentStatus||'—')+'</div><form class="action-review-form" data-route-action="'+action.id+'"><label class="wide">نظر و بررسی معاون<textarea name="review" required placeholder="نظر و جمع‌بندی معاون"></textarea></label><div class="wide"><label>ارجاع درخواست به:</label><div class="action-dept-choices">'+deptChoices+'</div></div><label class="wide">دستور ارجاع<textarea name="instruction" required placeholder="دستور و شرح ارجاع به اداره یا اداره‌ها"></textarea></label><label>تاریخ ارجاع به اداره /ها<input type="date" name="routeDate" required value="'+new Date().toISOString().slice(0,10)+'"></label><div class="wide"><button class="action-primary" type="submit">تأیید و ارجاع به اداره‌های منتخب ←</button></div></form></article>';
+}
+
+const ACTIONS_KEY='haftActionsRegistryV1',PROFILE_KEY='haftActionsProfilesV1',AUDIT_KEY='haftActionsAuditV1',PRESENCE_KEY='haftActionsPresenceV1',CHAT_KEY='haftActionsMessagesV1',ACTION_EVENTS_KEY='haftActionsEventsV1',NOTICE_KEY='haftActionsNoticesV1';
 function readStore(key,fallback){try{return JSON.parse(localStorage.getItem(key)||'null')||fallback}catch(e){return fallback}}
 function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
 function pushNotice(to,type,title,detail,ref){const a=readStore(NOTICE_KEY,[]);a.unshift({id:'n'+Date.now()+Math.random().toString(16).slice(2,6),to,type,title,detail,ref,at:new Date().toISOString(),read:false});writeStore(NOTICE_KEY,a.slice(0,250))}
