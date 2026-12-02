@@ -1745,7 +1745,7 @@ function renderCentral(){
  if(centralTab==='register'){
   if(canRegister){
    const code=peekOperationCode();
-   body='<section class="action-form-panel"><header class="action-panel-head"><div><h2>کاربرگ ثبت اولیه اقدام</h2><p>اطلاعات درخواست را تکمیل و برای بررسی به معاون ارجاع کنید.</p></div><span class="action-code">'+code+'</span></header><form class="action-form" id="actionRegisterForm">'+
+   body='<section class="action-form-panel"><header class="action-panel-head"><div><h2>کاربرگ ثبت اولیه اقدام</h2><p>اطلاعات درخواست را تکمیل و ابتدا در دبیرخانه ثبت کنید؛ ارجاع به معاون در گام بعد انجام می‌شود.</p></div><span class="action-code">'+code+'</span></header><form class="action-form" id="actionRegisterForm">'+
    '<div class="action-form-section"><span>۱</span>مشخصات شناسایی و دریافت درخواست</div>'+
    '<label class="action-field">کد اختصاصی اقدام<input name="code" value="'+code+'" readonly></label>'+
    '<label class="action-field">درخواست‌کننده<input name="requester" required maxlength="160" placeholder="نام شخص یا سازمان درخواست‌کننده"></label>'+
@@ -2075,7 +2075,7 @@ function openFormDefinitionPreview(workspaceId,formId,draftItem){
  const cfg=getFormConfig(workspaceId),item=draftItem||(cfg.forms||[]).find(x=>x.id===formId);if(!item)return;
  const fields=(item.fields||[]).map(f=>'<div class="form-preview-field"><label>'+escapeHTML(f.label)+(f.required?' <em>الزامی</em>':'')+'</label>'+(f.type==='textarea'?'<div class="form-preview-control tall"></div>':f.type==='select'?'<div class="form-preview-control">انتخاب کنید</div>':'<div class="form-preview-control"></div>')+(f.type==='select'&&(f.options||[]).length?'<small>گزینه‌ها: '+escapeHTML(f.options.join('، '))+'</small>':'')+'</div>').join('');
  const overlay=document.createElement('div');overlay.className='form-preview-overlay';overlay.innerHTML='<section class="form-preview-modal" role="dialog" aria-modal="true"><header><div><small>پیش‌نمایش کاربرگ</small><h2>'+escapeHTML(item.name)+'</h2><p>'+escapeHTML(workspaceId==='secretariat'?'دبیرخانه / دفتر معاونت':workspaceId==='deputy'?'کارتابل معاونت':departments[workspaceId]?.title||'')+'</p></div><button type="button" class="form-preview-close" aria-label="بستن">×</button></header><div class="form-preview-content">'+(fields||'<div class="action-empty">برای این کاربرگ هنوز فیلدی تعریف نشده است.</div>')+'</div><footer><span>'+fa((item.fields||[]).length)+' فیلد در این کاربرگ</span><button type="button" class="action-primary form-preview-close">بستن پیش‌نمایش</button></footer></section>';
- document.body.appendChild(overlay);const close=()=>overlay.remove();overlay.querySelectorAll('.form-preview-close').forEach(b=>b.addEventListener('click',close));overlay.addEventListener('click',e=>{if(e.target===overlay)close()});const esc=e=>{if(e.key==='Escape'){close();document.removeEventListener('keydown',esc)}};document.addEventListener('keydown',esc);
+ document.body.appendChild(overlay);syncJalaliDateInputs(overlay);const close=()=>overlay.remove();overlay.querySelectorAll('.form-preview-close').forEach(b=>b.addEventListener('click',close));overlay.addEventListener('click',e=>{if(e.target===overlay)close()});const esc=e=>{if(e.key==='Escape'){close();document.removeEventListener('keydown',esc)}};document.addEventListener('keydown',esc);
 }
 function requestedActionsMarkup(mode,count){
  const n=mode==='چنداقدام'?Math.max(2,Math.min(20,Number(count)||2)):1;
