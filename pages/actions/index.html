@@ -1439,6 +1439,73 @@ function actionReviewCard(action){
 const ACTIONS_KEY='haftActionsRegistryV1',PROFILE_KEY='haftActionsProfilesV1',AUDIT_KEY='haftActionsAuditV1',PRESENCE_KEY='haftActionsPresenceV1',CHAT_KEY='haftActionsMessagesV1',ACTION_EVENTS_KEY='haftActionsEventsV1',NOTICE_KEY='haftActionsNoticesV1';
 function readStore(key,fallback){try{return JSON.parse(localStorage.getItem(key)||'null')||fallback}catch(e){return fallback}}
 function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
+function defaultFormConfig(){
+ const workspaces=['secretariat','deputy',...Object.keys(departments)];
+ const out={};
+ workspaces.forEach(id=>out[id]={fields:[],receiveTypes:['حضوری','اعلام شفاهی','سلسله مراتب'],announcedBy:['معاون','دبیرخانه','مدیر دفتر'],statuses:['در اختیار دفتر','ارجاع شده به معاون'],subjects:Array.from({length:6},(_,i)=>({id:'subject-'+(i+1),label:'موضوع '+fa(i+1),subtopics:[]}))});
+ return out;
+}
+function getFormConfig(id){
+ const all=readStore(FORM_CONFIG_KEY,null)||defaultFormConfig(),base=defaultFormConfig();
+ return {...base[id],...(all[id]||{}),fields:Array.isArray(all[id]?.fields)?all[id].fields:base[id].fields,subjects:Array.isArray(all[id]?.subjects)?all[id].subjects:base[id].subjects};
+}
+function saveFormConfig(id,cfg){const all=readStore(FORM_CONFIG_KEY,null)||defaultFormConfig();all[id]=cfg;return writeStore(FORM_CONFIG_KEY,all)}
+function configuredFieldMarkup(id,values){
+ const cfg=getFormConfig(id),saved=values||{};
+ return (cfg.fields||[]).map(field=>{
+  const name='custom_'+field.id,label=escapeHTML(field.label),value=saved[field.id]??'';
+  if(field.type==='textarea')return '<label class="action-field">'+label+'<textarea name="'+name+'" '+(field.required?'required':'')+'>'+escapeHTML(value)+'</textarea></label>';
+  if(field.type==='select')return '<label class="action-field">'+label+'<select name="'+name+'" '+(field.required?'required':'')+'><option value="">انتخاب کنید</option>'+(field.options||[]).map(o=>'<option '+(o===value?'selected':'')+'>'+escapeHTML(o)+'</option>').join('')+'</select></label>';
+  return '<label class="action-field">'+label+'<input name="'+name+'" type="'+(field.type==='date'?'date':field.type==='number'?'number':'text')+'" value="'+escapeHTML(value)+'" '+(field.required?'required':'')+'></label>';
+ }).join('');
+}
+function collectConfiguredFields(form,id){
+ const out={};getFormConfig(id).fields.forEach(field=>{const el=form.elements['custom_'+field.id];if(el)out[field.id]=String(el.value||'').trim()});return out;
+}
+function peekOperationCode(){
+ migrateOperationCodes();
+ const seq=Number(localStorage.getItem(CODE_SEQ_KEY)||1000);
+ return 'A'+Math.max(1000,seq);
+}
+function allocateOperationCode(){
+ const code=peekOperationCode(),n=Number(code.slice(1))+1;
+ localStorage.setItem(CODE_SEQ_KEY,String(n));
+ return code;
+}
+function migrateOperationCodes(){
+ const records=readStore(ACTIONS_KEY,[]);if(!Array.isArray(records)||!records.length)return;
+ let max=999;records.forEach(a=>{const m=String(a.code||'').match(/^A(\d+)$/i);if(m)max=Math.max(max,Number(m[1]))});
+ const old=records.filter(a=>!/^A\d+$/i.test(String(a.code||''))).sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
+ old.forEach(a=>{a.code='A'+(++max)});
+ const seq=Math.max(max+1,Number(localStorage.getItem(CODE_SEQ_KEY)||1000));
+ if(old.length)writeStore(ACTIONS_KEY,records);
+ localStorage.setItem(CODE_SEQ_KEY,String(seq));
+}
+function renderFormBuilder(){
+ const keys=[['secretariat','دبیرخانه / دفتر معاونت'],['deputy','کارتابل معاونت'],...Object.values(departments).map(d=>[d.id,d.title])];
+ const chosen=window.haftFormWorkspace&&keys.some(x=>x[0]===window.haftFormWorkspace)?window.haftFormWorkspace:'secretariat';
+ const cfg=getFormConfig(chosen);
+ const options=keys.map(x=>'<option value="'+x[0]+'" '+(x[0]===chosen?'selected':'')+'>'+escapeHTML(x[1])+'</option>').join('');
+ const rows=(cfg.fields||[]).map((f,i)=>'<div class="builder-field-row" data-builder-row><label>عنوان فیلد<input name="fieldLabel" value="'+escapeHTML(f.label)+'" required></label><label>نوع<select name="fieldType"><option value="text" '+(f.type==='text'?'selected':'')+'>متن</option><option value="textarea" '+(f.type==='textarea'?'selected':'')+'>متن چندخطی</option><option value="select" '+(f.type==='select'?'selected':'')+'>فهرست انتخاب</option><option value="date" '+(f.type==='date'?'selected':'')+'>تاریخ</option><option value="number" '+(f.type==='number'?'selected':'')+'>عدد</option></select></label><label class="builder-options">گزینه‌ها (با ویرگول جدا شوند)<input name="fieldOptions" value="'+escapeHTML((f.options||[]).join('، '))+'" placeholder="فقط برای فهرست انتخاب"></label><label class="builder-required"><input type="checkbox" name="fieldRequired" '+(f.required?'checked':'')+'> الزامی</label><button type="button" class="builder-remove" data-remove-field>حذف فیلد</button></div>').join('');
+ const isSecret=chosen==='secretariat';
+ mainView.innerHTML=pageIntro('کاربرگ‌های سامانه','تعریف و مدیریت فیلدها و گزینه‌هایی که در کارتابل دبیرخانه، معاونت و اداره‌ها نمایش داده می‌شوند.','مدیریت ساختار سامانه')+
+ '<nav class="page-menu central-page-menu"><button class="page-menu-item active" type="button">تعریف کاربرگ‌ها</button></nav>'+
+ '<section class="builder-panel"><div class="builder-panel-head"><div><h2>انتخاب بخش</h2><p>ساختار هر کارتابل را مستقل تنظیم کنید؛ تغییرات در همان بخش نمایش داده می‌شود.</p></div><select id="builderWorkspace">'+options+'</select></div>'+
+ '<form id="formBuilderForm">'+
+ (isSecret?'<div class="builder-grid"><label>نوع دریافت درخواست<textarea name="receiveTypes" rows="3">'+escapeHTML(cfg.receiveTypes.join('\n'))+'</textarea><small>هر گزینه در یک خط؛ مقادیر اولیه: حضوری، اعلام شفاهی، سلسله مراتب</small></label><label>اعلام اولیه توسط<textarea name="announcedBy" rows="3">'+escapeHTML(cfg.announcedBy.join('\n'))+'</textarea><small>هر گزینه در یک خط</small></label><label>وضعیت‌های دبیرخانه / دفتر<textarea name="statuses" rows="3">'+escapeHTML(cfg.statuses.join('\n'))+'</textarea><small>هر گزینه در یک خط</small></label><label>موضوع و زیرموضوع‌های شرطی<textarea name="subjects" rows="7">'+escapeHTML(cfg.subjects.map(x=>x.label+'|'+(x.subtopics||[]).join('، ')).join('\n'))+'</textarea><small>هر خط یک موضوع؛ بعد از علامت | زیرموضوع‌های همان موضوع را با ویرگول بنویسید. در حال حاضر شش موضوع اولیه تعریف شده است.</small></label></div>':'<div class="builder-note">فیلدهای اختصاصی این کارتابل را در ادامه تعریف کنید. این فیلدها در کاربرگ همان بخش نمایش داده خواهند شد.</div>')+
+ '<div class="builder-fields-head"><div><h3>فیلدهای اختصاصی کاربرگ</h3><p>فیلدهای جدید پس از ذخیره در کارتابل انتخاب‌شده قابل استفاده خواهند بود.</p></div><button type="button" class="action-primary" id="addBuilderField">افزودن فیلد +</button></div><div id="builderFields">'+rows+'</div><div class="builder-actions"><button class="action-primary" type="submit">ذخیره ساختار کاربرگ</button><span id="builderStatus" role="status"></span></div></form></section>';
+ document.getElementById('builderWorkspace').addEventListener('change',e=>{window.haftFormWorkspace=e.target.value;renderFormBuilder()});
+ const fields=document.getElementById('builderFields');
+ document.getElementById('addBuilderField').addEventListener('click',()=>{const row=document.createElement('div');row.className='builder-field-row';row.dataset.builderRow='';row.innerHTML='<label>عنوان فیلد<input name="fieldLabel" required placeholder="عنوان فیلد"></label><label>نوع<select name="fieldType"><option value="text">متن</option><option value="textarea">متن چندخطی</option><option value="select">فهرست انتخاب</option><option value="date">تاریخ</option><option value="number">عدد</option></select></label><label class="builder-options">گزینه‌ها (با ویرگول جدا شوند)<input name="fieldOptions" placeholder="گزینه ۱، گزینه ۲"></label><label class="builder-required"><input type="checkbox" name="fieldRequired"> الزامی</label><button type="button" class="builder-remove" data-remove-field>حذف فیلد</button>';fields.appendChild(row)});
+ fields.addEventListener('click',e=>{const b=e.target.closest('[data-remove-field]');if(b)b.closest('[data-builder-row]').remove()});
+ document.getElementById('formBuilderForm').addEventListener('submit',e=>{
+  e.preventDefault();const form=e.currentTarget,fd=new FormData(form),next={...cfg,fields:[...form.querySelectorAll('[data-builder-row]')].map((row,i)=>({id:(cfg.fields?.[i]?.id||'f'+Date.now().toString(36)+i),label:row.querySelector('[name=fieldLabel]').value.trim(),type:row.querySelector('[name=fieldType]').value,options:row.querySelector('[name=fieldOptions]').value.split(/[،,]/).map(x=>x.trim()).filter(Boolean),required:row.querySelector('[name=fieldRequired]').checked})).filter(x=>x.label)};
+  if(isSecret){next.receiveTypes=String(fd.get('receiveTypes')||'').split('\n').map(x=>x.trim()).filter(Boolean);next.announcedBy=String(fd.get('announcedBy')||'').split('\n').map(x=>x.trim()).filter(Boolean);next.statuses=String(fd.get('statuses')||'').split('\n').map(x=>x.trim()).filter(Boolean);next.subjects=String(fd.get('subjects')||'').split('\n').map((line,i)=>{const [label,subs='']=line.split('|');return {id:'subject-'+(i+1),label:label.trim(),subtopics:subs.split(/[،,]/).map(x=>x.trim()).filter(Boolean)}}).filter(x=>x.label)}
+  if(!saveFormConfig(chosen,next)){alert('ذخیره ساختار کاربرگ انجام نشد.');return}
+  auditLog(activeUser.username,'all','ویرایش ساختار کاربرگ',chosen);document.getElementById('builderStatus').textContent='ساختار کاربرگ ذخیره شد.';renderFormBuilder();
+ });
+}
+
 function pushNotice(to,type,title,detail,ref){const a=readStore(NOTICE_KEY,[]);a.unshift({id:'n'+Date.now()+Math.random().toString(16).slice(2,6),to,type,title,detail,ref,at:new Date().toISOString(),read:false});writeStore(NOTICE_KEY,a.slice(0,250))}
 function noticeForMe(){return readStore(NOTICE_KEY,[]).filter(n=>n.to===activeUser?.username||n.to==='all')}
 function refreshNoticeBar(){if(!activeUser)return;const a=noticeForMe(),unread=a.filter(n=>!n.read).length,b=document.getElementById('notificationCount'),list=document.getElementById('notificationList');if(b){b.hidden=!unread;b.textContent=fa(Math.min(unread,99))}if(list){list.innerHTML=a.slice(0,15).map(n=>'<button type="button" class="notification-item '+(!n.read?'unread':'')+'" data-notice="'+n.id+'"><i class="notice-mark '+escapeHTML(n.type)+'"></i><span><b>'+escapeHTML(n.title)+'</b><small>'+escapeHTML(n.detail||'')+'</small><time>'+faDate(n.at)+'</time></span></button>').join('')||'<div class="notification-empty">اعلان تازه‌ای وجود ندارد.</div>';list.querySelectorAll('[data-notice]').forEach(x=>x.addEventListener('click',()=>{const all=readStore(NOTICE_KEY,[]),n=all.find(z=>z.id===x.dataset.notice);if(n)n.read=true;writeStore(NOTICE_KEY,all);refreshNoticeBar();if(n?.type==='chat')go('messages');if(n?.type==='action'&&admin())go('announcements')}))}}
