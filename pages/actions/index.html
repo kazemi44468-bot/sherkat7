@@ -1164,6 +1164,76 @@ a{color:inherit;text-decoration:none}
 @media(max-width:760px){.app-shell .event-feed{grid-template-columns:1fr}.app-shell .leadership-case-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.app-shell .leadership-event,.app-shell .leadership-log{grid-template-columns:10px minmax(0,1fr)}.app-shell .leadership-event time,.app-shell .leadership-log time{grid-column:2}.app-shell .announcement-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.app-shell .leadership-metrics{grid-template-columns:1fr 1fr}.app-shell .action-history-row{grid-template-columns:1fr auto}.app-shell .action-history-row time{grid-column:1/-1}}
 
+
+/* داشبورد عملیاتی راهبری و سازنده کاربرگ */
+.app-shell .leadership-tabs{margin-bottom:16px}
+.app-shell .leadership-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.app-shell .leadership-metrics>div{min-height:82px;padding:13px 15px;border:1px solid #e1e8ef;border-radius:12px;background:#fff}
+.app-shell .leadership-metrics small{font-size:9px;color:#7c8f9e}
+.app-shell .leadership-metrics b{font-size:23px;color:#2c668a}
+.app-shell .leadership-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.app-shell .stage-distribution{display:grid;gap:12px}
+.app-shell .stage-distribution>div{display:grid;grid-template-columns:1fr auto;gap:7px;align-items:center;font-size:10px;color:#60798b}
+.app-shell .stage-distribution i{grid-column:1/-1;height:7px;background:#edf1f3;border-radius:20px;overflow:hidden}
+.app-shell .stage-distribution em{display:block;height:100%;background:#83a994;border-radius:20px}
+.app-shell .leadership-attention{display:grid;gap:8px}
+.app-shell .leadership-attention>div{display:flex;justify-content:space-between;gap:10px;padding:10px;border:1px solid #f0dfd6;border-radius:9px;background:#fffaf7;font-size:9px;color:#875b48}
+.app-shell .operation-monitor-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.app-shell .operation-monitor-card{min-width:0;padding:15px;border:1px solid #e1e8ef;border-radius:13px;background:#fff;box-shadow:0 3px 14px rgba(44,76,96,.035)}
+.app-shell .operation-monitor-card>header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.app-shell .operation-code{display:inline-block;padding:4px 8px;border-radius:6px;background:#edf4f7;color:#386b88;font-size:10px;font-weight:800;direction:ltr}
+.app-shell .operation-monitor-card h3{margin:8px 0 4px;color:#34566e;font-size:13px}
+.app-shell .operation-monitor-card header small{font-size:9px;color:#8293a0}
+.app-shell .operation-progress-head{display:flex;justify-content:space-between;margin:14px 0 7px;font-size:9px;color:#718697}
+.app-shell .operation-progress-head b{color:#347b65;font-size:12px}
+.app-shell .operation-progress{height:9px;border-radius:20px;background:#edf1f2;overflow:hidden}
+.app-shell .operation-progress span{display:block;height:100%;border-radius:20px;background:#77a58e}
+.app-shell .operation-meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
+.app-shell .operation-meta-grid>div{min-width:0;padding:8px;border-radius:8px;background:#f7f9fa}
+.app-shell .operation-meta-grid small,.app-shell .operation-meta-grid b{display:block}
+.app-shell .operation-meta-grid small{font-size:8px;color:#8a9aa6}
+.app-shell .operation-meta-grid b{margin-top:4px;font-size:9px;color:#526e80;overflow-wrap:anywhere}
+.app-shell .operation-meta-grid .wide{grid-column:1/-1}
+.app-shell .operation-actions-list{display:grid;gap:5px;margin-top:12px;padding:10px;border:1px solid #e8edf0;border-radius:9px;font-size:9px;color:#657e8e}
+.app-shell .operation-actions-list b{color:#3f6075}
+.app-shell .operation-edit{margin-top:12px;border-top:1px solid #e9eef1;padding-top:10px}
+.app-shell .operation-edit summary{cursor:pointer;color:#3c718f;font-size:10px;font-weight:700}
+.app-shell .operation-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.app-shell .operation-edit-grid label,.app-shell .builder-grid label{display:grid;gap:5px;color:#61798a;font-size:9px}
+.app-shell .operation-edit-grid input,.app-shell .operation-edit-grid select,.app-shell .operation-edit-grid textarea,.app-shell .builder-panel input,.app-shell .builder-panel select,.app-shell .builder-panel textarea{width:100%;min-width:0;padding:9px;border:1px solid #dfe7eb;border-radius:8px;background:#fff;color:#405b6e;font:inherit;font-size:10px}
+.app-shell .operation-edit-grid .wide{grid-column:1/-1}
+.app-shell .operation-edit-actions{display:flex;gap:8px;align-items:center;margin-top:10px}
+.app-shell .operation-recent-history{display:grid;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid #edf1f3}
+.app-shell .operation-recent-history>b{font-size:9px;color:#516d80}
+.app-shell .operation-history-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:7px 0;border-bottom:1px solid #f0f3f5;font-size:8px}
+.app-shell .operation-history-item b{color:#597487}.app-shell .operation-history-item span,.app-shell .operation-history-item time{color:#8999a4}
+.app-shell .builder-panel{padding:18px;border:1px solid #e1e8ef;border-radius:14px;background:#fff}
+.app-shell .builder-panel-head,.app-shell .builder-fields-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.app-shell .builder-panel h2,.app-shell .builder-fields-head h3{margin:0;color:#3d5d72;font-size:13px}
+.app-shell .builder-panel p,.app-shell .builder-fields-head p{margin:5px 0 0;color:#8797a2;font-size:9px}
+.app-shell #builderWorkspace{max-width:260px}
+.app-shell .builder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.app-shell .builder-grid small{color:#8b9aa4;font-size:8px;line-height:1.8}
+.app-shell .builder-note{padding:12px;border-radius:9px;background:#f5f8f9;color:#6d8493;font-size:10px}
+.app-shell .builder-fields-head{margin-top:20px;padding-top:15px;border-top:1px solid #e9eef1}
+.app-shell .builder-field-row{display:grid;grid-template-columns:1.2fr .8fr 1.2fr auto auto;gap:9px;align-items:end;padding:12px 0;border-bottom:1px solid #edf1f3}
+.app-shell .builder-field-row label{display:grid;gap:5px;color:#687f8e;font-size:8px}
+.app-shell .builder-required{display:flex!important;align-items:center;gap:5px;white-space:nowrap}
+.app-shell .builder-required input{width:auto}
+.app-shell .builder-remove{padding:8px 10px;border:1px solid #ecd8d2;border-radius:8px;background:#fff;color:#a35d4c;font:inherit;font-size:9px;cursor:pointer}
+.app-shell .builder-actions{display:flex;gap:12px;align-items:center;margin-top:15px}
+.app-shell .builder-actions span{font-size:10px;color:#4c8067}
+.app-shell .department-case-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px;padding:13px;border:1px solid #e4ebef;border-radius:10px;background:#fafcfd}
+.app-shell .department-case-form h4{grid-column:1/-1;margin:0;color:#47677b;font-size:10px}
+.app-shell .department-case-form .action-field{min-width:0}
+.app-shell .department-case-form button{grid-column:1/-1;justify-self:start}
+.app-shell .secretariat-forward-form{display:flex;gap:10px;align-items:end;padding:10px 12px;border:1px solid #e5ebef;border-radius:9px;background:#fbfcfd}
+.app-shell .secretariat-forward-form label{display:grid;gap:5px;color:#718697;font-size:9px}
+.app-shell .secretariat-forward-form input{padding:8px;border:1px solid #dfe7eb;border-radius:7px;font:inherit}
+@media(max-width:1050px){.app-shell .leadership-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.app-shell .operation-monitor-list{grid-template-columns:1fr}.app-shell .builder-field-row{grid-template-columns:1fr 1fr}.app-shell .builder-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.app-shell .leadership-overview-grid{grid-template-columns:1fr}.app-shell .leadership-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.app-shell .builder-panel-head,.app-shell .builder-fields-head{align-items:stretch;flex-direction:column}.app-shell #builderWorkspace{max-width:none}.app-shell .builder-field-row{grid-template-columns:1fr 1fr}.app-shell .operation-edit-grid{grid-template-columns:1fr}.app-shell .department-case-form{grid-template-columns:1fr}.app-shell .secretariat-forward-form{align-items:stretch;flex-direction:column}}
+@media(max-width:430px){.app-shell .operation-monitor-card>header{flex-direction:column}.app-shell .operation-meta-grid{grid-template-columns:1fr 1fr}.app-shell .builder-field-row{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -1405,6 +1475,7 @@ function renderCentral(){
  }else{
   body='<section class="central-module-placeholder"><span class="central-module-index">۴</span><div><h2>پاراف و دستورها</h2><p>ثبت و مشاهده پاراف‌ها و دستورهای معاون برای هر پرونده در مرحله بعد بر اساس ساختار اختصاصی این بخش تکمیل می‌شود.</p></div></section>';
  }
+ if(isSecretariat){const held=all.filter(x=>x.status==='secretariat_hold');body+='<section class="action-list-panel"><div class="action-section-title"><h2>پرونده‌های در اختیار دفتر</h2><span>'+fa(held.length)+' پرونده</span></div><div class="action-record-list">'+(held.map(a=>actionRecordCard(a)+'<form class="secretariat-forward-form" data-forward-secretariat="'+a.id+'"><label>تاریخ ارجاع به معاون<input type="date" name="forwardDate" required value="'+new Date().toISOString().slice(0,10)+'"></label><button class="action-primary" type="submit">ارجاع به معاون</button></form>').join('')||'<div class="action-empty">پرونده‌ای در اختیار دفتر نیست.</div>')+'</div></section>'}
  mainView.innerHTML=intro+menu+body+'<div class="app-footer"><span>کارتابل اقدام معاونت</span><span>مرکز یکپارچه مدیریت اقدامات</span></div>';
  mainView.querySelectorAll('[data-page-tab]').forEach(b=>b.addEventListener('click',()=>{centralTab=b.dataset.pageTab;renderCentral()}));
  const form=document.getElementById('actionRegisterForm');
@@ -1417,7 +1488,7 @@ function renderCentral(){
   form.addEventListener('submit',e=>{
    e.preventDefault();const f=new FormData(form),value=name=>String(f.get(name)||'').trim();
    const now=new Date().toISOString(),actorName=profileFor(activeUser.username).name||activeUser.name;
-   const record={id:'act-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),code:allocateOperationCode(),requester:value('requester'),requestUnit:value('requestUnit'),origin:value('origin'),receiveType:value('receiveType'),receivedDate:value('receivedDate'),announcedBy:value('announcedBy'),subject:value('subject'),subsubject:value('subsubject'),workType:value('workType'),contactName:value('contactName'),contactPhone:value('contactPhone'),voip:value('voip'),letterNo:value('letterNo'),currentStatus:value('currentStatus'),registryStatus:value('registryStatus'),referredToDeputyDate:value('referredToDeputyDate'),registeredBy:activeUser.username,registeredByName:actorName,createdAt:now,referredToDeputyAt:value('currentStatus')==='ارجاع شده به معاون'?now:null,referredToDeputyBy:value('currentStatus')==='ارجاع شده به معاون'?activeUser.username:null,referredToDeputyByName:value('currentStatus')==='ارجاع شده به معاون'?actorName:null,status:value('currentStatus')==='در اختیار دفتر'?'secretariat_hold':'pending_deputy',progress:value('currentStatus')==='در اختیار دفتر'?5:15,currentStage:value('currentStatus'),plannedStart:value('receivedDate'),dueDate:'',operations:[],customFields:{secretariat:collectConfiguredFields(form,'secretariat')},review:'',instruction:'',departments:[],routedAt:null,history:[{stage:'ثبت اولیه در دبیرخانه / دفتر معاونت',actor:activeUser.username,actorName,at:now,detail:'ثبت اطلاعات درخواست و تشکیل پرونده'},...(value('currentStatus')==='ارجاع شده به معاون'?[{stage:'ارجاع به معاون',actor:activeUser.username,actorName,at:now,detail:'ارجاع پرونده برای بررسی و تصمیم معاون'}]:[])]};
+   const record={id:'act-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),code:allocateOperationCode(),requester:value('requester'),requestUnit:value('requestUnit'),origin:value('origin'),receiveType:value('receiveType'),receivedDate:value('receivedDate'),announcedBy:value('announcedBy'),subject:value('subject'),subsubject:value('subsubject'),workType:value('workType'),contactName:value('contactName'),contactPhone:value('contactPhone'),voip:value('voip'),letterNo:value('letterNo'),currentStatus:value('currentStatus'),registryStatus:value('registryStatus'),referredToDeputyDate:value('currentStatus').includes('ارجاع')?value('referredToDeputyDate'):'',registeredBy:activeUser.username,registeredByName:actorName,createdAt:now,referredToDeputyAt:value('currentStatus').includes('ارجاع')?now:null,referredToDeputyBy:value('currentStatus').includes('ارجاع')?activeUser.username:null,referredToDeputyByName:value('currentStatus').includes('ارجاع')?actorName:null,status:value('currentStatus').includes('ارجاع')?'pending_deputy':'secretariat_hold',progress:value('currentStatus')==='در اختیار دفتر'?5:15,currentStage:value('currentStatus'),plannedStart:value('receivedDate'),dueDate:'',operations:[],customFields:{secretariat:collectConfiguredFields(form,'secretariat')},review:'',instruction:'',departments:[],routedAt:null,history:[{stage:'ثبت اولیه در دبیرخانه / دفتر معاونت',actor:activeUser.username,actorName,at:now,detail:'ثبت اطلاعات درخواست و تشکیل پرونده'},...(value('currentStatus').includes('ارجاع')?[{stage:'ارجاع به معاون',actor:activeUser.username,actorName,at:now,detail:'ارجاع پرونده برای بررسی و تصمیم معاون'}]:[])]};
    const records=readStore(ACTIONS_KEY,[]);records.unshift(record);
    if(!writeStore(ACTIONS_KEY,records)){alert('ذخیره اطلاعات در مرورگر انجام نشد. فضای ذخیره‌سازی را بررسی کنید.');return}
    auditLog(activeUser.username,'all','ثبت اولیه درخواست',record.code+' · '+record.subject,record.id);
@@ -1425,6 +1496,7 @@ function renderCentral(){
    centralTab='register';if(isSecretariat)activeView='secretariat';renderView();
   });
  }
+ mainView.querySelectorAll('[data-forward-secretariat]').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const records=readStore(ACTIONS_KEY,[]),a=records.find(x=>x.id===form.dataset.forwardSecretariat);if(!a)return;const now=new Date().toISOString(),date=new FormData(form).get('forwardDate'),actorName=profileFor(activeUser.username).name||activeUser.name;a.status='pending_deputy';a.referredToDeputyDate=String(date||'');a.referredToDeputyAt=now;a.referredToDeputyBy=activeUser.username;a.referredToDeputyByName=actorName;a.currentStage='ارجاع شده به معاون';a.progress=Math.max(Number(a.progress)||0,15);a.history=Array.isArray(a.history)?a.history:[];a.history.push({stage:'ارجاع به معاون',actor:activeUser.username,actorName,at:now,detail:'ارجاع پرونده از کارتابل دفتر به معاون'});if(!writeStore(ACTIONS_KEY,records)){alert('ارجاع پرونده انجام نشد.');return}auditLog(activeUser.username,'all','ارجاع درخواست به معاون',a.code+' · '+date,a.id);renderCentral()}));
  mainView.querySelectorAll('[data-route-action]').forEach(form=>form.addEventListener('submit',e=>{
   e.preventDefault();const id=form.dataset.routeAction,records=readStore(ACTIONS_KEY,[]),record=records.find(x=>x.id===id);if(!record)return;
   const f=new FormData(form),departmentsSelected=f.getAll('departments'),review=String(f.get('review')||'').trim(),instruction=String(f.get('instruction')||'').trim(),routeDate=String(f.get('routeDate')||'').trim();
