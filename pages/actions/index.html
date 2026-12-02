@@ -1406,7 +1406,7 @@ function navItems(){
  if(admin())return [
   {id:'overview',label:'نمای کلی سامانه',icon:'۰۱',type:'link'},
   {id:'workspaces',label:'کارتابل‌ها',icon:'▤',type:'group',items:cartables},
-  ...(activeUser.role==='technical'?[{id:'leadership',label:'راهبری',icon:'ر',type:'link'},{id:'formBuilder',label:'کاربرگ‌های سامانه',icon:'ک',type:'link'},{id:'secretariat',label:'دبیرخانه / دفتر معاونت',icon:'د',type:'link'}]:[]),
+  ...(activeUser.role==='technical'?[{id:'leadership',label:'راهبری',icon:'ر',type:'link'},{id:'secretariat',label:'دبیرخانه / دفتر معاونت',icon:'د',type:'link'}]:[]),
   {id:'messages',label:'پیام‌رسان داخلی',icon:'✉',type:'link'},
   {id:'announcements',label:'اعلان اقدامات',icon:'!',type:'link'},
   {id:'profile',label:'حساب کاربری',icon:'ش',type:'link'}
