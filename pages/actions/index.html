@@ -1377,8 +1377,8 @@ a{color:inherit;text-decoration:none}
 </section>
 <script>
 (()=>{
-(()=>{
 const localFileStorage=location.hostname==='127.0.0.1'||location.hostname==='localhost';
+(()=>{
 if(!localFileStorage)return;
 const nativeGet=Storage.prototype.getItem,nativeSet=Storage.prototype.setItem,nativeRemove=Storage.prototype.removeItem;
 let fileBackend=false;
@@ -1656,7 +1656,7 @@ function actionReviewCard(action){
  return '<article class="action-record"><div class="action-record-head"><div><h3>'+escapeHTML(action.subject)+'</h3><div class="action-record-meta"><span>کد: '+escapeHTML(action.code)+'</span><span>درخواست‌کننده: '+escapeHTML(action.requester)+'</span><span>ثبت‌کننده: '+escapeHTML(action.registeredByName)+'</span><span>دریافت: '+escapeHTML(action.receivedDate)+'</span></div></div><span class="action-status pending">در انتظار بررسی</span></div><div class="action-record-grid"><div><small>رده / واحد</small><b>'+escapeHTML(action.requestUnit||'—')+'</b></div><div><small>مبدأ</small><b>'+escapeHTML(action.origin)+'</b></div><div><small>نوع کاری</small><b>'+escapeHTML(action.workType)+'</b></div><div><small>شماره درخواست / نامه</small><b>'+escapeHTML(action.letterNo||'—')+'</b></div></div><div class="action-record-note"><b>شرح درخواست:</b> '+escapeHTML(action.subject)+(action.subsubject?'<br><b>زیرموضوع:</b> '+escapeHTML(action.subsubject):'')+'<br><b>وضعیت فعلی:</b> '+escapeHTML(action.currentStatus||'—')+'</div><form class="action-review-form" data-route-action="'+action.id+'"><label class="wide">نظر و بررسی معاون<textarea name="review" required placeholder="نظر و جمع‌بندی معاون"></textarea></label><div class="wide"><label>ارجاع درخواست به:</label><div class="action-dept-choices">'+deptChoices+'</div></div><label class="wide">دستور ارجاع<textarea name="instruction" required placeholder="دستور و شرح ارجاع به اداره یا اداره‌ها"></textarea></label><label>تاریخ ارجاع به اداره /ها<input type="date" name="routeDate" required value="'+new Date().toISOString().slice(0,10)+'"></label>'+configuredFieldMarkup('deputy',action.customFields?.deputy)+'<div class="wide"><button class="action-primary" type="submit">تأیید و ارجاع به اداره‌های منتخب ←</button></div></form></article>';
 }
 
-const ACTIONS_KEY='haftActionsRegistryV1',PROFILE_KEY='haftActionsProfilesV1',AUDIT_KEY='haftActionsAuditV1',PRESENCE_KEY='haftActionsPresenceV1',CHAT_KEY='haftActionsMessagesV1',ACTION_EVENTS_KEY='haftActionsEventsV1',NOTICE_KEY='haftActionsNoticesV1';
+const ACTIONS_KEY='haftActionsRegistryV1',PROFILE_KEY='haftActionsProfilesV1',AUDIT_KEY='haftActionsAuditV1',PRESENCE_KEY='haftActionsPresenceV1',CHAT_KEY='haftActionsMessagesV1',ACTION_EVENTS_KEY='haftActionsEventsV1',NOTICE_KEY='haftActionsNoticesV1',FORM_CONFIG_KEY='haftActionsFormConfigV1',CODE_SEQ_KEY='haftActionsOperationCodeSeqV1';
 function readStore(key,fallback){try{return JSON.parse(localStorage.getItem(key)||'null')||fallback}catch(e){return fallback}}
 function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
 function defaultFormConfig(){
