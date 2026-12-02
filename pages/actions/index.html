@@ -1598,6 +1598,19 @@ a{color:inherit;text-decoration:none}
 .archive-data-table .action-status{white-space:nowrap}
 @media(max-width:850px){.archive-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.archive-controls .archive-search{grid-column:1/-1}}
 @media(max-width:560px){.archive-heading{padding:13px}.archive-stat-strip>div{flex-direction:column;gap:3px;padding:9px 3px}.archive-stat-strip span{font-size:8px}.archive-segmented{padding-right:8px;padding-left:8px}.archive-segment{padding:8px 7px;font-size:8px}.archive-controls{padding:10px;gap:7px}.archive-controls input,.archive-controls select{font-size:8px}}
+
+.archive-row-actions{display:flex;align-items:center;gap:6px;min-width:145px}
+.archive-row-manage{position:relative}
+.archive-row-manage>summary{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:5px 9px;border:1px solid #e1e8ed;border-radius:7px;background:#fff;color:#6b8191;font-size:8px;cursor:pointer;list-style:none;white-space:nowrap}
+.archive-row-manage>summary::-webkit-details-marker{display:none}
+.archive-row-manage[open]>summary{border-color:#cbdce7;background:#f4f8fa;color:#315f7d}
+.archive-row-manage-panel{position:absolute;z-index:20;top:calc(100% + 6px);left:0;width:min(620px,78vw);max-height:65vh;overflow:auto;padding:12px;border:1px solid #dfe8ee;border-radius:10px;background:#fff;box-shadow:0 12px 32px rgba(32,55,72,.14);white-space:normal}
+.archive-row-manage-panel .deputy-archive-edit{display:grid;gap:9px}
+.archive-row-manage-panel .deputy-archive-edit>b{color:#315b77;font-size:10px}
+.archive-row-manage-panel .action-archive-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.archive-row-manage-panel .action-archive-actions{display:flex;flex-wrap:wrap;gap:6px}
+.archive-row-manage-panel .action-archive-actions button{font-size:8px}
+@media(max-width:600px){.archive-row-manage-panel{position:fixed;left:8px;right:8px;top:15vh;width:auto;max-height:75vh}.archive-row-manage-panel .action-archive-edit-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1894,8 +1907,8 @@ function renderCentral(){
    const rows=[...body.querySelectorAll('[data-archive-row]')];
    rows.sort((a,b)=>{
     if(sort==='code')return a.querySelector('.archive-code-cell b').textContent.localeCompare(b.querySelector('.archive-code-cell b').textContent,'fa');
-    const date=row=>{const cell=row.querySelector('.archive-latest-cell');return cell?.textContent||''};
-    return sort==='oldest'?date(a).localeCompare(date(b),'fa'):date(b).localeCompare(date(a),'fa');
+    const date=row=>Number(row.dataset.order||0);
+    return sort==='oldest'?date(a)-date(b):date(b)-date(a);
    }).forEach(row=>body.appendChild(row));
    let visible=0;
    rows.forEach(row=>{const match=(!q||row.dataset.search.includes(q))&&(!status||row.dataset.status===status)&&(!department||row.dataset.departments.split(',').includes(department));row.hidden=!match;if(match)visible++});
@@ -1978,7 +1991,9 @@ function renderArchivePanel(rows,title,allowDeputyActions=false){
   const latestAt=latest?.at||a.updatedAt||a.createdAt;
   const latestText=latest?(String(latest.stage||'')+' · '+faDate(latestAt)):(latestAt?faDate(latestAt):'—');
   const statusClass=a.status==='routed'?'routed':a.status==='completed'?'closed':a.status==='cancelled'?'cancelled':a.status==='secretariat_hold'?'hold':'pending';
-  return '<tr class="archive-table-row" data-archive-row data-status="'+escapeHTML(a.status||'')+'" data-departments="'+escapeHTML((a.departments||[]).join(','))+'" data-search="'+escapeHTML([a.code,a.subject,a.requester,a.requestUnit,destinations].join(' ').toLowerCase())+'"><td class="archive-code-cell"><b>'+escapeHTML(a.code||'—')+'</b></td><td class="archive-subject-cell"><b>'+escapeHTML(a.subject||'بدون عنوان')+'</b><small>'+escapeHTML(a.requestUnit||'بدون واحد سازمانی')+'</small></td><td>'+escapeHTML(a.requester||'—')+'</td><td>'+escapeHTML(destinations)+'</td><td><span class="action-status '+statusClass+'">'+operationStatusLabel(a.status,a.departments)+'</span></td><td class="archive-latest-cell">'+escapeHTML(latestText)+'</td><td><button type="button" class="action-preview-button" data-action-preview="'+escapeHTML(a.id)+'">پیش‌نمایش</button></td></tr>';
+  const orderDate=latestAt?new Date(latestAt).getTime():0;
+  const manage=allowDeputyActions&&['technical','deputy'].includes(activeUser.role)&&!['completed','cancelled'].includes(a.status)?'<details class="archive-row-manage"><summary>مدیریت</summary><div class="archive-row-manage-panel">'+deputyArchiveEditor(a)+'</div></details>':'';
+  return '<tr class="archive-table-row" data-archive-row data-order="'+(Number.isFinite(orderDate)?orderDate:0)+'" data-status="'+escapeHTML(a.status||'')+'" data-departments="'+escapeHTML((a.departments||[]).join(','))+'" data-search="'+escapeHTML([a.code,a.subject,a.requester,a.requestUnit,destinations].join(' ').toLowerCase())+'"><td class="archive-code-cell"><b>'+escapeHTML(a.code||'—')+'</b></td><td class="archive-subject-cell"><b>'+escapeHTML(a.subject||'بدون عنوان')+'</b><small>'+escapeHTML(a.requestUnit||'بدون واحد سازمانی')+'</small></td><td>'+escapeHTML(a.requester||'—')+'</td><td>'+escapeHTML(destinations)+'</td><td><span class="action-status '+statusClass+'">'+operationStatusLabel(a.status,a.departments)+'</span></td><td class="archive-latest-cell">'+escapeHTML(latestText)+'</td><td><div class="archive-row-actions"><button type="button" class="action-preview-button" data-action-preview="'+escapeHTML(a.id)+'">پیش‌نمایش</button>'+manage+'</div></td></tr>';
  };
  const renderTable=(list,empty)=>'<div class="archive-table-scroll"><table class="archive-data-table"><thead><tr><th>کد پرونده</th><th>موضوع پرونده</th><th>درخواست‌کننده</th><th>اداره مقصد</th><th>وضعیت</th><th>آخرین گردش</th><th>جزئیات</th></tr></thead><tbody>'+list.map(summary).join('')+'</tbody></table>'+(list.length?'':'<div class="archive-table-empty">'+empty+'</div>')+'</div>';
  return '<section class="action-list-panel archive-panel"><header class="archive-heading"><div><h2>'+title+'</h2><p>سوابق پرونده‌ها بر اساس مرحله جاری و وضعیت نهایی</p></div><div class="archive-total"><b>'+fa(rows.length)+'</b><small>کل سوابق</small></div></header><div class="archive-stat-strip"><div><b>'+fa(bankRows.length)+'</b><span>پرونده‌های بانک</span></div><div><b>'+fa(bankRows.filter(a=>a.status==='routed').length)+'</b><span>ارجاع‌شده به اداره‌ها</span></div><div><b>'+fa(archiveRows.length)+'</b><span>پرونده‌های آرشیو</span></div></div><div class="archive-segmented" role="tablist" aria-label="بانک و آرشیو"><button type="button" class="archive-segment active" data-archive-view="bank" role="tab" aria-selected="true">بانک پرونده‌ها <span>'+fa(bankRows.length)+'</span></button><button type="button" class="archive-segment" data-archive-view="archive" role="tab" aria-selected="false">آرشیو مختومه و لغوشده <span>'+fa(archiveRows.length)+'</span></button></div><div class="archive-controls"><label class="archive-search"><span>جست‌وجو</span><input type="search" data-archive-search placeholder="کد، موضوع، درخواست‌کننده یا واحد"></label><label><span>وضعیت</span><select data-archive-status><option value="">همه وضعیت‌ها</option><option value="pending_deputy">در انتظار تصمیم معاون</option><option value="routed">ارجاع‌شده به اداره‌ها</option><option value="secretariat_hold">در اختیار دبیرخانه</option><option value="completed">مختومه</option><option value="cancelled">لغوشده</option></select></label><label><span>اداره مقصد</span><select data-archive-department><option value="">همه اداره‌ها</option>'+departmentsList+'</select></label><label><span>مرتب‌سازی</span><select data-archive-sort><option value="newest">جدیدترین گردش</option><option value="oldest">قدیمی‌ترین گردش</option><option value="code">کد پرونده</option></select></label></div><div class="archive-table-view" data-archive-table-view="bank">'+renderTable(bankRows,'پرونده جاری در بانک وجود ندارد.')+'</div><div class="archive-table-view" data-archive-table-view="archive" hidden>'+renderTable(archiveRows,'پرونده مختومه یا لغوشده‌ای در آرشیو وجود ندارد.')+'</div><div class="archive-filter-empty" data-archive-filter-empty hidden>پرونده‌ای با معیارهای انتخاب‌شده پیدا نشد.</div></section>';
