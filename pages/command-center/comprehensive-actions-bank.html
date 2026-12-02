@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fffaf5">
-<meta name="description" content="سند مرجع طراحی و پیاده‌سازی فرایند اقدامات معاونت هفت">
-<title>اقدامات معاونت | سند مرجع طراحی و پیاده‌سازی</title>
+<meta name="description" content="طرح جامع و الگوی عملیاتی سامانه کارتابل اقدامات معاونت هفت">
+<title>سامانه کارتابل اقدامات معاونت | طرح جامع</title>
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=pdf-preserve-a4-20261201-1">
@@ -76,7 +76,7 @@ body.sp-main,body.sp-main .wrap,body.sp-main .wrap *{font-family:TarhhaBody,Taho
 .comprehensive-actions .access-lead{padding:12px;border:1px solid #cbd9cc;border-radius:10px;background:#f2f6f0;text-align:center}
 .comprehensive-actions .access-lead b{display:block;color:#38513f;font-size:12px}
 .comprehensive-actions .access-lead small{display:block;margin-top:4px;color:#6b796d;font-size:9px}
-.comprehensive-actions .access-branches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;position:relative;padding-top:14px}
+.comprehensive-actions .access-branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative;padding-top:14px}
 .comprehensive-actions .access-branches:before{content:'';position:absolute;top:0;right:10%;left:10%;height:1px;background:#d6e0d6}
 .comprehensive-actions .access-branch{position:relative;padding:11px 6px;border:1px solid #e0e7df;border-radius:9px;background:#fff;text-align:center}
 .comprehensive-actions .access-branch:before{content:'';position:absolute;top:-15px;right:50%;height:14px;border-right:1px solid #d6e0d6}
@@ -107,8 +107,8 @@ body.sp-main,body.sp-main .wrap,body.sp-main .wrap *{font-family:TarhhaBody,Taho
 <body class="sp-main comprehensive-actions" data-sidebar-page="comprehensive-actions-bank">
 <main class="wrap">
 <section class="portal-hero" id="overview">
- <span class="portal-eyebrow">سند مرجع طراحی و پیاده‌سازی · معاونت هفت</span>
- <h1>اقدامات معاونت</h1>
+ <span class="portal-eyebrow">طرح جامع و الگوی عملیاتی · معاونت هفت</span>
+ <h1>سامانه کارتابل اقدامات معاونت</h1>
  <p>فرایند «اقدامات معاونت»، مسیر اختصاصی رسیدگی به مجموعه مشخصی از «اقدامات معاونت» است؛ اقداماتی که درخواست یا موضوع آن‌ها به معاون ارائه می‌شود، پس از بررسی با دستور روشن به یک یا چند اداره ارجاع می‌گردد و نتیجه اجرای مأموریت‌ها تا تکمیل و خاتمه پیگیری می‌شود. این فرایند، جایگزین فرایندهای جاری ادارات یا بانک‌های تخصصی نیست؛ بلکه سازوکار رسیدگی، ارجاع، پیگیری و جمع‌بندی همین اقدامات مشخص است.</p>
  <div class="portal-hero-stats">
   <div class="portal-stat"><b>ثبت و شناسنامه</b><span>یک مرجع مرکزی برای تعریف و شناسه‌گذاری ثابت اقدام</span></div>
@@ -116,8 +116,9 @@ body.sp-main,body.sp-main .wrap,body.sp-main .wrap *{font-family:TarhhaBody,Taho
   <div class="portal-stat"><b>گزارش و اشراف</b><span>تجمیع خودکار گزارش‌ها برای معاون و مدیران اداره‌ها</span></div>
  </div>
 </section>
-<nav class="portal-page-nav" aria-label="بخش‌های طرح اقدامات معاونت">
- <div class="page-nav-group"><strong>طرح جامع اقدامات معاونت</strong><div>
+<nav class="portal-page-nav" aria-label="بخش‌های سامانه کارتابل اقدامات معاونت">
+ <div class="page-nav-group"><strong>سامانه کارتابل اقدامات معاونت</strong><div>
+  <a href="#system-model">مدل عملیاتی سامانه</a>
   <a href="#identity">تعریف و مرزبندی</a>
   <a href="#process">فرایند اصلی معاونت</a>
   <a href="#architecture">معماری فرایند و ادارات</a>
@@ -129,6 +130,42 @@ body.sp-main,body.sp-main .wrap,body.sp-main .wrap *{font-family:TarhhaBody,Taho
   <a href="#roadmap">نقشه راه اجرا</a>
  </div></div>
 </nav>
+
+<section class="portal-section" id="system-model">
+ <div class="structure-section-head"><div><span class="structure-kicker">مدل اجرایی · نسخه تکمیلی</span><h2>مدل عملیاتی سامانه کارتابل اقدامات معاونت</h2></div><span class="planning-status">تکمیل‌شده بر مبنای نسخه اجرایی</span></div>
+ <p>این بخش، طرح پایه را به مدل عملیاتی سامانه‌ای که برای معاونت پیاده‌سازی شده متصل می‌کند. در این مدل، «اقدام» پرونده مادر و مرجع پیگیری است؛ درخواست می‌تواند یک یا چند شرح اقدام داشته باشد؛ معاون تصمیم و دستور را صادر می‌کند؛ و اداره‌های مجری در محدوده ارجاع خود کار می‌کنند. این ساختار، جایگزین فرایندها و کاربرگ‌های تخصصی اداره‌ها نیست و جزئیات آن‌ها با دریافت الگوی مصوب هر اداره تکمیل خواهد شد.</p>
+ <div class="planning-grid">
+  <article class="planning-item"><b>یک پرونده مادر و چند عملیات</b><p>هر درخواست با کد یکتای اقدام ثبت می‌شود و می‌تواند تک‌اقدامی یا چنداقدامی باشد. در حالت چنداقدامی، تعداد شرح‌ها تعیین و هر شرح به‌عنوان یک عملیات مستقل در همان پرونده نگهداری می‌شود.</p></article>
+  <article class="planning-item"><b>نقش راهبری</b><p>نقش فنی سامانه با عنوان «راهبری» شناخته می‌شود و مسئول مدیریت ساختار، کاربران، نقش‌ها، کاربرگ‌ها و سلامت فنی است؛ این نقش جایگزین اختیار تصمیم‌گیری معاون در محتوای اقدامات نیست.</p></article>
+  <article class="planning-item"><b>اختیار معاون</b><p>معاون به پرونده‌ها، دستورها، ارجاع‌ها و گزارش‌های چرخه اقدامات دسترسی کامل دارد؛ کارتابل اختصاصی دبیرخانه در کارتابل معاون نمایش داده نمی‌شود و نقش دبیرخانه مستقل باقی می‌ماند.</p></article>
+  <article class="planning-item"><b>دامنه اداره‌ها</b><p>چرخه اجرایی اداره‌ای شامل اداره‌های سوم، چهارم، پنجم، ششم، هفتم و هشتم است. اداره اول در این چرخه تعریف نشده و نباید به فهرست مقصدهای ارجاع افزوده شود.</p></article>
+ </div>
+ <h3>نقش‌ها و مسیر ورود</h3>
+ <div class="data-table-wrap"><table class="data-table">
+  <thead><tr><th>نقش سامانه</th><th>شناسه نقش</th><th>محدوده دسترسی و ورود</th></tr></thead>
+  <tbody>
+   <tr><td>راهبری</td><td><code>technical</code></td><td>ورود به نمای کلی و مدیریت سامانه، ساختار و کاربرگ‌ها</td></tr>
+   <tr><td>معاون</td><td><code>deputy</code></td><td>ورود به نمای کلی چرخه و دسترسی کامل به پرونده‌های اقدامات و ارجاع‌ها؛ بدون کارتابل دبیرخانه</td></tr>
+   <tr><td>دبیرخانه / دفتر معاونت</td><td><code>secretariat</code></td><td>ورود مستقیم به کارتابل مستقل دبیرخانه برای ثبت درخواست، تکمیل اطلاعات و ارجاع به معاون</td></tr>
+   <tr><td>اداره سوم تا هشتم</td><td><code>dept03</code> تا <code>dept08</code></td><td>ورود مستقیم به کارتابل اداره مربوط و مشاهده و پیگیری فقط ارجاع‌ها و پرونده‌های مجاز همان اداره</td></tr>
+  </tbody>
+ </table></div>
+ <h3>اجزای اصلی محیط راهبری</h3>
+ <div class="tag-row"><span>نمای کلی چرخه</span><span>پرونده‌ها و عملیات</span><span>خط زمانی فعالیت‌ها</span><span>کاربرگ‌های سامانه</span></div>
+ <p>نمای کلی برای اشراف مدیریتی است؛ پرونده‌ها و عملیات مرجع جست‌وجو و رسیدگی به پرونده‌های ثبت‌شده‌اند؛ خط زمانی، توالی رخدادها و تصمیم‌های ثبت‌شده را نشان می‌دهد؛ و بخش کاربرگ‌ها محل تعریف و مدیریت ساختار فرم‌های مورد استفاده در چرخه است.</p>
+ <h3>شناسه‌گذاری و ثبت چنداقدامی</h3>
+ <p>کد عملیات با حرف لاتین بزرگ <b>A</b> و شماره ترتیبی ساخته می‌شود؛ شروع توالی از <b>A1000</b> است. کد هنگام ثبت نهایی تخصیص می‌یابد و پس از ایجاد، ثابت و یکتا باقی می‌ماند. درخواست تک‌اقدامی یک شرح عملیات دارد؛ در حالت چنداقدامی، تعداد عملیات از ۲ تا ۲۰ تعیین می‌شود و به همان تعداد شرح مستقل دریافت و در پرونده نگهداری می‌شود. تغییر تعداد، شرح‌های قبلاً واردشده را تا حد امکان حفظ می‌کند.</p>
+ <h3>سازنده و چرخه مدیریت کاربرگ‌ها</h3>
+ <p>کاربرگ‌های سامانه به‌صورت ساختارهای قابل مدیریت تعریف می‌شوند. نام کاربرگ، عنوان فیلدها، نوع فیلد، گزینه‌های انتخابی و الزامی‌بودن قابل تنظیم است؛ افزودن یا حذف فیلد، تغییر ترتیب نمایش و مشاهده پیش‌نمایش پیش از ذخیره نیز در نظر گرفته شده است. انواع پایه شامل متن، متن چندخطی، فهرست انتخاب، تاریخ و عدد هستند. کاربرگ‌های پایه چرخه شامل دبیرخانه، معاونت و اداره‌های سوم تا هشتم‌اند؛ فیلدهای تخصصی هر اداره پس از دریافت و تأیید کاربرگ اختصاصی همان اداره تعریف می‌شوند و نباید از پیش حدس زده شوند.</p>
+ <div class="decision-note"><b>مرز مهم طراحی:</b> برای ارجاع اداره‌ها، فرم عمومی با عنوان «ثبت رویداد روی ارجاع» تعریف نمی‌شود. گزارش‌ها و اطلاعات تخصصی هر اداره از طریق کاربرگ‌های متناسب با مأموریت همان اداره ثبت خواهد شد؛ جزئیات این کاربرگ‌ها در مرحله بعد و بر اساس الگوی ارائه‌شده از سوی معاونت تکمیل می‌شود.</div>
+ <h3>قواعد وضعیت، ذخیره و پایداری داده</h3>
+ <p>ثبت موفق باید با پیام روشن و کد پرونده تأیید شود و شکست ذخیره‌سازی نیز باید پیام خطای قابل فهم داشته باشد. داده‌ها در اجرای متصل به سرور محلی در مخزن داده ثبت می‌شوند؛ در اجرای صرفاً مرورگری یا صفحات میزبانی‌شده، ذخیره‌سازی محلی همان مرورگر مبناست. تا پیش از استقرار سرویس مرکزی و سازوکار همگام‌سازی، داده‌های مرورگرها و دستگاه‌های مختلف خودکار با یکدیگر مشترک نیستند.</p>
+ <div class="planning-grid">
+  <article class="planning-item"><b>ردیابی پرونده</b><p>کد ثابت، وضعیت جاری، اداره‌های مسئول، مهلت‌ها، تاریخ‌های ارجاع، شرح عملیات و سوابق تصمیم‌ها در شناسنامه پرونده قابل پیگیری‌اند.</p></article>
+  <article class="planning-item"><b>تفکیک نمای مدیریتی</b><p>معاون و راهبری نمای مدیریتی چرخه را می‌بینند؛ دبیرخانه کارتابل مستقل دارد؛ هر اداره فقط محدوده ارجاع‌های مجاز خود را مشاهده و به‌روزرسانی می‌کند.</p></article>
+  <article class="planning-item"><b>ثبت رویداد و تاریخچه</b><p>تغییر وضعیت‌ها، تصمیم‌ها و رخدادهای چرخه در تاریخچه پرونده قابل ردیابی‌اند؛ این موضوع به معنی ایجاد فرم عمومی ثبت رویداد روی ارجاع اداره نیست.</p></article>
+ </div>
+</section>
 
 <section class="portal-section" id="identity">
  <div class="structure-section-head"><div><span class="structure-kicker">۱ · هویت و جایگاه</span><h2>اقدامات معاونت چیست؟</h2></div><span class="planning-status">طرح در حال تکمیل</span></div>
@@ -191,7 +228,7 @@ body.sp-main,body.sp-main .wrap,body.sp-main .wrap *{font-family:TarhhaBody,Taho
   <div class="flow-box master"><b>پرونده اقدام در فرایند اقدامات معاونت</b><span>ثبت و پیگیری اقدام · شناسه یکتا · دستور و هدف · ارجاع‌ها · نمای تجمیعی</span><div class="flow-foot">پرونده و سوابق اقدام در جریان فرایند</div></div>
   <div class="flow-arrow">←</div>
   <div class="flow-box"><b>پرونده‌ها و ابزارهای اجرایی اداره‌ها</b><span>هر ارجاع در پرونده اجرایی اداره ثبت و با فرایندهای تخصصی همان اداره اجرا می‌شود</span>
-   <div class="dept-orbs"><span>اداره ۰۳</span><span>اداره ۰۴</span><span>اداره ۰۵</span><span>اداره ۰۶</span><span>اداره ۰۷</span></div>
+   <div class="dept-orbs"><span>اداره ۰۳</span><span>اداره ۰۴</span><span>اداره ۰۵</span><span>اداره ۰۶</span><span>اداره ۰۷</span><span>اداره ۰۸</span></div>
    <div class="flow-foot">اداره‌های دیگر نیز در معماری قابل افزودن‌اند؛ فهرست و نام‌گذاری نهایی با مدل‌سازی شما انجام می‌شود.</div>
   </div>
  </div>
@@ -200,7 +237,7 @@ body.sp-main,body.sp-main .wrap,body.sp-main .wrap *{font-family:TarhhaBody,Taho
   <div class="data-link-visual">
    <div class="data-link-box main"><b>پرونده مادر اقدام</b><small>شناسه یکتا · دستور معاون · هدف · مهلت · وضعیت تجمیعی</small></div>
    <div class="data-link-arrows"><span>ارجاع و شناسه پیوند</span><span>گزارش و نتیجه</span></div>
-   <div class="data-link-box"><b>پرونده‌های اجرایی اداره‌ها</b><small>اداره ۰۳ تا ۰۷ · اجرای مستقل · مسئول و گزارش اختصاصی</small></div>
+   <div class="data-link-box"><b>پرونده‌های اجرایی اداره‌ها</b><small>اداره ۰۳ تا ۰۸ · اجرای مستقل · مسئول و گزارش اختصاصی</small></div>
   </div>
   <div class="visual-return" style="margin-top:9px;padding:9px;border:1px dashed #dce5dc;border-radius:8px;background:#fbfcfa;text-align:center;color:#6e7c70;font-size:9px;line-height:1.9">منابع اطلاعاتی مرجع، مستقل باقی می‌مانند؛ تعامل حسب نیاز اقدام از مسیر دریافت، ایجاد، تکمیل، اصلاح یا ثبت اثر انجام می‌شود.</div>
  </div>
@@ -325,18 +362,18 @@ body.sp-main,body.sp-main .wrap,body.sp-main .wrap *{font-family:TarhhaBody,Taho
  <tr><td>دبیرخانه یا ثبت‌کننده مجاز</td><td>اقدامات و اطلاعاتی که برای ثبت و پیگیری به او واگذار شده است</td><td>ثبت موضوع، تکمیل اطلاعات، آماده‌سازی ارجاع، ثبت مکاتبات و پیگیری مهلت‌ها</td><td>فاقد اختیار صدور دستور، تغییر تصمیم معاون یا تأیید نهایی</td></tr>
  <tr><td>مدیر اداره</td><td>فقط ارجاع‌ها و پرونده‌های متعلق به اداره خودش</td><td>پذیرش ارجاع، تقسیم کار، تعیین مسئول، نظارت، ثبت و ارسال گزارش اداره</td><td>عدم مشاهده یا تغییر پرونده سایر ادارات</td></tr>
  <tr><td>کارشناس اداره</td><td>فقط پرونده‌ها و وظایفی که به او واگذار شده است</td><td>ثبت فعالیت، مستندات، پیشرفت و گزارش تخصصی</td><td>عدم دسترسی به سایر پرونده‌ها مگر با مجوز صریح</td></tr>
- <tr><td>مدیر فنی سامانه</td><td>تنظیمات و وضعیت فنی سامانه</td><td>مدیریت کاربران، نقش‌ها، پشتیبان‌گیری، بازیابی و سلامت فنی</td><td>دسترسی محتوایی به پرونده‌ها به‌صورت پیش‌فرض ندارد</td></tr>
+ <tr><td>راهبری سامانه</td><td>تنظیمات مدیریتی و وضعیت فنی سامانه</td><td>مدیریت ساختار، کاربران و نقش‌ها، کاربرگ‌ها، پشتیبان‌گیری، بازیابی و سلامت سامانه</td><td>اختیار تصمیم‌گیری محتوایی به‌جای معاون ندارد</td></tr>
  </tbody></table></div>
  <div class="visual-panel" aria-label="نمودار سطوح دسترسی معاون و اداره‌ها">
   <div class="visual-title"><b>مدل دسترسی نقش‌محور</b><span>دید جامع معاون؛ محدوده مستقل هر اداره</span></div>
   <div class="dept-access-visual"><div class="access-lead"><b>معاون</b><small>دسترسی کامل به همه اقدامات، ارجاع‌ها، گزارش‌ها و نتایج</small></div>
-   <div class="access-branches"><div class="access-branch"><b>اداره سوم</b><small>فقط ارجاع‌ها و پرونده‌های خودش</small></div><div class="access-branch"><b>اداره چهارم</b><small>فقط ارجاع‌ها و پرونده‌های خودش</small></div><div class="access-branch"><b>اداره پنجم</b><small>فقط ارجاع‌ها و پرونده‌های خودش</small></div><div class="access-branch"><b>اداره ششم</b><small>فقط ارجاع‌ها و پرونده‌های خودش</small></div><div class="access-branch"><b>اداره هفتم</b><small>فقط ارجاع‌ها و پرونده‌های خودش</small></div></div>
+   <div class="access-branches"><div class="access-branch"><b>اداره سوم</b><small>فقط ارجاع‌ها و پرونده‌های خودش</small></div><div class="access-branch"><b>اداره چهارم</b><small>فقط ارجاع‌ها و پرونده‌های خودش</small></div><div class="access-branch"><b>اداره پنجم</b><small>فقط ارجاع‌ها و پرونده‌های خودش</small></div><div class="access-branch"><b>اداره ششم</b><small>فقط ارجاع‌ها و پرونده‌های خودش</small></div><div class="access-branch"><b>اداره هفتم</b><small>فقط ارجاع‌ها و پرونده‌های خودش</small></div><div class="access-branch"><b>اداره هشتم</b><small>فقط ارجاع‌ها و پرونده‌های خودش</small></div></div>
   </div>
   <div class="visual-legend"><span><i></i> دسترسی کامل در سطح معاونت</span><span><i style="background:#d6e2d5"></i> دسترسی محدود به ارجاع اداره</span></div>
  </div>
  <div class="decision-note"><b>قواعد الزام‌آور:</b> دسترسی به فرایند با دسترسی به یک اقدام مشخص و دسترسی به پیوست‌های محرمانه یکسان نیست. مجوز مشاهده، ثبت، ویرایش، ارجاع، تأیید و خاتمه جداگانه تعریف می‌شود. دسترسی استثنایی باید محدود به پرونده، دارای مدت و دلیل مشخص و قابل ممیزی باشد. هیچ اداره‌ای از طریق شناسه مشترک اقدام نباید به اطلاعات اداره دیگر دسترسی پیدا کند.</div>
  <div class="planning-grid">
-  <article class="planning-item"><b>تفکیک اختیار مدیریتی و فنی</b><p>مدیر فنی مسئول زیرساخت و سلامت سامانه است و به‌خودی‌خود اختیار تصمیم‌گیری در محتوای اقدامات را ندارد. دفتر یا دبیرخانه نیز صرفاً در حدود تفویض اختیار ثبت و پیگیری می‌کند.</p></article>
+  <article class="planning-item"><b>تفکیک اختیار مدیریتی و فنی</b><p>راهبری مسئول زیرساخت، تنظیمات و سلامت سامانه است و به‌خودی‌خود اختیار تصمیم‌گیری در محتوای اقدامات را ندارد. دفتر یا دبیرخانه نیز صرفاً در حدود تفویض اختیار ثبت و پیگیری می‌کند.</p></article>
   <article class="planning-item"><b>کنترل در سطح سرور</b><p>محدودسازی دسترسی فقط با مخفی‌کردن منو یا دکمه انجام نمی‌شود. مجوز هر درخواست باید در لایه امن سرویس و داده کنترل و رویدادهای مهم ثبت ممیزی شوند.</p></article>
  </div>
 </section>
@@ -455,9 +492,9 @@ body.sp-main,body.sp-main .wrap,body.sp-main .wrap *{font-family:TarhhaBody,Taho
   <article class="planning-item"><b>مرحله هفتم · طراحی تجربه کاربری و استقرار نهایی</b><p>پیاده‌سازی رابط مدرن و حرفه‌ای با کارتابل‌های مستقل و هماهنگ برای دفتر و دبیرخانه، معاون، مدیر اداره و کارشناس؛ طراحی نمای فهرست و شناسنامه اقدام، طراح فرایند، پایش پیشرفت و ارزیابی؛ اجرای آزمون‌های یکپارچگی، دسترسی، بازیابی و همگام‌سازی.</p><small>خروجی: تجربه کاربری یکپارچه، آزموده‌شده و آماده بهره‌برداری</small></article>
  </div>
  <div class="decision-note"><b>جهت‌گیری تجربه کاربری:</b> رابط سامانه مدرن و حرفه‌ای و نزدیک به نرم‌افزارهای پیشرفته مدیریت پروژه و گردش کار طراحی می‌شود؛ با کارتابل‌های نقش‌محور، فهرست‌های فشرده و خوانا، شناسنامه اقدام با خط زمانی رویدادها، طراح گام‌های اجرایی، نمودارهای پیشرفت و نماهای ارزیابی. این جهت‌گیری در عین حال باید با پوسته، منو، فونت محلی و استانداردهای بصری مصوب پورتال شرکت هفت هماهنگ بماند و به تغییر بی‌دلیل صفحات یا پوسته مشترک منجر نشود.</div>
- <div class="planning-footer">این سند، مرجع محتوایی و معماری برای طراحی و پیاده‌سازی فرایند کاری «اقدامات معاونت» و صفحه مستقل آن است. طراحی و پیاده‌سازی باید الزامات، روابط، قواعد و ترتیب وابستگی‌های ثبت‌شده در این سند را رعایت کند. جزئیات فنی و رابط کاربری در مرحله ساخت، متناسب با همین چارچوب پیاده‌سازی می‌شوند؛ بدون محدودکردن توسعه به فهرست ثابت منابع داده یا فناوری ذخیره‌سازی خاص.</div>
+ <div class="planning-footer">این سند، مرجع محتوایی و معماری «سامانه کارتابل اقدامات معاونت» است و هم‌زمان مبانی طرح اولیه و مدل عملیاتی توسعه‌یافته را در یک ساختار یکپارچه نگهداری می‌کند. طراحی و پیاده‌سازی باید الزامات، روابط، قواعد و ترتیب وابستگی‌های ثبت‌شده در این سند را رعایت کند. جزئیات فنی و رابط کاربری در مرحله ساخت، متناسب با همین چارچوب پیاده‌سازی می‌شوند؛ بدون محدودکردن توسعه به فهرست ثابت منابع داده یا فناوری ذخیره‌سازی خاص.</div>
 </section>
-<footer class="portal-footer">معاونت هفت · اقدامات معاونت</footer>
+<footer class="portal-footer">معاونت هفت · سامانه کارتابل اقدامات معاونت</footer>
 </main>
 <script src="../../assets/js/center-tarhha-shell.js?v=20261201-actions-bank-2" defer></script>
 </body>
