@@ -1099,14 +1099,44 @@ a{color:inherit;text-decoration:none}
 @media(max-width:950px){.app-shell .action-form{grid-template-columns:repeat(2,minmax(0,1fr))}.app-shell .action-record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app-shell .central-page-menu:before{display:none}}
 @media(max-width:600px){.app-shell .central-page-menu{gap:3px;padding:4px}.app-shell .central-page-menu .page-menu-item{min-width:0;flex-direction:column;gap:3px;padding:7px 5px;font-size:8px;white-space:normal;text-align:center}.app-shell .central-page-menu .page-menu-item:before{width:19px;height:19px}.app-shell .action-form{grid-template-columns:1fr;padding:13px}.app-shell .action-field,.app-shell .action-field.wide,.app-shell .action-field.full{grid-column:1}.app-shell .action-panel-head{align-items:flex-start;flex-direction:column;padding:14px}.app-shell .action-form-actions{align-items:stretch;flex-direction:column}.app-shell .action-primary{width:100%}.app-shell .action-review-form{grid-template-columns:1fr}.app-shell .action-review-form .wide{grid-column:1}.app-shell .action-dept-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.app-shell .action-record-head{flex-direction:column}.app-shell .action-record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* Refined flag identity, profile control and numbered department navigation */
+.login-heading{text-align:center}
+.login-heading .login-eyebrow{display:inline-block;margin-bottom:3px}
+.brand-seal.flag-seal{position:relative;width:58px;height:58px;overflow:visible;border:1px solid rgba(232,214,174,.78);border-radius:18px 18px 18px 6px;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.045));box-shadow:0 7px 20px rgba(8,28,28,.16),inset 0 0 0 4px rgba(255,255,255,.055)}
+.brand-seal.flag-seal:before{content:"";position:absolute;inset:-5px;border:1px solid rgba(231,213,174,.24);border-radius:21px 21px 21px 8px;pointer-events:none}
+.brand-seal.flag-seal img{display:block;width:39px;height:26px;object-fit:cover;border:1px solid rgba(255,255,255,.7);border-radius:4px;box-shadow:0 3px 9px rgba(0,0,0,.2)}
+.app-shell .sp-logo{width:42px;height:29px;flex:0 0 42px;padding:3px 4px;object-fit:contain;border:1px solid #d6e2eb;border-radius:8px;background:linear-gradient(145deg,#fff,#edf4f9);box-shadow:0 2px 6px rgba(31,83,120,.08)}
+.app-shell .sp-brand{gap:10px}
+.app-shell .sp-brand-text strong{color:#315d7a}
+.app-shell .side-sublink{gap:10px}
+.app-shell .side-submarker{width:27px;height:27px;border:1px solid #d9e6ef;border-radius:8px;background:linear-gradient(145deg,#fff,#edf4f9);color:#527d9a;font-size:9px;font-weight:800;box-shadow:0 2px 5px rgba(40,101,141,.045)}
+.app-shell .side-sublink.active .side-submarker{border-color:#bcd4e5;background:linear-gradient(145deg,#fff,#e4f0f8);color:#205d85;box-shadow:0 2px 7px rgba(40,101,141,.1)}
+.app-shell .side-sublink-label{min-width:0;flex:1}
+.app-shell .profile-notice-trigger{height:48px;gap:10px;padding:5px 12px;border:1px solid #dce7ef;border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.99),rgba(245,249,252,.97));box-shadow:0 7px 20px rgba(31,73,104,.09);transition:border-color .18s,box-shadow .18s,transform .18s}
+.app-shell .profile-notice-trigger:hover{border-color:#b9d1e2;box-shadow:0 10px 24px rgba(31,73,104,.13);transform:translateY(-1px)}
+.app-shell .profile-notice-trigger:focus-visible{outline:2px solid #8db4ce;outline-offset:3px}
+.app-shell .dock-avatar{width:34px;height:34px;border:1px solid #cbdde9;border-radius:11px;background:linear-gradient(145deg,#f8fbfd,#e8f1f8);color:#28658d;box-shadow:inset 0 0 0 2px #fff}
+.app-shell .dock-user-copy b{color:#315d7a;font-size:10px}
+.app-shell .dock-user-copy small{color:#8296a7}
+.app-shell .dock-chevron{width:23px;height:23px;display:grid;place-items:center;flex:none;border:1px solid #dce7ef;border-radius:8px;background:#fff;color:transparent;font-size:0;transition:transform .2s,border-color .2s,background .2s}
+.app-shell .dock-chevron:before{content:"";width:7px;height:7px;border-right:1.7px solid #64849c;border-bottom:1.7px solid #64849c;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.app-shell .profile-notice-trigger[aria-expanded="true"] .dock-chevron{border-color:#b9d1e2;background:#edf5fa}
+.app-shell .profile-notice-trigger[aria-expanded="true"] .dock-chevron:before{transform:translateY(2px) rotate(225deg)}
+.app-shell .profile-notice-panel{border-color:#dbe6ee;border-radius:17px;background:rgba(255,255,255,.985);box-shadow:0 18px 44px rgba(31,73,104,.16)}
+.app-shell .profile-panel-head{border-bottom-color:#e8eff4}
+.app-shell .profile-panel-head b{color:#315d7a}
+.app-shell .profile-panel-head button,.app-shell .notification-panel-head button{border-color:#dce7ef;color:#376d8e}
+@media(max-width:600px){.brand-seal.flag-seal{width:52px;height:52px}.brand-seal.flag-seal img{width:35px;height:23px}.app-shell .utility-dock{top:9px;left:10px}.app-shell .profile-notice-trigger{height:43px;padding:4px 8px}.app-shell .dock-avatar{width:30px;height:30px}}
+
 </style>
 </head>
 <body>
 <section class="login-screen" id="loginScreen">
  <aside class="login-art">
-  <div class="art-brand"><div class="brand-seal">۷</div><div><b>معاونت هفت</b><small>محیط یکپارچه راهبری و پیگیری اقدامات</small></div></div>
+  <div class="art-brand"><div class="brand-seal flag-seal"><img src="../../assets/images/iran-flag.svg" alt="پرچم ایران"></div><div><b>معاونت هفت</b><small>محیط یکپارچه راهبری و پیگیری اقدامات</small></div></div>
   <div class="art-copy"><span class="art-kicker">سامانه اختصاصی معاونت</span><h1>کارتابل اقدامات</h1><p>محیطی یکپارچه برای ثبت و راهبری مأموریت‌ها، ارجاع به اداره‌های مجری، پیگیری اجرا و بازگشت گزارش‌ها به معاونت.</p></div>
-  <div class="art-points"><span><i></i> دسترسی متناسب با نقش</span><span><i></i> چرخه مرتبط معاونت و اداره‌ها</span><span><i></i> ثبت محلی در این نسخه</span></div>
+  
  </aside>
  <main class="login-side">
   <div class="login-card">
@@ -1128,14 +1158,14 @@ a{color:inherit;text-decoration:none}
      <button class="demo-account" type="button" data-user="dept08"><span>اداره هشتم</span><b>dept08</b></button>
     </div>
    </details>
-   <div class="login-foot">نسخه نمایشی · اطلاعات این مرحله در مرورگر جاری نگهداری می‌شود</div>
+   <div class="login-foot">نسخه آزمایشی شماره ۱</div>
   </div>
  </main>
 </section>
 <section class="app-shell" id="appShell" hidden>
  <div class="utility-dock" id="utilityDock"><div class="profile-notice-wrap"><button class="profile-notice-trigger" id="topProfileBtn" type="button" aria-expanded="false" aria-label="پروفایل و اعلان‌ها"><span class="dock-avatar" id="topUserAvatar">م</span><span class="dock-user-copy"><b id="topUserName">کاربر</b><small id="topUserRole">نقش کاربر</small></span><span class="dock-notice-count" id="notificationCount" hidden>۰</span><span class="dock-chevron">⌄</span></button><section class="profile-notice-panel" id="notificationPanel" hidden><div class="profile-panel-head"><div><b id="panelUserName">کاربر</b><small id="panelUserRole">نقش کاربر</small></div><button type="button" id="openProfileFromMenu">حساب کاربری</button></div><div class="notification-panel-head"><b>اعلان‌ها <span id="notificationTotal">۰</span></b><button type="button" id="markNotificationsRead">خواندن همه</button></div><div id="notificationList"></div></section></div></div>
  <div class="app-layout">
-  <div class="sidebar-backdrop" id="sidebarBackdrop"></div><button class="mobile-menu-trigger" id="mobileMenuToggle" type="button" aria-label="باز کردن منو" aria-expanded="false">☰</button><aside class="sp-sidebar menu-expanded" id="appSidebar" aria-label="منوی کناری معاونت هفت"><button class="sp-toggle" id="sidebarToggle" type="button" aria-label="جمع و باز کردن منوی کناری" aria-expanded="true"><span></span><span></span><span></span></button><div class="sp-brand"><img class="sp-logo" src="../../assets/images/logo.webp" alt="نشان شرکت هفت"><div class="sp-brand-text"><strong>معاونت هفت</strong><small>شرکت هفت · سامانه اقدامات</small><div class="sp-brand-purpose">راهبری ارجاعات، پیگیری اجرا و سنجش نتیجه اقدامات</div></div></div><nav class="sp-nav" id="sideNav" aria-label="ناوبری سامانه"></nav><div class="sp-user-foot"><span class="side-user-avatar" id="userAvatar">م</span><span class="sp-user-copy"><b id="userName">کاربر</b><small id="userRole">نقش کاربر</small></span><button class="side-logout" id="logoutBtn" type="button" title="خروج از سامانه" aria-label="خروج از سامانه"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 4H5.8A1.8 1.8 0 0 0 4 5.8v12.4A1.8 1.8 0 0 0 5.8 20H10"/><path d="M14 16l4-4-4-4M18 12H9"/></svg></button></div></aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div><button class="mobile-menu-trigger" id="mobileMenuToggle" type="button" aria-label="باز کردن منو" aria-expanded="false">☰</button><aside class="sp-sidebar menu-expanded" id="appSidebar" aria-label="منوی کناری معاونت هفت"><button class="sp-toggle" id="sidebarToggle" type="button" aria-label="جمع و باز کردن منوی کناری" aria-expanded="true"><span></span><span></span><span></span></button><div class="sp-brand"><img class="sp-logo" src="../../assets/images/iran-flag.svg" alt="پرچم ایران"><div class="sp-brand-text"><strong>معاونت هفت</strong><div class="sp-brand-purpose">راهبری ارجاعات، پیگیری اجرا و سنجش نتیجه اقدامات</div></div></div><nav class="sp-nav" id="sideNav" aria-label="ناوبری سامانه"></nav><div class="sp-user-foot"><span class="side-user-avatar" id="userAvatar">م</span><span class="sp-user-copy"><b id="userName">کاربر</b><small id="userRole">نقش کاربر</small></span><button class="side-logout" id="logoutBtn" type="button" title="خروج از سامانه" aria-label="خروج از سامانه"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 4H5.8A1.8 1.8 0 0 0 4 5.8v12.4A1.8 1.8 0 0 0 5.8 20H10"/><path d="M14 16l4-4-4-4M18 12H9"/></svg></button></div></aside>
   <main class="main-content"><div class="content-wrap" id="mainView"></div></main>
  </div>
 </section>
@@ -1167,7 +1197,7 @@ const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
 function navItems(){
  const cartables=[];
  if(admin()){
-  cartables.push({id:'central',label:'کارتابل اقدام معاونت',icon:'م'});
+  cartables.push({id:'central',label:'کارتابل اقدام معاونت',icon:'۰۷'});
   Object.values(departments).forEach(d=>cartables.push({id:d.id,label:'کارتابل '+d.title,icon:d.no}));
  }else{
   const d=departments[activeUser.scope];
@@ -1196,8 +1226,9 @@ function renderNav(){
    const children=document.createElement('div');children.className='side-subnav';children.hidden=expandedMenu!==item.id;
    item.items.forEach(child=>{
     const b=document.createElement('button');b.type='button';b.className='side-sublink'+(activeView===child.id?' active':'');b.setAttribute('aria-current',activeView===child.id?'page':'false');
-    const text=document.createElement('span');text.textContent=child.label;
-    b.append(text);b.addEventListener('click',()=>{closeMobileSidebar();go(child.id)});children.appendChild(b);
+    const marker=document.createElement('span');marker.className='side-submarker';marker.setAttribute('aria-hidden','true');marker.textContent=child.icon||'•';
+    const text=document.createElement('span');text.className='side-sublink-label';text.textContent=child.label;
+    b.append(marker,text);b.addEventListener('click',()=>{closeMobileSidebar();go(child.id)});children.appendChild(b);
    });
    group.appendChild(children);sideNav.appendChild(group);
   }else{
