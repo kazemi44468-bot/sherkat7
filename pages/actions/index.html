@@ -1560,6 +1560,8 @@ a{color:inherit;text-decoration:none}
 .action-status.closed{background:#f1f3f4;color:#697985}
 .action-status.hold{background:#f8f3e9;color:#967d50}
 @media(max-width:600px){.archive-summary-meta{grid-template-columns:1fr}.archive-summary-card .action-record-head{align-items:flex-start}}
+
+.deputy-followup-panel{margin-top:18px}
 </style>
 </head>
 <body>
@@ -1827,7 +1829,7 @@ function renderCentral(){
    '<section class="formal-statement initial-statement"><div class="formal-statement-kicker">گواهی ثبت اولیه درخواست</div><p>اینجانب <strong class="statement-value"><input name="registeredByDisplay" value="'+escapeHTML(profileFor(activeUser.username).name||activeUser.name)+'" aria-label="نام و نام خانوادگی ثبت‌کننده" required maxlength="160"></strong> گواهی می‌نمایم درخواست با شناسه <strong class="statement-value">'+code+'</strong> را در تاریخ <strong class="statement-value statement-date">'+jalaliDateFieldMarkup('registeredDate','',true,true)+'</strong> دریافت و اطلاعات آن را بر اساس مستندات ارائه‌شده ثبت اولیه کرده‌ام.</p><label class="statement-confirm"><input type="checkbox" name="confirmInitial" required><span>صحت اطلاعات ثبت‌شده و انجام مسئولیت دریافت و ثبت اولیه را تأیید می‌کنم.</span></label></section>'+
    '<div class="action-form-actions"><button class="action-primary" type="submit" disabled>ثبت اولیه درخواست</button></div></form></section>';
   }else{
-   body=isSecretariat?'<section class="action-list-panel"><div class="action-section-title"><h2>پرونده‌های دبیرخانه</h2><span>'+fa(all.length)+' پرونده</span></div><div class="action-record-list">'+(all.map(action=>actionRecordCard(action)).join('')||'<div class="action-empty">پرونده‌ای ثبت نشده است.</div>')+'</div></section>':'<section class="action-list-panel"><div class="action-section-title"><h2>پرونده‌های در اختیار معاون</h2><span>'+fa(pending.length)+' پرونده</span></div><div class="action-record-list">'+(pending.map(action=>actionReviewCard(action)).join('')||'<div class="action-empty"><b>درخواست در انتظاری وجود ندارد</b>پس از ارجاع دبیرخانه، پرونده‌ها برای بررسی در این بخش نمایش داده می‌شوند.</div>')+'</div></section>';
+   body=isSecretariat?'<section class="action-list-panel"><div class="action-section-title"><h2>پرونده‌های دبیرخانه</h2><span>'+fa(all.length)+' پرونده</span></div><div class="action-record-list">'+(all.map(action=>actionRecordCard(action,{preview:true})).join('')||'<div class="action-empty">پرونده‌ای ثبت نشده است.</div>')+'</div></section>':'<section class="action-list-panel"><div class="action-section-title"><h2>پرونده‌های نیازمند تصمیم معاون</h2><span>'+fa(pending.length)+' پرونده</span></div><div class="action-record-list">'+(pending.map(action=>actionReviewCard(action)).join('')||'<div class="action-empty">پرونده‌ای برای تصمیم‌گیری در انتظار نیست.</div>')+'</div></section>'+(routed.length?'<section class="action-list-panel deputy-followup-panel"><div class="action-section-title"><h2>پرونده‌های ارجاع‌شده به اداره‌ها</h2><span>'+fa(routed.length)+' پرونده در حال پیگیری</span></div><div class="action-record-list">'+routed.map(action=>actionRecordCard(action,{preview:true})).join('')+'</div></section>':'');
   }
  }else if(centralTab==='archive'){
   const archiveRows=isSecretariat&&activeUser.role==='secretariat'?all.filter(a=>{const username=activeUser.username,profileName=profileFor(username).name||activeUser.name;return a.registeredBy===username||a.registeredBy==='secretariat'||a.registeredByName===profileName||(a.history||[]).some(h=>h.actor===username||h.actor==='secretariat'||h.actorName===profileName)}):all;
