@@ -1916,7 +1916,7 @@ function jalaliDateToIso(value){
  const normalized=englishDigits(value).trim().replace(/[.\-]/g,'/'),m=normalized.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);if(!m)return '';
  const jy=Number(m[1]),jm=Number(m[2]),jd=Number(m[3]);if(jm<1||jm>12||jd<1||jd>(jm<=6?31:jm<=11?30:30))return '';
  const start=new Date(jy+621,0,1,12);
- for(let offset=0;offset<160;offset++){const d=new Date(start);d.setDate(start.getDate()+offset);const p=jalaliParts(d);if(p.year===jy&&p.month===jm&&p.day===jd)return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}return '';
+ for(let offset=0;offset<400;offset++){const d=new Date(start);d.setDate(start.getDate()+offset);const p=jalaliParts(d);if(p.year===jy&&p.month===jm&&p.day===jd)return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}return '';
 }
 function syncJalaliDateInputs(root){
  (root||document).querySelectorAll('[data-jalali-date]').forEach(input=>{
