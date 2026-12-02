@@ -1282,7 +1282,7 @@ function renderCentral(){
  let body='';
  if(centralTab==='register'){
   if(activeUser.role==='technical'){
-   const code='H7-ACT-'+Date.now().toString(36).toUpperCase();
+   const code='H7-ACT-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
    body='<section class="action-form-panel"><header class="action-panel-head"><div><h2>کاربرگ ثبت اولیه اقدام</h2><p>اطلاعات درخواست را تکمیل و برای بررسی به معاون ارجاع کنید.</p></div><span class="action-code">'+code+'</span></header><form class="action-form" id="actionRegisterForm">'+
    '<div class="action-form-section"><span>۱</span>مشخصات شناسایی و دریافت درخواست</div>'+
    '<label class="action-field">کد اختصاصی اقدام<input name="code" value="'+code+'" readonly></label>'+
