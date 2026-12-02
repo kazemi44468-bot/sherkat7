@@ -1489,6 +1489,7 @@ a{color:inherit;text-decoration:none}
 .form-preview-field{display:grid;gap:6px;min-width:0}.form-preview-field>label{color:#526d81;font-size:10px}.form-preview-field em{color:#ad795f;font-size:8px;font-style:normal}.form-preview-control{min-height:35px;padding:8px 10px;border:1px solid #e0e7ec;border-radius:7px;background:#fbfcfd;color:#98a5ae;font-size:9px}.form-preview-control.tall{min-height:65px}.form-preview-field>small{color:#8c9ba5;font-size:8px}
 @media(max-width:850px){.app-shell .leadership-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.app-shell .leadership-nav-item:nth-child(2){border-left:0}.app-shell .leadership-nav-item:nth-child(-n+2){border-bottom:1px solid #edf1f4}}
 @media(max-width:600px){.app-shell .leadership-nav-copy small{white-space:normal}.app-shell .builder-field-row{grid-template-columns:1fr 1fr}.app-shell .builder-field-row .builder-options{grid-column:1/-1}.app-shell .builder-row-tools{grid-column:1/-1;justify-content:flex-start}.app-shell .requested-actions-list,.form-preview-content{grid-template-columns:1fr}.app-shell .form-definition-card{align-items:flex-start;flex-direction:column}.action-notice-toast{top:10px;left:10px;right:10px;max-width:none}}
+.app-shell .leadership-nav *, .app-shell .form-workspaces-panel *, .app-shell .form-editor-panel *, .app-shell .builder-settings *, .app-shell .form-definition-list *{font-family:inherit!important}
 </style>
 </head>
 <body>
@@ -1784,7 +1785,7 @@ function renderCentral(){
   subjectSelect.addEventListener('change',syncSubtopics);syncSubtopics();
   const requestedEditor=document.getElementById('requestedActionsEditor'),workRadios=[...form.querySelectorAll('input[name="workType"]')];
   const syncRequestedActions=()=>{const mode=workRadios.find(x=>x.checked)?.value||'تک‌اقدام',count=document.getElementById('requestedActionCount')?.value||2;requestedEditor.innerHTML=requestedActionsMarkup(mode,count)};
-  workRadios.forEach(x=>x.addEventListener('change',syncRequestedActions));requestedEditor.addEventListener('change',e=>{if(e.target.id==='requestedActionCount')syncRequestedActions()});
+  workRadios.forEach(x=>x.addEventListener('change',syncRequestedActions));requestedEditor.addEventListener('change',e=>{if(e.target.id==='requestedActionCount'){const previous=[...requestedEditor.querySelectorAll('[name="requestedAction"]')].map(x=>x.value),mode=workRadios.find(x=>x.checked)?.value||'تک‌اقدام';requestedEditor.innerHTML=requestedActionsMarkup(mode,e.target.value);[...requestedEditor.querySelectorAll('[name="requestedAction"]')].forEach((x,i)=>x.value=previous[i]||'')}});
   form.addEventListener('submit',e=>{
    e.preventDefault();const f=new FormData(form),value=name=>String(f.get(name)||'').trim();
    const now=new Date().toISOString(),actorName=profileFor(activeUser.username).name||activeUser.name,requestedActions=[...form.querySelectorAll('[name="requestedAction"]')].map(x=>x.value.trim()).filter(Boolean);
