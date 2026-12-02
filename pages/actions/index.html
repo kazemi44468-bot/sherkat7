@@ -1335,7 +1335,119 @@ a{color:inherit;text-decoration:none}
  .app-shell .sp-sidebar .side-subnav[hidden]{display:none!important}
  .app-shell .sp-sidebar .sp-user-copy{display:block!important}
  .app-shell .main-content,.app-shell.sidebar-collapsed .main-content{padding-right:18px!important;padding-left:18px!important}
-}</style>
+}
+/* Formal navigation markers: restrained typographic labels, no decorative icon clutter */
+.app-shell .sp-sidebar .side-link .sp-icon{
+ width:27px;height:25px;border:1px solid #dfe7ed;border-radius:6px;
+ background:#f7fafc;color:#6d8799;font-size:9px;font-weight:700;
+}
+.app-shell .sp-sidebar .side-link.active .sp-icon{
+ border-color:#c8dbe8;background:#fff;color:#2c668b;
+}
+.app-shell .sp-sidebar .side-sublink:before{display:none!important;content:none!important}
+.app-shell .sp-sidebar .side-sublink .side-submarker{
+ width:27px;height:24px;display:grid;place-items:center;flex:none;
+ border:1px solid #e1e8ed;border-radius:6px;background:#fff;
+ color:#71899a;font-size:9px;font-weight:700;
+}
+.app-shell .sp-sidebar .side-sublink.active .side-submarker{
+ border-color:#c9dce9;background:#f4f8fb;color:#28658d;
+}
+.app-shell.sidebar-collapsed .sp-sidebar .side-link .sp-icon{
+ width:27px;height:25px;border:1px solid #dfe7ed;border-radius:6px;background:#f7fafc;
+}
+
+/* Archive presentation modes and in-context record preview */
+.app-shell .archive-toolbar{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:10px 15px;border-bottom:1px solid #edf1f4;background:#fbfcfd;
+}
+.app-shell .archive-toolbar-label{color:#8193a1;font-size:9px;font-weight:700}
+.app-shell .archive-mode-switch{display:flex;align-items:center;gap:5px}
+.app-shell .archive-mode-button{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;
+ padding:5px 10px;border:1px solid #e2e9ee;border-radius:7px;background:#fff;
+ color:#718698;font:inherit;font-size:9px;cursor:pointer;transition:.16s;
+}
+.app-shell .archive-mode-button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.app-shell .archive-mode-button:hover{border-color:#c8dbe8;background:#f6fafc;color:#2b668b}
+.app-shell .archive-mode-button.active{border-color:#c9dce9;background:#edf4f9;color:#245e82;font-weight:700}
+.app-shell .archive-record-list.mode-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.app-shell .archive-record-list.mode-grid .action-record{height:100%}
+.app-shell .archive-record-list.mode-accordion{display:grid;gap:8px}
+.app-shell .archive-accordion{min-width:0;border:1px solid #e2e9ef;border-radius:10px;background:#fff;overflow:hidden}
+.app-shell .archive-accordion>summary{
+ display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 14px;
+ color:#49677d;cursor:pointer;list-style:none;
+}
+.app-shell .archive-accordion>summary::-webkit-details-marker{display:none}
+.app-shell .archive-accordion>summary:before{
+ content:"";width:3px;height:19px;flex:none;border-radius:2px;background:#c5d5df;
+}
+.app-shell .archive-accordion[open]>summary{border-bottom:1px solid #eaf0f4;background:#f8fbfd}
+.app-shell .archive-accordion[open]>summary:before{background:#b49a69}
+.app-shell .archive-accordion-title{min-width:0;flex:1;color:#345b76;font-size:10px;font-weight:700}
+.app-shell .archive-accordion-code,.app-shell .archive-accordion-status{flex:none;color:#8496a4;font-size:8px}
+.app-shell .archive-accordion-chevron{
+ width:8px;height:8px;flex:none;border-left:1.5px solid #8da1af;border-bottom:1.5px solid #8da1af;
+ transform:rotate(-45deg);transition:transform .16s;
+}
+.app-shell .archive-accordion[open] .archive-accordion-chevron{transform:rotate(135deg)}
+.app-shell .archive-accordion-body{padding:9px}
+.app-shell .archive-accordion-body .action-record{border:0;box-shadow:none;padding:8px}
+.app-shell .action-record-tools{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.app-shell .action-preview-button{
+ min-height:28px;padding:5px 9px;border:1px solid #d5e3ec;border-radius:7px;
+ background:#f8fbfd;color:#2c668a;font:inherit;font-size:8px;font-weight:700;cursor:pointer;
+}
+.app-shell .action-preview-button:hover{border-color:#a9c8da;background:#edf5fa}
+.action-preview-overlay{
+ position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;
+ padding:22px;background:rgba(25,43,58,.48);backdrop-filter:blur(3px);
+}
+.action-preview-modal{
+ width:min(900px,100%);max-height:min(88vh,900px);display:flex;flex-direction:column;
+ overflow:hidden;border:1px solid #dce6ed;border-radius:15px;background:#fff;
+ box-shadow:0 24px 70px rgba(20,43,62,.24);
+}
+.action-preview-head{
+ display:flex;align-items:flex-start;justify-content:space-between;gap:15px;
+ padding:17px 20px;border-bottom:1px solid #e7edf1;background:linear-gradient(110deg,#fff,#f6f9fb);
+}
+.action-preview-head small{color:#a18a62;font-size:9px;font-weight:700}
+.action-preview-head h2{margin:5px 0;color:#315a77;font-size:14px}
+.action-preview-head span{color:#8193a1;font-size:9px}
+.action-preview-close{
+ width:31px;height:31px;flex:none;border:1px solid #e1e8ed;border-radius:7px;
+ background:#fff;color:#6f8494;font-size:21px;line-height:1;cursor:pointer;
+}
+.action-preview-content{overflow:auto;padding:17px 20px}
+.action-preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.action-preview-field{min-width:0;padding:10px;border:1px solid #e8eef2;border-radius:8px;background:#fbfcfd}
+.action-preview-field small,.action-preview-field b{display:block}
+.action-preview-field small{color:#8b9ba7;font-size:8px}
+.action-preview-field b{margin-top:5px;color:#405f75;font-size:9px;line-height:1.9;overflow-wrap:anywhere}
+.action-preview-note{margin-top:13px;padding:12px;border:1px solid #e3ebf0;border-radius:9px;background:#f8fbfd;color:#587287;font-size:9px;line-height:2}
+.action-preview-note p{margin:4px 0 10px;white-space:pre-wrap}
+.action-preview-note p:last-child{margin-bottom:0}
+.action-preview-history{margin-top:13px}
+.action-preview-footer{display:flex;justify-content:flex-end;padding:11px 20px;border-top:1px solid #e8eef2;background:#fbfcfd}
+.action-preview-dismiss{min-height:33px;padding:6px 15px;border:1px solid #dce6ed;border-radius:7px;background:#fff;color:#5e778b;font:inherit;font-size:9px;cursor:pointer}
+@media(max-width:760px){
+ .app-shell .archive-toolbar{align-items:flex-start;flex-direction:column}
+ .app-shell .archive-mode-switch{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .app-shell .archive-mode-button{padding:6px 4px;font-size:8px}
+ .app-shell .archive-record-list.mode-grid{grid-template-columns:1fr}
+ .app-shell .archive-accordion>summary{gap:7px;padding:10px}
+ .app-shell .archive-accordion-code{display:none}
+ .action-preview-overlay{align-items:flex-end;padding:0}
+ .action-preview-modal{width:100%;max-height:92vh;border-radius:15px 15px 0 0}
+ .action-preview-head,.action-preview-content{padding:14px}
+ .action-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .action-preview-footer{padding:10px 14px}
+}
+
+</style>
 </head>
 <body>
 <section class="login-screen" id="loginScreen">
@@ -1443,17 +1555,17 @@ function navItems(){
   const d=departments[activeUser.scope];
   if(d)cartables.push({id:d.id,label:'کارتابل '+d.title,icon:d.no});
  }
- const common=[{id:'messages',label:'پیام‌رسان داخلی',icon:'✉',type:'link'},{id:'profile',label:'حساب کاربری',icon:'ش',type:'link'}];
+ const common=[{id:'messages',label:'پیام‌رسان داخلی',icon:'پ',type:'link'},{id:'profile',label:'حساب کاربری',icon:'ح',type:'link'}];
  if(activeUser.role==='secretariat')return [{id:'secretariat',label:'دبیرخانه / دفتر معاونت',icon:'د',type:'link'},...common];
  if(admin())return [
   {id:'overview',label:'نمای کلی سامانه',icon:'۰۱',type:'link'},
-  {id:'workspaces',label:'کارتابل‌ها',icon:'▤',type:'group',items:cartables},
+  {id:'workspaces',label:'کارتابل‌ها',icon:'ک',type:'group',items:cartables},
   ...(activeUser.role==='technical'?[{id:'leadership',label:'راهبری',icon:'ر',type:'link'}]:[]),
-  {id:'messages',label:'پیام‌رسان داخلی',icon:'✉',type:'link'},
-  {id:'announcements',label:'اعلان اقدامات',icon:'!',type:'link'},
+  {id:'messages',label:'پیام‌رسان داخلی',icon:'پ',type:'link'},
+  {id:'announcements',label:'اعلان اقدامات',icon:'ا',type:'link'},
   {id:'profile',label:'حساب کاربری',icon:'ش',type:'link'}
  ];
- return [{id:'workspaces',label:'کارتابل اختصاصی',icon:'▤',type:'group',items:cartables},...common];
+ return [{id:'workspaces',label:'کارتابل اختصاصی',icon:'ک',type:'group',items:cartables},...common];
 }
 let expandedMenu='workspaces';
 function renderNav(){
@@ -1509,6 +1621,7 @@ function metrics(items){return '<div class="overview-grid">'+items.map(x=>'<div 
 function pageIntro(title,description,tag){return '<section class="page-intro"><div class="page-intro-top"><span>معرفی</span><small>'+escapeHTML(tag||'کارتابل اقدامات')+'</small></div><h1>'+escapeHTML(title)+'</h1><p>'+escapeHTML(description)+'</p></section>'}
 function pageMenu(items,active){return '<nav class="page-menu" aria-label="بخش‌های صفحه">'+items.map(x=>'<button type="button" class="page-menu-item'+(x.id===active?' active':'')+'" data-page-tab="'+x.id+'">'+x.label+'</button>').join('')+'</nav>'}
 let centralTab='register';
+let archiveDisplayMode='list';
 function renderOverview(){
  const isAdmin=admin();
  mainView.classList.toggle('overview-canvas',isAdmin);
@@ -1604,7 +1717,7 @@ function renderCentral(){
   }
  }else if(centralTab==='archive'){
   const archiveRows=isSecretariat&&activeUser.role==='secretariat'?all.filter(a=>a.registeredBy==='secretariat'||(a.history||[]).some(h=>h.actor==='secretariat')):all;
-  body='<section class="action-list-panel"><div class="action-section-title"><h2>بانک و آرشیو اقدامات</h2><span>'+fa(archiveRows.length)+' پرونده</span></div><div class="action-record-list">'+(archiveRows.map(action=>actionRecordCard(action)).join('')||'<div class="action-empty"><b>هنوز اقدامی ثبت نشده است</b>پرونده‌های ثبت‌شده در این بخش نگهداری می‌شوند.</div>')+'</div></section>';
+  body=renderArchivePanel(archiveRows,'بانک و آرشیو اقدامات');
  }else if(centralTab==='reports'){
   const reportRows=isSecretariat&&activeUser.role==='secretariat'?all.filter(a=>a.registeredBy==='secretariat'||(a.history||[]).some(h=>h.actor==='secretariat')):all;
   const reportHold=reportRows.filter(a=>a.status==='secretariat_hold').length,reportPending=reportRows.filter(a=>a.status==='pending_deputy').length,reportRouted=reportRows.filter(a=>a.status==='routed').length;
@@ -1615,6 +1728,8 @@ function renderCentral(){
  if(isSecretariat&&activeUser.role==='secretariat'&&centralTab==='register'){const held=all.filter(x=>x.status==='secretariat_hold');body+='<section class="action-list-panel"><div class="action-section-title"><h2>پرونده‌های در اختیار دفتر</h2><span>'+fa(held.length)+' پرونده</span></div><div class="action-record-list">'+(held.map(a=>actionRecordCard(a)+'<form class="secretariat-forward-form" data-forward-secretariat="'+a.id+'"><label>تاریخ ارجاع به معاون<input type="date" name="forwardDate" required value="'+new Date().toISOString().slice(0,10)+'"></label><button class="action-primary" type="submit">ارجاع به معاون</button></form>').join('')||'<div class="action-empty">پرونده‌ای در اختیار دفتر نیست.</div>')+'</div></section>'}
  mainView.innerHTML=intro+menu+body+'<div class="app-footer"><span>کارتابل اقدام معاونت</span><span>مرکز یکپارچه مدیریت اقدامات</span></div>';
  mainView.querySelectorAll('[data-page-tab]').forEach(b=>b.addEventListener('click',()=>{centralTab=b.dataset.pageTab;renderCentral()}));
+ mainView.querySelectorAll('[data-archive-mode]').forEach(b=>b.addEventListener('click',()=>{archiveDisplayMode=b.dataset.archiveMode;renderCentral()}));
+ mainView.querySelectorAll('[data-action-preview]').forEach(b=>b.addEventListener('click',()=>openActionPreview(b.dataset.actionPreview)));
  const form=document.getElementById('actionRegisterForm');
  if(form){
   const today=new Date().toISOString().slice(0,10);
@@ -1652,10 +1767,53 @@ function renderCentral(){
   renderCentral();
  }));
 }
-function actionRecordCard(action){
+function actionRecordCard(action,options={}){
  const d=(action.departments||[]).map(id=>departments[id]?.title||id).join('، ')||'هنوز ارجاع نشده';
  const history=(Array.isArray(action.history)?action.history:[]).map(h=>'<div class="action-history-row"><b>'+escapeHTML(h.stage)+'</b><span>'+escapeHTML(h.actorName||h.actor||'—')+'</span><time>'+faDate(h.at)+'</time></div>').join('');
- return '<article class="action-record"><div class="action-record-head"><div><h3>'+escapeHTML(action.subject||'بدون عنوان')+'</h3><div class="action-record-meta"><span>کد: '+escapeHTML(action.code)+'</span><span>درخواست‌کننده: '+escapeHTML(action.requester)+'</span><span>تاریخ دریافت: '+escapeHTML(action.receivedDate)+'</span></div></div><span class="action-status '+(action.status==='routed'?'routed':'pending')+'">'+operationStatusLabel(action.status)+'</span></div><div class="action-record-grid"><div><small>مبدأ درخواست</small><b>'+escapeHTML(action.origin)+'</b></div><div><small>نوع کاری</small><b>'+escapeHTML(action.workType)+'</b></div><div><small>واحد درخواست‌کننده</small><b>'+escapeHTML(action.requestUnit||'—')+'</b></div><div><small>اداره مقصد</small><b>'+escapeHTML(d)+'</b></div></div>'+(action.review?'<div class="action-record-note"><b>نظر و بررسی معاون</b><br>'+escapeHTML(action.review)+'<br><b>دستور ارجاع:</b> '+escapeHTML(action.instruction||'—')+'</div>':'')+(history?'<div class="action-history"><b>تاریخچه گردش پرونده</b>'+history+'</div>':'')+'</article>';
+ return '<article class="action-record"><div class="action-record-head"><div><h3>'+escapeHTML(action.subject||'بدون عنوان')+'</h3><div class="action-record-meta"><span>کد: '+escapeHTML(action.code)+'</span><span>درخواست‌کننده: '+escapeHTML(action.requester)+'</span><span>تاریخ دریافت: '+escapeHTML(action.receivedDate)+'</span></div></div><div class="action-record-tools"><span class="action-status '+(action.status==='routed'?'routed':'pending')+'">'+operationStatusLabel(action.status)+'</span>'+(options.preview?'<button type="button" class="action-preview-button" data-action-preview="'+escapeHTML(action.id)+'">پیش‌نمایش پرونده</button>':'')+'</div></div><div class="action-record-grid"><div><small>مبدأ درخواست</small><b>'+escapeHTML(action.origin)+'</b></div><div><small>نوع کاری</small><b>'+escapeHTML(action.workType)+'</b></div><div><small>واحد درخواست‌کننده</small><b>'+escapeHTML(action.requestUnit||'—')+'</b></div><div><small>اداره مقصد</small><b>'+escapeHTML(d)+'</b></div></div>'+(action.review?'<div class="action-record-note"><b>نظر و بررسی معاون</b><br>'+escapeHTML(action.review)+'<br><b>دستور ارجاع:</b> '+escapeHTML(action.instruction||'—')+'</div>':'')+(history?'<div class="action-history"><b>تاریخچه گردش پرونده</b>'+history+'</div>':'')+'</article>';
+}
+
+function archiveModeButton(mode,label,svg){
+ return '<button type="button" class="archive-mode-button'+(archiveDisplayMode===mode?' active':'')+'" data-archive-mode="'+mode+'" aria-pressed="'+(archiveDisplayMode===mode?'true':'false')+'" aria-label="'+label+'" title="'+label+'">'+svg+'<span>'+label+'</span></button>';
+}
+function renderArchivePanel(rows,title){
+ const entries=rows.map(action=>{
+  const card=actionRecordCard(action,{preview:true});
+  if(archiveDisplayMode!=='accordion')return card;
+  return '<details class="archive-accordion"><summary><span class="archive-accordion-title">'+escapeHTML(action.subject||'بدون عنوان')+'</span><span class="archive-accordion-code">'+escapeHTML(action.code||'—')+'</span><span class="archive-accordion-status">'+operationStatusLabel(action.status)+'</span><span class="archive-accordion-chevron" aria-hidden="true"></span></summary><div class="archive-accordion-body">'+card+'</div></details>';
+ }).join('');
+ const listClass='action-record-list archive-record-list mode-'+archiveDisplayMode;
+ return '<section class="action-list-panel archive-panel"><div class="action-section-title"><h2>'+title+'</h2><span>'+fa(rows.length)+' پرونده</span></div><div class="archive-toolbar"><span class="archive-toolbar-label">نحوه نمایش</span><div class="archive-mode-switch" role="group" aria-label="حالت نمایش بانک و آرشیو">'+
+  archiveModeButton('list','فهرستی','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>')+
+  archiveModeButton('grid','دو ستونه','<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg>')+
+  archiveModeButton('accordion','باز و بسته','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M8 8l4 4 4-4"/></svg>')+
+ '</div></div><div class="'+listClass+'">'+(entries||'<div class="action-empty"><b>هنوز اقدامی ثبت نشده است</b>پرونده‌های ثبت‌شده در این بخش نگهداری می‌شوند.</div>')+'</div></section>';
+}
+function openActionPreview(actionId){
+ const action=readStore(ACTIONS_KEY,[]).find(item=>item.id===actionId);
+ if(!action)return;
+ const destinations=(action.departments||[]).map(id=>departments[id]?.title||id).join('، ')||'هنوز ارجاع نشده';
+ const fields=[
+  ['کد اختصاصی عملیات',action.code],['درخواست‌کننده',action.requester],['رده / واحد درخواست‌کننده',action.requestUnit],
+  ['مبدأ درخواست',action.origin],['نوع دریافت',action.receiveType],['تاریخ دریافت',action.receivedDate],
+  ['اعلام اولیه توسط',action.announcedBy],['موضوع',action.subject],['زیرموضوع',action.subsubject],
+  ['موضوع کاری',action.workType],['رابط مستقیم درخواست',action.contactName],['شماره تماس رابط',action.contactPhone],
+  ['شماره ویپ',action.voip],['شماره درخواست / نامه',action.letterNo],['وضعیت فعلی',action.currentStatus],
+  ['وضعیت ثبت',action.registryStatus],['تاریخ ارجاع به معاون',action.referredToDeputyDate],
+  ['تاریخ ارجاع به اداره‌ها',action.routedAt],['اداره‌های مسئول',destinations],['مرحله جاری',action.currentStage],
+  ['درصد پیشرفت',Number.isFinite(Number(action.progress))?fa(action.progress)+'٪':'—'],['مهلت نهایی',action.dueDate]
+ ];
+ const detailHtml=fields.filter(x=>x[1]!==undefined&&x[1]!==null&&String(x[1]).trim()!=='').map(x=>'<div class="action-preview-field"><small>'+x[0]+'</small><b>'+escapeHTML(String(x[1]))+'</b></div>').join('');
+ const history=(Array.isArray(action.history)?action.history:[]).map(h=>'<div class="action-history-row"><b>'+escapeHTML(h.stage||'—')+'</b><span>'+escapeHTML(h.actorName||h.actor||'—')+'</span><time>'+faDate(h.at)+'</time></div>').join('');
+ const modal=document.createElement('div');
+ modal.className='action-preview-overlay';
+ modal.innerHTML='<section class="action-preview-modal" role="dialog" aria-modal="true" aria-labelledby="actionPreviewTitle"><header class="action-preview-head"><div><small>نمایش جزئیات پرونده</small><h2 id="actionPreviewTitle">'+escapeHTML(action.subject||'بدون عنوان')+'</h2><span>کد '+escapeHTML(action.code||'—')+'</span></div><button type="button" class="action-preview-close" data-preview-close aria-label="بستن پنجره">×</button></header><div class="action-preview-content"><div class="action-preview-grid">'+detailHtml+'</div>'+(action.review?'<section class="action-preview-note"><b>نظر و بررسی معاون</b><p>'+escapeHTML(action.review)+'</p><b>دستور ارجاع</b><p>'+escapeHTML(action.instruction||'—')+'</p></section>':'')+(history?'<section class="action-history action-preview-history"><b>تاریخچه گردش پرونده</b>'+history+'</section>':'')+'</div><footer class="action-preview-footer"><button type="button" class="action-preview-dismiss" data-preview-close>بستن پیش‌نمایش</button></footer></section>';
+ document.body.appendChild(modal);
+ const close=()=>{modal.remove();document.removeEventListener('keydown',onKey)};
+ const onKey=e=>{if(e.key==='Escape')close()};
+ modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-preview-close]'))close()});
+ document.addEventListener('keydown',onKey);
+ const closeButton=modal.querySelector('.action-preview-close');if(closeButton)closeButton.focus();
 }
 function actionReviewCard(action){
  const deptChoices=Object.values(departments).map(d=>'<label><input type="checkbox" name="departments" value="'+d.id+'"> '+escapeHTML(d.title)+'</label>').join('');
