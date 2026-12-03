@@ -1692,38 +1692,90 @@ a{color:inherit;text-decoration:none}
  </div>
 </section>
 <script>
-(()=>{
+(async()=>{
+'use strict';
 const localFileStorage=location.hostname==='127.0.0.1'||location.hostname==='localhost';
-(()=>{
-if(!localFileStorage)return;
-const nativeGet=Storage.prototype.getItem,nativeSet=Storage.prototype.setItem,nativeRemove=Storage.prototype.removeItem;
-let fileBackend=false;
-const request=(method,url,payload)=>{
- const xhr=new XMLHttpRequest();
- xhr.open(method,url,false);
- if(method==='POST')xhr.setRequestHeader('Content-Type','application/json;charset=UTF-8');
- xhr.send(payload===undefined?null:JSON.stringify(payload));
- if(xhr.status<200||xhr.status>=300)throw new Error('Local database unavailable ('+xhr.status+')');
- return xhr.responseText?JSON.parse(xhr.responseText):{};
-};
-try{fileBackend=!!request('GET','/__health').ok}catch(e){fileBackend=false}
-Storage.prototype.getItem=function(key){
- if(this!==window.localStorage)return nativeGet.call(this,key);
- if(!fileBackend)return nativeGet.call(this,key);
- try{return request('GET','/__localdb?key='+encodeURIComponent(String(key))).value??null}
- catch(e){fileBackend=false;return nativeGet.call(this,key)}
-};
-Storage.prototype.setItem=function(key,value){
- if(this!==window.localStorage)return nativeSet.call(this,key,value);
- if(fileBackend){try{request('POST','/__localdb',{key:String(key),value:String(value)});return}catch(e){fileBackend=false}}
- return nativeSet.call(this,key,value);
-};
-Storage.prototype.removeItem=function(key){
- if(this!==window.localStorage)return nativeRemove.call(this,key);
- if(fileBackend){try{request('POST','/__localdb',{key:String(key),remove:true});return}catch(e){fileBackend=false}}
- return nativeRemove.call(this,key);
-};
-})();
+if(localFileStorage){
+ const nativeGet=Storage.prototype.getItem,nativeSet=Storage.prototype.setItem,nativeRemove=Storage.prototype.removeItem,nativeClear=Storage.prototype.clear;
+ let localCache=null,flushTimer=0,flushing=false,retryDelay=800;
+ let pendingItems=Object.create(null),pendingRemove=new Set();
+ const apiUrl=new URL('/__localdb',location.origin).href;
+ try{
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),3000);
+  let response;
+  try{response=await fetch(apiUrl+'?all=1',{cache:'no-store',signal:controller.signal})}finally{clearTimeout(timeout)}
+  if(response.ok){
+   const payload=await response.json();
+   if(payload&&payload.values&&typeof payload.values==='object'&&!Array.isArray(payload.values)){
+    localCache=Object.assign(Object.create(null),payload.values);
+   }
+  }
+ }catch(error){console.warn('Local database unavailable; browser storage will be used.',error)}
+ if(localCache){
+  const broadcast=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('sherkat7-localdb-v1'):null;
+  const dispatchStorage=(key,oldValue,newValue)=>{try{window.dispatchEvent(new StorageEvent('storage',{key,oldValue,newValue,storageArea:window.localStorage}))}catch(error){}};
+  const notify=(message)=>{if(broadcast)try{broadcast.postMessage(message)}catch(error){}};
+  if(broadcast)broadcast.addEventListener('message',event=>{
+   const m=event.data;if(!m||typeof m!=='object')return;
+   if(m.type==='set'&&typeof m.key==='string'){const oldValue=Object.prototype.hasOwnProperty.call(localCache,m.key)?localCache[m.key]:null;localCache[m.key]=String(m.value);dispatchStorage(m.key,oldValue,String(m.value))}
+   if(m.type==='remove'&&typeof m.key==='string'){const oldValue=Object.prototype.hasOwnProperty.call(localCache,m.key)?localCache[m.key]:null;delete localCache[m.key];dispatchStorage(m.key,oldValue,null)}
+   if(m.type==='clear'){Object.keys(localCache).forEach(key=>{const oldValue=localCache[key];delete localCache[key];dispatchStorage(key,oldValue,null)})}
+  });
+  const hasPending=()=>Object.keys(pendingItems).length>0||pendingRemove.size>0;
+  const scheduleFlush=(delay=45)=>{
+   if(flushTimer||!hasPending())return;
+   flushTimer=setTimeout(()=>{flushTimer=0;flushStorage()},delay);
+  };
+  async function flushStorage(){
+   if(flushing||!hasPending())return;
+   flushing=true;
+   const items={...pendingItems},removeKeys=[...pendingRemove];
+   try{
+    const response=await fetch(apiUrl,{method:'POST',headers:{'Content-Type':'application/json;charset=UTF-8'},body:JSON.stringify({items,removeKeys})});
+    if(!response.ok)throw new Error('Local database write failed ('+response.status+')');
+    Object.entries(items).forEach(([key,value])=>{if(pendingItems[key]===value)delete pendingItems[key]});
+    removeKeys.forEach(key=>{if(pendingRemove.has(key))pendingRemove.delete(key)});
+    retryDelay=800;
+   }catch(error){
+    retryDelay=Math.min(8000,Math.round(retryDelay*1.7));
+    console.warn('Local database write will be retried.',error);
+   }finally{
+    flushing=false;
+    if(hasPending())scheduleFlush(retryDelay);
+   }
+  }
+  Storage.prototype.getItem=function(key){
+   if(this!==window.localStorage)return nativeGet.call(this,key);
+   key=String(key);
+   return Object.prototype.hasOwnProperty.call(localCache,key)?localCache[key]:null;
+  };
+  Storage.prototype.setItem=function(key,value){
+   if(this!==window.localStorage)return nativeSet.call(this,key,value);
+   key=String(key);value=String(value);
+   localCache[key]=value;delete pendingRemove[key];pendingItems[key]=value;
+   notify({type:'set',key,value});scheduleFlush();
+  };
+  Storage.prototype.removeItem=function(key){
+   if(this!==window.localStorage)return nativeRemove.call(this,key);
+   key=String(key);delete localCache[key];delete pendingItems[key];pendingRemove.add(key);
+   notify({type:'remove',key});scheduleFlush();
+  };
+  Storage.prototype.clear=function(){
+   if(this!==window.localStorage)return nativeClear.call(this);
+   Object.keys(localCache).forEach(key=>{delete localCache[key];delete pendingItems[key];pendingRemove.add(key)});
+   notify({type:'clear'});scheduleFlush();
+  };
+  const flushOnExit=()=>{
+   if(flushing||!hasPending()||!navigator.sendBeacon)return;
+   const body=JSON.stringify({items:pendingItems,removeKeys:[...pendingRemove]});
+   try{
+    if(navigator.sendBeacon(apiUrl,new Blob([body],{type:'application/json'}))){pendingItems=Object.create(null);pendingRemove.clear()}
+   }catch(error){}
+  };
+  window.addEventListener('pagehide',flushOnExit);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushStorage()});
+ }
+}
 const PASSWORD='demo1405';
 const departments={
  dept03:{id:'dept03',no:'۰۳',title:'اداره سوم',username:'dept03',manager:'مدیر اداره سوم',description:'فضای اختصاصی اداره سوم برای دریافت ارجاعات، پیگیری اجرا و ارسال گزارش به معاونت.',total:8,done:5,pending:3},
