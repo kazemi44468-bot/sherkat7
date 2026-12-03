@@ -1766,7 +1766,7 @@ if(localFileStorage){
    notify({type:'clear'});scheduleFlush();
   };
   const flushOnExit=()=>{
-   if(flushing||!hasPending()||!navigator.sendBeacon)return;
+   if(!hasPending()||!navigator.sendBeacon)return;
    const body=JSON.stringify({items:pendingItems,removeKeys:[...pendingRemove]});
    try{
     if(navigator.sendBeacon(apiUrl,new Blob([body],{type:'application/json'}))){pendingItems=Object.create(null);pendingRemove.clear()}
