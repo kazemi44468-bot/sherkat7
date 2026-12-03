@@ -1752,7 +1752,7 @@ if(localFileStorage){
   Storage.prototype.setItem=function(key,value){
    if(this!==window.localStorage)return nativeSet.call(this,key,value);
    key=String(key);value=String(value);
-   localCache[key]=value;delete pendingRemove[key];pendingItems[key]=value;
+   localCache[key]=value;pendingRemove.delete(key);pendingItems[key]=value;
    notify({type:'set',key,value});scheduleFlush();
   };
   Storage.prototype.removeItem=function(key){
