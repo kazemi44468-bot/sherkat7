@@ -40,10 +40,14 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         parsed = urlparse(self.path)
         if parsed.path == "/__localdb":
-            key = parse_qs(parsed.query).get("key", [""])[0]
+            query = parse_qs(parsed.query)
             with LOCK:
-                value = load_db().get(key)
-            self.send_json(200, {"value": value})
+                db = load_db()
+                if query.get("all", ["0"])[0] == "1":
+                    self.send_json(200, {"values": db})
+                else:
+                    key = query.get("key", [""])[0]
+                    self.send_json(200, {"value": db.get(key)})
             return
         if parsed.path == "/__health":
             self.send_json(200, {"ok": True, "storage": "local-data/registry.json"})
@@ -57,20 +61,38 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             length = int(self.headers.get("Content-Length", "0"))
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
-            key = payload.get("key")
-            if not isinstance(key, str) or not key:
-                self.send_json(400, {"error": "invalid key"})
-                return
             with LOCK:
                 db = load_db()
-                if payload.get("remove"):
-                    db.pop(key, None)
-                else:
-                    value = payload.get("value")
-                    if not isinstance(value, str):
-                        self.send_json(400, {"error": "value must be a string"})
+                # Batch writes keep browser storage operations off the UI thread.
+                if "items" in payload or "removeKeys" in payload:
+                    items = payload.get("items", {})
+                    remove_keys = payload.get("removeKeys", [])
+                    if not isinstance(items, dict) or not isinstance(remove_keys, list):
+                        self.send_json(400, {"error": "invalid batch"})
                         return
-                    db[key] = value
+                    for key, value in items.items():
+                        if not isinstance(key, str) or not key or not isinstance(value, str):
+                            self.send_json(400, {"error": "invalid item"})
+                            return
+                    if any(not isinstance(key, str) or not key for key in remove_keys):
+                        self.send_json(400, {"error": "invalid remove key"})
+                        return
+                    for key in remove_keys:
+                        db.pop(key, None)
+                    db.update(items)
+                else:
+                    key = payload.get("key")
+                    if not isinstance(key, str) or not key:
+                        self.send_json(400, {"error": "invalid key"})
+                        return
+                    if payload.get("remove"):
+                        db.pop(key, None)
+                    else:
+                        value = payload.get("value")
+                        if not isinstance(value, str):
+                            self.send_json(400, {"error": "value must be a string"})
+                            return
+                        db[key] = value
                 save_db(db)
             self.send_json(200, {"ok": True})
         except (ValueError, OSError, json.JSONDecodeError) as exc:
