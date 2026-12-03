@@ -1712,7 +1712,7 @@ if(localFileStorage){
   }
  }catch(error){console.warn('Local database unavailable; browser storage will be used.',error)}
  if(localCache){
-  const broadcast=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('sherkat7-localdb-v1'):null;
+  let broadcast=null;try{if(typeof BroadcastChannel!=='undefined')broadcast=new BroadcastChannel('sherkat7-localdb-v1')}catch(error){}
   const dispatchStorage=(key,oldValue,newValue)=>{try{window.dispatchEvent(new StorageEvent('storage',{key,oldValue,newValue,storageArea:window.localStorage}))}catch(error){}};
   const notify=(message)=>{if(broadcast)try{broadcast.postMessage(message)}catch(error){}};
   if(broadcast)broadcast.addEventListener('message',event=>{
