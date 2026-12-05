@@ -1650,6 +1650,24 @@ a{color:inherit;text-decoration:none}
 .deputy-routed-list.view-rows .action-record-head h3{font-size:9px}
 .deputy-routed-list.view-rows .archive-summary-meta{margin-top:5px}
 @media(max-width:650px){.deputy-review-summary{gap:6px;padding:7px}.deputy-review-code{flex-basis:70px;font-size:7px}.deputy-review-date{display:none}.deputy-review-summary .action-status{font-size:7px}.deputy-review-expand{font-size:0}.deputy-review-expand:after{font-size:11px}.deputy-review-content{padding:9px}.deputy-view-toolbar{padding:7px 9px}}
+
+/* اداره سوم — گردش زنجیره‌ای مدیریتی */
+.dept03-workspace{display:grid;gap:15px}.dept03-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dept03-stat,.dept03-panel,.dept03-case{background:#fff;border:1px solid #e1e8ef;border-radius:11px}
+.dept03-stat{padding:13px 15px}.dept03-stat small{display:block;color:#8092a1;font-size:9px}.dept03-stat b{display:block;margin-top:6px;color:#28658d;font-size:21px}
+.dept03-panel{padding:16px}.dept03-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.dept03-panel-head h2{margin:0;color:#34566e;font-size:14px}.dept03-panel-head p{margin:4px 0 0;color:#8798a6;font-size:9px}
+.dept03-tabs{display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid #e7edf2;padding-bottom:9px}.dept03-tabs button{border:1px solid #e2eaf0;border-radius:7px;background:#fff;color:#6e8495;padding:8px 13px;font-size:10px}.dept03-tabs button.active{border-color:#c9dce9;background:#edf4f9;color:#28658d;font-weight:700}
+.dept03-case{padding:15px;margin-top:10px}.dept03-case-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.dept03-case-head h3{margin:5px 0;color:#35566e;font-size:13px}.dept03-code{color:#9a845b;font-size:10px;font-weight:700}.dept03-case-meta{display:flex;gap:8px 15px;flex-wrap:wrap;color:#8293a1;font-size:9px;margin-top:7px}
+.dept03-status{white-space:nowrap;border:1px solid #dce8ef;background:#f3f8fb;color:#557d97;border-radius:20px;padding:5px 9px;font-size:9px}
+.dept03-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}.dept03-grid>div{padding:10px 12px;border:1px solid #edf1f4;border-radius:8px;background:#fafcfd;min-width:0}.dept03-grid small{display:block;color:#8a9aa7;font-size:9px}.dept03-grid b{display:block;margin-top:5px;color:#526c80;font-size:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.dept03-note{margin-top:11px;padding:11px 13px;border-right:2px solid #c5b184;background:#faf9f5;border-radius:7px;color:#6e716e;font-size:10px;line-height:2;white-space:pre-wrap}
+.dept03-form{margin-top:13px;padding:14px;border:1px solid #e7edf2;border-radius:9px;background:#fbfcfd}.dept03-form h4{margin:0 0 12px;color:#46677f;font-size:11px}.dept03-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dept03-fields label{display:grid;gap:6px;color:#62798b;font-size:9px}.dept03-fields label.wide{grid-column:1/-1}.dept03-fields input,.dept03-fields select,.dept03-fields textarea{width:100%;min-width:0;border:1px solid #dfe7ed;border-radius:7px;background:#fff;color:#344f63;padding:9px;font:inherit;outline:none}.dept03-fields input,.dept03-fields select{height:37px}.dept03-fields textarea{min-height:74px;resize:vertical;line-height:1.9}.dept03-fields input:focus,.dept03-fields select:focus,.dept03-fields textarea:focus{border-color:#9bbbd0;box-shadow:0 0 0 2px #eaf3f8}
+.dept03-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.dept03-actions button{border:1px solid #d9e5ed;border-radius:7px;background:#edf4f8;color:#356783;padding:9px 13px;font-size:10px}.dept03-actions button.primary{border-color:#c8dce8;background:#dfeef6;color:#245d80;font-weight:700}.dept03-actions button.return{border-color:#eadfd6;background:#faf3ee;color:#8a6a55}
+.dept03-history{display:grid;gap:8px;margin-top:12px}.dept03-event{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:9px;align-items:start;padding:9px 10px;border-bottom:1px solid #edf1f3}.dept03-event:before{content:"";width:7px;height:7px;margin-top:5px;border-radius:50%;background:#a9c5d5}.dept03-event b{display:block;color:#526d80;font-size:9px}.dept03-event small{display:block;margin-top:4px;color:#8b9aa6;font-size:9px;line-height:1.8}.dept03-event time{color:#98a5af;font-size:8px;white-space:nowrap}
+.dept03-empty{padding:25px 14px;text-align:center;border:1px dashed #dce5eb;border-radius:9px;color:#8a9ba8;font-size:10px;background:#fbfcfd}
+.dept03-stage-line{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}.dept03-stage-line span{padding:6px 9px;border-radius:6px;background:#f1f5f7;color:#8395a2;font-size:8px}.dept03-stage-line span.current{background:#e5f0f6;color:#356d8d;font-weight:700}
+@media(max-width:760px){.dept03-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.dept03-grid,.dept03-fields{grid-template-columns:1fr}.dept03-fields label.wide{grid-column:auto}.dept03-case-head{flex-direction:column}.dept03-event{grid-template-columns:10px minmax(0,1fr)}.dept03-event time{grid-column:2}}
+
 </style>
 </head>
 <body>
@@ -1789,7 +1807,11 @@ const users={
  deputy:{username:'deputy',password:PASSWORD,name:'معاون',role:'deputy',roleLabel:'معاون · دسترسی کامل',scope:'all'},
  technical:{username:'technical',password:PASSWORD,name:'راهبری',role:'technical',roleLabel:'راهبری · دسترسی کامل',scope:'all'},
  secretariat:{username:'secretariat',password:PASSWORD,name:'دبیرخانه / دفتر معاونت',role:'secretariat',roleLabel:'دبیرخانه / دفتر معاونت',scope:'secretariat'},
- dept03:{username:'dept03',password:PASSWORD,name:'مدیر اداره سوم',role:'department',roleLabel:'مدیر اداره سوم',scope:'dept03'},
+ dept03:{username:'dept03',password:PASSWORD,name:'مدیرکل اداره سوم',role:'department',roleLabel:'مدیرکل اداره سوم',scope:'dept03'},
+  dept03_m1:{username:'dept03_m1',password:PASSWORD,name:'مدیر مدیریت اول اداره سوم',role:'dept03_manager',roleLabel:'مدیر مدیریت اول اداره سوم',scope:'dept03',managementIndex:1},
+  dept03_m2:{username:'dept03_m2',password:PASSWORD,name:'مدیر مدیریت دوم اداره سوم',role:'dept03_manager',roleLabel:'مدیر مدیریت دوم اداره سوم',scope:'dept03',managementIndex:2},
+  dept03_m3:{username:'dept03_m3',password:PASSWORD,name:'مدیر مدیریت سوم اداره سوم',role:'dept03_manager',roleLabel:'مدیر مدیریت سوم اداره سوم',scope:'dept03',managementIndex:3},
+  dept03_exec:{username:'dept03_exec',password:PASSWORD,name:'مدیر مسئول اجرایی اداره سوم',role:'dept03_executor',roleLabel:'مدیر مسئول اجرایی اداره سوم',scope:'dept03'},
  dept04:{username:'dept04',password:PASSWORD,name:'مدیر اداره چهارم',role:'department',roleLabel:'مدیر اداره چهارم',scope:'dept04'},
  dept05:{username:'dept05',password:PASSWORD,name:'مدیر اداره پنجم',role:'department',roleLabel:'مدیر اداره پنجم',scope:'dept05'},
  dept06:{username:'dept06',password:PASSWORD,name:'مدیر اداره ششم',role:'department',roleLabel:'مدیر اداره ششم',scope:'dept06'},
@@ -1865,7 +1887,7 @@ function openDepartment(id){
 }
 function go(view){
  if(departments[view]){openDepartment(view);return}
- if(activeUser.role==='department'&&view!=='profile'&&view!=='messages'&&view!==activeUser.scope){view=activeUser.scope;}
+ if(['department','dept03_manager','dept03_executor'].includes(activeUser.role)&&view!=='profile'&&view!=='messages'&&view!==activeUser.scope){view=activeUser.scope;}
  if(activeUser.role==='deputy'&&view==='secretariat'){view='overview';}
  if(activeUser.role==='secretariat'&&view!=='profile'&&view!=='messages'&&view!=='secretariat'){view='secretariat';}
  if(activeUser.role!=='technical'&&view==='formBuilder')view=activeUser.role==='secretariat'?'secretariat':activeUser.role==='department'?activeUser.scope:'overview';
@@ -1892,6 +1914,139 @@ function renderOverview(){
  const d=departments[activeUser.scope];
  mainView.innerHTML=pageIntro('کارتابل '+d.title,'نمای اختصاصی ارجاعات و اقدامات اداره؛ جزئیات کاربرگ‌های این واحد پس از تعیین ساختار اختصاصی آن افزوده می‌شود.',activeUser.roleLabel)+pageMenu([{id:'intro',label:'معرفی'}],'intro')+metrics([['ارجاعات ثبت‌شده',fa(d.total),'ارجاع از کارتابل معاونت'],['تکمیل‌شده',fa(d.done),'گزارش‌های آماده بازگشت'],['در حال پیگیری',fa(d.pending),'اقدامات باز']])+'<div class="section-title"><div><h2>چرخه فعالیت اداره</h2><p>اقدامات این اداره در ارتباط با پرونده مادر معاونت پیگیری می‌شود.</p></div></div><section class="network-panel"><div class="workspace-banner"><span class="workspace-badge">'+d.no+'</span><div><h2>کارتابل '+d.title+'</h2><p>'+d.description+'</p></div></div><div class="workflow">'+['دریافت ارجاع از معاونت','بررسی و تقسیم کار داخلی','اجرا و ثبت مستندات','ارسال گزارش به معاونت'].map((x,i)=>'<div class="workflow-step"><span>مرحله '+fa(i+1)+'</span><b>'+x+'</b></div>').join('')+'</div></section><div class="app-footer"><span>سامانه کارتابل اقدامات · معاونت هفت</span><span>کارتابل '+d.title+'</span></div>';
 }
+
+let dept03Tab='requests';
+const DEPT03_MANAGEMENTS=[{id:'m1',label:'مدیریت اول'},{id:'m2',label:'مدیریت دوم'},{id:'m3',label:'مدیریت سوم'}];
+function dept03Now(){return new Date().toISOString()}
+function dept03EnsureFlow(a){
+ if(!a.dept03Flow||a.dept03Flow.stage==='awaiting_deputy'){
+  a.dept03Flow={version:1,stage:'director',owner:'dept03',ownerName:'مدیرکل اداره سوم',managementId:'',managementName:'',director:{},manager:{},executor:{},events:[]};
+  a.dept03Flow.events.push({stage:'دریافت در اداره سوم',actor:'dept03',actorName:'مدیرکل اداره سوم',at:dept03Now(),detail:'دریافت ارجاع از معاونت'});
+ }
+ a.dept03Flow.events=Array.isArray(a.dept03Flow.events)?a.dept03Flow.events:[];
+ return a.dept03Flow;
+}
+function dept03StageLabel(stage){return ({director:'بررسی مدیرکل',management:'بررسی مدیریت',execution:'اقدام اجرایی',management_work:'اقدام شخصی مدیر مدیریت',reported:'گزارش ثبت‌شده',returned_to_deputy:'بازگشت به معاون'})[stage]||'در جریان'}
+function dept03AddEvent(a,stage,detail,extra={}){
+ const f=dept03EnsureFlow(a),actorName=profileFor(activeUser.username).name||activeUser.name,at=dept03Now();
+ f.events.push({stage,detail,actor:activeUser.username,actorName,at,...extra});
+ a.history=Array.isArray(a.history)?a.history:[];
+ a.history.push({stage:'اداره سوم · '+stage,detail,actor:activeUser.username,actorName,at});
+ a.currentStage='اداره سوم · '+stage;
+}
+function dept03Save(records,a,activity,detail){
+ if(!writeStore(ACTIONS_KEY,records)){showActionNotice('ذخیره اطلاعات انجام نشد؛ اتصال ذخیره‌سازی محلی را بررسی کنید.',false);return false}
+ auditLog(activeUser.username,'dept03',activity,a.code+' · '+detail,a.id);
+ showActionNotice('اطلاعات با موفقیت ذخیره شد.');return true;
+}
+function dept03Timeline(flow){
+ return '<div class="dept03-history">'+(flow.events.slice().reverse().map(e=>'<div class="dept03-event"><div><b>'+escapeHTML(e.stage)+'</b><small>'+escapeHTML(e.actorName||e.actor||'—')+(e.detail?' · '+escapeHTML(e.detail):'')+'</small></div><time>'+faDate(e.at)+'</time></div>').join('')||'<div class="dept03-empty">هنوز رویدادی ثبت نشده است.</div>')+'</div>';
+}
+function dept03CaseBase(a,flow){
+ const stages=[['director','مدیرکل'],['management','مدیریت'],['execution','مدیر مسئول اجرایی']];
+ return '<div class="dept03-stage-line">'+stages.map(([id,label])=>'<span class="'+((flow.stage===id||flow.stage==='management_work'&&id==='management'||flow.stage==='reported'&&id==='execution')?'current':'')+'">'+label+'</span>').join('')+'</div>'+
+ '<div class="dept03-grid"><div><small>موضوع پرونده مادر</small><b>'+escapeHTML(a.subject||'—')+'</b></div><div><small>کد پرونده</small><b>'+escapeHTML(a.code||'—')+'</b></div><div><small>درخواست‌کننده</small><b>'+escapeHTML(a.requester||'—')+'</b></div><div><small>شرح کوتاه پرونده</small><b>'+escapeHTML(a.shortDescription||a.generalDescription||a.subject||'—')+'</b></div><div><small>پاراف و نظر معاون</small><b>'+escapeHTML(a.review||'—')+'</b></div><div><small>دستور معاون</small><b>'+escapeHTML(a.instruction||'—')+'</b></div></div>';
+}
+function dept03DirectorForm(a,flow){
+ const x=flow.director||{};
+ return '<form class="dept03-form" data-d03-director="'+a.id+'"><h4>بررسی و تصمیم مدیرکل اداره سوم</h4><div class="dept03-fields">'+
+ '<label class="wide">شرح و نکات درخواست<textarea name="description" rows="4" required>'+escapeHTML(x.description||'')+'</textarea></label>'+
+ '<label>دقت · درصد<input name="accuracy" type="number" min="0" max="100" value="'+escapeHTML(x.accuracy??'')+'" required></label>'+
+ '<label>کارایی · درصد<input name="efficiency" type="number" min="0" max="100" value="'+escapeHTML(x.efficiency??'')+'" required></label>'+
+ '<label class="wide">ضرورت کار و نکات اجرایی<textarea name="necessity" rows="3">'+escapeHTML(x.necessity||'')+'</textarea></label>'+
+ '<label>زمان و اولویت کار<select name="priority" required><option value="">انتخاب اولویت</option>'+['آنی','فوری','عادی'].map(v=>'<option '+(x.priority===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'+
+ '<label>مدیریت مقصد<select name="managementId" required><option value="">انتخاب مدیریت</option>'+DEPT03_MANAGEMENTS.map(m=>'<option value="'+m.id+'" '+(flow.managementId===m.id?'selected':'')+'>'+m.label+'</option>').join('')+'</select></label>'+
+ '<label class="wide">پاراف و نکات دستوری مدیرکل<textarea name="paraph" rows="3">'+escapeHTML(x.paraph||'')+'</textarea></label>'+
+ '<label class="wide">نظر مدیرکل درباره درخواست<textarea name="opinion" rows="2">'+escapeHTML(x.opinion||'')+'</textarea></label>'+
+ '<label>تاریخ شروع مقرر'+jalaliDateFieldMarkup('plannedStart',x.plannedStart||'',false,false,x.plannedStartTime||'')+'</label>'+
+ '<label>مهلت انجام کار'+jalaliDateFieldMarkup('dueDate',x.dueDate||'',false,false,x.dueDateTime||'')+'</label>'+
+ '<label>مهلت ثبت گزارش'+jalaliDateFieldMarkup('reportDueDate',x.reportDueDate||'',false,false,x.reportDueDateTime||'')+'</label>'+
+ '<label class="wide">توضیحات همراه ارجاع<textarea name="routeNote" rows="2" placeholder="توضیحات قابل مشاهده برای مدیریت مقصد"></textarea></label></div><div class="dept03-actions"><button class="primary" type="submit">ثبت تصمیم و ارجاع به مدیریت منتخب</button></div></form>';
+}
+function dept03ManagerForm(a,flow){
+ const x=flow.manager||{};
+ return '<form class="dept03-form" data-d03-manager="'+a.id+'"><h4>بررسی و ارجاع مدیر مدیریت</h4><div class="dept03-fields">'+
+ '<label class="wide">پاراف و دستور مشروح مدیر مدیریت<textarea name="paraph" rows="4" required>'+escapeHTML(x.paraph||'')+'</textarea></label>'+
+ '<label>نوع اقدام<select name="mode" required><option value="">انتخاب کنید</option><option value="self" '+(x.mode==='self'?'selected':'')+'>اقدام شخصی مدیر مدیریت</option><option value="delegate" '+(x.mode==='delegate'?'selected':'')+'>ارجاع به مدیر مسئول اجرایی</option></select></label>'+
+ '<label>نام مدیر مسئول اجرایی<input name="executorName" value="'+escapeHTML(x.executorName||'مدیر مسئول اجرایی اداره سوم')+'" placeholder="نام و نام خانوادگی"></label>'+
+ '<label>تاریخ شروع مقرر'+jalaliDateFieldMarkup('plannedStart',x.plannedStart||'',false,false,x.plannedStartTime||'')+'</label>'+
+ '<label>مهلت انجام کار'+jalaliDateFieldMarkup('dueDate',x.dueDate||'',false,false,x.dueDateTime||'')+'</label>'+
+ '<label>مهلت ثبت گزارش'+jalaliDateFieldMarkup('reportDueDate',x.reportDueDate||'',false,false,x.reportDueDateTime||'')+'</label>'+
+ '<label class="wide">توضیحات همراه ارجاع<textarea name="routeNote" rows="2"></textarea></label></div><div class="dept03-actions"><button class="primary" type="submit">ثبت پاراف و ادامه فرایند</button></div></form>';
+}
+function dept03ExecutorForm(a,flow){
+ const x=flow.executor||{};
+ return '<form class="dept03-form" data-d03-executor="'+a.id+'"><h4>پنل اجرایی مدیر مسئول</h4><div class="dept03-fields">'+
+ '<label>زمان واقعی شروع'+jalaliDateFieldMarkup('actualStartDate',x.actualStartDate||'',false,true,x.actualStartTime||'')+'</label>'+
+ '<label>زمان واقعی پایان'+jalaliDateFieldMarkup('actualEndDate',x.actualEndDate||'',false,false,x.actualEndTime||'')+'</label>'+
+ '<label class="wide">گزارش اقدام و نتیجه<textarea name="report" rows="5" required>'+escapeHTML(x.report||'')+'</textarea></label>'+
+ '<label class="wide">توضیحات برای مدیر مدیریت<textarea name="returnNote" rows="2"></textarea></label></div><div class="dept03-actions"><button class="primary" type="submit">ثبت گزارش و بازگشت به مدیر مدیریت</button></div></form>';
+}
+function renderDept03Workspace(){
+ const role=activeUser.role,username=activeUser.username,isDirector=role==='department',isManager=role==='dept03_manager',isExecutor=role==='dept03_executor';
+ const all=readStore(ACTIONS_KEY,[]),routed=all.filter(a=>(a.status==='routed'||a.status==='pending_deputy')&&(a.departments||[]).includes('dept03'));
+ routed.forEach(a=>{if(a.status==='routed')dept03EnsureFlow(a)});
+ if(routed.some(a=>a.dept03Flow)&&!writeStore(ACTIONS_KEY,all)){showActionNotice('ذخیره وضعیت گردش اداره سوم ناموفق بود.',false)}
+ const relevant=all.filter(a=>{const f=a.dept03Flow;if(!f)return false;if(isDirector)return f.owner==='dept03'&&f.stage==='director'||f.stage==='reported'&&f.owner==='dept03';if(isManager)return f.owner===username;if(isExecutor)return f.owner===username;return false;});
+ const archive=all.filter(a=>a.dept03Flow&&(['returned_to_deputy','reported'].includes(a.dept03Flow.stage)||a.status==='completed'));
+ const flowCounts={director:all.filter(a=>a.dept03Flow?.stage==='director').length,management:all.filter(a=>a.dept03Flow?.stage==='management'||a.dept03Flow?.stage==='management_work').length,execution:all.filter(a=>a.dept03Flow?.stage==='execution').length,reported:all.filter(a=>a.dept03Flow?.stage==='reported').length};
+ const tabItems=[['requests','درخواست‌ها'],['archive','بانک و آرشیو'],['reports','گزارش‌ها']];
+ const tab=dept03Tab;
+ const cards=relevant.map(a=>{
+  const f=a.dept03Flow,management=DEPT03_MANAGEMENTS.find(m=>m.id===f.managementId)?.label||f.managementName||'تعیین نشده';
+  let editor='';
+  if(isDirector&&f.stage==='director')editor=dept03DirectorForm(a,f);
+  if(isManager&&f.owner===username&&f.stage==='management')editor=dept03ManagerForm(a,f);
+  if(isManager&&f.owner===username&&f.stage==='management_work')editor='<form class="dept03-form" data-d03-self="'+a.id+'"><h4>ثبت اقدام شخصی مدیر مدیریت</h4><div class="dept03-fields"><label class="wide">شرح اقدام انجام‌شده<textarea name="report" rows="4" required></textarea></label><label class="wide">توضیحات برای مدیرکل<textarea name="returnNote" rows="2"></textarea></label></div><div class="dept03-actions"><button class="primary" type="submit">ثبت اقدام و ارسال به مدیرکل</button></div></form>';
+  if(isExecutor&&f.owner===username&&f.stage==='execution')editor=dept03ExecutorForm(a,f);
+  const back=isDirector&&f.stage==='director'?'<form class="dept03-form" data-d03-return-deputy="'+a.id+'"><h4>بازگشت پرونده به معاون</h4><div class="dept03-fields"><label class="wide">علت و توضیح بازگشت<textarea name="note" rows="2" required></textarea></label></div><div class="dept03-actions"><button class="return" type="submit">بازگشت به معاون</button></div></form>':'';
+  return '<article class="dept03-case"><header class="dept03-case-head"><div><span class="dept03-code">'+escapeHTML(a.code||'')+'</span><h3>'+escapeHTML(a.subject||'بدون عنوان')+'</h3><div class="dept03-case-meta"><span>درخواست‌کننده: '+escapeHTML(a.requester||'—')+'</span><span>مدیریت: '+escapeHTML(management)+'</span><span>مسئول فعلی: '+escapeHTML(f.ownerName||'—')+'</span><span>وضعیت: '+dept03StageLabel(f.stage)+'</span></div></div><span class="dept03-status">'+dept03StageLabel(f.stage)+'</span></header>'+dept03CaseBase(a,f)+
+  (f.director?.description?'<div class="dept03-note"><b>شرح مدیرکل:</b> '+escapeHTML(f.director.description)+'<br><b>دقت:</b> '+fa(f.director.accuracy)+'٪ · <b>کارایی:</b> '+fa(f.director.efficiency)+'٪<br><b>ضرورت و نکات اجرایی:</b> '+escapeHTML(f.director.necessity||'—')+'<br><b>اولویت:</b> '+escapeHTML(f.director.priority||'—')+'<br><b>پاراف مدیرکل:</b> '+escapeHTML(f.director.paraph||'—')+'</div>':'')+
+  (f.manager?.paraph?'<div class="dept03-note"><b>پاراف و دستور مدیر مدیریت:</b> '+escapeHTML(f.manager.paraph)+'</div>':'')+
+  (f.executor?.report?'<div class="dept03-note"><b>گزارش اجرایی:</b> '+escapeHTML(f.executor.report)+'</div>':'')+editor+back+'<details class="dept03-panel" style="margin-top:12px"><summary>تاریخچه گردش پرونده</summary>'+dept03Timeline(f)+'</details></article>';
+ }).join('');
+ const archiveCards=archive.map(a=>'<article class="dept03-case"><span class="dept03-code">'+escapeHTML(a.code||'')+'</span><h3>'+escapeHTML(a.subject||'بدون عنوان')+'</h3><div class="dept03-case-meta"><span>'+dept03StageLabel(a.dept03Flow.stage)+'</span><span>'+escapeHTML(a.dept03Flow.ownerName||'—')+'</span></div>'+dept03CaseBase(a,a.dept03Flow)+dept03Timeline(a.dept03Flow)+'</article>').join('');
+ let body='';
+ if(tab==='requests')body='<section class="dept03-panel"><div class="dept03-panel-head"><div><h2>درخواست‌های جاری</h2><p>پرونده‌های ارجاع‌شده به سطح دسترسی فعلی</p></div><span class="dept03-status">'+fa(relevant.length)+' پرونده</span></div>'+(cards||'<div class="dept03-empty">در حال حاضر درخواستی در کارتابل شما قرار ندارد.</div>')+'</section>';
+ if(tab==='archive')body='<section class="dept03-panel"><div class="dept03-panel-head"><div><h2>بانک و آرشیو اداره سوم</h2><p>سوابق گردش، گزارش‌های ثبت‌شده و پرونده‌های بازگشته</p></div></div>'+(archiveCards||'<div class="dept03-empty">هنوز پرونده‌ای در بانک و آرشیو اداره سوم ثبت نشده است.</div>')+'</section>';
+ if(tab==='reports')body='<section class="dept03-panel"><div class="dept03-panel-head"><div><h2>گزارش گردش اداره سوم</h2><p>نمای وضعیت مراحل مدیریتی و زمان‌بندی پرونده‌ها</p></div></div><div class="dept03-summary"><div class="dept03-stat"><small>در بررسی مدیرکل</small><b>'+fa(flowCounts.director)+'</b></div><div class="dept03-stat"><small>در سطح مدیریت</small><b>'+fa(flowCounts.management)+'</b></div><div class="dept03-stat"><small>در مرحله اجرایی</small><b>'+fa(flowCounts.execution)+'</b></div><div class="dept03-stat"><small>دارای گزارش ثبت‌شده</small><b>'+fa(flowCounts.reported)+'</b></div></div><div class="dept03-history">'+all.filter(a=>a.dept03Flow).flatMap(a=>a.dept03Flow.events.map(e=>({a,e}))).sort((x,y)=>new Date(y.e.at)-new Date(x.e.at)).slice(0,40).map(({a,e})=>'<div class="dept03-event"><div><b>'+escapeHTML(a.code)+' · '+escapeHTML(e.stage)+'</b><small>'+escapeHTML(a.subject||'')+' · '+escapeHTML(e.actorName||'')+(e.detail?' · '+escapeHTML(e.detail):'')+'</small></div><time>'+faDate(e.at)+'</time></div>').join('')+'</div></section>';
+ mainView.classList.remove('overview-canvas');
+ mainView.innerHTML=pageIntro('کارتابل اداره سوم','گردش پرونده از مدیرکل به مدیریت‌های زیرمجموعه و مدیر مسئول اجرایی؛ همراه با پاراف، زمان‌بندی و تاریخچه. ',activeUser.roleLabel)+
+ '<div class="dept03-workspace"><div class="workspace-banner"><span class="workspace-badge">۰۳</span><div><h2>کارتابل اداره سوم</h2><p>زنجیره مدیریتی و پیگیری اجرای درخواست‌های ارجاع‌شده از معاونت</p></div></div><nav class="dept03-tabs">'+tabItems.map(([id,label])=>'<button type="button" data-d03-tab="'+id+'" class="'+(tab===id?'active':'')+'">'+label+'</button>').join('')+'</nav>'+body+'</div>';
+ mainView.querySelectorAll('[data-d03-tab]').forEach(b=>b.addEventListener('click',()=>{dept03Tab=b.dataset.d03Tab;renderDept03Workspace()}));
+ syncJalaliDateInputs(mainView);
+ mainView.querySelectorAll('[data-d03-director]').forEach(form=>form.addEventListener('submit',e=>{
+  e.preventDefault();syncJalaliDateInputs(form);if(!form.reportValidity())return;
+  const records=readStore(ACTIONS_KEY,[]),a=records.find(x=>x.id===form.dataset.d03Director);if(!a)return;const fd=new FormData(form),f=dept03EnsureFlow(a),m=DEPT03_MANAGEMENTS.find(x=>x.id===fd.get('managementId'));if(!m)return;
+  f.director={description:String(fd.get('description')||'').trim(),accuracy:Number(fd.get('accuracy')),efficiency:Number(fd.get('efficiency')),necessity:String(fd.get('necessity')||'').trim(),priority:String(fd.get('priority')||''),paraph:String(fd.get('paraph')||'').trim(),opinion:String(fd.get('opinion')||'').trim(),plannedStart:String(fd.get('plannedStart')||''),plannedStartTime:String(fd.get('plannedStartTime')||''),dueDate:String(fd.get('dueDate')||''),dueDateTime:String(fd.get('dueDateTime')||''),reportDueDate:String(fd.get('reportDueDate')||''),reportDueDateTime:String(fd.get('reportDueDateTime')||'')};
+  f.managementId=m.id;f.managementName=m.label;f.stage='management';f.owner='dept03_'+m.id;f.ownerName='مدیر '+m.label+' اداره سوم';f.routedToManagementAt=dept03Now();f.routedToManagementNote=String(fd.get('routeNote')||'').trim();
+  dept03AddEvent(a,'ارجاع مدیرکل به '+m.label,f.routedToManagementNote,{to:f.owner,toName:f.ownerName});if(!dept03Save(records,a,'ارجاع مدیرکل اداره سوم',m.label))return;
+  pushNotice(f.owner,'action','ارجاع جدید از مدیرکل اداره سوم',a.code+' · '+a.subject,a.id);renderDept03Workspace();
+ }));
+ mainView.querySelectorAll('[data-d03-manager]').forEach(form=>form.addEventListener('submit',e=>{
+  e.preventDefault();syncJalaliDateInputs(form);if(!form.reportValidity())return;
+  const records=readStore(ACTIONS_KEY,[]),a=records.find(x=>x.id===form.dataset.d03Manager);if(!a)return;const fd=new FormData(form),f=dept03EnsureFlow(a),mode=String(fd.get('mode')||''),executorName=String(fd.get('executorName')||'مدیر مسئول اجرایی اداره سوم').trim();if(!['self','delegate'].includes(mode))return;
+  f.manager={...(f.manager||{}),paraph:String(fd.get('paraph')||'').trim(),mode,executorName,plannedStart:String(fd.get('plannedStart')||''),plannedStartTime:String(fd.get('plannedStartTime')||''),dueDate:String(fd.get('dueDate')||''),dueDateTime:String(fd.get('dueDateTime')||''),reportDueDate:String(fd.get('reportDueDate')||''),reportDueDateTime:String(fd.get('reportDueDateTime')||'')};
+  f.ownerName=mode==='self'?activeUser.name:executorName;f.owner=mode==='self'?activeUser.username:'dept03_exec';f.stage=mode==='self'?'management_work':'execution';f.assignedAt=dept03Now();f.assignmentNote=String(fd.get('routeNote')||'').trim();
+  dept03AddEvent(a,mode==='self'?'واگذاری اقدام به خود مدیر مدیریت':'ارجاع به مدیر مسئول اجرایی',f.assignmentNote,{to:f.owner,toName:f.ownerName});if(!dept03Save(records,a,'ارجاع در زنجیره اداره سوم',f.ownerName))return;
+  if(mode==='delegate')pushNotice('dept03_exec','action','ارجاع اجرایی جدید',a.code+' · '+a.subject,a.id);renderDept03Workspace();
+ }));
+ mainView.querySelectorAll('[data-d03-executor]').forEach(form=>form.addEventListener('submit',e=>{
+  e.preventDefault();syncJalaliDateInputs(form);if(!form.reportValidity())return;
+  const records=readStore(ACTIONS_KEY,[]),a=records.find(x=>x.id===form.dataset.d03Executor);if(!a)return;const fd=new FormData(form),f=dept03EnsureFlow(a),x=f.executor||{};
+  f.executor={...x,actualStartDate:String(fd.get('actualStartDate')||''),actualStartTime:String(fd.get('actualStartDateTime')||''),actualEndDate:String(fd.get('actualEndDate')||''),actualEndTime:String(fd.get('actualEndDateTime')||''),report:String(fd.get('report')||'').trim()};
+  f.stage='reported';f.owner='dept03_'+f.managementId;f.ownerName='مدیر '+(DEPT03_MANAGEMENTS.find(m=>m.id===f.managementId)?.label||'مدیریت')+' اداره سوم';f.reportedAt=dept03Now();f.reportNote=String(fd.get('returnNote')||'').trim();
+  dept03AddEvent(a,'ثبت گزارش مدیر مسئول و بازگشت به مدیریت',f.reportNote,{to:f.owner,toName:f.ownerName});if(!dept03Save(records,a,'ثبت گزارش اجرایی اداره سوم',a.code))return;
+  pushNotice(f.owner,'action','گزارش اجرایی ثبت شد',a.code+' · '+a.subject,a.id);renderDept03Workspace();
+ }));
+ mainView.querySelectorAll('[data-d03-self]').forEach(form=>form.addEventListener('submit',e=>{
+  e.preventDefault();const records=readStore(ACTIONS_KEY,[]),a=records.find(x=>x.id===form.dataset.d03Self);if(!a)return;const fd=new FormData(form),f=dept03EnsureFlow(a);f.manager.report=String(fd.get('report')||'').trim();f.manager.reportNote=String(fd.get('returnNote')||'').trim();f.stage='reported';f.owner='dept03';f.ownerName='مدیرکل اداره سوم';dept03AddEvent(a,'ثبت اقدام شخصی مدیر مدیریت و ارسال به مدیرکل',f.manager.reportNote);if(!dept03Save(records,a,'ثبت اقدام شخصی مدیریت',a.code))return;pushNotice('dept03','action','گزارش مدیریت دریافت شد',a.code+' · '+a.subject,a.id);renderDept03Workspace();
+ }));
+ mainView.querySelectorAll('[data-d03-return-deputy]').forEach(form=>form.addEventListener('submit',e=>{
+  e.preventDefault();const records=readStore(ACTIONS_KEY,[]),a=records.find(x=>x.id===form.dataset.d03ReturnDeputy);if(!a)return;const note=String(new FormData(form).get('note')||'').trim();if(!note)return;const f=dept03EnsureFlow(a);f.stage='awaiting_deputy';f.owner='deputy';f.ownerName='معاون';a.status='pending_deputy';dept03AddEvent(a,'بازگشت مدیرکل اداره سوم به معاون',note,{to:'deputy',toName:'معاون'});if(!dept03Save(records,a,'بازگشت پرونده به معاون',a.code))return;pushNotice('deputy','action','بازگشت پرونده از اداره سوم',a.code+' · '+a.subject+' · '+note,a.id);renderDept03Workspace();
+ }));
+}
+
 function renderWorkspace(id){
  if(id==='central'&&!admin()){go(activeUser.scope);return}
  const d=departments[id];if(!d){renderOverview();return}
