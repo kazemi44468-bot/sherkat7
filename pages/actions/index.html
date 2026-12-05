@@ -1926,7 +1926,7 @@ a{color:inherit;text-decoration:none}
     </div></details>
     <div class="demo-groups">
      <details class="demo-group">
-      <summary><span>اداره سوم</span><small>مدیرکل و سه مدیریت داخلی</small></summary>
+      <summary><span>اداره سوم</span><small>مدیرکل و چهار مدیریت داخلی</small></summary>
       <div class="demo-group-content">
        <button class="demo-account" type="button" data-user="dept03"><span>مدیرکل اداره سوم</span><b>dept03</b></button>
        <details class="demo-subgroup">
@@ -1940,6 +1940,10 @@ a{color:inherit;text-decoration:none}
        <details class="demo-subgroup">
         <summary>مدیریت سوم</summary>
         <div class="demo-subgroup-content"><button class="demo-account" type="button" data-user="dept03_m3"><span>مدیر مدیریت سوم</span><b>dept03_m3</b></button></div>
+       </details>
+       <details class="demo-subgroup">
+        <summary>مدیریت چهارم</summary>
+        <div class="demo-subgroup-content"><button class="demo-account" type="button" data-user="dept03_m4"><span>مدیر مدیریت چهارم</span><b>dept03_m4</b></button></div>
        </details>
        <div class="demo-group-divider"></div>
        <button class="demo-account" type="button" data-user="dept03_exec"><span>مدیر مسئول اجرایی · نقش اجرایی</span><b>dept03_exec</b></button>
@@ -2065,6 +2069,7 @@ const users={
   dept03_m1:{username:'dept03_m1',password:PASSWORD,name:'مدیر مدیریت اول اداره سوم',role:'dept03_manager',roleLabel:'مدیر مدیریت اول اداره سوم',scope:'dept03',managementIndex:1},
   dept03_m2:{username:'dept03_m2',password:PASSWORD,name:'مدیر مدیریت دوم اداره سوم',role:'dept03_manager',roleLabel:'مدیر مدیریت دوم اداره سوم',scope:'dept03',managementIndex:2},
   dept03_m3:{username:'dept03_m3',password:PASSWORD,name:'مدیر مدیریت سوم اداره سوم',role:'dept03_manager',roleLabel:'مدیر مدیریت سوم اداره سوم',scope:'dept03',managementIndex:3},
+  dept03_m4:{username:'dept03_m4',password:PASSWORD,name:'مدیر مدیریت چهارم اداره سوم',role:'dept03_manager',roleLabel:'مدیر مدیریت چهارم اداره سوم',scope:'dept03',managementIndex:4},
   dept03_exec:{username:'dept03_exec',password:PASSWORD,name:'مدیر مسئول اجرایی اداره سوم',role:'dept03_executor',roleLabel:'مدیر مسئول اجرایی اداره سوم',scope:'dept03'},
  dept04:{username:'dept04',password:PASSWORD,name:'مدیر اداره چهارم',role:'department',roleLabel:'مدیر اداره چهارم',scope:'dept04'},
  dept05:{username:'dept05',password:PASSWORD,name:'مدیر اداره پنجم',role:'department',roleLabel:'مدیر اداره پنجم',scope:'dept05'},
@@ -2163,7 +2168,7 @@ function openDepartment(id){
 function go(view){
  if(departments[view]){openDepartment(view);return}
  if(activeUser.scope==='dept03'&&['department','dept03_manager','dept03_executor'].includes(activeUser.role)){
-  const own=activeUser.role==='department'?['dept03','dept03_m1','dept03_m2','dept03_m3']:activeUser.role==='dept03_manager'?['dept03_m'+activeUser.managementIndex]:['dept03_exec'];
+  const own=activeUser.role==='department'?['dept03',...DEPT03_MANAGEMENTS.map((m,i)=>'dept03_m'+(i+1))]:activeUser.role==='dept03_manager'?['dept03_m'+activeUser.managementIndex]:['dept03_exec'];
   if(view.startsWith('dept03_')||view==='dept03'){if(!own.includes(view))view=own[0]}
   else if(view!=='profile'&&view!=='messages')view=own[0];
  }else if(['department','dept03_manager','dept03_executor'].includes(activeUser.role)&&view!=='profile'&&view!=='messages'&&view!==activeUser.scope){view=activeUser.scope;}
@@ -2196,7 +2201,7 @@ function renderOverview(){
 
 let dept03Tab='requests';
 let dept03SelectedId=null;
-const DEPT03_MANAGEMENTS=[{id:'m1',label:'مدیریت اول'},{id:'m2',label:'مدیریت دوم'},{id:'m3',label:'مدیریت سوم'}];
+const DEPT03_MANAGEMENTS=[{id:'m1',label:'مدیریت اول'},{id:'m2',label:'مدیریت دوم'},{id:'m3',label:'مدیریت سوم'},{id:'m4',label:'مدیریت چهارم'}];
 function dept03Now(){return new Date().toISOString()}
 function dept03EnsureFlow(a){
  if(!a.dept03Flow){
@@ -2273,7 +2278,7 @@ function dept03ExecutorForm(a,flow){
 }
 function renderDept03Workspace(viewId){
  const role=activeUser.role,username=activeUser.username,isAdminViewer=['deputy','technical'].includes(role),isDirector=role==='department',isManager=role==='dept03_manager',isExecutor=role==='dept03_executor';
- const area=viewId||activeView||'dept03',managementView=/^dept03_m[123]$/.test(area),managementId=managementView?area.slice('dept03_'.length):'';
+ const area=viewId||activeView||'dept03',managementView=/^dept03_m[1-4]$/.test(area),managementId=managementView?area.slice('dept03_'.length):'';
  const all=readStore(ACTIONS_KEY,[]),routed=all.filter(a=>(a.status==='routed'||a.status==='pending_deputy')&&(a.departments||[]).includes('dept03'));
  if(isAdminViewer){routed.forEach(a=>{if(a.status==='routed'&&!a.dept03Flow)dept03EnsureFlow(a)})}else{routed.forEach(a=>{if(a.status==='routed')dept03EnsureFlow(a)});if(routed.some(a=>a.dept03Flow)&&!writeStore(ACTIONS_KEY,all))showActionNotice('ذخیره وضعیت گردش اداره سوم ناموفق بود.',false)}
  const scopedRows=all.filter(a=>{const f=a.dept03Flow;if(!f)return false;if(isAdminViewer)return managementView?f.managementId===managementId:true;if(isDirector){if(managementView)return f.managementId===managementId;return true}if(isManager)return f.managementId==='m'+activeUser.managementIndex||f.owner===username;if(isExecutor)return f.executor?.assignedUsername===username||f.owner===username;return false});
@@ -2853,7 +2858,7 @@ function renderLeadership(){
   writeStore(ACTIONS_KEY,records.filter(x=>x.id!==a.id));auditLog(activeUser.username,'all','حذف عملیات',a.code+' · '+a.subject,a.id);renderLeadership();
  }));
 }
-function renderView(){if(activeView==='overview')renderOverview();else if(activeView==='central'||activeView==='secretariat')renderCentral();else if(activeView==='leadership'&&activeUser.role==='technical')renderLeadership();else if(activeView==='formBuilder'&&activeUser.role==='technical')renderFormBuilder();else if(activeView==='profile')renderProfile();else if(activeView==='messages')renderMessages();else if(activeView==='announcements'&&admin())renderAnnouncements();else if(activeView==='dept03'||/^dept03_m[123]$/.test(activeView)||activeView==='dept03_exec')renderDept03Workspace(activeView);else renderWorkspace(activeView)}
+function renderView(){if(activeView==='overview')renderOverview();else if(activeView==='central'||activeView==='secretariat')renderCentral();else if(activeView==='leadership'&&activeUser.role==='technical')renderLeadership();else if(activeView==='formBuilder'&&activeUser.role==='technical')renderFormBuilder();else if(activeView==='profile')renderProfile();else if(activeView==='messages')renderMessages();else if(activeView==='announcements'&&admin())renderAnnouncements();else if(activeView==='dept03'||/^dept03_m[1-4]$/.test(activeView)||activeView==='dept03_exec')renderDept03Workspace(activeView);else renderWorkspace(activeView)}
 function enter(user){
  migrateOperationCodes();
  activeUser=user;const saved=profileFor(user.username);activeUser={...user,...saved,role:user.role,scope:user.scope};
