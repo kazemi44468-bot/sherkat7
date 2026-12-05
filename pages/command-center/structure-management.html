@@ -418,6 +418,32 @@ assignSampleStaffPositions();
 
 function createSampleVacancies(){const titles={'d01':'کارشناس امور اداری و پشتیبانی','d02':'کارشناس تحقیق و توسعه','d03':'کارشناس عملیات پارکبان و معبربان','d04':'کارشناس تأسیسات و نگهداری','d05':'کارشناس امور اداره پنجم','d06':'کارشناس فاوا و خدمات فنی','d07':'کارشناس جمع‌آوری و بازیافت','d08':'کارشناس بازرسی و تحقیقات محلی'};const rows=[{id:'vac-office',scope:'office',title:'مسئول دفتر',description:'دفتر معاونت'},{id:'vac-strategy',scope:'strategy',title:'مدیر مرکز راهبرد و راهبری',description:'مرکز راهبرد و راهبری معاونت هفت'}];state.departments.forEach(d=>{const m=state.managements.find(x=>x.departmentId===d.id);rows.push({id:'vac-'+d.id,departmentId:d.id,managementId:m?.id||'',title:titles[d.id]||'کارشناس تخصصی اداره',description:d.name})});return rows.map(v=>({...v,status:'vacant',sample:true}))}
 if(!Array.isArray(state.vacancies)){state.vacancies=createSampleVacancies();persist()}
+function normalizeDept03Managements(){
+ const units=state.managements.filter(m=>m.departmentId==='d03');
+ let changed=false;
+ while(units.length>3){
+  const removed=units.pop();
+  const members=state.people.filter(p=>p.managementId===removed.id);
+  const loads=new Map(units.map(m=>[m.id,state.people.filter(p=>p.managementId===m.id).length]));
+  members.forEach(person=>{
+   const target=units.reduce((best,m)=>(loads.get(m.id)<loads.get(best.id)?m:best),units[0]);
+   person.managementId=target.id;
+   loads.set(target.id,(loads.get(target.id)||0)+1);
+   if(removed.managerPersonId===person.id&&!target.managerPersonId)target.managerPersonId=person.id;
+  });
+  state.vacancies.forEach(v=>{if(v.managementId===removed.id)v.managementId=units[0].id});
+  changed=true;
+ }
+ while(units.length<3){
+  const index=units.length+1,baseId='mgmt-d03-'+index;
+  const id=state.managements.some(m=>m.id===baseId)?baseId+'-fixed':baseId;
+  const unit={id,departmentId:'d03',code:'م-'+String(index).padStart(2,'0'),name:'مدیریت '+(ordinals[index-1]||fa(index)),description:'حوزه تخصصی؛ شرح مأموریت بعداً تکمیل شود',managerPersonId:''};
+  state.managements.push(unit);units.push(unit);changed=true;
+ }
+ if(changed)persist();
+ return changed;
+}
+normalizeDept03Managements();
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function matches(p){const q=search.value.trim().toLocaleLowerCase();return(!filter.value||p.departmentId===filter.value)&&(!q||[p.name,p.code,p.jobTitle,p.position,p.responsibility].join(' ').toLocaleLowerCase().includes(q))}
 function avatar(p){return p.photo?'<img src="'+p.photo+'" alt="تصویر '+esc(p.name)+'">':esc((p.name||'ن').trim().slice(0,1)||'ن')}
