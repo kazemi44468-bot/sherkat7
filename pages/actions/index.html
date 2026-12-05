@@ -7,7 +7,7 @@
 <meta name="description" content="سامانه آزمایشی کارتابل اقدامات معاونت هفت">
 <title>ورود | سامانه کارتابل اقدامات معاونت هفت</title>
 <link rel="icon" href="../../favicon.ico">
-<link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=pdf-preserve-a4-20261201-1">
+<link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=actions-contrast-20261205-1">
 <style>
 :root{--ink:#243b3c;--muted:#758587;--line:#e4e9e5;--paper:#fff;--canvas:#f3f5f1;--teal:#315e5a;--teal2:#47766e;--gold:#b3935d;--gold-soft:#f5f0e5;--red:#a65d50;--shadow:0 18px 55px rgba(32,55,49,.09)}
 *{box-sizing:border-box}
@@ -1864,6 +1864,41 @@ a{color:inherit;text-decoration:none}
 .login-screen .login-home-link img{position:relative;z-index:1;display:block;width:92px;height:53px;object-fit:cover;border:1px solid rgba(255,255,255,.8);border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 @media(max-width:600px){.login-screen .login-home-link{width:98px;height:70px;padding:6px}.login-screen .login-home-link img{width:84px;height:48px}}
 
+
+/* مرزبندی و تمایز رنگی محیط اجرایی کارتابل اقدامات */
+.app-shell{--act-blue:#eaf2f8;--act-green:#eaf3eb;--act-gold:#f7f1e4;--act-violet:#f1eef7;--act-blue-line:#b9ccdc;--act-green-line:#b9cfbd;--act-gold-line:#dfcea7;--act-violet-line:#cec5df}
+.app-shell .metric,.app-shell .workspace-stat,.app-shell .workflow-panel,.app-shell .workflow-step,.app-shell .action-record,.app-shell .operation-monitor-card,.app-shell .builder-panel,.app-shell .archive-accordion,.app-shell .dept03-panel,.app-shell .dept03-record,.app-shell .form-workspace-card,.app-shell .profile-panel{border-width:1.5px;box-shadow:0 3px 10px rgba(37,66,88,.055)}
+.app-shell .overview-grid>.metric:nth-child(4n+1),.app-shell .workspace-stats>.workspace-stat:nth-child(4n+1),.app-shell .leadership-overview-grid>*:nth-child(4n+1),.app-shell .stage-distribution>*:nth-child(4n+1){background:var(--act-blue);border-color:var(--act-blue-line)}
+.app-shell .overview-grid>.metric:nth-child(4n+2),.app-shell .workspace-stats>.workspace-stat:nth-child(4n+2),.app-shell .leadership-overview-grid>*:nth-child(4n+2),.app-shell .stage-distribution>*:nth-child(4n+2){background:var(--act-green);border-color:var(--act-green-line)}
+.app-shell .overview-grid>.metric:nth-child(4n+3),.app-shell .workspace-stats>.workspace-stat:nth-child(4n+3),.app-shell .leadership-overview-grid>*:nth-child(4n+3),.app-shell .stage-distribution>*:nth-child(4n+3){background:var(--act-gold);border-color:var(--act-gold-line)}
+.app-shell .overview-grid>.metric:nth-child(4n),.app-shell .workspace-stats>.workspace-stat:nth-child(4n),.app-shell .leadership-overview-grid>*:nth-child(4n),.app-shell .stage-distribution>*:nth-child(4n){background:var(--act-violet);border-color:var(--act-violet-line)}
+.app-shell .network-panel{border:1.5px solid #b9ccda;background:linear-gradient(145deg,#f1f6fa,#fff 68%)}
+.app-shell .workflow-panel{border-color:#b9cfbd;background:#f5faf5}
+.app-shell .workflow-step{border-color:#c5d5c7;background:#edf5ee}
+.app-shell .action-form-panel,.app-shell .action-review-panel,.app-shell .action-list-panel{border:1.5px solid #b9ccdc;box-shadow:0 5px 16px rgba(35,73,104,.07)}
+.app-shell .action-panel-head{background:linear-gradient(110deg,#eaf2f8,#f8fbfd);border-bottom:1px solid #c8d8e4}
+.app-shell .action-form-section{padding:8px 11px;border:1px solid #c4d6e4;border-right:4px solid #648aa6;border-radius:8px;background:#edf4f9;color:#365c78}
+.app-shell .action-form-subsection{border:1px solid #e0d1ad;border-right:4px solid #b3935d;border-radius:8px;background:#f8f2e5;color:#6b542d}
+.app-shell .action-record-list>.action-record:nth-child(4n+1),.app-shell .archive-record-list>.archive-summary-card:nth-child(4n+1){background:#f0f5fa;border-color:#c1d1df}
+.app-shell .action-record-list>.action-record:nth-child(4n+2),.app-shell .archive-record-list>.archive-summary-card:nth-child(4n+2){background:#f0f6f0;border-color:#c1d4c2}
+.app-shell .action-record-list>.action-record:nth-child(4n+3),.app-shell .archive-record-list>.archive-summary-card:nth-child(4n+3){background:#faf5e9;border-color:#e1d3b3}
+.app-shell .action-record-list>.action-record:nth-child(4n),.app-shell .archive-record-list>.archive-summary-card:nth-child(4n){background:#f4f1f8;border-color:#d0c8e0}
+.app-shell .leadership-section,.app-shell .operation-monitor-card,.app-shell .builder-panel,.app-shell .archive-accordion,.app-shell .dept03-panel{border-color:#c1d1df;background:#f8fbfd}
+.app-shell .leadership-section:nth-of-type(even),.app-shell .builder-panel:nth-of-type(even){border-color:#c1d4c2;background:#f6faf6}
+.app-shell .operation-monitor-card:nth-child(4n+1),.app-shell .dept03-record-list>.dept03-record:nth-child(4n+1){background:#edf4f9;border-color:#bfd0df}
+.app-shell .operation-monitor-card:nth-child(4n+2),.app-shell .dept03-record-list>.dept03-record:nth-child(4n+2){background:#edf5ed;border-color:#bfd2c0}
+.app-shell .operation-monitor-card:nth-child(4n+3),.app-shell .dept03-record-list>.dept03-record:nth-child(4n+3){background:#f8f2e6;border-color:#dfcfaa}
+.app-shell .operation-monitor-card:nth-child(4n),.app-shell .dept03-record-list>.dept03-record:nth-child(4n){background:#f1eff7;border-color:#d0c8e1}
+.app-shell .archive-accordion{background:#f7fafc;border-color:#c1d1df}
+.app-shell .form-workspace-card:nth-child(4n+1){background:#edf4f9;border-color:#bfd0df}
+.app-shell .form-workspace-card:nth-child(4n+2){background:#edf5ed;border-color:#bfd2c0}
+.app-shell .form-workspace-card:nth-child(4n+3){background:#f8f2e6;border-color:#dfcfaa}
+.app-shell .form-workspace-card:nth-child(4n){background:#f1eff7;border-color:#d0c8e1}
+.app-shell .notification-item:nth-child(odd){background:#f4f8fb}
+.app-shell .notification-item:nth-child(even){background:#f7faf6}
+.app-shell .notification-item{border-bottom:1px solid #dce5eb}
+.app-shell .action-record b,.app-shell .operation-monitor-card b,.app-shell .archive-summary-card b{color:#294f6b}
+@media print{.app-shell .metric,.app-shell .workspace-stat,.app-shell .workflow-panel,.app-shell .workflow-step,.app-shell .action-record,.app-shell .operation-monitor-card,.app-shell .builder-panel,.app-shell .archive-accordion,.app-shell .dept03-panel,.app-shell .dept03-record,.app-shell .form-workspace-card{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
