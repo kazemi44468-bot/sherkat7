@@ -1,14 +1,14 @@
 
 .access-management-page{--am-ink:#34483e;--am-muted:#748075;--am-line:#e3e8df;--am-gold:#b49a68}
-.access-management-page .wrap{max-width:1320px}
-.access-management-page .portal-hero h1{font-family:Vazirmatn,Tahoma,sans-serif;font-size:25px;font-weight:700;line-height:1.7;letter-spacing:0}
+.access-management-page .wrap{max-width:1160px;padding-top:22px}
+.access-management-page .portal-hero h1{font-size:clamp(20px,2.5vw,29px);line-height:1.7;letter-spacing:0}
 .access-management-page .portal-hero p{max-width:920px}
 .am-page-nav{margin-bottom:14px}
 .am-notice{padding:12px 15px;margin:12px 0 18px;border:1px solid #e8e2d3;border-right:3px solid var(--am-gold);border-radius:9px;background:#faf8f2;color:#6b695d;font-size:10.5px;line-height:2}
 .am-notice b{color:#786541}
 .am-section{padding:19px 20px;margin:13px 0;background:rgba(255,253,249,.96);border:1px solid var(--am-line);border-radius:14px;box-shadow:0 8px 24px rgba(51,48,39,.045);scroll-margin-top:18px}
 .am-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
-.am-section-head h2{margin:2px 0 4px;color:#344f43;font-family:Vazirmatn,Tahoma,sans-serif;font-size:18px;font-weight:700;line-height:1.8}
+.am-section-head h2{margin:2px 0 4px;color:#344f43;font-size:18px;font-weight:700;line-height:1.8}
 .am-section-head p{margin:0;color:var(--am-muted);font-size:10.5px;line-height:1.9}
 .am-kicker{color:#a08450;font-size:9px;letter-spacing:.1px}
 .am-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:35px;padding:7px 12px;border:1px solid #d9e0d6;border-radius:8px;background:#fff;color:#4d6254;font:inherit;font-size:10px;text-decoration:none;cursor:pointer;white-space:nowrap}
@@ -73,8 +73,7 @@
 @media(max-width:620px){.am-section{padding:13px 11px}.am-section-head{align-items:flex-start;flex-direction:column}.am-card-grid,.am-settings-grid,.am-form-grid{grid-template-columns:1fr}.am-form-grid .full{grid-column:auto}.am-permission-list{grid-template-columns:1fr 1fr}.access-management-page .portal-hero h1{font-size:25px}}
 @media print{.am-btn,.am-toolbar,.am-modal,.am-page-nav{display:none!important}.am-section{break-inside:avoid;box-shadow:none}}
 
-/* Access center operational pages: readable local font and light controls */
-.access-management-page,.access-management-page :where(*){font-family:Vazirmatn,Tahoma,sans-serif}
+/* کنترل‌های روشن اختصاصی؛ تایپوگرافی از پوسته مشترک پورتال به ارث می‌رسد */
 .access-management-page .am-btn.primary{background:#eaf6f7;color:#477b80;border-color:#d4e9eb;box-shadow:none}
 .access-management-page .am-btn.primary:hover{background:#e0f1f2;color:#3f7379;border-color:#c7e2e4}
 .access-management-page .am-btn:not(.danger),.access-management-page .am-mini:not(.danger){box-shadow:none}
@@ -87,7 +86,3 @@
 .access-management-page .am-quick-links a{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid #d5eaec;border-radius:8px;background:#edf7f7;color:#477b80;text-decoration:none;font-size:10px}
 .access-management-page .am-quick-links a:hover{background:#e2f1f2;border-color:#c5e3e6}
 .access-management-page .am-sync-status{margin:4px 0 10px;color:#64888b;font-size:10px;line-height:1.9}
-.access-management-page,.access-management-page :where(*){font-family:Vazirmatn,Tahoma,sans-serif!important}
-.access-management-page h1,.access-management-page h2,.access-management-page h3{font-family:Vazirmatn,Tahoma,sans-serif!important;font-weight:700!important}
-
-body.sp-main.access-management-page h1,body.sp-main.access-management-page h2,body.sp-main.access-management-page h3{font-family:Vazirmatn,Tahoma,sans-serif!important;font-weight:700!important}
