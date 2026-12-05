@@ -52,7 +52,7 @@ const nav=[
 ]}
 ]}
 ];
-if(page==='deputy-command'){const deputy=nav.find(x=>x.id==='deputy');const managements=deputy&&deputy.children.find(x=>x.id==='managements');if(managements)managements.children.push({id:'actions-process',label:'کارتابل معاونت',href:'../actions/index.html?utm_source=chatgpt.com',icon:'۰۹'});}
+if(page==='deputy-command'){const deputy=nav.find(x=>x.id==='deputy');const managements=deputy&&deputy.children.find(x=>x.id==='managements');if(managements)managements.children.push({id:'actions-process',label:'کارتابل معاونت',href:'../actions/index.html',icon:'۰۹'});}
 const has=x=>x.id===page||(x.children||[]).some(has);
 const render=(items,level=0)=>items.map(x=>{
  const active=x.id===page,child=!!(x.children&&x.children.length),open=child&&(has(x)||x.id==='deputy'||x.id==='managements');
