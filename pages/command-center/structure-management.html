@@ -467,7 +467,7 @@ if(b.dataset.toggleRoot!==undefined){rootOpen=!rootOpen;render();return}
 if(b.dataset.chartLayout){chartLayout=b.dataset.chartLayout;document.querySelectorAll('[data-chart-layout]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.chartLayout===chartLayout)));render();return}
 if(b.dataset.toggleSpecial){const id=b.dataset.toggleSpecial;specialOpen.has(id)?specialOpen.delete(id):specialOpen.add(id);render();return}
 if(b.dataset.toggleDeptGroup!==undefined){deptGroupOpen=!deptGroupOpen;render();return}
-if(b.dataset.toggleDept){const id=b.dataset.toggleDept;if(deptOpen.has(id)){deptOpen.delete(id)}else{deptOpen.clear();deptOpen.add(id)}render()}
+if(b.dataset.toggleDept){const id=b.dataset.toggleDept;if(deptOpen.has(id)){deptOpen.clear()}else{deptOpen.clear();deptOpen.add(id)}render()}
 if(b.dataset.toggleManagement){const id=b.dataset.toggleManagement;managementOpen.has(id)?managementOpen.delete(id):managementOpen.add(id);render()}
 if(b.dataset.addManagement)openManagement(null,b.dataset.addManagement);
 if(b.dataset.editManagement)openManagement(state.managements.find(m=>m.id===b.dataset.editManagement));
