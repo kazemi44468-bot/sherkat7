@@ -423,6 +423,7 @@ function normalizeDept03Managements(){
  let changed=false;
  while(units.length>3){
   const removed=units.pop();
+  state.managements=state.managements.filter(m=>m.id!==removed.id);
   const members=state.people.filter(p=>p.managementId===removed.id);
   const loads=new Map(units.map(m=>[m.id,state.people.filter(p=>p.managementId===m.id).length]));
   members.forEach(person=>{
