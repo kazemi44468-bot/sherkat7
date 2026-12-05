@@ -1789,6 +1789,72 @@ a{color:inherit;text-decoration:none}
 .demo-group-divider{margin:2px 0}
 .login-foot{margin-top:9px;font-size:8px}
 @media(max-width:760px){.login-side{padding:12px 12px 18px}.login-card{padding:20px 19px 14px}.demo-access-body{max-height:190px}}
+
+/* Refined sidebar hierarchy: compact cards, clear submenu levels, collapsed on first load */
+.app-shell .sp-sidebar .sp-nav{gap:7px!important}
+.app-shell .sp-sidebar .side-group{
+ padding:5px!important;border:1px solid #e6ece8!important;border-radius:12px!important;
+ background:linear-gradient(145deg,#fff 0%,#f9fbf9 100%)!important;
+ box-shadow:0 2px 7px rgba(48,77,68,.025)!important;
+}
+.app-shell .sp-sidebar .side-group.has-active{border-color:#d8e6e1!important;background:#f8fbf9!important}
+.app-shell .sp-sidebar .side-group-toggle{
+ min-height:43px!important;padding:7px 9px!important;border:1px solid transparent!important;
+ border-radius:9px!important;color:#506c66!important;font-weight:700!important;
+}
+.app-shell .sp-sidebar .side-group-toggle .sp-icon{
+ width:27px!important;height:27px!important;border:1px solid #e3ebe6!important;
+ border-radius:8px!important;background:#f5f8f5!important;color:#66877b!important;
+}
+.app-shell .sp-sidebar .side-group-toggle:hover{background:#f1f6f2!important;border-color:#e5eee8!important}
+.app-shell .sp-sidebar .side-group-toggle.active{
+ border-color:#dce9e2!important;background:#edf5ef!important;color:#315f52!important;
+}
+.app-shell .sp-sidebar .side-chevron{
+ width:7px!important;height:7px!important;flex:none!important;margin-inline-start:auto!important;
+ border-left:1.5px solid #91a69b!important;border-bottom:1.5px solid #91a69b!important;
+ transform:rotate(-45deg)!important;transition:transform .18s ease!important;
+}
+.app-shell .sp-sidebar [aria-expanded="true"]>.side-chevron{transform:rotate(135deg)!important}
+.app-shell .sp-sidebar .side-subnav{
+ gap:3px!important;margin:5px 7px 4px 2px!important;padding:6px 10px 5px 0!important;
+ border-right:2px solid #dce8df!important;border-radius:0 0 7px 0!important;
+ background:linear-gradient(90deg,transparent 0%,rgba(239,246,240,.42) 100%)!important;
+}
+.app-shell .sp-sidebar .side-sublink{
+ min-height:36px!important;padding:6px 9px!important;border:1px solid transparent!important;
+ border-radius:8px!important;color:#71857b!important;transition:background .16s,border-color .16s,color .16s!important;
+}
+.app-shell .sp-sidebar .side-sublink:hover{border-color:#e7eee8!important;background:#f2f7f2!important;color:#456c5c!important}
+.app-shell .sp-sidebar .side-submarker{
+ width:23px!important;height:23px!important;display:grid!important;place-items:center!important;
+ flex:none!important;border:1px solid #e5ece5!important;border-radius:7px!important;
+ background:#fff!important;color:#8b9d8f!important;font-size:9px!important;
+}
+.app-shell .sp-sidebar .side-sublink.active{
+ border-color:#dce9df!important;background:#eaf3ec!important;color:#315f4c!important;font-weight:700!important;
+}
+.app-shell .sp-sidebar .side-sublink.active .side-submarker{
+ border-color:#cfe0d3!important;background:#f8fbf8!important;color:#4e8060!important;
+}
+.app-shell .sp-sidebar .side-nested-group{
+ margin:3px 4px 4px 0!important;padding:3px 7px 4px 3px!important;
+ border-right:1px solid #d7e5dc!important;border-radius:0 8px 8px 0!important;
+ background:rgba(245,249,245,.72)!important;
+}
+.app-shell .sp-sidebar .side-nested-toggle{
+ min-height:34px!important;padding:5px 7px!important;border-radius:7px!important;
+ color:#627b6d!important;font-weight:650!important;
+}
+.app-shell .sp-sidebar .side-nested-toggle:hover{background:#edf4ee!important}
+.app-shell .sp-sidebar .side-nested-toggle[aria-expanded="true"]{background:#edf4ee!important;color:#426b53!important}
+.app-shell .sp-sidebar .side-nested-subnav{
+ gap:3px!important;margin:3px 7px 2px 0!important;padding:4px 8px 3px 0!important;
+ border-right:1px dashed #cbdccf!important;
+}
+.app-shell .sp-sidebar .side-nested-link{min-height:33px!important;padding:5px 8px!important;font-size:9px!important}
+.app-shell .sp-sidebar .side-nested-link .side-submarker{width:19px!important;height:19px!important;border-radius:6px!important}
+
 </style>
 </head>
 <body>
@@ -1997,7 +2063,7 @@ function navItems(){
  ];
  return [{id:'workspaces',label:activeUser.scope==='dept03'?'کارتابل اداره سوم':'کارتابل اختصاصی',icon:activeUser.scope==='dept03'?'۰۳':'ک',type:'group',items:cartables},...common];
 }
-let expandedMenu='workspaces',expandedSubmenu='dept03_managements';
+let expandedMenu='',expandedSubmenu='';
 function renderNav(){
  sideNav.replaceChildren();
  const groups=navItems();
