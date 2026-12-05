@@ -5,6 +5,10 @@ const nav=[
 {id:'gateway',label:'ورود به معاونت',href:'../../index.html',icon:'۰۰'},
 {id:'intro-group',label:'معرفی و شناخت مرکز',href:'#intro-group',icon:'۰۱',children:[
 {id:'intro',label:'طرح معرفی و شناخت مرکز',href:'index.html',icon:'۰۱'},
+{id:'organization-structure',label:'چارت و ساختار سازمانی',href:'#organization-structure',icon:'۰۲',children:[
+{id:'organization-structure-intro',label:'معرفی چارت و ساختار سازمانی',href:'org-structure.html',icon:'۰۱'},
+{id:'structure-management',label:'مدیریت ساختار',href:'structure-management.html',icon:'۰۲'}
+]},
 {id:'structure',label:'ساختار و تعاملات معاونت',href:'design-repository.html',icon:'۰۳'}
 ]},
 {id:'issues',label:'نظام مسائل معاونت',href:'#issues',icon:'۰۲',children:[
