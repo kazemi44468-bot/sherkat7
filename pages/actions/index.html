@@ -1855,7 +1855,7 @@ function navItems(){
   {id:'announcements',label:'اعلان اقدامات',icon:'ا',type:'link'},
   {id:'profile',label:'حساب کاربری',icon:'ش',type:'link'}
  ];
- return [{id:'workspaces',label:'کارتابل اختصاصی',icon:'ک',type:'group',items:cartables},...common];
+ return [{id:'workspaces',label:activeUser.scope==='dept03'?'کارتابل اداره سوم':'کارتابل اختصاصی',icon:activeUser.scope==='dept03'?'۰۳':'ک',type:'group',items:cartables},...common];
 }
 let expandedMenu='workspaces',expandedSubmenu='dept03_managements';
 function renderNav(){
@@ -1905,6 +1905,8 @@ function departmentUrl(id){
 }
 function openDepartment(id){
  if(!departments[id])return;
+ if(activeUser.scope==='dept03'&&activeUser.role==='dept03_manager'&&id==='dept03'){go('dept03_m'+activeUser.managementIndex);return}
+ if(activeUser.scope==='dept03'&&activeUser.role==='dept03_executor'&&id==='dept03'){go('dept03_exec');return}
  if(!admin()&&activeUser.scope!==id){go(activeUser.scope);return}
  activeView=id;renderNav();renderView();
 }
