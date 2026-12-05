@@ -1923,9 +1923,12 @@ let dept03Tab='requests';
 const DEPT03_MANAGEMENTS=[{id:'m1',label:'مدیریت اول'},{id:'m2',label:'مدیریت دوم'},{id:'m3',label:'مدیریت سوم'}];
 function dept03Now(){return new Date().toISOString()}
 function dept03EnsureFlow(a){
- if(!a.dept03Flow||a.dept03Flow.stage==='awaiting_deputy'){
-  a.dept03Flow={version:1,stage:'director',owner:'dept03',ownerName:'مدیرکل اداره سوم',managementId:'',managementName:'',director:{},manager:{},executor:{},events:[]};
-  a.dept03Flow.receipts={dept03:{receivedAt:dept03Now(),viewedAt:dept03Now()}};a.dept03Flow.events.push({stage:'دریافت و مشاهده در اداره سوم',actor:'dept03',actorName:'مدیرکل اداره سوم',at:dept03Now(),detail:'دریافت ارجاع از معاونت'});
+ if(!a.dept03Flow){
+  a.dept03Flow={version:1,round:1,stage:'director',owner:'dept03',ownerName:'مدیرکل اداره سوم',managementId:'',managementName:'',director:{},manager:{},executor:{},events:[],receipts:{}};
+  const at=dept03Now();a.dept03Flow.receipts.dept03={receivedAt:at,viewedAt:at};a.dept03Flow.events.push({stage:'دریافت و مشاهده در اداره سوم',actor:'dept03',actorName:'مدیرکل اداره سوم',at,detail:'دریافت ارجاع از معاونت'});
+ }else if(a.dept03Flow.stage==='awaiting_deputy'){
+  const f=a.dept03Flow;f.round=(Number(f.round)||1)+1;f.stage='director';f.owner='dept03';f.ownerName='مدیرکل اداره سوم';f.managementId='';f.managementName='';f.director={};f.manager={};f.executor={};f.receipts=f.receipts||{};
+  const at=dept03Now();f.receipts.dept03={receivedAt:at,viewedAt:at};f.events=Array.isArray(f.events)?f.events:[];f.events.push({stage:'دریافت مجدد در اداره سوم',actor:'dept03',actorName:'مدیرکل اداره سوم',at,detail:'ارجاع مجدد معاون به اداره سوم · دوره '+fa(f.round)});
  }
  a.dept03Flow.events=Array.isArray(a.dept03Flow.events)?a.dept03Flow.events:[];
  return a.dept03Flow;
