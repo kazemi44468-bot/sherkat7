@@ -445,3 +445,29 @@ body.sp-main h1,body.sp-main h2{
  font-weight:400!important;
  letter-spacing:0;
 }
+
+/* سامانه رنگی مشترک برای تفکیک واضح کارت‌ها و بخش‌های پورتال راهبری */
+:root{--sp-panel-line:#cbd8ce;--sp-panel-ink:#334f43;--sp-panel-green:#e8f1e7;--sp-panel-blue:#e8f0f5;--sp-panel-gold:#f5efdf;--sp-panel-lilac:#efedf6}
+body.sp-main .portal-section,body.sp-main .section{border:1px solid #cbd7cd;background:#fff;box-shadow:0 5px 16px rgba(39,66,48,.07)}
+body.sp-main .portal-section h2,body.sp-main .section h2{padding-bottom:8px;border-bottom:1px solid #e1e8e1;color:#294f40}
+body.sp-main .portal-card,body.sp-main .unit,body.sp-main .management-item{border:1px solid #c5d3c7;background:#f7faf6;box-shadow:0 2px 7px rgba(45,70,50,.045)}
+body.sp-main .portal-grid>:nth-child(4n+1),body.sp-main .grid>:nth-child(4n+1),body.sp-main .management-list>:nth-child(4n+1){background:#edf5ed;border-color:#b9cfbc}
+body.sp-main .portal-grid>:nth-child(4n+2),body.sp-main .grid>:nth-child(4n+2),body.sp-main .management-list>:nth-child(4n+2){background:#edf3f8;border-color:#bfd0df}
+body.sp-main .portal-grid>:nth-child(4n+3),body.sp-main .grid>:nth-child(4n+3),body.sp-main .management-list>:nth-child(4n+3){background:#f8f2e6;border-color:#dfcfaa}
+body.sp-main .portal-grid>:nth-child(4n),body.sp-main .grid>:nth-child(4n),body.sp-main .management-list>:nth-child(4n){background:#f1eff7;border-color:#d0c8e1}
+body.sp-main .portal-card b,body.sp-main .unit strong{color:#315d48}
+body.sp-main .portal-card p,body.sp-main .unit p{color:#53695b}
+body.sp-main .portal-callout,body.sp-main .callout{border:1px solid #dfc995;border-right:5px solid #b58b45;background:#fbf4e5;color:#6b542d;box-shadow:0 2px 7px rgba(111,83,34,.06)}
+body.sp-main .governance-grid>article,body.sp-main .performance-principles article,body.sp-main .performance-grid article,body.sp-main .performance-stages article,body.sp-main .performance-roadmap article,body.sp-main .dash-kpis article,body.sp-main .dash-data-grid article{border:1px solid #cbd8ce;box-shadow:0 2px 8px rgba(42,66,49,.05)}
+body.sp-main .governance-grid>article:nth-child(4n+1),body.sp-main .performance-grid article:nth-child(4n+1),body.sp-main .performance-principles article:nth-child(4n+1),body.sp-main .performance-stages article:nth-child(4n+1),body.sp-main .performance-roadmap article:nth-child(4n+1),body.sp-main .dash-kpis article:nth-child(4n+1),body.sp-main .dash-data-grid article:nth-child(4n+1){background:#edf5ed;border-color:#b9cfbc}
+body.sp-main .governance-grid>article:nth-child(4n+2),body.sp-main .performance-grid article:nth-child(4n+2),body.sp-main .performance-principles article:nth-child(4n+2),body.sp-main .performance-stages article:nth-child(4n+2),body.sp-main .performance-roadmap article:nth-child(4n+2),body.sp-main .dash-kpis article:nth-child(4n+2),body.sp-main .dash-data-grid article:nth-child(4n+2){background:#edf3f8;border-color:#bfd0df}
+body.sp-main .governance-grid>article:nth-child(4n+3),body.sp-main .performance-grid article:nth-child(4n+3),body.sp-main .performance-principles article:nth-child(4n+3),body.sp-main .performance-stages article:nth-child(4n+3),body.sp-main .performance-roadmap article:nth-child(4n+3),body.sp-main .dash-kpis article:nth-child(4n+3),body.sp-main .dash-data-grid article:nth-child(4n+3){background:#f8f2e6;border-color:#dfcfaa}
+body.sp-main .governance-grid>article:nth-child(4n),body.sp-main .performance-grid article:nth-child(4n),body.sp-main .performance-principles article:nth-child(4n),body.sp-main .performance-stages article:nth-child(4n),body.sp-main .performance-roadmap article:nth-child(4n),body.sp-main .dash-kpis article:nth-child(4n),body.sp-main .dash-data-grid article:nth-child(4n){background:#f1eff7;border-color:#d0c8e1}
+body.sp-main .registry-card,body.sp-main .process-card,body.sp-main .workbook-card,body.sp-main .interaction-card{border:1px solid #cbd7cd;background:#fff;box-shadow:0 3px 10px rgba(40,64,47,.05)}
+body.sp-main .registry-card:nth-child(4n+1),body.sp-main .process-card:nth-child(4n+1),body.sp-main .workbook-card:nth-child(4n+1),body.sp-main .interaction-card:nth-child(4n+1){background:#f0f6ef;border-color:#bfd1c0}
+body.sp-main .registry-card:nth-child(4n+2),body.sp-main .process-card:nth-child(4n+2),body.sp-main .workbook-card:nth-child(4n+2),body.sp-main .interaction-card:nth-child(4n+2){background:#f0f4f8;border-color:#c3d1df}
+body.sp-main .registry-card:nth-child(4n+3),body.sp-main .process-card:nth-child(4n+3),body.sp-main .workbook-card:nth-child(4n+3),body.sp-main .interaction-card:nth-child(4n+3){background:#faf5e9;border-color:#e0d2b1}
+body.sp-main .registry-card:nth-child(4n),body.sp-main .process-card:nth-child(4n),body.sp-main .workbook-card:nth-child(4n),body.sp-main .interaction-card:nth-child(4n){background:#f3f1f8;border-color:#d2cbe1}
+body.sp-main .portal-section table th,body.sp-main .performance-table th{background:#e8f0e9!important;color:#315342!important;border-color:#c7d5c9!important}
+body.sp-main .portal-section table td,body.sp-main .performance-table td{border-color:#dce5dc!important}
+@media print{body.sp-main .portal-card,body.sp-main .unit,body.sp-main .management-item,body.sp-main .governance-grid>article,body.sp-main .performance-grid article,body.sp-main .performance-principles article,body.sp-main .performance-stages article,body.sp-main .performance-roadmap article,body.sp-main .dash-kpis article,body.sp-main .dash-data-grid article{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
