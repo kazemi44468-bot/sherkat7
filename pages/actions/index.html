@@ -1855,12 +1855,19 @@ a{color:inherit;text-decoration:none}
 .app-shell .sp-sidebar .side-nested-link{min-height:33px!important;padding:5px 8px!important;font-size:9px!important}
 .app-shell .sp-sidebar .side-nested-link .side-submarker{width:19px!important;height:19px!important;border-radius:6px!important}
 
+
+/* Login flag is the home link to the main معاونت portal */
+.login-screen .login-home-link{display:grid;place-items:center;flex:none;cursor:pointer;transition:transform .18s ease,background .18s ease,border-color .18s ease}
+.login-screen .login-home-link:hover{transform:translateY(-2px);background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.9)}
+.login-screen .login-home-link:focus-visible{outline:2px solid #f1dfb8;outline-offset:4px}
+.login-screen .login-home-link img{display:block;width:100%;height:100%;object-fit:contain}
+
 </style>
 </head>
 <body>
 <section class="login-screen" id="loginScreen">
  <aside class="login-art">
-  <div class="art-brand"><div class="brand-seal flag-seal"><img src="../../assets/images/iran-flag.svg" alt="پرچم ایران"></div><div><b>معاونت هفت</b><small>محیط یکپارچه راهبری و پیگیری اقدامات</small></div></div>
+  <div class="art-brand"><a class="brand-seal flag-seal login-home-link" href="../../index.html" aria-label="بازگشت به صفحه اصلی معاونت" title="بازگشت به صفحه اصلی معاونت"><img src="../../assets/images/iran-flag.svg" alt="بازگشت به صفحه اصلی معاونت"></a><div><b>معاونت هفت</b><small>محیط یکپارچه راهبری و پیگیری اقدامات</small></div></div>
   <div class="art-copy"><span class="art-kicker">سامانه اختصاصی معاونت</span><h1>کارتابل اقدامات</h1><p>محیطی یکپارچه برای ثبت و راهبری مأموریت‌ها، ارجاع به اداره‌های مجری، پیگیری اجرا و بازگشت گزارش‌ها به معاونت.</p></div>
   
  </aside>
