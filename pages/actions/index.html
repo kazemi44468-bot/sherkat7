@@ -56,6 +56,24 @@ a{color:inherit;text-decoration:none}
 .demo-account{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 9px;border:1px solid #e8ece6;border-radius:7px;background:#fbfcfa;text-align:right;color:#5d716b;font-size:9px}
 .demo-account:hover{border-color:#a9c1b4;background:#f3f7f2}
 .demo-account b{font-size:9px;color:#3c5f58}
+.demo-login-core{padding:10px 11px;border:1px solid #e8eee7;border-radius:9px;background:#fbfcfa}
+.demo-group-label{margin-bottom:8px;color:#829189;font-size:9px;font-weight:700}
+.demo-groups{display:grid;gap:6px;margin-top:8px}
+.demo-group{overflow:hidden;border:1px solid #e5ebe4;border-radius:9px;background:#fff}
+.demo-group>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;cursor:pointer;list-style:none;color:#4b655c;font-size:10px;font-weight:700}
+.demo-group>summary::-webkit-details-marker,.demo-subgroup>summary::-webkit-details-marker{display:none}
+.demo-group>summary:after{content:"＋";color:#a88e5d;font-size:13px;font-weight:400}
+.demo-group[open]>summary:after{content:"−"}
+.demo-group>summary small{margin-right:auto;color:#9aa69e;font-size:8px;font-weight:400}
+.demo-group-content{display:grid;gap:6px;padding:0 9px 9px;border-top:1px solid #edf1ec}
+.demo-group-content>.demo-account{margin-top:8px}
+.demo-subgroup{margin-top:6px;border:1px solid #edf0eb;border-radius:7px;background:#fafcf9}
+.demo-subgroup>summary{padding:8px 9px;cursor:pointer;list-style:none;color:#71847a;font-size:9px}
+.demo-subgroup>summary:before{content:"＋";display:inline-block;width:17px;color:#a88e5d}
+.demo-subgroup[open]>summary:before{content:"−"}
+.demo-subgroup-content{padding:0 7px 7px}
+.demo-subgroup-content .demo-account{width:100%}
+.demo-group-divider{height:1px;margin:4px 0;background:#edf1ec}
 .login-foot{margin-top:17px;text-align:center;color:#a0aaa4;font-size:9px}
 .app-shell{min-height:100vh;background:#f3f5f2}
 .topbar{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 27px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
@@ -1759,20 +1777,40 @@ a{color:inherit;text-decoration:none}
     <button class="login-submit" type="submit">ورود به کارتابل</button><div class="login-error" id="loginError" role="alert"></div>
    </form>
    <details class="demo-access" open><summary>حساب‌های آزمایشی برای بررسی سامانه</summary><p>این حساب‌ها صرفاً برای نسخه نمایشی هستند. رمز عبور مشترک همه حساب‌ها: <b>demo1405</b></p>
-    <div class="demo-grid">
-     <button class="demo-account" type="button" data-user="deputy"><span>معاون</span><b>deputy</b></button>
-     <button class="demo-account" type="button" data-user="technical"><span>راهبری</span><b>technical</b></button>
-     <button class="demo-account" type="button" data-user="secretariat"><span>دبیرخانه / دفتر معاونت</span><b>secretariat</b></button>
-     <button class="demo-account" type="button" data-user="dept03"><span>مدیرکل اداره سوم</span><b>dept03</b></button>
-      <button class="demo-account" type="button" data-user="dept03_m1"><span>مدیر مدیریت اول</span><b>dept03_m1</b></button>
-      <button class="demo-account" type="button" data-user="dept03_m2"><span>مدیر مدیریت دوم</span><b>dept03_m2</b></button>
-      <button class="demo-account" type="button" data-user="dept03_m3"><span>مدیر مدیریت سوم</span><b>dept03_m3</b></button>
-      <button class="demo-account" type="button" data-user="dept03_exec"><span>مدیر مسئول اجرایی</span><b>dept03_exec</b></button>
-     <button class="demo-account" type="button" data-user="dept04"><span>اداره چهارم</span><b>dept04</b></button>
-     <button class="demo-account" type="button" data-user="dept05"><span>اداره پنجم</span><b>dept05</b></button>
-     <button class="demo-account" type="button" data-user="dept06"><span>اداره ششم</span><b>dept06</b></button>
-     <button class="demo-account" type="button" data-user="dept07"><span>اداره هفتم</span><b>dept07</b></button>
-     <button class="demo-account" type="button" data-user="dept08"><span>اداره هشتم</span><b>dept08</b></button>
+    <div class="demo-login-core">
+     <div class="demo-group-label">حساب‌های معاونت</div>
+     <div class="demo-grid">
+      <button class="demo-account" type="button" data-user="deputy"><span>معاون</span><b>deputy</b></button>
+      <button class="demo-account" type="button" data-user="technical"><span>راهبری</span><b>technical</b></button>
+      <button class="demo-account" type="button" data-user="secretariat"><span>دبیرخانه / دفتر معاونت</span><b>secretariat</b></button>
+     </div>
+    </div>
+    <div class="demo-groups">
+     <details class="demo-group">
+      <summary><span>اداره سوم</span><small>مدیرکل و مدیریت‌های زیرمجموعه</small></summary>
+      <div class="demo-group-content">
+       <button class="demo-account" type="button" data-user="dept03"><span>مدیرکل اداره سوم</span><b>dept03</b></button>
+       <details class="demo-subgroup">
+        <summary>مدیریت اول</summary>
+        <div class="demo-subgroup-content"><button class="demo-account" type="button" data-user="dept03_m1"><span>مدیر مدیریت اول</span><b>dept03_m1</b></button></div>
+       </details>
+       <details class="demo-subgroup">
+        <summary>مدیریت دوم</summary>
+        <div class="demo-subgroup-content"><button class="demo-account" type="button" data-user="dept03_m2"><span>مدیر مدیریت دوم</span><b>dept03_m2</b></button></div>
+       </details>
+       <details class="demo-subgroup">
+        <summary>مدیریت سوم</summary>
+        <div class="demo-subgroup-content"><button class="demo-account" type="button" data-user="dept03_m3"><span>مدیر مدیریت سوم</span><b>dept03_m3</b></button></div>
+       </details>
+       <div class="demo-group-divider"></div>
+       <button class="demo-account" type="button" data-user="dept03_exec"><span>مدیر مسئول اجرایی</span><b>dept03_exec</b></button>
+      </div>
+     </details>
+     <details class="demo-group"><summary><span>اداره چهارم</span><small>۱ حساب آزمایشی</small></summary><div class="demo-group-content"><button class="demo-account" type="button" data-user="dept04"><span>مدیر اداره چهارم</span><b>dept04</b></button></div></details>
+     <details class="demo-group"><summary><span>اداره پنجم</span><small>۱ حساب آزمایشی</small></summary><div class="demo-group-content"><button class="demo-account" type="button" data-user="dept05"><span>مدیر اداره پنجم</span><b>dept05</b></button></div></details>
+     <details class="demo-group"><summary><span>اداره ششم</span><small>۱ حساب آزمایشی</small></summary><div class="demo-group-content"><button class="demo-account" type="button" data-user="dept06"><span>مدیر اداره ششم</span><b>dept06</b></button></div></details>
+     <details class="demo-group"><summary><span>اداره هفتم</span><small>۱ حساب آزمایشی</small></summary><div class="demo-group-content"><button class="demo-account" type="button" data-user="dept07"><span>مدیر اداره هفتم</span><b>dept07</b></button></div></details>
+     <details class="demo-group"><summary><span>اداره هشتم</span><small>۱ حساب آزمایشی</small></summary><div class="demo-group-content"><button class="demo-account" type="button" data-user="dept08"><span>مدیر اداره هشتم</span><b>dept08</b></button></div></details>
     </div>
    </details>
    <div class="login-foot">نسخه آزمایشی شماره ۱</div>
