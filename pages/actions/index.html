@@ -1856,14 +1856,13 @@ a{color:inherit;text-decoration:none}
 .app-shell .sp-sidebar .side-nested-link .side-submarker{width:19px!important;height:19px!important;border-radius:6px!important}
 
 
-/* Login flag is the home link to the main معاونت portal */
-.login-screen .login-home-link{display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;transition:transform .18s ease}
-.login-screen .login-home-link:hover{transform:translateY(-2px)}
+/* Login flag: framed rectangular identity mark linking to the main معاونت portal */
+.login-screen .login-home-link{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:108px;height:76px;padding:7px;overflow:visible;cursor:pointer;border:1px solid rgba(224,199,145,.88);border-radius:13px 7px 13px 7px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.07));box-shadow:0 8px 19px rgba(8,28,28,.2),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .18s ease,box-shadow .18s ease}
+.login-screen .login-home-link:before{content:"";position:absolute;inset:3px;border:1px solid rgba(255,255,255,.2);border-radius:9px 4px 9px 4px;pointer-events:none}
+.login-screen .login-home-link:hover{transform:translateY(-3px);box-shadow:0 12px 23px rgba(8,28,28,.24),inset 0 1px 0 rgba(255,255,255,.25)}
 .login-screen .login-home-link:focus-visible{outline:2px solid #f1dfb8;outline-offset:5px}
-.login-screen .brand-seal.flag-seal.login-home-link{width:auto;height:auto;min-width:0;min-height:0;padding:0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none}
-.login-screen .brand-seal.flag-seal.login-home-link:before{display:none}
-.login-screen .login-home-link img{display:block;width:82px;height:auto;max-height:none;object-fit:contain;border:0;border-radius:0;box-shadow:none}
-@media(max-width:600px){.login-screen .login-home-link img{width:72px}}
+.login-screen .login-home-link img{position:relative;z-index:1;display:block;width:92px;height:53px;object-fit:cover;border:1px solid rgba(255,255,255,.8);border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+@media(max-width:600px){.login-screen .login-home-link{width:98px;height:70px;padding:6px}.login-screen .login-home-link img{width:84px;height:48px}}
 
 </style>
 </head>
