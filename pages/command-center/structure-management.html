@@ -9,7 +9,7 @@
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/shekasteh%20v2.001.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=orgchart-layout-20261205-1">
+<link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=orgchart-dynamic-20261205-2">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <style>
 #org-manager{min-width:0;color:#40574d}
@@ -283,6 +283,25 @@
 @media(max-width:1050px){#org-manager .dept-row{grid-template-columns:repeat(2,minmax(0,1fr))}#org-manager .dept-grid[data-open-count="1"] .dept-card.is-expanded .unit-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){#org-manager .dept-row{grid-template-columns:1fr}#org-manager .dept-grid[data-open-count="1"] .dept-card.is-expanded .unit-row{grid-template-columns:1fr}#org-manager .unit-row{grid-template-columns:1fr}}
 @media print{#org-manager .dept-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#org-manager .unit-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#org-manager .dept-grid[data-open-count="1"] .dept-card.is-expanded{grid-column:1/-1}#org-manager .dept-grid[data-open-count="1"] .dept-card.is-expanded .unit-row{grid-template-columns:repeat(3,minmax(0,1fr))}#org-manager .dept-connectors path{stroke:#456b50;stroke-width:2.5;filter:none}}
+
+/* چیدمان پویا: یک اداره باز در تمام عرض، سایر اداره‌ها فشرده */
+#org-manager .dept-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:14px;padding:18px 0 0;}
+#org-manager .dept-row{display:contents!important;}
+#org-manager .dept-card{grid-column:auto;min-width:0;}
+#org-manager .dept-card.is-expanded{grid-column:1/-1;width:100%;}
+#org-manager .dept-card.is-expanded .unit-area{padding:16px;background:#f4f8f3;}
+#org-manager .dept-card.is-expanded .unit-rows{display:block;}
+#org-manager .dept-card.is-expanded .unit-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+#org-manager .dept-card.is-expanded .unit-card{min-width:0;}
+#org-manager .dept-card:not(.is-expanded) .dept-desc{display:none;}
+#org-manager .dept-card:not(.is-expanded) .leader-area{margin-top:6px;}
+#org-manager .dept-card:not(.is-expanded) .dept-head{padding:9px 10px;}
+#org-manager .dept-card:not(.is-expanded) .dept-actions .mini-btn{display:none;}
+#org-manager .dept-card:not(.is-expanded) .tree-toggle{padding:5px 8px;}
+#org-manager .org-tree[data-layout="vertical"] .dept-grid{grid-template-columns:minmax(0,1fr);}
+#org-manager .org-tree[data-layout="vertical"] .dept-card.is-expanded{grid-column:1;}
+@media(max-width:1050px){#org-manager .dept-grid{grid-template-columns:repeat(2,minmax(0,1fr));}#org-manager .dept-card.is-expanded .unit-row{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:680px){#org-manager .dept-grid{grid-template-columns:1fr;}#org-manager .dept-card.is-expanded .unit-row{grid-template-columns:1fr;}}
 </style>
 </head>
 <body class="sp-main" data-sidebar-page="structure-management">
@@ -428,14 +447,14 @@ const officeOpen=specialOpen.has('office'),strategyOpen=specialOpen.has('strateg
 html+='<section class="direct-branch office"><div class="direct-branch-head"><div><b>دفتر معاونت</b><small>امور دفتری و پشتیبانی مستقیم معاون</small></div><button type="button" class="direct-branch-toggle" data-toggle-special="office" aria-expanded="'+String(officeOpen)+'" aria-label="باز یا بسته کردن زیرمجموعه دفتر معاونت">'+(officeOpen?'−':'+')+'</button></div><div class="direct-branch-body" '+(officeOpen?'':'hidden')+'>'+state.vacancies.filter(v=>v.scope==='office'&&vacancyMatches(v)).map(v=>vacancyCard(v,true)).join('')+'</div></section>';
 html+='<section class="direct-branch strategy"><div class="direct-branch-head"><div><b>مرکز راهبرد و راهبری</b><small>راهبری، پایش و بهبود عملکرد معاونت</small></div><button type="button" class="direct-branch-toggle" data-toggle-special="strategy" aria-expanded="'+String(strategyOpen)+'" aria-label="باز یا بسته کردن زیرمجموعه مرکز راهبرد و راهبری">'+(strategyOpen?'−':'+')+'</button></div><div class="direct-branch-body" '+(strategyOpen?'':'hidden')+'>'+state.vacancies.filter(v=>v.scope==='strategy'&&vacancyMatches(v)).map(v=>vacancyCard(v,true)).join('')+'</div></section>';
 html+='<section class="department-branch"><div class="department-branch-head"><div><b>اداره‌های معاونت</b><span>هشت اداره هم‌رده زیر نظر معاون · '+fa(state.departments.length)+' اداره</span></div><div class="department-branch-actions"><span class="pill">'+fa(state.departments.reduce((n,d)=>n+state.people.filter(p=>p.departmentId===d.id).length,0))+' نفر</span><button type="button" class="direct-branch-toggle" data-toggle-dept-group aria-expanded="'+String(deptGroupOpen)+'" aria-label="باز یا بسته کردن فهرست اداره‌ها">'+(deptGroupOpen?'−':'+')+'</button></div></div>'+(deptGroupOpen?'<div class="dept-grid" data-open-count="'+state.departments.filter(d=>deptOpen.has(d.id)).length+'">':'<div class="chart-empty">فهرست اداره‌ها بسته است؛ برای مشاهده هشت اداره، دکمه کنار عنوان را انتخاب کنید.</div>');
-for(let start=0;start<state.departments.length;start+=3){html+='<div class="dept-row">';state.departments.slice(start,start+3).forEach(d=>{const people=state.people.filter(p=>p.departmentId===d.id),visible=people.filter(matches),units=state.managements.filter(m=>m.departmentId===d.id),vacancies=state.vacancies.filter(v=>v.departmentId===d.id),head=people.find(p=>p.role==='manager'),open=deptOpen.has(d.id),unassigned=visible.filter(p=>!p.managementId&&p.id!==head?.id);
+state.departments.forEach(d=>{const people=state.people.filter(p=>p.departmentId===d.id),visible=people.filter(matches),units=state.managements.filter(m=>m.departmentId===d.id),vacancies=state.vacancies.filter(v=>v.departmentId===d.id),head=people.find(p=>p.role==='manager'),open=deptOpen.has(d.id),unassigned=visible.filter(p=>!p.managementId&&p.id!==head?.id);
 html+='<section class="dept-card'+(open?' is-expanded':'')+'" data-drop-dept="'+esc(d.id)+'"><div class="dept-head"><div class="dept-title-row"><span class="dept-title">'+esc(d.code)+' · '+esc(d.name)+'</span><span class="dept-badges"><span class="pill">'+fa(people.length)+' نفر</span><span class="pill">'+fa(units.length)+' مدیریت</span><span class="pill">'+fa(vacancies.length)+' پست خالی</span></span></div><p class="dept-desc">'+esc(d.description||'شرح مأموریت تکمیل نشده')+'</p><div class="dept-actions"><button type="button" class="tree-toggle" data-toggle-dept="'+esc(d.id)+'" aria-expanded="'+String(open)+'" aria-label="'+(open?'بستن':'باز کردن')+' زیرمجموعه '+esc(d.name)+'" title="باز یا بسته کردن مدیریت‌های اداره"><span class="tree-toggle-icon"></span><span>'+(open?'بستن مدیریت‌ها':'نمایش مدیریت‌ها')+'</span></button><button class="mini-btn" data-add-management="'+esc(d.id)+'">افزودن مدیریت</button><button class="mini-btn" data-edit-dept="'+esc(d.id)+'">ویرایش اداره</button></div><div class="leader-area">'+(head?personCard(head):'<div class="empty-drop">مدیر اداره تعیین نشده است</div>')+'</div></div>';
 if(open){html+='<div class="unit-area"><div class="unit-rows">';const unitList=units;for(let ui=0;ui<unitList.length;ui+=3){html+='<div class="unit-row">';unitList.slice(ui,ui+3).forEach(u=>{const members=people.filter(p=>p.managementId===u.id),shown=members.filter(matches),leader=state.people.find(p=>p.id===u.managerPersonId),unitVacancies=vacancies.filter(v=>v.managementId===u.id),unitOpen=managementOpen.has(u.id);html+='<article class="unit-card" data-drop-management="'+esc(u.id)+'"><div class="unit-head"><div class="unit-title-row"><span class="unit-title">'+esc(u.code)+' · '+esc(u.name)+'</span><span class="pill">'+fa(members.length)+' نفر · '+fa(unitVacancies.length)+' خالی</span></div><p class="unit-desc">'+esc(u.description||'شرح مأموریت تکمیل نشده')+'</p><div class="unit-actions"><button type="button" class="tree-toggle" data-toggle-management="'+esc(u.id)+'" aria-expanded="'+String(unitOpen)+'" aria-label="'+(unitOpen?'بستن':'باز کردن')+' پرسنل '+esc(u.name)+'" title="باز یا بسته کردن فهرست پرسنل"><span class="tree-toggle-icon"></span><span>'+(unitOpen?'بستن پرسنل':'نمایش پرسنل')+'</span></button><button class="mini-btn" data-edit-management="'+esc(u.id)+'">ویرایش</button><button class="mini-btn" data-delete-management="'+esc(u.id)+'">حذف</button><button class="mini-btn" data-add-person-unit="'+esc(u.id)+'">افزودن نفر</button></div><div class="unit-leader">'+(leader?personCard(leader):'<div class="empty-drop">مدیر مدیریت تعیین نشده</div>')+'</div></div><div class="unit-count-row">'+fa(members.length)+' نفر در این مدیریت · '+fa(unitVacancies.length)+' پست خالی</div>';
 if(unitOpen){html+='<div class="staff-area" data-drop-management="'+esc(u.id)+'">';const staffCards=shown.filter(p=>p.id!==u.managerPersonId).map(personCard).join(''),vacancyCards=unitVacancies.filter(vacancyMatches).map(v=>vacancyCard(v)).join('');html+=staffCards+vacancyCards;if(!staffCards&&!vacancyCards)html+='<div class="empty-drop">پرسنل یا پست خالی قابل نمایش وجود ندارد</div>';html+='</div>'}html+='</article>'});html+='</div>'}
 html+='</div>';
 if(unassigned.length){html+='<details class="dept-direct" open><summary>پرسنل مستقیم اداره · '+fa(unassigned.length)+' نفر</summary><div class="staff-area" data-drop-dept="'+esc(d.id)+'">'+unassigned.map(personCard).join('')+'</div></details>'}
 html+='</div>'}
-html+='</section>'});html+='</div></section></div>'}
+html+='</section>'});html+='</section></div>'}
 }else{html+='<div class="chart-empty">ساختار زیرمجموعه معاون بسته است؛ برای مشاهده دفتر، مرکز راهبرد و راهبری و اداره‌ها، دکمه کنار عنوان معاون را انتخاب کنید.</div>'}
 html+='</div>';canvas.innerHTML=html;updateStats();drawOrgConnectors()}
 function openPerson(p,deptId,mgmtId){$('person-form').reset();$('person-id').value=p?.id||'';$('person-name').value=p?.name||'';$('person-code').value=p?.code||'';$('person-job').value=p?.jobTitle||'';$('person-position').value=p?.position||'';$('person-responsibility').value=p?.responsibility||'';$('person-role').value=p?.role||'staff';$('person-dept').value=p?.departmentId||deptId||state.departments[0]?.id||'';updatePersonManagementOptions();$('person-management').value=p?.managementId||mgmtId||'';photoData=p?.photo||'';$('photo-preview').innerHTML=photoData?'<img src="'+photoData+'" alt="پیش‌نمایش تصویر">':'تصویر';$('person-photo').value='';$('person-modal-title').textContent=p?'ویرایش مشخصات پرسنل':'افزودن پرسنل';$('person-modal').classList.add('open');$('person-name').focus()}
@@ -448,7 +467,7 @@ if(b.dataset.toggleRoot!==undefined){rootOpen=!rootOpen;render();return}
 if(b.dataset.chartLayout){chartLayout=b.dataset.chartLayout;document.querySelectorAll('[data-chart-layout]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.chartLayout===chartLayout)));render();return}
 if(b.dataset.toggleSpecial){const id=b.dataset.toggleSpecial;specialOpen.has(id)?specialOpen.delete(id):specialOpen.add(id);render();return}
 if(b.dataset.toggleDeptGroup!==undefined){deptGroupOpen=!deptGroupOpen;render();return}
-if(b.dataset.toggleDept){const id=b.dataset.toggleDept;deptOpen.has(id)?deptOpen.delete(id):deptOpen.add(id);render()}
+if(b.dataset.toggleDept){const id=b.dataset.toggleDept;if(deptOpen.has(id)){deptOpen.delete(id)}else{deptOpen.clear();deptOpen.add(id)}render()}
 if(b.dataset.toggleManagement){const id=b.dataset.toggleManagement;managementOpen.has(id)?managementOpen.delete(id):managementOpen.add(id);render()}
 if(b.dataset.addManagement)openManagement(null,b.dataset.addManagement);
 if(b.dataset.editManagement)openManagement(state.managements.find(m=>m.id===b.dataset.editManagement));
@@ -486,5 +505,5 @@ window.addEventListener('resize',drawOrgConnectors,{passive:true});
 render();
 })();
 </script>
-<script src="../../assets/js/center-tarhha-shell.js?v=20261205-orgchart-3" defer></script>
+<script src="../../assets/js/center-tarhha-shell.js?v=20261205-orgchart-4" defer></script>
 </body></html>
