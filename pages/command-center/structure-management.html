@@ -30,7 +30,7 @@
 #org-manager .controlbar input{flex:1;min-width:190px}
 #org-manager .hint{font-size:9px;color:#899087;margin-right:auto}
 #org-manager .chart-frame{position:relative;overflow:auto;padding:16px 14px 22px;border:1px solid #e2e8e0;border-radius:13px;background:radial-gradient(circle at 50% 0%,#f7f9f5 0,#fff 55%);min-height:320px}
-#org-manager .chart-canvas{min-width:980px}
+#org-manager .chart-canvas{width:max-content;min-width:100%}
 #org-manager .root-wrap{display:flex;flex-direction:column;align-items:center;position:relative;padding-bottom:27px}
 #org-manager .root-wrap:after{content:"";position:absolute;bottom:0;height:27px;border-right:1px solid #c9b991}
 #org-manager .person-card{position:relative;display:flex;align-items:center;gap:10px;text-align:right;min-width:0;padding:10px 11px;border:1px solid #e1e7df;border-radius:10px;background:#fff;box-shadow:0 3px 12px rgba(49,70,55,.035);color:inherit}
@@ -43,7 +43,7 @@
 #org-manager .root-card .person-meta b{font-size:12px}
 #org-manager .root-card .person-meta span{font-size:9px}
 #org-manager .org-stem{height:23px;border-right:1px solid #c9b991;margin:auto}
-#org-manager .dept-grid{display:grid;grid-template-columns:repeat(8,minmax(190px,1fr));gap:10px;align-items:start;position:relative;padding-top:1px}
+#org-manager .dept-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);grid-template-columns:none;gap:10px;align-items:start;position:relative;padding-top:1px}
 #org-manager .dept-grid:before{content:"";position:absolute;top:0;right:calc(6.25% + 95px);left:calc(6.25% + 95px);border-top:1px solid #c9b991}
 #org-manager .dept-column{position:relative;min-width:0}
 #org-manager .dept-column:before{content:"";position:absolute;top:-1px;left:50%;height:13px;border-left:1px solid #c9b991}
