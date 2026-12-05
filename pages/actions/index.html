@@ -2083,21 +2083,31 @@ a{color:inherit;text-decoration:none}
 }
 
 
-/* اداره سوم: والد واقعی منو و چهار مدیریت متصل به آن */
-.app-shell .sp-sidebar .side-dept-parent{margin:3px 0 5px;padding:3px;border:1px solid #d8e5ee;border-radius:11px;background:#f7fafc}
-.app-shell .sp-sidebar .side-dept-parent-row{display:flex;align-items:center;gap:4px}
-.app-shell .sp-sidebar .side-dept-parent .side-nested-parent{flex:1;min-width:0;min-height:40px;padding:6px 7px;color:#315d7a;font-weight:750}
-.app-shell .sp-sidebar .side-dept-parent .side-nested-parent .side-submarker{border-color:#d4e3ed;background:#eaf3f8;color:#28658d;font-weight:800}
-.app-shell .sp-sidebar .side-dept-parent .side-dept-expand{width:30px;height:30px;flex:none;border:1px solid #d8e5ee;border-radius:8px;background:#fff;color:#416f8e;font-size:15px;cursor:pointer;transition:transform .16s,background .16s}
-.app-shell .sp-sidebar .side-dept-parent .side-dept-expand[aria-expanded="true"]{transform:rotate(180deg);background:#eaf3f8}
-.app-shell .sp-sidebar .side-dept-parent .side-nested-subnav{margin:4px 7px 5px 0;padding:5px 10px 4px 0;border-right:2px solid #9dbbd0}
-.app-shell .sp-sidebar .side-dept-parent .side-nested-link{min-height:36px;margin:2px 0;padding-right:10px;color:#536f84;font-weight:600}
-.app-shell .sp-sidebar .side-dept-parent .side-nested-link .side-submarker{width:22px;height:22px;border-color:#dce7ee;background:#fff;color:#537b96}
-.app-shell .sp-sidebar .side-dept-parent .side-nested-link.active{border-color:#c5dcea;background:#e5f1f8;color:#174f76}
-.app-shell .sp-sidebar .side-dept-parent .side-nested-link.active:before{right:-11px;background:#28658d}
-.app-shell .sp-sidebar .side-link{color:#49677e;font-weight:650}
-.app-shell .sp-sidebar .side-sublink{color:#58748a;font-weight:600}
-.app-shell .sp-sidebar .side-link.active{color:#174f76}
+/* اداره سوم: منوی والد و چهار مدیریت با اتصال بصری روشن */
+.app-shell .sp-sidebar .side-link{min-height:45px;padding:8px 11px;border:1px solid #dce5ed;border-radius:10px;background:#fff;color:#294c66;font-size:11.5px;font-weight:750;box-shadow:0 1px 2px rgba(34,65,91,.035)}
+.app-shell .sp-sidebar .side-link:hover{border-color:#b9cddd;background:#f2f7fb;color:#174f76}
+.app-shell .sp-sidebar .side-link.active{border-color:#9ebbd0;background:#e7f1f8;color:#174f76;box-shadow:inset -3px 0 0 #28658d}
+.app-shell .sp-sidebar .side-link .sp-icon{width:29px;height:29px;border:1px solid #cfdeea;background:#f3f7fa;color:#315f7d;font-size:10px;font-weight:800}
+.app-shell .sp-sidebar .side-dept-parent{margin:4px 0 7px;padding:4px;border:1px solid #c7d7e3;border-radius:12px;background:#f2f6fa;box-shadow:0 2px 7px rgba(35,70,98,.055)}
+.app-shell .sp-sidebar .side-dept-parent-row{display:flex;align-items:center;gap:5px}
+.app-shell .sp-sidebar .side-dept-parent .side-nested-parent{flex:1;min-width:0;min-height:43px;padding:7px 8px;border-color:#cbdbe7;background:#e7f0f6;color:#204f70;font-size:11.5px;font-weight:800}
+.app-shell .sp-sidebar .side-dept-parent .side-nested-parent .side-submarker{width:27px;height:27px;border-color:#c5d8e6;border-radius:8px;background:#fff;color:#245b80;font-size:10px;font-weight:850}
+.app-shell .sp-sidebar .side-dept-parent .side-dept-expand{position:relative;width:34px;height:34px;flex:none;border:1px solid #c6d8e5;border-radius:9px;background:#fff;color:transparent;cursor:pointer;transition:background .16s,border-color .16s}
+.app-shell .sp-sidebar .side-dept-parent .side-dept-expand:before{content:"";position:absolute;top:10px;left:11px;width:9px;height:9px;border-left:2px solid #315f7d;border-bottom:2px solid #315f7d;transform:rotate(-45deg);transition:transform .16s}
+.app-shell .sp-sidebar .side-dept-parent .side-dept-expand[aria-expanded="true"]{background:#e2edf5;border-color:#a9c2d4}
+.app-shell .sp-sidebar .side-dept-parent .side-dept-expand[aria-expanded="true"]:before{top:13px;transform:rotate(135deg)}
+.app-shell .sp-sidebar .side-dept-parent .side-nested-subnav{margin:5px 8px 6px 0;padding:5px 11px 4px 0;border-right:2px solid #8eafc5}
+.app-shell .sp-sidebar .side-dept-parent .side-nested-link{min-height:39px;margin:3px 0;padding:7px 10px;color:#365d79;font-size:10.8px;font-weight:700}
+.app-shell .sp-sidebar .side-dept-parent .side-nested-link .side-submarker{width:24px;height:24px;border:1px solid #d1e0e9;border-radius:8px;background:#fff;color:#315f7d;font-weight:800}
+.app-shell .sp-sidebar .side-dept-parent .side-nested-link:hover{border-color:#c2d5e3;background:#f0f6fa;color:#1d567d}
+.app-shell .sp-sidebar .side-dept-parent .side-nested-link.active{border-color:#a9c8dc;background:#dfeef7;color:#164b72;box-shadow:inset -3px 0 0 #28658d}
+.app-shell .sp-sidebar .side-dept-parent .side-nested-link.active:before{right:-12px;background:#28658d}
+.app-shell .sp-sidebar .side-sublink{min-height:40px;color:#365d79;font-size:10.8px;font-weight:700}
+.app-shell .sp-sidebar .side-sublink:hover{border-color:#d6e3ec;background:#f1f6fa;color:#1d567d}
+.app-shell .sp-sidebar .side-sublink.active{border-color:#a9c8dc;background:#e2eff7;color:#164b72;font-weight:800}
+.app-shell .sp-sidebar .side-submarker{border-color:#d4e1e9;background:#fff;color:#315f7d}
+.app-shell .sp-sidebar .side-chevron{color:#426b86}
+
 </style>
 </head>
 <body>
