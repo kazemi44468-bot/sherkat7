@@ -110,7 +110,7 @@
 #org-manager .root-card span{color:#5f7467}
 #org-manager .root-toggle{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:29px;height:29px;border:1px solid #a9c2ad;border-radius:8px;background:#fff;color:#356b55;cursor:pointer}
 #org-manager .root-toggle:hover{background:#e5f0e6}
-#org-manager .root-stem{height:30px;border-right:2px solid #789783}
+#org-manager .root-stem{bottom:-10px;height:40px;border-right:2px solid #789783}
 #org-manager .dept-grid{position:relative;padding-top:25px;gap:14px}
 #org-manager .dept-grid:before{content:"";position:absolute;top:10px;left:4%;right:4%;height:2px;background:#829d89;border-radius:3px}
 #org-manager .dept-card{border:1.5px solid #b9cbbd;background:#fff;box-shadow:0 4px 13px #294b3510;overflow:visible}
@@ -202,7 +202,7 @@
 <div class="small-note">اطلاعات ۱۵۰ نفر و نام مدیریت‌ها نمونه و علی‌الحساب هستند. تغییرات در حافظه محلی همین مرورگر ذخیره می‌شوند؛ برای انتقال اطلاعات از خروجی و بازیابی پشتیبان استفاده کنید. این نسخه همگام‌سازی بین دستگاه‌ها یا مجوزدهی سمت سرور ندارد.</div>
 </section>
 <footer class="portal-footer">معاونت هفت · مرکز اشراف، راهبری و بهبود عملکرد</footer>
-<div class="modal person-detail-modal" id="person-detail-modal" role="dialog" aria-modal="true" aria-labelledby="person-detail-title"><div class="dialog person-detail-dialog" id="person-detail-content"><div class="person-detail-head"><h2 id="person-detail-title">مشخصات پرسنل</h2></div></div><div class="person-detail-actions"><button type="button" class="btn" id="person-detail-close">بستن</button><button type="button" class="btn primary" id="person-detail-edit">ویرایش مشخصات</button></div></div>
+<div class="modal person-detail-modal" id="person-detail-modal" role="dialog" aria-modal="true" aria-labelledby="person-detail-title"><div class="dialog person-detail-dialog"><div id="person-detail-content"><div class="person-detail-head"><h2 id="person-detail-title">مشخصات پرسنل</h2></div></div><div class="person-detail-actions"><button type="button" class="btn" id="person-detail-close">بستن</button><button type="button" class="btn primary" id="person-detail-edit">ویرایش مشخصات</button></div></div></div>
 <div class="modal" id="person-modal" role="dialog" aria-modal="true" aria-labelledby="person-modal-title">
 <form class="dialog" id="person-form">
 <h2 id="person-modal-title">مشخصات پرسنل</h2><input type="hidden" id="person-id">
@@ -280,7 +280,7 @@ state.people.forEach(p=>{if(typeof p.managementId!=='string')p.managementId='';i
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function matches(p){const q=search.value.trim().toLocaleLowerCase();return(!filter.value||p.departmentId===filter.value)&&(!q||[p.name,p.code,p.jobTitle,p.position,p.responsibility].join(' ').toLocaleLowerCase().includes(q))}
 function avatar(p){return p.photo?'<img src="'+p.photo+'" alt="تصویر '+esc(p.name)+'">':esc((p.name||'ن').trim().slice(0,1)||'ن')}
-function personCard(p){return '<article class="person-card" tabindex="0" role="button" aria-label="نمایش مشخصات '+esc(p.name)+'" data-person-detail="'+esc(p.id)+'" draggable="true" data-person="'+esc(p.id)+'"><div class="avatar">'+avatar(p)+'</div><div class="person-meta"><b>'+esc(p.name)+'</b><span>'+esc(p.code)+' · '+esc(p.position||'سمت تعیین نشده')+'</span><span>'+esc(p.jobTitle||'عنوان شغلی تعیین نشده')+'</span><span class="responsibility">'+esc(p.responsibility||'مسئولیت تعیین نشده')+'</span></div><div class="person-tools"><button type="button" data-edit-person="'+esc(p.id)+'" title="ویرایش" aria-label="ویرایش '+esc(p.name)+'">✎</button><button type="button" data-delete-person="'+esc(p.id)+'" title="حذف" aria-label="حذف '+esc(p.name)+'">×</button></div></article>'}
+function personCard(p){return '<article class="person-card" tabindex="0" role="group" aria-label="نمایش مشخصات '+esc(p.name)+'" data-person-detail="'+esc(p.id)+'" draggable="true" data-person="'+esc(p.id)+'"><div class="avatar">'+avatar(p)+'</div><div class="person-meta"><b>'+esc(p.name)+'</b><span>'+esc(p.code)+' · '+esc(p.position||'سمت تعیین نشده')+'</span><span>'+esc(p.jobTitle||'عنوان شغلی تعیین نشده')+'</span><span class="responsibility">'+esc(p.responsibility||'مسئولیت تعیین نشده')+'</span></div><div class="person-tools"><button type="button" data-edit-person="'+esc(p.id)+'" title="ویرایش" aria-label="ویرایش '+esc(p.name)+'">✎</button><button type="button" data-delete-person="'+esc(p.id)+'" title="حذف" aria-label="حذف '+esc(p.name)+'">×</button></div></article>'}
 function updateStats(){const people=state.people;$('stat-people').textContent=fa(people.length);$('stat-depts').textContent=fa(state.departments.length);$('stat-managements').textContent=fa(state.managements.length);$('stat-vacancies').textContent=fa(people.filter(p=>!p.managementId&&p.role!=='manager').length)}
 function updateSelects(){const old=filter.value;filter.innerHTML='<option value="">همه اداره‌ها</option>'+state.departments.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.code+' | '+d.name)+'</option>').join('');filter.value=old;
 const pdept=$('person-dept'),pold=pdept.value;pdept.innerHTML=state.departments.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.code+' | '+d.name)+'</option>').join('');if(state.departments.some(d=>d.id===pold))pdept.value=pold;
