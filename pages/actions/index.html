@@ -1996,6 +1996,92 @@ a{color:inherit;text-decoration:none}
  .demo-groups>.demo-group .demo-group-content{grid-template-columns:1fr!important}
 }
 
+
+/* Unified readability pass for operational cartables, announcements and internal messenger */
+.app-shell .main-content{color:#263d50}
+.app-shell .main-content p{color:#526b7e}
+.app-shell .main-content small{color:#596f80}
+.app-shell .main-content :is(input,select,textarea){color:#263d50}
+.app-shell .main-content :is(input,select,textarea)::placeholder{color:#778b9a;opacity:1}
+.app-shell .main-content :is(input,select,textarea):focus{border-color:#7fa8c1!important;box-shadow:0 0 0 3px rgba(67,125,162,.12)!important}
+.app-shell .main-content :is(.profile-panel,.profile-stats>div,.leadership-section,.event-feed-section,.chat-shell){border:1.5px solid #cbd7e1}
+.app-shell .main-content :is(.profile-panel-head p,.profile-identity p,.profile-scope,.profile-form label,.history-row small,.history-row time,.scope-history-row small,.profile-footnote){color:#5d7180}
+.app-shell .profile-notice-panel{border:1.5px solid #b9cad7}
+.app-shell .profile-panel-head{border-bottom:1px solid #dce5ec}
+.app-shell .profile-panel-head small,.app-shell .profile-panel-head b,.app-shell .notification-panel-head{color:#294c65}
+.app-shell .profile-panel-head button,.app-shell .notification-panel-head button{border:1.5px solid #b9cad7;color:#285d7e;font-weight:700}
+.app-shell .notification-panel-head{background:#f3f7fa;border-bottom:1px solid #cbd8e2}
+.app-shell .notification-panel-head span{color:#a63d3d;font-weight:800}
+.app-shell .notification-item{border-bottom:1px solid #dce5eb}
+.app-shell .notification-item.unread{background:#eaf3f8;border-right:4px solid #397da5}
+.app-shell .notification-item b{color:#294b63;font-size:11px;font-weight:800}
+.app-shell .notification-item small{color:#4d6577;font-size:10px;line-height:1.85}
+.app-shell .notification-item time{color:#63798a;font-size:9px}
+.app-shell .notification-empty{color:#526b7d}
+.app-shell .notice-mark{background:#74899a}
+.app-shell .notice-mark.action{background:#a7772e}
+.app-shell .notice-mark.chat{background:#287b78}
+
+/* Announcements: stronger hierarchy, card edges and metadata contrast */
+.app-shell .announcement-metrics>div{border:1.5px solid #cbd8e2!important;box-shadow:0 2px 8px rgba(38,70,94,.045)}
+.app-shell .announcement-metrics small,.app-shell .announcement-metrics em{color:#536b7d!important}
+.app-shell .announcement-metrics b{color:#285d7e!important}
+.app-shell .event-feed-section{border:1.5px solid #cbd8e2!important;background:#fff}
+.app-shell .event-feed-head h2{color:#294c65!important}
+.app-shell .event-feed-head p{color:#5a7182!important}
+.app-shell .event-result-count{border:1px solid #c6d5e0;background:#f1f6fa;color:#315d7a;font-weight:800}
+.app-shell .event-feed-tools input,.app-shell .event-feed-tools select{border:1.5px solid #bdcbd6!important;color:#294c65!important;background:#fff}
+.app-shell .event-row{border:1.5px solid #c5d2dd!important;box-shadow:0 2px 8px rgba(38,70,94,.055)!important}
+.app-shell .event-row-head{padding-bottom:8px;border-bottom:1px solid #e0e8ee}
+.app-shell .event-row-top b{color:#294c65!important;font-size:12px!important}
+.app-shell .event-ref-line{color:#536b7d!important}
+.app-shell .event-ref-line strong{color:#285d7e!important}
+.app-shell .event-time{color:#526b7e!important;font-size:9px!important}
+.app-shell .event-details-grid{border-top:1px solid #d7e1e9!important;border-bottom:1px solid #d7e1e9!important}
+.app-shell .event-details-grid small,.app-shell .event-note small{color:#536b7d!important;font-size:9px!important;font-weight:700}
+.app-shell .event-details-grid b{color:#294c65!important;font-size:10px!important}
+.app-shell .event-note p{color:#405b70!important;font-size:10px!important}
+.app-shell .event-feed-empty,.app-shell .event-no-results{border:1.5px dashed #b9c9d6;background:#f7fafc;color:#405b70}
+.app-shell .event-feed-empty p,.app-shell .event-no-results p{color:#5a7182!important}
+
+/* Internal messenger: distinct conversation list, message thread and composer */
+.app-shell .chat-shell{border:1.5px solid #b9c9d6!important;box-shadow:0 4px 16px rgba(38,70,94,.06)}
+.app-shell .chat-contacts{background:#f2f6f9!important;border-left:1.5px solid #c8d6e0!important}
+.app-shell .chat-contacts-head{background:#eaf1f6;border-bottom:1.5px solid #c8d6e0!important}
+.app-shell .chat-contacts-head h2{color:#294c65!important;font-size:14px!important}
+.app-shell .chat-contacts-head p{color:#526b7e!important;font-size:10px!important}
+.app-shell .chat-contact{border:1px solid transparent!important}
+.app-shell .chat-contact:hover{border-color:#c3d3df!important;background:#e8f0f6!important}
+.app-shell .chat-contact.active{border:1.5px solid #91b3c9!important;background:#e2eef6!important;box-shadow:inset -3px 0 #397da5}
+.app-shell .chat-contact-avatar{border:1.5px solid #b8cad7!important;background:#fff!important;color:#285d7e!important}
+.app-shell .chat-contact-meta b{color:#294c65!important;font-size:10px!important;font-weight:800!important}
+.app-shell .chat-contact-meta small{color:#526b7e!important;font-size:9px!important}
+.app-shell .presence-dot{border-color:#f2f6f9!important}
+.app-shell .chat-thread-head{background:#fff;border-bottom:1.5px solid #cbd8e2!important}
+.app-shell .chat-thread-head h3{color:#294c65!important;font-size:12px!important;font-weight:800}
+.app-shell .chat-thread-head p{color:#526b7e!important;font-size:9px!important}
+.app-shell .chat-messages{background:#f2f6f9!important}
+.app-shell .chat-empty{color:#526b7e!important}
+.app-shell .chat-bubble{border:1.5px solid #c4d2dd!important;background:#fff!important;color:#29465b!important;font-size:11px!important;box-shadow:0 1px 3px rgba(35,63,84,.035)}
+.app-shell .chat-bubble.mine{border-color:#9fc4b7!important;background:#e8f3ee!important;color:#234e43!important}
+.app-shell .chat-bubble small{color:#5b7181!important;font-size:9px!important}
+.app-shell .chat-file{border:1.5px solid #c7d5df!important;background:#f8fbfd!important}
+.app-shell .chat-file button{color:#285d7e!important;font-weight:700}
+.app-shell .chat-composer{background:#fff;border-top:1.5px solid #cbd8e2!important}
+.app-shell .chat-composer textarea{border:1.5px solid #bdcbd6!important;background:#fff;color:#29465b!important;font-size:11px!important}
+.app-shell .chat-attach{border:1.5px solid #bdcbd6!important;color:#315d7a!important;font-weight:700}
+.app-shell .chat-send{border:1.5px solid #285d7e!important;background:#285d7e!important}
+.app-shell .chat-attach:focus-visible,.app-shell .chat-send:focus-visible,.app-shell .chat-contact:focus-visible{outline:2px solid #6d9bb8;outline-offset:2px}
+@media(max-width:760px){
+ .app-shell .chat-shell{height:auto;min-height:0;grid-template-columns:1fr!important}
+ .app-shell .chat-contacts{max-height:210px;border-left:0!important;border-bottom:1.5px solid #c8d6e0!important}
+ .app-shell .chat-contact-list{max-height:145px!important}
+ .app-shell .chat-main{min-height:390px}
+ .app-shell .event-feed-tools{min-width:0;flex-wrap:wrap}
+ .app-shell .event-feed-tools input{flex-basis:100%}
+ .app-shell .event-details-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 </style>
 </head>
 <body>
