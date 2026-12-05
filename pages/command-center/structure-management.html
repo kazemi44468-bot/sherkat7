@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffaf5">
+<meta name="description" content="مدیریت، توسعه و ویرایش نمودار سازمانی ۱۵۰ جایگاه پرسنلی معاونت هفت">
+<title>مدیریت ساختار سازمانی | معاونت هفت</title>
+<link rel="preload" href="../../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/center-tarhha-shell.css?v=pdf-preserve-a4-20261201-1">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<style>
+#org-manager{--ink:#40574d;--muted:#7b857c;--line:#e4e9e2;--gold:#b59a68;--green:#eaf2eb;color:var(--ink)}
+#org-manager .manager-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:18px 20px;margin:17px 0 13px;border:1px solid #e1e8df;border-radius:14px;background:linear-gradient(135deg,#fbfcf9,#f5f4ed)}
+#org-manager h1{font-size:21px;color:#405c4d;margin:0 0 6px}
+#org-manager .manager-hero p{font-size:11px;line-height:1.9;color:#758076;margin:0;max-width:740px}
+#org-manager .toolbar{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+#org-manager button,#org-manager input,#org-manager select,#org-manager textarea{font:inherit}
+#org-manager .btn{border:1px solid #dce5dc;border-radius:8px;background:#fff;color:#486253;padding:8px 11px;font-size:10px;cursor:pointer;transition:.15s}
+#org-manager .btn:hover{border-color:#b9cbbd;background:#f7faf6}
+#org-manager .btn.primary{background:#eaf2eb;border-color:#d1dfd1;color:#365b49;font-weight:700}
+#org-manager .btn.danger{color:#9a5c50;border-color:#eadbd6}
+#org-manager .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+#org-manager .stat{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}
+#org-manager .stat strong{display:block;font-size:19px;color:#456253}
+#org-manager .stat span{font-size:9px;color:#818a80}
+#org-manager .controlbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:12px 0}
+#org-manager .controlbar input,#org-manager .controlbar select{height:34px;border:1px solid #e1e7df;border-radius:7px;background:#fcfdfb;padding:0 10px;color:#506257;font-size:10px;min-width:145px}
+#org-manager .controlbar input{flex:1;min-width:190px}
+#org-manager .hint{font-size:9px;color:#899087;margin-right:auto}
+#org-manager .chart-frame{position:relative;overflow:auto;padding:16px 14px 22px;border:1px solid #e2e8e0;border-radius:13px;background:radial-gradient(circle at 50% 0%,#f7f9f5 0,#fff 55%);min-height:320px}
+#org-manager .chart-canvas{min-width:980px}
+#org-manager .root-wrap{display:flex;flex-direction:column;align-items:center;position:relative;padding-bottom:27px}
+#org-manager .root-wrap:after{content:"";position:absolute;bottom:0;height:27px;border-right:1px solid #c9b991}
+#org-manager .person-card{position:relative;display:flex;align-items:center;gap:10px;text-align:right;min-width:0;padding:10px 11px;border:1px solid #e1e7df;border-radius:10px;background:#fff;box-shadow:0 3px 12px rgba(49,70,55,.035);color:inherit}
+#org-manager .root-card{width:230px;justify-content:center;border-color:#d4dfd2;background:#f7faf6;box-shadow:0 5px 16px rgba(49,70,55,.06)}
+#org-manager .avatar{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:#eef2e9;border:1px solid #e1e7dd;color:#7a8a78;font-size:13px;font-weight:700}
+#org-manager .avatar img{width:100%;height:100%;object-fit:cover}
+#org-manager .person-meta{min-width:0;flex:1}
+#org-manager .person-meta b{display:block;color:#405b4d;font-size:10px;line-height:1.7;overflow-wrap:anywhere}
+#org-manager .person-meta span{display:block;color:#7d877e;font-size:8px;line-height:1.8}
+#org-manager .root-card .person-meta b{font-size:12px}
+#org-manager .root-card .person-meta span{font-size:9px}
+#org-manager .org-stem{height:23px;border-right:1px solid #c9b991;margin:auto}
+#org-manager .dept-grid{display:grid;grid-template-columns:repeat(8,minmax(190px,1fr));gap:10px;align-items:start;position:relative;padding-top:1px}
+#org-manager .dept-grid:before{content:"";position:absolute;top:0;right:calc(6.25% + 95px);left:calc(6.25% + 95px);border-top:1px solid #c9b991}
+#org-manager .dept-column{position:relative;min-width:0}
+#org-manager .dept-column:before{content:"";position:absolute;top:-1px;left:50%;height:13px;border-left:1px solid #c9b991}
+#org-manager .dept-head{margin-top:12px;padding:11px;border:1px solid #dfe7dd;border-radius:10px;background:#f8faf6;min-height:108px}
+#org-manager .dept-head-top{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:8px}
+#org-manager .dept-name{font-size:11px;font-weight:700;color:#426052}
+#org-manager .dept-count{font-size:8px;color:#8b8068;background:#f2efe5;border-radius:20px;padding:3px 7px;white-space:nowrap}
+#org-manager .dept-head p{font-size:8px;color:#879087;line-height:1.7;margin:5px 0 8px;min-height:25px}
+#org-manager .dept-actions{display:flex;gap:5px;flex-wrap:wrap}
+#org-manager .mini-btn{border:1px solid #e0e7df;border-radius:6px;background:#fff;color:#5d7164;font-size:8px;padding:4px 6px;cursor:pointer}
+#org-manager .mini-btn:hover{background:#f0f5ef}
+#org-manager .staff-list{position:relative;margin:0 0 0 0;padding:12px 0 0;display:grid;gap:6px;min-height:30px}
+#org-manager .staff-list:before{content:"";position:absolute;top:0;left:50%;height:12px;border-left:1px solid #d4dcca}
+#org-manager .staff-list.is-collapsed{display:none}
+#org-manager .staff-card{padding:7px;gap:7px;cursor:grab;min-height:59px;transition:border-color .15s,background .15s,transform .15s}
+#org-manager .staff-card:hover{border-color:#c3d2c4;transform:translateY(-1px)}
+#org-manager .staff-card.dragging{opacity:.42}
+#org-manager .staff-card .avatar{width:32px;height:32px;flex-basis:32px;border-radius:8px;font-size:11px}
+#org-manager .staff-card .person-meta b{font-size:9px}
+#org-manager .staff-card .person-meta span{font-size:7.5px}
+#org-manager .staff-tools{display:flex;gap:3px;flex-direction:column}
+#org-manager .staff-tools button{border:0;background:transparent;color:#879288;font-size:10px;cursor:pointer;padding:2px}
+#org-manager .staff-tools button:hover{color:#426052}
+#org-manager .drop-active .dept-head,#org-manager .drop-active .staff-list{outline:2px dashed #9bb9a0;outline-offset:2px;background:#f2f8f1}
+#org-manager .empty-drop{padding:15px 8px;border:1px dashed #d7dfd5;border-radius:8px;text-align:center;color:#9aa197;font-size:9px}
+#org-manager .empty-state{padding:35px;text-align:center;color:#899187}
+#org-manager .legend{display:flex;gap:14px;flex-wrap:wrap;padding:10px 2px;color:#849087;font-size:9px}
+#org-manager .legend span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#c5d5c5;margin-left:5px}
+#org-manager .toast{position:fixed;bottom:22px;right:50%;transform:translate(50%,15px);z-index:2147483647;padding:10px 16px;border:1px solid #d8e4d7;border-radius:9px;background:#fff;color:#426052;box-shadow:0 8px 25px #263b2b1c;font-size:11px;opacity:0;pointer-events:none;transition:.2s}
+#org-manager .toast.show{opacity:1;transform:translate(50%,0)}
+#org-manager .modal{position:fixed;inset:0;z-index:2147483500;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(31,48,38,.3);backdrop-filter:blur(3px)}
+#org-manager .modal.open{display:flex}
+#org-manager .dialog{width:min(660px,100%);max-height:92vh;overflow:auto;background:#fff;border:1px solid #e2e8e0;border-radius:14px;box-shadow:0 20px 70px #1e35232b;padding:18px}
+#org-manager .dialog h2{font-size:16px;color:#405b4d;margin:0 0 14px}
+#org-manager .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#org-manager .field{display:flex;flex-direction:column;gap:5px}
+#org-manager .field.full{grid-column:1/-1}
+#org-manager .field label{font-size:9px;color:#68776c}
+#org-manager .field input,#org-manager .field select,#org-manager .field textarea{width:100%;border:1px solid #e0e7df;border-radius:7px;padding:8px 9px;background:#fcfdfb;color:#40574d;font-size:10px;outline:none}
+#org-manager .field textarea{min-height:70px;resize:vertical;line-height:1.8}
+#org-manager .field input:focus,#org-manager .field select:focus,#org-manager .field textarea:focus{border-color:#a9c2ad;box-shadow:0 0 0 3px #eaf2eb}
+#org-manager .photo-row{display:flex;align-items:center;gap:10px}
+#org-manager .photo-preview{width:54px;height:54px;border-radius:10px;overflow:hidden;background:#eef2e9;border:1px solid #e1e7dd;display:grid;place-items:center;color:#829080}
+#org-manager .photo-preview img{width:100%;height:100%;object-fit:cover}
+#org-manager .dialog-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:16px}
+#org-manager .small-note{font-size:9px;color:#939b92;line-height:1.8;margin-top:10px}
+@media(max-width:850px){#org-manager .stats{grid-template-columns:repeat(2,minmax(0,1fr))}#org-manager .manager-hero{padding:15px}#org-manager .chart-frame{padding:12px 8px}}
+@media(max-width:560px){#org-manager h1{font-size:18px}#org-manager .form-grid{grid-template-columns:1fr}#org-manager .field.full{grid-column:auto}#org-manager .toolbar{width:100%}#org-manager .toolbar .btn{flex:1}}
+@media print{.sp-sidebar,.page-nav,#org-manager .toolbar,#org-manager .controlbar,#org-manager .staff-tools,#org-manager .dept-actions,.sp-back-top{display:none!important}#org-manager .chart-frame{overflow:visible;border:0}#org-manager .chart-canvas{transform:scale(.75);transform-origin:top right}}
+</style>
+</head>
+<body class="sp-main" data-sidebar-page="structure-management">
+<main class="wrap" id="org-manager">
+<nav class="page-nav" aria-label="بخش‌های مدیریت ساختار"><details open><summary>مدیریت چارت</summary><div class="page-subnav"><a href="#chart">نمای نموداری</a><a href="#staff">افراد و واحدها</a></div></details></nav>
+<section class="manager-hero">
+<div><h1>مدیریت ساختار سازمانی</h1><p>نمای زنده ساختار معاونت؛ افراد را ویرایش کنید، به اداره دیگری منتقل کنید یا با کشیدن کارت، جایگاه آن‌ها را تغییر دهید. برای افزودن واحد و توسعه چارت از کنترل‌های همین صفحه استفاده کنید.</p></div>
+<div class="toolbar"><button class="btn primary" id="add-person">افزودن پرسنل</button><button class="btn" id="add-dept">افزودن اداره</button><button class="btn" id="expand-all">باز کردن همه</button><button class="btn" id="collapse-all">بستن همه</button></div>
+</section>
+<div class="stats" aria-live="polite">
+<div class="stat"><strong id="stat-people">۱۵۰</strong><span>کل پرسنل</span></div>
+<div class="stat"><strong id="stat-depts">۸</strong><span>اداره‌ها و واحدها</span></div>
+<div class="stat"><strong id="stat-managers">۸</strong><span>مدیران واحدها</span></div>
+<div class="stat"><strong id="stat-visible">۱۵۰</strong><span>افراد در فیلتر جاری</span></div>
+</div>
+<div class="controlbar" id="staff">
+<input id="search" type="search" placeholder="جست‌وجوی نام، کد پرسنلی، عنوان شغلی یا مسئولیت">
+<select id="dept-filter" aria-label="فیلتر اداره"><option value="">همه اداره‌ها</option></select>
+<button class="btn" id="export-data">خروجی پشتیبان</button>
+<button class="btn" id="import-data">ورود پشتیبان</button>
+<button class="btn" id="print-chart">چاپ چارت</button>
+<input id="import-file" type="file" accept="application/json" hidden>
+<span class="hint">برای انتقال بین اداره‌ها، کارت فرد را بکشید و روی اداره مقصد رها کنید.</span>
+</div>
+<section id="chart" class="chart-frame" aria-label="نمودار سازمانی معاونت">
+<div class="chart-canvas" id="chart-canvas"></div>
+</section>
+<div class="legend"><span>رأس ساختار: معاون</span><span>کارت روشن: جایگاه سازمانی</span><span>کشیدن کارت: انتقال فرد</span><span>ویرایش: اصلاح مشخصات و تصویر</span></div>
+<div class="small-note">اطلاعات اولیه این صفحه نمونه و علی‌الحساب است. تغییرات در حافظه محلی همین مرورگر ذخیره می‌شود؛ برای انتقال یا نگهداری مستقل، از خروجی و ورود پشتیبان استفاده کنید. این نسخه به‌تنهایی همگام‌سازی بین دستگاه‌ها یا کنترل دسترسی سمت سرور ایجاد نمی‌کند.</div>
+<div class="modal" id="person-modal" role="dialog" aria-modal="true" aria-labelledby="person-modal-title">
+<form class="dialog" id="person-form">
+<h2 id="person-modal-title">مشخصات پرسنل</h2>
+<input type="hidden" id="person-id">
+<div class="form-grid">
+<div class="field"><label for="person-name">نام و نام خانوادگی</label><input id="person-name" required></div>
+<div class="field"><label for="person-code">کد پرسنلی</label><input id="person-code" required></div>
+<div class="field"><label for="person-job">عنوان شغلی</label><input id="person-job" placeholder="عنوان شغلی"></div>
+<div class="field"><label for="person-position">سمت سازمانی</label><input id="person-position" placeholder="سمت یا جایگاه"></div>
+<div class="field"><label for="person-dept">اداره / واحد</label><select id="person-dept" required></select></div>
+<div class="field"><label for="person-role">نوع جایگاه</label><select id="person-role"><option value="staff">کارشناس / کارمند</option><option value="manager">مدیر اداره</option></select></div>
+<div class="field full"><label for="person-responsibility">مسئولیت</label><textarea id="person-responsibility" placeholder="شرح مسئولیت‌های این جایگاه"></textarea></div>
+<div class="field full"><label for="person-photo">تصویر پرسنلی</label><div class="photo-row"><div class="photo-preview" id="photo-preview">تصویر</div><input id="person-photo" type="file" accept="image/*"></div></div>
+</div>
+<div class="dialog-actions"><button type="button" class="btn" id="cancel-person">انصراف</button><button type="submit" class="btn primary">ذخیره مشخصات</button></div>
+<p class="small-note">برای نمونه‌های اولیه، تصویر پیش‌فرض به شکل نشان اختصاری نمایش داده می‌شود. با انتخاب تصویر، عکس در همین مرورگر نگهداری می‌شود.</p>
+</form>
+</div>
+<div class="modal" id="dept-modal" role="dialog" aria-modal="true" aria-labelledby="dept-modal-title">
+<form class="dialog" id="dept-form">
+<h2 id="dept-modal-title">تعریف اداره یا واحد جدید</h2>
+<input type="hidden" id="dept-id">
+<div class="form-grid">
+<div class="field"><label for="dept-name">عنوان اداره / واحد</label><input id="dept-name" required></div>
+<div class="field"><label for="dept-code">شناسه کوتاه</label><input id="dept-code" placeholder="مثلاً واحد ۰۹"></div>
+<div class="field full"><label for="dept-desc">شرح مأموریت</label><textarea id="dept-desc"></textarea></div>
+</div>
+<div class="dialog-actions"><button type="button" class="btn" id="cancel-dept">انصراف</button><button type="submit" class="btn primary">ذخیره واحد</button></div>
+</form>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
+<script>
+(()=>{'use strict';
+const KEY='sherkat7.organization-chart.v1';
+const fa=n=>Number(n).toLocaleString('fa-IR');
+const ordinal=n=>({1:'اول',2:'دوم',3:'سوم'}[n]||fa(n));
+const baseDepartments=[
+{id:'d01',code:'اداره ۰۱',name:'اداری و پشتیبانی',description:'پشتیبانی از نیروی انسانی و امور اداری'},
+{id:'d02',code:'اداره ۰۲',name:'تحقیق و توسعه',description:'توسعه روش‌ها، دانش و راهکارها'},
+{id:'d03',code:'اداره ۰۳',name:'پارکبان و معبربانان',description:'مدیریت عملیات و خدمات میدانی'},
+{id:'d04',code:'اداره ۰۴',name:'تأسیسات فنی و امور نگهداری',description:'نگهداری و پایداری زیرساخت‌ها'},
+{id:'d05',code:'اداره ۰۵',name:'اداره پنجم',description:'مأموریت در انتظار تکمیل ساختار'},
+{id:'d06',code:'اداره ۰۶',name:'فاوا و خدمات فنی',description:'فناوری، سامانه‌ها و پشتیبانی فنی'},
+{id:'d07',code:'اداره ۰۷',name:'جمع‌آوری و بازیافت پسماند',description:'مدیریت عملیات پسماند و بازیافت'},
+{id:'d08',code:'اداره ۰۸',name:'بازرسی و تحقیقات محلی',description:'بازرسی، بررسی و گزارش‌های میدانی'}
+];
+const distribution=[19,19,19,19,19,19,18,18];
+function seed(){let people=[],counter=1;baseDepartments.forEach((dept,i)=>{for(let j=0;j<distribution[i];j++){const n=counter++;people.push({id:'person-'+String(n).padStart(3,'0'),name:'نفر '+ordinal(n),code:'P-'+String(n).padStart(3,'0'),jobTitle:j===0?'عنوان شغلی مدیر اداره':'عنوان شغلی تکمیل شود',position:j===0?'مدیر اداره':'سمت سازمانی تکمیل شود',responsibility:j===0?'مسئولیت مدیریت و هماهنگی اداره؛ شرح تفصیلی پس از تأیید ساختار تکمیل شود':'مسئولیت این جایگاه پس از تأیید ساختار تکمیل می‌شود',departmentId:dept.id,role:j===0?'manager':'staff',photo:''})}});return{version:1,departments:baseDepartments.map(x=>({...x})),people}}
+let state;try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');state=saved&&saved.version===1&&Array.isArray(saved.departments)&&Array.isArray(saved.people)?saved:seed()}catch(e){state=seed()}
+let expanded=new Set(state.departments.map(x=>x.id)),draggedId=null,photoData='';
+const $=id=>document.getElementById(id),canvas=$('chart-canvas'),search=$('search'),filter=$('dept-filter');
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){toast('ذخیره انجام نشد؛ حجم تصاویر زیاد است یا فضای مرورگر کافی نیست.');return false}}
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2500)}
+function avatar(p){return p.photo?'<img src="'+p.photo+'" alt="تصویر '+safe(p.name)+'">':safe((p.name||'ن').trim().slice(0,1)||'ن')}
+function updateStats(){const people=state.people; $('stat-people').textContent=fa(people.length);$('stat-depts').textContent=fa(state.departments.length);$('stat-managers').textContent=fa(people.filter(p=>p.role==='manager').length);$('stat-visible').textContent=fa(people.filter(matches).length)}
+function matches(p){const q=search.value.trim().toLocaleLowerCase();return(!filter.value||p.departmentId===filter.value)&&(!q||[p.name,p.code,p.jobTitle,p.position,p.responsibility].join(' ').toLocaleLowerCase().includes(q))}
+function updateSelects(){const old=filter.value;filter.innerHTML='<option value="">همه اداره‌ها</option>'+state.departments.map(d=>'<option value="'+safe(d.id)+'">'+safe(d.code+' | '+d.name)+'</option>').join('');filter.value=old;const dest=$('person-dept'),v=dest.value;dest.innerHTML=state.departments.map(d=>'<option value="'+safe(d.id)+'">'+safe(d.code+' | '+d.name)+'</option>').join('');if(state.departments.some(d=>d.id===v))dest.value=v}
+function personCard(p){return '<article class="person-card staff-card" draggable="true" data-person="'+safe(p.id)+'"><div class="avatar">'+avatar(p)+'</div><div class="person-meta"><b>'+safe(p.name)+'</b><span>'+safe(p.code)+' · '+safe(p.position||'سمت تعیین نشده')+'</span><span>'+safe(p.jobTitle||'عنوان شغلی تعیین نشده')+'</span></div><div class="staff-tools"><button type="button" data-edit="'+safe(p.id)+'" title="ویرایش" aria-label="ویرایش '+safe(p.name)+'">✎</button><button type="button" data-delete="'+safe(p.id)+'" title="حذف" aria-label="حذف '+safe(p.name)+'">×</button></div></article>'}
+function render(){updateSelects();const q=search.value.trim();let html='<div class="root-wrap"><div class="person-card root-card"><div class="avatar">م</div><div class="person-meta"><b>معاون</b><span>رأس ساختار سازمانی · هدایت و تصمیم‌گیری کلان</span></div></div><div class="org-stem"></div></div><div class="dept-grid">';
+state.departments.forEach(d=>{const people=state.people.filter(p=>p.departmentId===d.id),visible=people.filter(matches),open=expanded.has(d.id),manager=people.find(p=>p.role==='manager');html+='<section class="dept-column" data-dept="'+safe(d.id)+'"><div class="dept-head"><div class="dept-head-top"><span class="dept-name">'+safe(d.code)+' · '+safe(d.name)+'</span><span class="dept-count">'+fa(people.length)+' نفر</span></div><p>'+safe(d.description||'شرح مأموریت تکمیل نشده')+'</p><div class="dept-actions"><button class="mini-btn" data-toggle="'+safe(d.id)+'">'+(open?'بستن شاخه':'باز کردن شاخه')+'</button><button class="mini-btn" data-add-to="'+safe(d.id)+'">افزودن نفر</button><button class="mini-btn" data-edit-dept="'+safe(d.id)+'">ویرایش واحد</button></div>'+(manager?'<div style="font-size:8px;color:#78877a;margin-top:7px">مدیر: '+safe(manager.name)+'</div>':'<div style="font-size:8px;color:#9b8060;margin-top:7px">مدیر واحد تعیین نشده</div>')+'</div><div class="staff-list '+(open?'':'is-collapsed')+'" data-drop="'+safe(d.id)+'">';
+if(!visible.length&&q){html+='<div class="empty-drop">موردی مطابق جست‌وجو نیست</div>'}else if(!people.length){html+='<div class="empty-drop">کارت پرسنلی را اینجا رها کنید</div>'}else if(open){html+=visible.map(personCard).join('')}html+='</div></section>'});
+html+='</div>';canvas.innerHTML=html;updateStats()}
+function openPerson(p,dept){$('person-form').reset();$('person-id').value=p?.id||'';$('person-name').value=p?.name||'';$('person-code').value=p?.code||'';$('person-job').value=p?.jobTitle||'';$('person-position').value=p?.position||'';$('person-responsibility').value=p?.responsibility||'';$('person-role').value=p?.role||'staff';$('person-dept').value=p?.departmentId||dept||state.departments[0]?.id||'';photoData=p?.photo||'';$('photo-preview').innerHTML=photoData?'<img src="'+photoData+'" alt="پیش‌نمایش تصویر">':'تصویر';$('person-photo').value='';$('person-modal-title').textContent=p?'ویرایش مشخصات پرسنل':'افزودن پرسنل';$('person-modal').classList.add('open');$('person-name').focus()}
+function closeModal(id){$(id).classList.remove('open')}
+function openDept(d){$('dept-form').reset();$('dept-id').value=d?.id||'';$('dept-name').value=d?.name||'';$('dept-code').value=d?.code||'';$('dept-desc').value=d?.description||'';$('dept-modal-title').textContent=d?'ویرایش اداره یا واحد':'تعریف اداره یا واحد جدید';$('dept-modal').classList.add('open');$('dept-name').focus()}
+canvas.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.toggle){const id=t.dataset.toggle;expanded.has(id)?expanded.delete(id):expanded.add(id);render()}if(t.dataset.addTo)openPerson(null,t.dataset.addTo);if(t.dataset.editDept)openDept(state.departments.find(d=>d.id===t.dataset.editDept));if(t.dataset.edit)openPerson(state.people.find(p=>p.id===t.dataset.edit));if(t.dataset.delete){const p=state.people.find(x=>x.id===t.dataset.delete);if(p&&confirm('پرسنل «'+p.name+'» از ساختار حذف شود؟')){state.people=state.people.filter(x=>x.id!==p.id);persist();render();toast('پرسنل حذف شد')}}});
+canvas.addEventListener('dragstart',e=>{const card=e.target.closest('[data-person]');if(!card)return;draggedId=card.dataset.person;card.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',draggedId)});
+canvas.addEventListener('dragend',e=>{const card=e.target.closest('[data-person]');if(card)card.classList.remove('dragging');canvas.querySelectorAll('.drop-active').forEach(x=>x.classList.remove('drop-active'))});
+canvas.addEventListener('dragover',e=>{const zone=e.target.closest('[data-dept]');if(!zone)return;e.preventDefault();zone.classList.add('drop-active');e.dataTransfer.dropEffect='move'});
+canvas.addEventListener('dragleave',e=>{const zone=e.target.closest('[data-dept]');if(zone&&!zone.contains(e.relatedTarget))zone.classList.remove('drop-active')});
+canvas.addEventListener('drop',e=>{const zone=e.target.closest('[data-dept]');if(!zone||!draggedId)return;e.preventDefault();const p=state.people.find(x=>x.id===draggedId);if(p&&p.departmentId!==zone.dataset.dept){p.departmentId=zone.dataset.dept;persist();toast('جایگاه پرسنل به واحد مقصد منتقل شد')}draggedId=null;render()});
+$('person-photo').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){toast('فقط فایل تصویر انتخاب کنید');return}if(f.size>1500000){toast('حجم تصویر باید کمتر از ۱٫۵ مگابایت باشد');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{photoData=String(reader.result);$('photo-preview').innerHTML='<img src="'+photoData+'" alt="پیش‌نمایش تصویر">' };reader.readAsDataURL(f)});
+$('person-form').addEventListener('submit',e=>{e.preventDefault();const id=$('person-id').value,code=$('person-code').value.trim();if(state.people.some(p=>p.code.toLowerCase()===code.toLowerCase()&&p.id!==id)){toast('کد پرسنلی تکراری است');return}const p={id:id||'person-'+Date.now(),name:$('person-name').value.trim(),code,jobTitle:$('person-job').value.trim(),position:$('person-position').value.trim(),responsibility:$('person-responsibility').value.trim(),departmentId:$('person-dept').value,role:$('person-role').value,photo:photoData};if(!p.name||!p.code||!p.departmentId)return;const old=state.people.findIndex(x=>x.id===id);if(old>=0)state.people[old]=p;else state.people.push(p);persist();expanded.add(p.departmentId);closeModal('person-modal');render();toast(old>=0?'مشخصات به‌روزرسانی شد':'پرسنل جدید اضافه شد')});
+$('dept-form').addEventListener('submit',e=>{e.preventDefault();const id=$('dept-id').value,d={id:id||'unit-'+Date.now(),name:$('dept-name').value.trim(),code:$('dept-code').value.trim()||'واحد جدید',description:$('dept-desc').value.trim()};if(!d.name)return;const i=state.departments.findIndex(x=>x.id===id);if(i>=0)state.departments[i]=d;else state.departments.push(d);expanded.add(d.id);persist();closeModal('dept-modal');render();toast(i>=0?'واحد ویرایش شد':'واحد جدید به چارت افزوده شد')});
+$('add-person').addEventListener('click',()=>openPerson());$('add-dept').addEventListener('click',()=>openDept());$('cancel-person').addEventListener('click',()=>closeModal('person-modal'));$('cancel-dept').addEventListener('click',()=>closeModal('dept-modal'));
+$('expand-all').addEventListener('click',()=>{expanded=new Set(state.departments.map(d=>d.id));render()});$('collapse-all').addEventListener('click',()=>{expanded.clear();render()});
+search.addEventListener('input',render);filter.addEventListener('change',render);
+$('export-data').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ساختار-سازمانی-معاونت-هفت.json';a.click();URL.revokeObjectURL(url);toast('فایل پشتیبان آماده شد')});
+$('import-data').addEventListener('click',()=>$('import-file').click());
+$('import-file').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!Array.isArray(data.departments)||!Array.isArray(data.people))throw new Error('invalid');if(confirm('اطلاعات فعلی با محتوای فایل پشتیبان جایگزین شود؟')){state={version:1,departments:data.departments,people:data.people};expanded=new Set(state.departments.map(d=>d.id));persist();render();toast('پشتیبان بازیابی شد')}}catch(err){toast('ساختار فایل پشتیبان معتبر نیست')}e.target.value=''};reader.readAsText(f)});
+$('print-chart').addEventListener('click',()=>{expanded=new Set(state.departments.map(d=>d.id));render();window.print()});
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(m=>closeModal(m.id))});
+render();
+})();
+</script>
+<script src="../../assets/js/center-tarhha-shell.js?v=20261205-orgchart-1" defer></script>
+</body></html>
