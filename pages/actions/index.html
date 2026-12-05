@@ -1759,6 +1759,36 @@ a{color:inherit;text-decoration:none}
 .app-shell .dept03-readonly-banner{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:11px 15px;border:1px solid #dce8df;border-right:3px solid #8eaa91;border-radius:10px;background:#f7faf6;color:#62796b;font-size:9px;line-height:1.9}
 .app-shell .dept03-readonly-banner b{flex:none;color:#466d55;font-size:10px}
 .app-shell .dept03-readonly-banner span{color:#7b8e81}
+
+/* Compact login layout and bounded demo-account drawer */
+.login-side{padding:18px 20px}
+.login-card{width:min(410px,100%);padding:22px 26px 16px;border-radius:15px}
+.login-heading{margin-bottom:13px}
+.login-heading h2{margin:5px 0 3px;font-size:20px}
+.login-heading p{font-size:10px;line-height:1.7}
+.form-field{gap:6px;margin:10px 0}
+.form-field input{height:41px}
+.password-toggle{top:4px}
+.login-submit{height:41px;margin-top:5px}
+.login-error{min-height:14px;margin-top:5px}
+.demo-access{margin-top:10px;padding-top:9px}
+.demo-access>summary{align-items:center;gap:8px;font-size:10px;font-weight:700;color:#61776d}
+.demo-access>summary small{margin-right:auto;color:#9aa69e;font-size:8px;font-weight:400}
+.demo-access-body{max-height:210px;overflow-y:auto;overscroll-behavior:contain;padding:2px 3px 4px 1px}
+.demo-access-body>p{margin:5px 0 7px;font-size:8px;line-height:1.6}
+.demo-login-core{padding:0;border:0;background:transparent}
+.demo-group-label{display:none}
+.demo-groups{gap:5px;margin-top:5px}
+.demo-group>summary{padding:7px 9px;font-size:9px}
+.demo-group-content{gap:4px;padding:0 7px 7px}
+.demo-group-content>.demo-account{margin-top:6px}
+.demo-account{padding:6px 8px;font-size:8px}
+.demo-account b{font-size:8px}
+.demo-subgroup{margin-top:4px}
+.demo-subgroup>summary{padding:6px 8px;font-size:8px}
+.demo-group-divider{margin:2px 0}
+.login-foot{margin-top:9px;font-size:8px}
+@media(max-width:760px){.login-side{padding:12px 12px 18px}.login-card{padding:20px 19px 14px}.demo-access-body{max-height:190px}}
 </style>
 </head>
 <body>
@@ -1776,15 +1806,14 @@ a{color:inherit;text-decoration:none}
     <div class="form-field"><label for="password">رمز عبور</label><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="رمز عبور" required><button class="password-toggle" type="button" id="togglePassword">نمایش</button></div></div>
     <button class="login-submit" type="submit">ورود به کارتابل</button><div class="login-error" id="loginError" role="alert"></div>
    </form>
-   <details class="demo-access" open><summary>حساب‌های آزمایشی برای بررسی سامانه</summary><p>این حساب‌ها صرفاً برای نسخه نمایشی هستند. رمز عبور مشترک همه حساب‌ها: <b>demo1405</b></p>
-    <div class="demo-login-core">
-     <div class="demo-group-label">حساب‌های معاونت</div>
+   <details class="demo-access"><summary>حساب‌های آزمایشی <small>انتخاب سریع حساب برای ورود</small></summary><div class="demo-access-body"><p>رمز مشترک حساب‌های آزمایشی: <b>demo1405</b></p>
+    <details class="demo-group demo-core-group"><summary><span>معاونت</span><small>۳ حساب</small></summary><div class="demo-group-content">
      <div class="demo-grid">
       <button class="demo-account" type="button" data-user="deputy"><span>معاون</span><b>deputy</b></button>
       <button class="demo-account" type="button" data-user="technical"><span>راهبری</span><b>technical</b></button>
       <button class="demo-account" type="button" data-user="secretariat"><span>دبیرخانه / دفتر معاونت</span><b>secretariat</b></button>
      </div>
-    </div>
+    </div></details>
     <div class="demo-groups">
      <details class="demo-group">
       <summary><span>اداره سوم</span><small>مدیرکل و مدیریت‌های زیرمجموعه</small></summary>
@@ -1811,7 +1840,7 @@ a{color:inherit;text-decoration:none}
      <details class="demo-group"><summary><span>اداره ششم</span><small>۱ حساب آزمایشی</small></summary><div class="demo-group-content"><button class="demo-account" type="button" data-user="dept06"><span>مدیر اداره ششم</span><b>dept06</b></button></div></details>
      <details class="demo-group"><summary><span>اداره هفتم</span><small>۱ حساب آزمایشی</small></summary><div class="demo-group-content"><button class="demo-account" type="button" data-user="dept07"><span>مدیر اداره هفتم</span><b>dept07</b></button></div></details>
      <details class="demo-group"><summary><span>اداره هشتم</span><small>۱ حساب آزمایشی</small></summary><div class="demo-group-content"><button class="demo-account" type="button" data-user="dept08"><span>مدیر اداره هشتم</span><b>dept08</b></button></div></details>
-    </div>
+    </div></div>
    </details>
    <div class="login-foot">نسخه آزمایشی شماره ۱</div>
   </div>
