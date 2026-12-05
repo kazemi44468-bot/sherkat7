@@ -400,7 +400,7 @@ const baseDepartments=[
 {id:'d07',code:'اداره ۰۷',name:'جمع‌آوری و بازیافت پسماند',description:'مدیریت عملیات پسماند و بازیافت'},
 {id:'d08',code:'اداره ۰۸',name:'بازرسی و تحقیقات محلی',description:'بازرسی، بررسی و گزارش‌های میدانی'}
 ];
-const mgmtCounts={'d01':2,'d02':2,'d03':3,'d04':3,'d05':2,'d06':4,'d07':3,'d08':2};
+const mgmtCounts={'d01':2,'d02':2,'d03':4,'d04':3,'d05':2,'d06':4,'d07':3,'d08':2};
 const distributions=[19,19,19,19,19,19,18,18];
 function seed(){let people=[],n=1;baseDepartments.forEach((d,i)=>{for(let j=0;j<distributions[i];j++){const no=n++;people.push({id:'person-'+String(no).padStart(3,'0'),name:'نفر '+(ordinals[no-1]||fa(no)),code:'P-'+String(no).padStart(3,'0'),jobTitle:j===0?'عنوان شغلی مدیر اداره':'عنوان شغلی تکمیل شود',position:j===0?'مدیر اداره':'سمت سازمانی تکمیل شود',responsibility:j===0?'مسئولیت مدیریت و هماهنگی اداره؛ شرح تفصیلی پس از تأیید ساختار تکمیل شود':'مسئولیت این جایگاه پس از تأیید ساختار تکمیل می‌شود',departmentId:d.id,managementId:'',role:j===0?'manager':'staff',photo:''})}});return{version:1,departments:baseDepartments.map(d=>({...d})),managements:[],people}}
 let state;try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');state=saved&&saved.version===1&&Array.isArray(saved.departments)&&Array.isArray(saved.people)?saved:seed()}catch(e){state=seed()}
@@ -421,7 +421,7 @@ if(!Array.isArray(state.vacancies)){state.vacancies=createSampleVacancies();pers
 function normalizeDept03Managements(){
  const units=state.managements.filter(m=>m.departmentId==='d03');
  let changed=false;
- while(units.length>3){
+ while(units.length>4){
   const removed=units.pop();
   state.managements=state.managements.filter(m=>m.id!==removed.id);
   const members=state.people.filter(p=>p.managementId===removed.id);
@@ -435,7 +435,7 @@ function normalizeDept03Managements(){
   state.vacancies.forEach(v=>{if(v.managementId===removed.id)v.managementId=units[0].id});
   changed=true;
  }
- while(units.length<3){
+ while(units.length<4){
   const index=units.length+1,baseId='mgmt-d03-'+index;
   const id=state.managements.some(m=>m.id===baseId)?baseId+'-fixed':baseId;
   const unit={id,departmentId:'d03',code:'م-'+String(index).padStart(2,'0'),name:'مدیریت '+(ordinals[index-1]||fa(index)),description:'حوزه تخصصی؛ شرح مأموریت بعداً تکمیل شود',managerPersonId:''};
