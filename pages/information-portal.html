@@ -204,12 +204,113 @@ h1,h2{font-family:ShekastehDisplay,Vazirmatn,sans-serif!important;font-weight:40
 .footer-bottom-inner{color:#e1e9df!important}
 @media(max-width:700px){.masthead{background:linear-gradient(120deg,#fffdf7,#edf4ef)!important}.nav-wrap{background-color:#eaf1eb!important}.nav-links a{padding:7px 10px!important}}
 
+
+/* بازطراحی هویت بصری رسانه سازمانی */
+:root{--ink:#28363b;--muted:#66777a;--line:#e1e8e3;--bg:#f4f6f2;--coral:#a9684e;--teal:#47776e;--gold:#a88954;--shadow:0 8px 26px rgba(37,55,49,.07)}
+body{background:#f4f6f2;color:#2e393b;font-size:14px;line-height:2}
+.site-header{background:#fff;box-shadow:0 5px 22px rgba(34,52,47,.07);border-bottom:1px solid #e3e8e2}
+.masthead{min-height:104px;position:relative}
+.masthead:after{content:"";position:absolute;right:0;bottom:0;width:100%;height:3px;background:linear-gradient(90deg,#47776e 0 42%,#c2a16a 42% 72%,#dce8df 72%)}
+.brand{gap:16px}
+.brand-symbol{width:58px;height:58px;border-radius:13px 13px 13px 4px;background:linear-gradient(145deg,#47776e,#6c9587);box-shadow:0 6px 15px rgba(71,119,110,.2)}
+.brand-symbol:after{border-radius:9px 9px 9px 3px}
+.brand-copy{display:block}
+.brand-copy:before{content:"رسانه رسمی معاونت هفت";display:block;margin-bottom:2px;color:#a18455;font-size:9px;font-weight:700;letter-spacing:.15px}
+.brand-copy b{font-size:19px!important;line-height:1.6;color:#263b3b!important;font-weight:800}
+.brand-copy small{display:block;margin-top:3px;color:#687b77!important;font-size:11px!important;line-height:1.8}
+.masthead-tools{gap:10px}
+.portal-search{height:42px;border-radius:9px;background:#f7f9f6;border-color:#dfe7df}
+.portal-search input{font-size:12px}
+.header-tools a,.member-link{font-size:11px!important;border-radius:8px}
+.member-link{background:#edf4ef!important;border-color:#d6e5d9!important;color:#426b5f!important}
+.nav-wrap{background:#f8faf7;border-top:1px solid #edf1ec}
+.main-nav{min-height:48px}
+.nav-links a{font-size:11px!important;padding:9px 13px!important;color:#5c706b!important}
+.nav-links a:hover,.nav-links a.active{background:#eaf2ec!important;color:#37685b!important}
+.nav-links a.active:after{background:#638d79!important;height:3px}
+.nav-date{font-size:10px;color:#7e8d85}
+.page{margin-top:24px}
+.breaking{border-color:#e4e9df;border-radius:11px;background:#fff;box-shadow:0 4px 15px rgba(40,58,50,.045)}
+.breaking-label{background:#edf4ee;color:#47776e;font-size:10px}
+.breaking-track{font-size:11px;color:#526762}
+.editorial-note{font-size:10px;background:#fbfcf9;border-color:#e3e9e1;color:#66756f}
+.hero-slider{min-height:440px;border-radius:17px;box-shadow:0 12px 30px rgba(28,47,43,.12)}
+.hero-slide img{min-height:440px}
+.hero-slide:after{background:linear-gradient(0deg,rgba(17,39,37,.92) 0%,rgba(17,39,37,.55) 48%,rgba(17,39,37,.04) 100%)}
+.hero-content{right:38px;left:38px;bottom:36px}
+.hero-kicker{background:#668d78;color:#fff;font-size:10px;padding:5px 12px;border-radius:5px}
+.hero-content h1{font-size:clamp(23px,3vw,34px);line-height:1.65;font-weight:800;max-width:760px}
+.hero-content p{font-size:13px;line-height:2;color:#f0f5f0}
+.hero-meta{font-size:10px}
+.side-story{border-radius:14px}
+.side-story-copy small{font-size:10px;color:#e5cda0}
+.side-story-copy b{font-size:14px;line-height:1.8}
+.section{margin-top:38px}
+.section-title h2{font-size:20px;color:#2d4843;font-weight:800}
+.section-title p{font-size:11px;color:#788982}
+.more-link{font-size:11px;color:#66856f}
+.tab,.editorial-tab{font-size:11px}
+.news-card{border-color:#e2e8e1;border-radius:12px;box-shadow:0 5px 18px rgba(38,54,48,.045)}
+.news-image{height:170px}
+.news-copy{padding:15px 16px}
+.news-copy h3{font-size:14px;line-height:1.9;color:#304b46;font-weight:800}
+.news-copy p{font-size:11px;line-height:2.1;color:#697a74}
+.news-meta{font-size:9px;color:#87938b}
+.aside-panel{border-color:#e3e9e1;border-radius:12px;box-shadow:0 4px 15px rgba(38,54,48,.035)}
+.aside-panel h3{font-size:14px;color:#31564b}
+.brief-item b{font-size:11px;color:#405c53}
+.brief-item small{font-size:9px}
+.notice-list a{border-color:#e7ece5;border-radius:8px}
+.notice-list a b{font-size:11px;color:#3e5b51}
+.notice-list a span,.notice-list a small{font-size:9px}
+.editorial-copy h3{font-size:15px!important;color:#304b46!important;line-height:1.8}
+.editorial-copy p{font-size:11px!important;color:#687a73!important;line-height:2.1}
+.editorial-kicker,.editorial-copy small{font-size:9px!important}
+.feature-box{border-color:#e2e9e1;border-radius:11px}
+.feature-box span{font-size:10px;color:#64816c}
+.feature-box b{font-size:14px;color:#36564b}
+.feature-box p{font-size:10px;color:#718078;line-height:2}
+.member-banner{border-color:#dce7dc;background:linear-gradient(110deg,#edf4ed,#f8f5eb 58%,#f0f4ef)}
+.member-banner b{font-size:16px;color:#315347}
+.member-banner p{font-size:11px;color:#697c71}
+.member-banner a{font-size:10px;color:#416d5b;border-color:#cddfd0}
+.site-footer{background:#29483f}
+.footer-col h4{font-size:12px}
+.footer-links a,.footer-about p{font-size:10px;line-height:2}
+.footer-brand b{font-size:14px}
+.footer-brand small{font-size:10px}
+.footer-bottom-inner{font-size:9px}
+.backtop{background:#547d69;box-shadow:0 7px 18px rgba(65,105,82,.25)}
+@media(max-width:700px){
+ .masthead{min-height:82px;padding-bottom:5px}
+ .brand-symbol{width:44px;height:44px}
+ .brand-copy:before{font-size:8px}
+ .brand-copy b{font-size:13px!important}
+ .brand-copy small{font-size:9px!important;max-width:235px}
+ .masthead-tools{gap:6px}
+ .portal-search{width:min(190px,48vw);height:36px;padding:0 7px}
+ .portal-search kbd{display:none}
+ .portal-search input{font-size:10px}
+ .hero-slider,.hero-slide img{min-height:380px}
+ .hero-content{right:19px;left:19px;bottom:27px}
+ .hero-content h1{font-size:22px;line-height:1.65}
+ .hero-content p{font-size:11px}
+ .section-title h2{font-size:16px}
+ .news-copy h3{font-size:12px}
+}
+@media(max-width:420px){
+ .brand-copy b{font-size:11px!important}
+ .brand-copy small{font-size:8px!important;max-width:195px}
+ .portal-search{width:130px}
+ .hero-content h1{font-size:19px}
+}
+
 </style>
 </head>
 <body class="ops-page">
 <header class="site-header">
  <div class="masthead">
-  <a class="brand" href="../index.html" aria-label="صفحه آغازین معاونت هفت"><span class="brand-symbol"><span>۷</span></span><span class="brand-copy"><b>پایگاه خبری و اطلاع‌رسانی معاونت هفت</b><small>اخبار، گزارش‌ها و روایت فعالیت‌های معاونت</small></span></a>
+  <a class="brand" href="../index.html" aria-label="صفحه آغازین معاونت هفت"><span class="brand-symbol"><span>۷</span></span><span class="brand-copy"><b>پایگاه خبری و اطلاع‌رسانی معاونت هفت</b><small>مرجع رسمی اخبار، اطلاعیه‌ها، گزارش‌ها و دستاوردهای معاونت</small></span></a>
   <div class="masthead-tools"><label class="portal-search"><span aria-hidden="true">⌕</span><input id="portalSearch" type="search" placeholder="جست‌وجو در خبرها و گزارش‌ها" aria-label="جست‌وجو در محتوای پورتال"><kbd>جست‌وجو</kbd></label><a class="member-link" href="#members">ورود اعضا <span>←</span></a></div>
  </div>
  <div class="nav-wrap"><nav class="main-nav" aria-label="ناوبری اصلی"><div class="nav-links"><a class="active" href="#home">صفحه نخست</a><a href="#news">اخبار</a><a href="#announcements">اطلاعیه‌ها</a><a href="#departments">ادارات</a><a href="#public-reports">عملکرد و دستاوردها</a><a href="#dialogues">گفت‌وگو و تحلیل</a><a href="#videos">چندرسانه‌ای</a><a href="#gallery">گالری تصاویر</a><a href="#members">سرمایه انسانی</a></div><span class="nav-date">پایگاه اطلاع‌رسانی سازمانی</span></nav></div>
