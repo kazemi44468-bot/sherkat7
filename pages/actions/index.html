@@ -2734,6 +2734,37 @@ a{color:inherit;text-decoration:none}
  min-height:35px!important;padding:6px 8px!important;gap:7px!important;
 }
 
+
+/* Unified sidebar menu: one restrained palette and continuous hierarchy */
+.app-shell .sp-sidebar{background:#fff!important;border-left:1px solid #e5ebe6!important}
+.app-shell .sp-sidebar .sp-nav{display:flex!important;flex-direction:column!important;gap:3px!important;padding:5px 2px!important}
+.app-shell .sp-sidebar .side-group{margin:0 0 3px!important;padding:3px!important;border:1px solid #e7ece8!important;border-radius:9px!important;background:#fff!important;box-shadow:none!important}
+.app-shell .sp-sidebar .side-group.has-active{border-color:#cdded3!important;background:#f8fbf8!important}
+.app-shell .sp-sidebar .side-group-toggle,.app-shell .sp-sidebar .side-group-toggle.active{display:flex!important;align-items:center!important;gap:9px!important;min-height:39px!important;padding:6px 9px!important;border:0!important;border-radius:7px!important;background:transparent!important;color:#405b50!important;box-shadow:none!important;font-size:10.5px!important;font-weight:750!important}
+.app-shell .sp-sidebar .side-group-toggle:hover{background:#f2f6f2!important;color:#315d4c!important}
+.app-shell .sp-sidebar .side-group-toggle.active{background:#eaf2ec!important;color:#315d4c!important}
+.app-shell .sp-sidebar .side-group-toggle .sp-icon{width:23px!important;height:23px!important;flex:none!important;border:1px solid #e0e9e2!important;border-radius:6px!important;background:#f4f7f4!important;color:#64806e!important;font-size:10px!important}
+.app-shell .sp-sidebar .side-chevron{width:6px!important;height:6px!important;margin-inline-start:auto!important;border-left:1.4px solid #87988d!important;border-bottom:1.4px solid #87988d!important}
+.app-shell .sp-sidebar .side-subnav{display:grid!important;gap:2px!important;margin:1px 9px 3px 3px!important;padding:4px 10px 4px 0!important;border-right:1px solid #d6e2d9!important;border-radius:0!important;background:transparent!important}
+.app-shell .sp-sidebar .side-subnav[hidden],.app-shell .sp-sidebar .side-nested-subnav[hidden]{display:none!important}
+.app-shell .sp-sidebar .side-sublink,.app-shell .sp-sidebar .side-sublink[data-view],.app-shell .sp-sidebar .side-sublink[data-view="dept04"],.app-shell .sp-sidebar .side-sublink[data-view="dept05"],.app-shell .sp-sidebar .side-sublink[data-view="dept06"],.app-shell .sp-sidebar .side-sublink[data-view="dept07"],.app-shell .sp-sidebar .side-sublink[data-view="central"],.app-shell .sp-sidebar .side-sublink[data-view="secretariat"]{min-height:32px!important;margin:0!important;padding:4px 8px!important;border:1px solid transparent!important;border-radius:6px!important;background:transparent!important;color:#64776b!important;font-size:9.5px!important;font-weight:550!important;box-shadow:none!important}
+.app-shell .sp-sidebar .side-sublink:hover,.app-shell .sp-sidebar .side-sublink[data-view]:hover{border-color:#e4ece5!important;background:#f3f7f3!important;color:#3e6650!important}
+.app-shell .sp-sidebar .side-sublink.active,.app-shell .sp-sidebar .side-sublink[data-view].active{border-color:#d4e4d8!important;background:#eaf3ec!important;color:#2f6045!important;font-weight:750!important;box-shadow:inset -2px 0 0 #6e9a7a!important}
+.app-shell .sp-sidebar .side-submarker{width:19px!important;height:19px!important;min-width:19px!important;border:1px solid #e2eae3!important;border-radius:5px!important;background:#f8faf8!important;color:#829488!important;font-size:8px!important}
+.app-shell .sp-sidebar .side-sublink.active .side-submarker{border-color:#d0e0d4!important;background:#fff!important;color:#4f795c!important}
+.app-shell .sp-sidebar .side-dept-parent,.app-shell .sp-sidebar .side-dept-parent[data-dept="dept03"],.app-shell .sp-sidebar .side-dept-parent[data-dept="dept08"]{margin:2px 0 3px!important;padding:3px!important;border:1px solid #e1e9e2!important;border-radius:7px!important;background:#fbfcfa!important}
+.app-shell .sp-sidebar .side-dept-parent .side-nested-parent,.app-shell .sp-sidebar .side-dept-parent[data-dept="dept03"] .side-nested-parent,.app-shell .sp-sidebar .side-dept-parent[data-dept="dept08"] .side-nested-parent{min-height:32px!important;padding:4px 7px!important;border:0!important;border-radius:5px!important;background:#edf4ee!important;color:#3d654d!important;font-size:9.5px!important;font-weight:750!important}
+.app-shell .sp-sidebar .side-dept-parent .side-nested-parent .side-submarker{width:18px!important;height:18px!important;min-width:18px!important;border:1px solid #dce8de!important;border-radius:5px!important;background:#fff!important;color:#64816b!important;font-size:8px!important}
+.app-shell .sp-sidebar .side-dept-parent .side-dept-expand{width:24px!important;height:24px!important;min-width:24px!important;border:1px solid #dce7de!important;border-radius:6px!important;background:#fff!important;color:#71877a!important}
+.app-shell .sp-sidebar .side-dept-parent .side-dept-expand:before{top:7px!important;left:8px!important;width:6px!important;height:6px!important;border-left:1.3px solid #71877a!important;border-bottom:1.3px solid #71877a!important}
+.app-shell .sp-sidebar .side-dept-parent .side-nested-subnav,.app-shell .sp-sidebar .side-dept-parent[data-dept="dept03"] .side-nested-subnav,.app-shell .sp-sidebar .side-dept-parent[data-dept="dept08"] .side-nested-subnav{margin:3px 7px 2px 0!important;padding:3px 8px 3px 0!important;border-right:1px solid #d7e3d9!important;border-radius:0!important;background:transparent!important}
+.app-shell .sp-sidebar .side-dept-parent .side-nested-link{min-height:29px!important;margin:1px 0!important;padding:3px 7px!important;border:1px solid transparent!important;border-radius:5px!important;background:transparent!important;color:#687b6e!important;font-size:9px!important;font-weight:550!important;box-shadow:none!important}
+.app-shell .sp-sidebar .side-dept-parent .side-nested-link:hover{border-color:#e5ece5!important;background:#f3f7f3!important;color:#426b51!important}
+.app-shell .sp-sidebar .side-dept-parent .side-nested-link.active{border-color:#d4e4d8!important;background:#eaf3ec!important;color:#2f6045!important;box-shadow:inset -2px 0 0 #6e9a7a!important}
+.app-shell .sp-sidebar .side-dept-parent .side-nested-link .side-submarker{width:17px!important;height:17px!important;min-width:17px!important;border:1px solid #e2eae3!important;border-radius:4px!important;background:#fff!important;color:#819287!important;font-size:7.5px!important}
+.app-shell .sp-sidebar .side-foot{border-top:1px solid #edf1ed!important}
+@media(max-width:760px){.app-shell .sp-sidebar .side-group{margin-bottom:3px!important}.app-shell .sp-sidebar .side-group-toggle{min-height:38px!important}}
+
 </style>
 </head>
 <body>
