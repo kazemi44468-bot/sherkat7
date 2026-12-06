@@ -2783,7 +2783,7 @@ function renderCentral(){
   if(!review){alert('نظر و بررسی معاون را ثبت کنید.');return}
   if(!instruction){alert('دستور ارجاع را وارد کنید.');return}
   const routedAt=localDateTimeIso(routeDate,routeTime),reviewerName=profileFor(activeUser.username).name||activeUser.name;
-  record.review=review;record.instruction=instruction;record.departments=departmentsSelected;record.routedAt=routeDate;record.routedTime=routeTime;record.routedAtTimestamp=routedAt;record.reviewedBy=activeUser.username;record.reviewedByName=reviewerName;record.status='routed';record.progress=Math.max(Number(record.progress)||0,25);record.currentStage=operationStatusLabel('routed',departmentsSelected);record.currentStatus=record.currentStage;
+  record.review=review;record.instruction=instruction;record.instructionAssessment={status:'unchecked',note:'',assessedAt:null,assessedBy:null,assessedByName:''};record.departments=departmentsSelected;record.routedAt=routeDate;record.routedTime=routeTime;record.routedAtTimestamp=routedAt;record.reviewedBy=activeUser.username;record.reviewedByName=reviewerName;record.status='routed';record.progress=Math.max(Number(record.progress)||0,25);record.currentStage=operationStatusLabel('routed',departmentsSelected);record.currentStatus=record.currentStage;
   record.history=Array.isArray(record.history)?record.history:[];
   record.history.push({stage:'بررسی و ارجاع توسط معاون',actor:activeUser.username,actorName:reviewerName,at:routedAt,detail:'ارجاع به '+departmentsSelected.map(id=>departments[id].title).join('، ')});
   departmentsSelected.forEach(id=>record.history.push({stage:'تحویل به '+departments[id].title,actor:activeUser.username,actorName:reviewerName,at:routedAt,detail:'پرونده در کارتابل اداره مقصد قرار گرفت',department:id}));
