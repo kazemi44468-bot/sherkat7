@@ -2650,6 +2650,13 @@ a{color:inherit;text-decoration:none}
 .app-shell .sp-sidebar .side-dept-parent[data-dept="dept08"] .side-nested-link.active{border-color:#ddc59f;background:#fbf2e3;color:#79572f;box-shadow:inset -3px 0 0 #b8894b}
 .app-shell .sp-sidebar .side-dept-parent[data-dept="dept08"] .side-nested-link .side-submarker{color:#987448}
 @media(max-width:850px){.app-shell .sp-sidebar .side-group{margin-bottom:8px}.app-shell .sp-sidebar .side-subnav{padding-right:7px}.app-shell .sp-sidebar .side-dept-parent .side-nested-subnav{margin-right:8px}}
+/* تمایز رنگی ردیف‌های منو بر اساس مقصد */
+.app-shell .sp-sidebar .side-sublink[data-view="dept04"]{background:#fffaf0;color:#80643b;border-color:#f0e5cd}.app-shell .sp-sidebar .side-sublink[data-view="dept04"] .side-submarker{background:#fff;border-color:#eadbbd;color:#987746}
+.app-shell .sp-sidebar .side-sublink[data-view="dept05"]{background:#f8f5fb;color:#6b5b83;border-color:#e9e1f1}.app-shell .sp-sidebar .side-sublink[data-view="dept05"] .side-submarker{background:#fff;border-color:#e2d7ed;color:#816c9d}
+.app-shell .sp-sidebar .side-sublink[data-view="dept06"]{background:#f2f8f4;color:#426b52;border-color:#dceade}.app-shell .sp-sidebar .side-sublink[data-view="dept06"] .side-submarker{background:#fff;border-color:#d5e5d8;color:#4f8060}
+.app-shell .sp-sidebar .side-sublink[data-view="dept07"]{background:#fcf4f3;color:#875d59;border-color:#efdfdd}.app-shell .sp-sidebar .side-sublink[data-view="dept07"] .side-submarker{background:#fff;border-color:#ead5d2;color:#9a6b65}
+.app-shell .sp-sidebar .side-sublink[data-view="central"]{background:#edf6f1;color:#276247;border-color:#cfe3d7}.app-shell .sp-sidebar .side-sublink[data-view="secretariat"]{background:#f3f6f9;color:#4d6477;border-color:#dfe7ed}
+.app-shell .sp-sidebar .side-sublink[data-view="dept04"].active,.app-shell .sp-sidebar .side-sublink[data-view="dept05"].active,.app-shell .sp-sidebar .side-sublink[data-view="dept06"].active,.app-shell .sp-sidebar .side-sublink[data-view="dept07"].active{background:#e8f1ec;border-color:#b9d4c5;color:#285d45;box-shadow:inset -3px 0 0 #4c9870}
 </style>
 </head>
 <body>
@@ -2886,7 +2893,7 @@ function renderNav(){
  const groups=navItems();
  groups.forEach(item=>{
   if(item.type==='group'){
-   const group=document.createElement('section');group.className='side-group'+(item.items.some(x=>x.id===activeView||x.type==='nested'&&x.items.some(y=>y.id===activeView))?' has-active':'');
+   const group=document.createElement('section');group.dataset.group=item.id;group.className='side-group'+(item.items.some(x=>x.id===activeView||x.type==='nested'&&x.items.some(y=>y.id===activeView))?' has-active':'');
    const toggle=document.createElement('button');toggle.type='button';toggle.className='side-link side-group-toggle'+(item.items.some(x=>x.id===activeView||x.type==='nested'&&x.items.some(y=>y.id===activeView))?' active':'');toggle.setAttribute('aria-expanded',String(expandedMenu===item.id));
    const label=document.createElement('span');label.className='side-link-label';label.textContent=item.label;
    const chevron=document.createElement('span');chevron.className='side-chevron';chevron.setAttribute('aria-hidden','true');
@@ -2899,24 +2906,24 @@ function renderNav(){
      const childActive=child.id===activeView,descendantActive=child.items.some(x=>x.id===activeView);
      const nested=document.createElement('div');nested.className='side-nested-group side-dept-parent'+(childActive||descendantActive?' has-active':'');nested.dataset.dept=child.id;
      const parentRow=document.createElement('div');parentRow.className='side-dept-parent-row';
-     const parentLink=document.createElement('button');parentLink.type='button';parentLink.className='side-sublink side-nested-parent'+(childActive?' active':'');parentLink.setAttribute('aria-current',childActive?'page':'false');
+     const parentLink=document.createElement('button');parentLink.type='button';parentLink.dataset.view=child.id;parentLink.className='side-sublink side-nested-parent'+(childActive?' active':'');parentLink.setAttribute('aria-current',childActive?'page':'false');
      const nm=document.createElement('span');nm.className='side-submarker';nm.textContent=child.icon||'↳';
      const nt=document.createElement('span');nt.className='side-sublink-label';nt.textContent=child.label;
      parentLink.append(nm,nt);parentLink.addEventListener('click',()=>{closeMobileSidebar();go(child.id)});
      const expand=document.createElement('button');expand.type='button';expand.className='side-dept-expand';expand.setAttribute('aria-label','نمایش مدیریت‌های '+child.label.replace('کارتابل ',''));expand.setAttribute('aria-expanded',String(expandedSubmenu===child.id));expand.textContent='⌄';expand.addEventListener('click',()=>{expandedSubmenu=expandedSubmenu===child.id?'':child.id;renderNav()});
      parentRow.append(parentLink,expand);nested.appendChild(parentRow);
      const sub=document.createElement('div');sub.className='side-nested-subnav';sub.hidden=expandedSubmenu!==child.id;
-     child.items.forEach(grand=>{const gb=document.createElement('button');gb.type='button';gb.className='side-sublink side-nested-link'+(activeView===grand.id?' active':'');gb.setAttribute('aria-current',activeView===grand.id?'page':'false');const gm=document.createElement('span');gm.className='side-submarker';gm.textContent=grand.icon||'•';const gt=document.createElement('span');gt.className='side-sublink-label';gt.textContent=grand.label;gb.append(gm,gt);gb.addEventListener('click',()=>{closeMobileSidebar();go(grand.id)});sub.appendChild(gb)});
+     child.items.forEach(grand=>{const gb=document.createElement('button');gb.type='button';gb.dataset.view=grand.id;gb.className='side-sublink side-nested-link'+(activeView===grand.id?' active':'');gb.setAttribute('aria-current',activeView===grand.id?'page':'false');const gm=document.createElement('span');gm.className='side-submarker';gm.textContent=grand.icon||'•';const gt=document.createElement('span');gt.className='side-sublink-label';gt.textContent=grand.label;gb.append(gm,gt);gb.addEventListener('click',()=>{closeMobileSidebar();go(grand.id)});sub.appendChild(gb)});
      nested.appendChild(sub);children.appendChild(nested);return;
     }
-    const b=document.createElement('button');b.type='button';b.className='side-sublink'+(activeView===child.id?' active':'');b.setAttribute('aria-current',activeView===child.id?'page':'false');
+    const b=document.createElement('button');b.type='button';b.dataset.view=child.id;b.className='side-sublink'+(activeView===child.id?' active':'');b.setAttribute('aria-current',activeView===child.id?'page':'false');
     const marker=document.createElement('span');marker.className='side-submarker';marker.setAttribute('aria-hidden','true');marker.textContent=child.icon||'•';
     const text=document.createElement('span');text.className='side-sublink-label';text.textContent=child.label;
     b.append(marker,text);b.addEventListener('click',()=>{closeMobileSidebar();go(child.id)});children.appendChild(b);
    });
    group.appendChild(children);sideNav.appendChild(group);
   }else{
-   const b=document.createElement('button');b.type='button';b.className='side-link'+(activeView===item.id?' active':'');b.setAttribute('aria-current',activeView===item.id?'page':'false');
+   const b=document.createElement('button');b.type='button';b.dataset.view=item.id;b.className='side-link'+(activeView===item.id?' active':'');b.setAttribute('aria-current',activeView===item.id?'page':'false');
    const label=document.createElement('span');label.className='side-link-label';label.textContent=item.label;
    const icon=document.createElement('span');icon.className='sp-icon';icon.textContent=item.icon||'•';
    b.append(icon,label);b.addEventListener('click',()=>{closeMobileSidebar();go(item.id)});sideNav.appendChild(b);
