@@ -2789,6 +2789,12 @@ function navItems(){
   cartables.push({id:'central',label:'کارتابل اقدام معاونت',icon:'۰۷'});
   if(activeUser.role==='technical')cartables.push({id:'secretariat',label:'دبیرخانه / دفتر معاونت',icon:'د'});
   Object.values(departments).forEach(d=>{if(d.id==='dept03')cartables.push({id:'dept03',label:'کارتابل اداره سوم',icon:d.no,type:'nested',items:DEPT03_MANAGEMENTS.map((m,i)=>({id:'dept03_m'+(i+1),label:'کارتابل '+m.label,icon:fa(i+1)}))});else if(d.id==='dept08')cartables.push({id:'dept08',label:'کارتابل اداره هشتم',icon:d.no,type:'nested',items:DEPT08_MANAGEMENTS.map((m,i)=>({id:'dept08_m'+(i+1),label:'کارتابل '+m.label,icon:fa(i+1)}))});else cartables.push({id:d.id,label:'کارتابل '+d.title,icon:d.no})});
+ }else if(activeUser.scope==='dept08'){
+  if(activeUser.role==='department'){
+   cartables.push({id:'dept08',label:'کارتابل اداره هشتم',icon:'۰۸',type:'nested',items:DEPT08_MANAGEMENTS.map((m,i)=>({id:'dept08_m'+(i+1),label:'کارتابل '+m.label,icon:fa(i+1)}))});
+  }else if(activeUser.role==='dept08_manager'){
+   cartables.push({id:'dept08_m'+activeUser.managementIndex,label:'کارتابل '+(DEPT08_MANAGEMENTS[activeUser.managementIndex-1]?.label||'مدیریت'),icon:fa(activeUser.managementIndex)});
+  }else if(activeUser.role==='dept08_executor'){cartables.push({id:'dept08_exec',label:'کارتابل مسئول اجرایی',icon:'ا'});}
  }else if(activeUser.scope==='dept03'){
   if(activeUser.role==='department'){
    cartables.push({id:'dept03',label:'کارتابل اداره سوم',icon:'۰۳',type:'nested',items:DEPT03_MANAGEMENTS.map((m,i)=>({id:'dept03_m'+(i+1),label:'کارتابل '+m.label,icon:fa(i+1)}))});
