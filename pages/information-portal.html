@@ -224,6 +224,60 @@ body.ops-page :focus-visible{outline:2px solid #b5965d!important;outline-offset:
  body.ops-page .footer-about{grid-column:auto!important}
 }
 
+
+/* Header and compact navigation refinement */
+body.ops-page .site-header{position:sticky!important;top:0!important;z-index:100!important;background:rgba(255,255,255,.97)!important;border-bottom:1px solid #e6ebe6!important;box-shadow:0 3px 14px rgba(39,62,52,.045)!important;backdrop-filter:blur(14px)!important;transition:box-shadow .22s ease,background .22s ease!important}
+body.ops-page .masthead{width:min(1240px,calc(100% - 40px))!important;min-height:68px!important;margin:0 auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;transition:min-height .22s ease,padding .22s ease!important}
+body.ops-page .brand{gap:10px!important;min-width:0!important}
+body.ops-page .brand-symbol{width:39px!important;height:39px!important;flex:0 0 39px!important;border-radius:11px!important;background:#eaf1eb!important;color:#47776e!important;box-shadow:none!important;font-size:19px!important}
+body.ops-page .brand-symbol:after{inset:4px!important;border:1px solid #c9d9cc!important;border-radius:8px!important}
+body.ops-page .brand-copy b{color:#315b52!important;font-size:13px!important;font-weight:800!important}
+body.ops-page .brand-copy small{color:#89958d!important;font-size:9px!important}
+body.ops-page .masthead-tools{display:flex!important;align-items:center!important;gap:8px!important}
+body.ops-page .portal-search{height:32px!important;width:230px!important;display:flex!important;align-items:center!important;gap:7px!important;padding:0 10px!important;border:1px solid #e4eae4!important;border-radius:7px!important;background:#f8faf8!important}
+body.ops-page .portal-search>span{color:#71877a!important;font-size:16px!important}
+body.ops-page .portal-search input{min-width:0!important;border:0!important;outline:0!important;background:transparent!important;color:#465b50!important;font:10px Vazirmatn,Tahoma,sans-serif!important}
+body.ops-page .portal-search kbd{display:none!important}
+body.ops-page .masthead-tools .member-link{padding:7px 11px!important;border:1px solid #dce8dd!important;border-radius:7px!important;background:#f0f5f0!important;color:#426b58!important;font-size:10px!important}
+body.ops-page .nav-wrap{border-top:1px solid #f0f3ef!important;background:#fff!important;transition:border-color .22s ease!important}
+body.ops-page .main-nav{width:min(1240px,calc(100% - 40px))!important;min-height:43px!important;margin:0 auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;transition:min-height .22s ease!important}
+body.ops-page .nav-links{display:flex!important;align-items:center!important;gap:5px!important;flex-wrap:nowrap!important}
+body.ops-page .nav-links a{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:28px!important;padding:4px 10px!important;border:1px solid #e7ece7!important;border-radius:6px!important;background:#f8faf8!important;color:#68776e!important;font-size:10px!important;font-weight:600!important;white-space:nowrap!important;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease!important}
+body.ops-page .nav-links a:hover{border-color:#c8d9cb!important;background:#edf4ee!important;color:#315b52!important}
+body.ops-page .nav-links a.active{border-color:#789b81!important;background:#e2eee4!important;color:#284f3d!important;font-weight:800!important;box-shadow:inset 0 -2px 0 #668d70!important}
+body.ops-page .nav-links a.active:after{display:none!important}
+body.ops-page .nav-date{color:#9aa59d!important;font-size:9px!important}
+body.ops-page .site-header.is-scrolled{box-shadow:0 5px 18px rgba(39,62,52,.09)!important;background:rgba(255,255,255,.985)!important}
+body.ops-page .site-header.is-scrolled .masthead{min-height:48px!important}
+body.ops-page .site-header.is-scrolled .brand-symbol{width:31px!important;height:31px!important;flex-basis:31px!important;font-size:15px!important;border-radius:8px!important}
+body.ops-page .site-header.is-scrolled .brand-copy b{font-size:11px!important}
+body.ops-page .site-header.is-scrolled .brand-copy small{display:none!important}
+body.ops-page .site-header.is-scrolled .portal-search{height:28px!important}
+body.ops-page .site-header.is-scrolled .nav-wrap{border-top-color:#f3f5f2!important}
+body.ops-page .site-header.is-scrolled .main-nav{min-height:35px!important}
+body.ops-page .site-header.is-scrolled .nav-links a{min-height:25px!important;padding:3px 9px!important;font-size:9px!important}
+@media(max-width:850px){
+ body.ops-page .masthead{width:calc(100% - 24px)!important}
+ body.ops-page .main-nav{width:calc(100% - 24px)!important;overflow-x:auto!important;scrollbar-width:none!important}
+ body.ops-page .main-nav::-webkit-scrollbar{display:none!important}
+ body.ops-page .nav-links{min-width:max-content!important}
+ body.ops-page .nav-date{display:none!important}
+ body.ops-page .portal-search{width:175px!important}
+}
+@media(max-width:600px){
+ body.ops-page .masthead{min-height:60px!important;gap:7px!important}
+ body.ops-page .brand-symbol{width:34px!important;height:34px!important;flex-basis:34px!important}
+ body.ops-page .brand-copy b{font-size:11px!important}
+ body.ops-page .brand-copy small{display:none!important}
+ body.ops-page .masthead-tools .portal-search{width:34px!important;height:32px!important;justify-content:center!important;padding:0!important}
+ body.ops-page .portal-search input{display:none!important}
+ body.ops-page .masthead-tools .member-link{padding:6px 8px!important;font-size:9px!important}
+ body.ops-page .main-nav{min-height:39px!important}
+ body.ops-page .nav-links a{padding:4px 8px!important;font-size:9px!important}
+ body.ops-page .site-header.is-scrolled .masthead{min-height:43px!important}
+ body.ops-page .site-header.is-scrolled .masthead-tools .portal-search{height:26px!important}
+ body.ops-page .site-header.is-scrolled .main-nav{min-height:32px!important}
+}
 </style>
 </head>
 <body class="ops-page">
@@ -320,6 +374,9 @@ body.ops-page :focus-visible{outline:2px solid #b5965d!important;outline-offset:
 <button class="backtop" type="button" aria-label="بازگشت به بالا" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
 (function(){
+ const siteHeader=document.querySelector('.site-header');
+ const syncHeader=()=>siteHeader.classList.toggle('is-scrolled',window.scrollY>36);
+ syncHeader();window.addEventListener('scroll',syncHeader,{passive:true});
  const slides=[...document.querySelectorAll('.hero-slide')],dots=[...document.querySelectorAll('#heroDots button')];let active=0,timer;
  function show(n){active=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===active));dots.forEach((d,i)=>d.classList.toggle('active',i===active));}
  function restart(){clearInterval(timer);timer=setInterval(()=>show(active+1),6500);}
