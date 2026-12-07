@@ -395,6 +395,15 @@ body.ops-page :where(.news-copy,.editorial-copy,.video-copy,.feature-box,.aside-
  body.ops-page .footer-main{grid-template-columns:1fr!important;gap:20px!important}
  body.ops-page .footer-about{grid-column:auto!important}
 }
+
+/* Primary navigation remains pinned independently of the masthead */
+body.ops-page .site-header{position:relative!important;top:auto!important;z-index:auto!important;overflow:visible!important}
+body.ops-page .nav-wrap{position:sticky!important;top:0!important;z-index:1100!important;width:100%!important;margin:0!important;padding:5px 0!important;background:rgba(251,252,250,.98)!important;border-top:1px solid #edf1ed!important;border-bottom:1px solid #dfe8df!important;box-shadow:0 3px 10px rgba(37,60,48,.07)!important;backdrop-filter:blur(8px)!important}
+body.ops-page .nav-wrap.is-scrolled{padding-top:3px!important;padding-bottom:3px!important;box-shadow:0 4px 14px rgba(37,60,48,.12)!important}
+body.ops-page .nav-wrap.is-scrolled .main-nav{min-height:32px!important}
+body.ops-page .nav-wrap.is-scrolled .nav-links a{min-height:26px!important;padding-top:3px!important;padding-bottom:3px!important}
+body.ops-page .page section[id]{scroll-margin-top:58px!important}
+@media(max-width:760px){body.ops-page .nav-wrap{top:0!important}body.ops-page .page section[id]{scroll-margin-top:52px!important}}
 </style>
 </head>
 <body class="ops-page">
@@ -403,8 +412,8 @@ body.ops-page :where(.news-copy,.editorial-copy,.video-copy,.feature-box,.aside-
   <a class="brand" href="../index.html" aria-label="صفحه آغازین معاونت هفت"><span class="brand-symbol"><span>۷</span></span><span class="brand-copy"><b>پایگاه خبری و اطلاع‌رسانی معاونت هفت</b><small>مرجع رسمی اخبار، اطلاعیه‌ها، گزارش‌ها و دستاوردهای معاونت</small></span></a>
   <div class="masthead-tools"><label class="portal-search"><span aria-hidden="true">⌕</span><input id="portalSearch" type="search" placeholder="جست‌وجو در خبرها و گزارش‌ها" aria-label="جست‌وجو در محتوای پورتال"><kbd>جست‌وجو</kbd></label><a class="member-link" href="#members">ورود اعضا <span>←</span></a></div>
  </div>
- <div class="nav-wrap"><nav class="main-nav" aria-label="ناوبری اصلی"><div class="nav-links"><a class="active" href="#home">صفحه نخست</a><a href="#news">اخبار</a><a href="#announcements">اطلاعیه‌ها</a><a href="#departments">ادارات</a><a href="#public-reports">عملکرد و دستاوردها</a><a href="#dialogues">گفت‌وگو و تحلیل</a><a href="#videos">چندرسانه‌ای</a><a href="#gallery">گالری تصاویر</a><a href="#members">سرمایه انسانی</a></div><span class="nav-date">پایگاه اطلاع‌رسانی سازمانی</span></nav></div>
 </header>
+<div class="nav-wrap"><nav class="main-nav" aria-label="ناوبری اصلی"><div class="nav-links"><a class="active" href="#home">صفحه نخست</a><a href="#news">اخبار</a><a href="#announcements">اطلاعیه‌ها</a><a href="#departments">ادارات</a><a href="#public-reports">عملکرد و دستاوردها</a><a href="#dialogues">گفت‌وگو و تحلیل</a><a href="#videos">چندرسانه‌ای</a><a href="#gallery">گالری تصاویر</a><a href="#members">سرمایه انسانی</a></div><span class="nav-date">پایگاه اطلاع‌رسانی سازمانی</span></nav></div>
 <main class="page" id="home">
 <div class="breaking"><span class="breaking-label">خبرهای کوتاه</span><div class="breaking-track"><span>نمونه تحریریه: نشست هماهنگی برنامه‌های دوره‌ای معاونت · نمونه تحریریه: انتشار گزارش تجربه‌های بهبود فرایند · نمونه تحریریه: معرفی دستاوردهای قابل انتشار ادارات · نمونه تحریریه: فراخوان مشارکت همکاران در ثبت تجربه‌های کاری</span></div></div>
  <div class="editorial-note"><span>نمونه محتوای نمایشی</span><span>مطالب این نسخه برای نمایش ساختار رسانه درج شده‌اند و خبر یا آمار رسمی محسوب نمی‌شوند.</span></div>
@@ -492,7 +501,8 @@ body.ops-page :where(.news-copy,.editorial-copy,.video-copy,.feature-box,.aside-
 <script>
 (function(){
  const siteHeader=document.querySelector('.site-header');
- const syncHeader=()=>siteHeader.classList.toggle('is-scrolled',window.scrollY>36);
+ const stickyNav=document.querySelector('.nav-wrap');
+ const syncHeader=()=>{const scrolled=window.scrollY>36;siteHeader.classList.toggle('is-scrolled',scrolled);stickyNav.classList.toggle('is-scrolled',scrolled)};
  syncHeader();window.addEventListener('scroll',syncHeader,{passive:true});
  const slides=[...document.querySelectorAll('.hero-slide')],dots=[...document.querySelectorAll('#heroDots button')];let active=0,timer;
  function show(n){active=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===active));dots.forEach((d,i)=>d.classList.toggle('active',i===active));}
