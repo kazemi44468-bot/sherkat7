@@ -38,7 +38,7 @@ export const Vault=Object.freeze({
   changes.sort((a,b)=>String(a.at||"").localeCompare(String(b.at||"")));
   for(const change of changes){const body=change.body;if(!body?.entity||!body?.recordId)continue;latest.set(body.entity+"::"+body.recordId,change);}
   const records=[];
-  for(const change of latest.values()){const body=change.body;if(body.op==="delete")continue;records.push({entity:body.entity,recordId:body.recordId,data:body.data||{},changeId:change.changeId,updatedAt:change.at||change.updatedAt||""});}
+  for(const change of latest.values()){const body=change.body;if(body.op==="delete")continue;records.push({entity:body.entity,recordId:body.recordId,data:body.data||{},changeId:change.changeId,updatedAt:body.data?.updatedAt||change.at||change.updatedAt||""});}
   return {records,conflicts:[],changeCount:changes.length,corruptCount:0,changes};
  },
  async add(entity,recordId,op,data){
