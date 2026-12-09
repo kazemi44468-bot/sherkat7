@@ -19,6 +19,7 @@
 <style>
 /* Mission bank analytics: compact charts within the Department 1 operational shell. */
 body.ops-page.mission-bank-page .mission-analytics{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;margin:12px 0}
+body.ops-page.mission-bank-page .mission-bank-filters{grid-template-columns:minmax(180px,1.8fr) repeat(4,minmax(105px,1fr))!important}
 body.ops-page.mission-bank-page .mission-chart-card{min-width:0;padding:14px 15px;border:1px solid #e5ebe6;border-radius:10px;background:#fff}
 body.ops-page.mission-bank-page .mission-chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:12px}
 body.ops-page.mission-bank-page .mission-chart-head b{color:#526458;font-size:12px}
@@ -44,8 +45,9 @@ body.ops-page.mission-bank-page .mission-demo-tools{display:flex;align-items:cen
 body.ops-page.mission-bank-page .mission-demo-tools p{margin:0;color:#7a887e;font-size:10px}
 body.ops-page.mission-bank-page .mission-demo-tools button{min-height:31px;padding:5px 10px;border:1px solid #dce7de;border-radius:7px;background:#fff;color:#637368;font:inherit;font-size:10px;cursor:pointer}
 body.ops-page.mission-bank-page .mission-sample-tag{display:inline-flex;padding:2px 6px;border-radius:5px;background:#f1f5ed;color:#758365;font-size:9px}
-@media(max-width:850px){body.ops-page.mission-bank-page .mission-analytics{grid-template-columns:1fr}}
-@media(max-width:560px){body.ops-page.mission-bank-page .mission-month-chart{gap:4px}body.ops-page.mission-bank-page .mission-status-chart{gap:11px}body.ops-page.mission-bank-page .mission-status-donut{width:94px;height:94px;flex-basis:94px}body.ops-page.mission-bank-page .mission-status-donut:after{inset:14px}body.ops-page.mission-bank-page .mission-geo-row{grid-template-columns:78px minmax(0,1fr) 20px}}
+@media(max-width:1050px){body.ops-page.mission-bank-page .mission-bank-filters{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:850px){body.ops-page.mission-bank-page .mission-analytics{grid-template-columns:1fr}body.ops-page.mission-bank-page .mission-bank-filters{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){body.ops-page.mission-bank-page .mission-bank-filters{grid-template-columns:1fr!important}body.ops-page.mission-bank-page .mission-month-chart{gap:4px}body.ops-page.mission-bank-page .mission-status-chart{gap:11px}body.ops-page.mission-bank-page .mission-status-donut{width:94px;height:94px;flex-basis:94px}body.ops-page.mission-bank-page .mission-status-donut:after{inset:14px}body.ops-page.mission-bank-page .mission-geo-row{grid-template-columns:78px minmax(0,1fr) 20px}}
 </style></head>
 <body class="ops-page dept-shell-page dept1-unified-shell mission-bank-page" data-dept-shell="1">
 <header class="ops-header">
