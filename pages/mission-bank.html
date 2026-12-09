@@ -6,20 +6,42 @@
 <meta name="theme-color" content="#f3f6f1">
 <title>بانک مأموریت‌ها | معاونت ۷</title>
 <link rel="manifest" href="../offline.webmanifest">
+<link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="preload" href="../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/style.css?v=ops-formal-font-20261130-1">
 
-<link rel="stylesheet" href="../assets/css/mission-visual.css?v=mission-suite-20261115-07">
-<link rel="stylesheet" href="../assets/css/department-2-workspace.css?v=idea-preview-20261124-3"><link rel="stylesheet" href="../assets/css/department-1-workspace.css?v=dept1-workspace-20261124-2"><link rel="stylesheet" href="../assets/css/department-portal-shell.css?v=department-shell-final-20261130-1"><link rel="stylesheet" href="../assets/css/department-1-final.css?v=dept1-reference-standard-20261201-3"></head>
-<body class="ops-page dept1-unified-shell dept-shell-page" data-dept-shell="1">
+<link rel="stylesheet" href="../assets/css/mission-visual.css?v=mission-suite-20261209-01">
+<link rel="stylesheet" href="../assets/css/department-portal-shell.css?v=department-shell-final-20261130-1">
+<style>
+/* Mission bank: use the shared operational shell without loading the Department-1 workspace skin. */
+body.ops-page.mission-bank-page{background:#f6f8f6;color:#46554d}
+body.ops-page.mission-bank-page .ops-header{position:sticky;top:0;z-index:1200;background:#fff;border-bottom:1px solid #e3e9e3;box-shadow:0 3px 13px rgba(45,65,50,.045)}
+body.ops-page.mission-bank-page .ops-header-inner{width:min(1320px,calc(100% - 48px));min-height:70px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+body.ops-page.mission-bank-page .ops-nav{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;flex-wrap:wrap}
+body.ops-page.mission-bank-page .ops-nav a{display:flex;align-items:center;min-height:34px;padding:6px 11px;border:1px solid transparent;border-radius:7px;color:#5e6d63;font-size:11px;text-decoration:none;white-space:nowrap}
+body.ops-page.mission-bank-page .ops-nav a:hover,body.ops-page.mission-bank-page .ops-nav a[aria-current=page]{background:#edf5ef;border-color:#dce8dd;color:#3e6650}
+body.ops-page.mission-bank-page .ops-clock{flex:0 0 auto;min-width:105px;padding:6px 10px;border:1px solid #e5eae3;border-radius:8px;background:#fafbf8;text-align:center}
+body.ops-page.mission-bank-page .ops-clock span,body.ops-page.mission-bank-page .ops-clock small{display:block;color:#879186;font-size:9px}
+body.ops-page.mission-bank-page .ops-clock b{display:block;color:#526b55;font-size:11px}
+body.ops-page.mission-bank-page .ops-main{width:min(1240px,calc(100% - 48px));margin:22px auto 38px}
+body.ops-page.mission-bank-page .mission-bank-page-nav{position:sticky;top:70px;z-index:30;display:flex;align-items:center;gap:5px;overflow-x:auto;margin:0 0 14px;padding:7px 9px;border:1px solid #e3eae4;border-radius:10px;background:rgba(255,255,255,.97);box-shadow:0 3px 10px rgba(45,65,50,.035);scrollbar-width:thin}
+body.ops-page.mission-bank-page .mission-bank-page-nav a{flex:0 0 auto;padding:7px 12px;border-radius:7px;color:#68776d;font-size:10px;text-decoration:none;white-space:nowrap}
+body.ops-page.mission-bank-page .mission-bank-page-nav a:hover,body.ops-page.mission-bank-page .mission-bank-page-nav a[aria-current=location]{background:#eaf5ee;color:#3f765a}
+body.ops-page.mission-bank-page .mission-bank-panel{margin-top:0}
+body.ops-page.mission-bank-page .ops-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 0;padding:14px 17px;border:1px solid #e3e9e2;border-radius:10px;background:#fff;color:#758176;font-size:10px}
+body.ops-page.mission-bank-page .ops-footer a{color:#52775e;text-decoration:none}
+@media(max-width:850px){body.ops-page.mission-bank-page .ops-header-inner{width:calc(100% - 28px);min-height:0;padding:9px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}body.ops-page.mission-bank-page .ops-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:2px 0 4px;scrollbar-width:thin}body.ops-page.mission-bank-page .ops-main{width:calc(100% - 28px);margin:16px auto 28px}body.ops-page.mission-bank-page .mission-bank-page-nav{top:104px}}
+@media(max-width:520px){body.ops-page.mission-bank-page .ops-nav a{min-height:31px;padding:5px 9px;font-size:10px}body.ops-page.mission-bank-page .mission-bank-page-nav{top:100px}body.ops-page.mission-bank-page .ops-clock{min-width:92px}}
+</style></head>
+<body class="ops-page dept-shell-page mission-bank-page">
 <header class="ops-header">
  <div class="ops-header-inner">
   <a class="ops-brand" href="../dashboard.html">
    <img class="ops-logo" src="../assets/images/iran-flag.svg" alt="پرچم ایران">
-   <span><b>معاونت ۷</b><small>سامانه وضعیت و عملکرد</small></span>
+   <span><b>معاونت ۷</b><small>سامانه مأموریت‌ها</small></span>
   </a>
-  <nav class="ops-nav dept1-page-nav" aria-label="ناوبری اصلی اداره"><a href="../index.html">معاونت</a><a href="../dashboard.html">معاون</a><a href="command-center/index.html">راهبردی</a><a href="department-1.html">اداره اداری و پشتیبانی</a></nav>
+  <nav class="ops-nav" aria-label="ناوبری اصلی معاونت"><a href="../index.html">معاونت</a><a href="../dashboard.html">معاون</a><a href="command-center/index.html">راهبردی</a><a href="department-1.html">اداره اداری و پشتیبانی</a><a href="mission-bank.html" aria-current="page">بانک مأموریت‌ها</a></nav>
   <div class="ops-clock"><span>زمان سامانه</span><b id="clock">—</b><small id="date">—</small></div>
  </div>
 </header>
@@ -27,11 +49,11 @@
  <section class="ops-intro">
   <div>
    <span class="eyebrow">ماموریت‌ها</span>
-   <h1>بانک مأموریت‌ها</h1><p>ثبت، پیگیری و مدیریت سوابق مأموریت‌ها، وضعیت اجرا، مسئولیت‌ها و مهلت‌ها</p><div class="intro-stamp"><span>بانک اطلاعاتی</span><b>۰۵</b><small>سوابق مأموریت</small></div>
+   <h1>بانک مأموریت‌ها</h1><p>ثبت، پیگیری و مدیریت سوابق مأموریت‌ها، وضعیت اجرا، مسئولیت‌ها و مهلت‌ها</p><div class="intro-stamp"><span>بانک اطلاعاتی</span><b id="missionCountStamp">۰</b><small>سوابق مأموریت</small></div>
    
   </div><div class="d1-intro-actions"><a class="dept2-btn primary" href="mission-create.html">ایجاد مأموریت</a></div>
  </section>
- <nav class="portal-page-nav mission-bank-page-nav" aria-label="بخش‌های بانک مأموریت"><a href="#bank-summary">نمای کلی</a><a href="#bank-filters">فیلتر و جست‌وجو</a><a href="#bank-records">فهرست مأموریت‌ها</a><a href="#bank-actions">عملیات و پشتیبان‌گیری</a></nav>
+ <nav class="mission-bank-page-nav" aria-label="بخش‌های بانک مأموریت"><a href="#bank-summary">نمای کلی</a><a href="#bank-filters">جست‌وجو و پالایش</a><a href="#bank-records">فهرست مأموریت‌ها</a><a href="#bank-actions">عملیات و پشتیبان‌گیری</a></nav>
  <section class="dept-panel mission-bank-panel">
   <div class="mission-auth"><span id="bankState" class="profile-hint">در حال اتصال خودکار به پایگاه داده محلی؛ بدون درخواست رمز.</span></div>
   <div id="bankContent">
@@ -44,7 +66,7 @@
  </section>
  
 
- <footer class="ops-footer"></footer>
+ <footer class="ops-footer"><span>معاونت ۷ · بانک مأموریت‌ها</span><a href="../dashboard.html">بازگشت به داشبورد معاونت ↑</a></footer>
 </main>
 <script>
 if(location.protocol==="file:"){
@@ -60,6 +82,9 @@ if(location.protocol==="file:"){
 <script src="../assets/js/mobile-nav.js?v=internal-routing-20261110" defer></script>
 <script type="module" src="../assets/js/mission-bank.js?v=mission-suite-20261115-06"></script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js").catch(()=>{});</script>
-<script src="../assets/js/deputy7-registry.js?v=shared-registry-20261124-4" defer></script><script src="../assets/js/department-shared-shell.js?v=dept1-reference-nav-20261201-1"></script></body>
+<script src="../assets/js/deputy7-registry.js?v=shared-registry-20261124-4" defer></script>
+<script>
+(()=>{const links=[...document.querySelectorAll(".mission-bank-page-nav a")],targets=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);if(!links.length||!targets.length)return;const setActive=id=>links.forEach(a=>{const active=a.hash==="#"+id;if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")});if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(visible)setActive(visible.target.id)},{rootMargin:"-125px 0px -65% 0px",threshold:[0,.15,.4]});targets.forEach(t=>observer.observe(t));}links.forEach(a=>a.addEventListener("click",()=>setActive(a.hash.slice(1))));})();
+</script></body>
 </html>
 
