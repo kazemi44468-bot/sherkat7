@@ -1,4 +1,4 @@
-import { MissionStore, MissionVault } from "./mission-store.js";
+import { MissionStore, MissionVault } from "./mission-store.js?v=mission-vault-engine-20261209-01";
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
