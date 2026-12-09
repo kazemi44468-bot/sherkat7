@@ -1,4 +1,4 @@
-import { Vault } from "../../local-data/assets/engine.js";
+import { Vault } from "../../local-data/assets/engine.js?v=mission-vault-engine-20261209-01";
 
 const ENTITY = "mission";
 const keyOf = id => "mission:" + String(id);
