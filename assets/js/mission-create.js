@@ -93,7 +93,7 @@ const fieldIds = [
  "deliverableType","deliveryDate","expectedDeliverables","actualResults","handoverTo","handoverNotes",
  "progress","executionStatus","qualityScore","goalAchievement","scheduleStatus","riskLevel","progressDescription","obstacles","evaluationNotes",
  "documentRegister","meetingMinutes","meetingActions",
- "headOfDepartmentOrder","headOfDepartmentBy","headOfDepartmentAt","deputyOrder","deputyBy","deputyAt","calendarTitle","calendarStart","calendarEnd","calendarReminder","calendarDescription"
+ "headOfDepartmentOrder","headOfDepartmentBy","headOfDepartmentAt","deputyOrder","deputyBy","deputyAt","calendarTitle","calendarStart","calendarEnd","calendarReminder","calendarDescription","missionOrderNumber","missionOrderDate","missionOrderIssuer","missionOrderAssignee","missionOrderNotes","missionCompanions","missionEquipment","missionActivityLog","missionEventLog","missionIncidentLog","checkMissionReport","checkDocuments","checkEquipmentReturn","checkFinancialSettlement","checkIncidents","checkFollowup","checkKnowledge","checkHandover","lessonsLearned","knowledgeAssets","openIssues"
 ];
 const initialCoreFieldTypes=Object.fromEntries(fieldIds.map(id=>{const el=$(id);return [id,!el?"text":el.tagName==="TEXTAREA"?"textarea":el.tagName==="SELECT"?"select":el.type||"text"];}));
 function readControl(el,type){if(!el)return null;if(type==="checkbox")return !!el.checked;if(type==="yesno")return el.value===""?null:el.value==="true";if(type==="checklist")return [...el.querySelectorAll('input[type="checkbox"]:checked')].map(x=>x.value);if(type==="number")return el.value===""?null:Number(el.value);return typeof el.value==="string"?el.value.trim():null;}
