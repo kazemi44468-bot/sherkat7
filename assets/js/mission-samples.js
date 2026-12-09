@@ -1,4 +1,4 @@
-import { MissionStore } from "./mission-store.js?v=20261115-05";
+import { MissionStore } from "./mission-store.js?v=mission-vault-engine-20261209-01";
 
 const SAMPLE_BATCH="mission-report-demo-2026-12-v3";
 const LEGACY_BATCH="mission-report-demo-2026-11";
