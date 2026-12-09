@@ -44,6 +44,23 @@ body.ops-page.mission-bank-page .mission-geo-row b{color:#596d5e;text-align:left
 body.ops-page.mission-bank-page .mission-demo-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0;padding:9px 12px;border:1px dashed #dce7de;border-radius:9px;background:#f9fbf8}
 body.ops-page.mission-bank-page .mission-demo-tools p{margin:0;color:#7a887e;font-size:10px}
 body.ops-page.mission-bank-page .mission-demo-tools button{min-height:31px;padding:5px 10px;border:1px solid #dce7de;border-radius:7px;background:#fff;color:#637368;font:inherit;font-size:10px;cursor:pointer}
+body.ops-page.mission-bank-page .mission-detail-overlay{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:18px;background:rgba(30,48,38,.34)}
+body.ops-page.mission-bank-page .mission-detail-overlay[hidden]{display:none}
+body.ops-page.mission-bank-page .mission-detail-dialog{width:min(920px,100%);max-height:min(88vh,900px);overflow:auto;border:1px solid #dce8df;border-radius:15px;background:#fff;box-shadow:0 18px 55px rgba(34,58,43,.2);padding:18px}
+body.ops-page.mission-bank-page .mission-detail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid #e8eee9}
+body.ops-page.mission-bank-page .mission-detail-head h2{margin:0;color:#526b59;font-size:17px}
+body.ops-page.mission-bank-page .mission-detail-close{border:1px solid #dce8df;border-radius:8px;background:#f7faf7;color:#627567;padding:7px 12px;font:inherit;cursor:pointer}
+body.ops-page.mission-bank-page .mission-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+body.ops-page.mission-bank-page .mission-detail-group{border:1px solid #e7eee8;border-radius:10px;padding:12px;min-width:0}
+body.ops-page.mission-bank-page .mission-detail-group h3{margin:0 0 9px;color:#65806b;font-size:12px}
+body.ops-page.mission-bank-page .mission-detail-item{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;padding:5px 0;border-bottom:1px solid #f0f3f0;font-size:11px;line-height:1.9}
+body.ops-page.mission-bank-page .mission-detail-item:last-child{border-bottom:0}
+body.ops-page.mission-bank-page .mission-detail-item span{color:#8a968c}
+body.ops-page.mission-bank-page .mission-detail-item b{color:#4d5e51;overflow-wrap:anywhere;white-space:pre-wrap;font-weight:500}
+body.ops-page.mission-bank-page .bank-row-actions{white-space:nowrap}
+body.ops-page.mission-bank-page .bank-row-actions button,.bank-row-actions a{display:inline-flex;align-items:center;justify-content:center;margin:2px;padding:5px 8px;border:1px solid #dce8df;border-radius:6px;background:#f8fbf8;color:#55715d;font:inherit;font-size:10px;text-decoration:none;cursor:pointer}
+body.ops-page.mission-bank-page .bank-row-actions .bank-delete{border-color:#f0dedd;background:#fff8f7;color:#a86b65}
+@media(max-width:650px){body.ops-page.mission-bank-page .mission-detail-grid{grid-template-columns:1fr}body.ops-page.mission-bank-page .mission-detail-dialog{padding:12px}body.ops-page.mission-bank-page .mission-detail-item{grid-template-columns:100px minmax(0,1fr)}}
 body.ops-page.mission-bank-page .mission-sample-tag{display:inline-flex;padding:2px 6px;border-radius:5px;background:#f1f5ed;color:#758365;font-size:9px}
 @media(max-width:1050px){body.ops-page.mission-bank-page .mission-bank-filters{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:850px){body.ops-page.mission-bank-page .mission-analytics{grid-template-columns:1fr}body.ops-page.mission-bank-page .mission-bank-filters{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
@@ -83,7 +100,7 @@ body.ops-page.mission-bank-page .mission-sample-tag{display:inline-flex;padding:
    <div class="mission-demo-tools"><p>داده‌های آزمایشی با برچسب مشخص در جدول و نمودارها نمایش داده می‌شوند و با داده‌های واقعی اشتباه گرفته نمی‌شوند.</p><div style="display:flex;gap:6px;flex-wrap:wrap"><button id="missionSamplesRefresh" type="button">بازسازی داده‌های آزمایشی</button><button id="missionSamplesRemove" type="button">حذف داده‌های آزمایشی</button></div></div>
    <div class="mission-bank-filters" id="bank-filters"><input id="bankSearch" placeholder="جست‌وجو در کد، عنوان، اداره یا مسئول"><select id="bankDept"><option value="">همه ادارات</option><option value="1">اداره ۱</option><option value="2">اداره ۲</option><option value="3">اداره ۳</option><option value="4">اداره ۴</option><option value="6">اداره ۶</option><option value="7">اداره ۷</option><option value="8">اداره ۸</option><option value="HQ">ستاد معاونت ۷</option></select><select id="bankStatus"><option value="">همه وضعیت‌ها</option><option value="draft">پیش‌نویس</option><option value="registered">برنامه‌ریزی قبل از اجرا</option><option value="referred">ارجاع‌شده / در انتظار شروع</option><option value="in-progress">در حال اجرا</option><option value="blocked">دارای مانع</option><option value="review">در انتظار بررسی</option><option value="revision">نیازمند اصلاح</option><option value="completed">اتمام و پایان کار</option><option value="closed">مختومه</option><option value="cancelled">لغوشده</option></select><select id="bankProvince"><option value="">همه استان‌ها / مقصدها</option></select><select id="bankPriority"><option value="">همه اولویت‌ها</option><option value="urgent">فوری</option><option value="critical">بحرانی</option><option value="important">مهم</option><option value="normal">عادی</option></select></div>
    <div class="table-scroll" id="bank-records"><table class="notice-breakdown mission-table"><thead><tr><th id="bankTitleHead">کد / عنوان مأموریت</th><th id="bankDeptHead">اداره مجری</th><th id="bankOwnerHead">مسئول مستقیم</th><th>مقصد جغرافیایی</th><th id="bankDeadlineHead">مهلت پایان</th><th>روز مأموریت</th><th>پیشرفت پروژه</th><th>وضعیت پروژه</th><th>عملیات</th></tr></thead><tbody id="missionRows"></tbody></table></div>
-   <p id="bankEmpty" class="profile-hint" hidden>مأموریتی با این فیلترها پیدا نشد.</p>
+   <p id="bankEmpty" class="profile-hint" hidden>مأموریتی با این فیلترها پیدا نشد.</p>\n   <div id="missionDetailOverlay" class="mission-detail-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="missionDetailTitle"><section class="mission-detail-dialog"><div class="mission-detail-head"><h2 id="missionDetailTitle">نمایش پرونده مأموریت</h2><button id="missionDetailClose" class="mission-detail-close" type="button">بستن</button></div><div id="missionDetailContent"></div></section></div>
   </div>
  </section>
  
@@ -102,7 +119,7 @@ if(location.protocol==="file:"){
 <script src="../assets/js/main.js?v=page-studio-survey-label-20261130-1"></script>
 <script src="../assets/js/organization-modules.js?v=dept8-20261107"></script>
 <script src="../assets/js/mobile-nav.js?v=internal-routing-20261110" defer></script>
-<script type="module" src="../assets/js/mission-bank.js?v=mission-suite-20261209-04"></script>
+<script type="module" src="../assets/js/mission-bank.js?v=mission-suite-20261209-05"></script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js").catch(()=>{});</script>
 <script src="../assets/js/deputy7-registry.js?v=shared-registry-20261124-4" defer></script>
 <script src="../assets/js/department-shared-shell.js?v=dept1-reference-nav-20261209-02"></script>
